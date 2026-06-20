@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wo stehst du? — 5 Stufen, KI als Lehrkraft zu nutzen</title>
+<style>
+/* ============================================================
+   INFOGRAFIK — EDITORIAL-Stil
+   Strukturgleich zu aufgaben-ki-zeitalter.html (identische ig-*-Klassen).
+   Tannengrün + warmes Off-White + Terrakotta-Akzent.
+   Display: Fraunces (Serif). Funktion/Labels: Inter (Grotesk).
+   EINE Akzentfarbe (Terrakotta). Keine Schatten, keine Verläufe.
+   ============================================================ */
+
+/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). Variable Fonts. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui:      'Inter', "Helvetica Neue", Arial, sans-serif;
+  --leit:        #1F4A3F;
+  --leit-dark:   #15342C;
+  --leit-tint:   #EAF1EE;
+  --leit-tint2:  #F3F7F5;
+  --paper:       #FAF7F1;
+  --ink:         #21201C;
+  --accent:      #C2603E;
+  --accent-deep: #9A4A2F;
+  --accent-soft: #F6EAE3;
+  --on-accent:   #ffffff;
+  --muted:       #7C766B;
+  --line:        #D8D2C6;
+  --card:        #ffffff;
+  --card-line:   #E2DCD0;
+  --grau-box:    #F1EEE6;
+  --radius:    4px;
+  --radius-sm: 3px;
+  --hair: 1px;
+}
+
+.ig-page {
+  font-family: var(--font-display);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  font-variation-settings: "opsz" 24;
+}
+.ig-page--a4 { width: 794px; min-height: 1123px; padding: 52px 50px 36px; }
+
+.ig-masthead {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 2px solid var(--leit);
+  padding-bottom: 10px; margin-bottom: 22px;
+}
+.ig-brand { display: flex; align-items: center; gap: 11px; }
+.ig-brand-mark {
+  flex: 0 0 auto; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--leit); color: var(--paper);
+  font-family: var(--font-display); font-weight: 600; font-size: 19px;
+  border-radius: var(--radius-sm); font-variation-settings: "opsz" 48;
+}
+.ig-brand-name {
+  font-family: var(--font-ui); font-weight: 700; font-size: 12.5px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--leit-dark); line-height: 1.1;
+}
+.ig-brand-sub {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 12px; color: var(--muted); font-weight: 400;
+  margin-top: 2px; letter-spacing: 0;
+}
+.ig-masthead-meta {
+  font-family: var(--font-ui); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); text-align: right; line-height: 1.5;
+}
+
+.ig-kicker {
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 10px;
+}
+.ig-title {
+  font-family: var(--font-display); font-size: 44px; font-weight: 600;
+  letter-spacing: -0.018em; line-height: 1.04;
+  color: var(--leit-dark); margin: 0 0 8px;
+  font-variation-settings: "opsz" 96; text-wrap: balance;
+}
+.ig-title em { color: var(--accent); font-style: normal; }
+.ig-subtitle {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 16px; font-weight: 400; color: var(--leit); margin: 0; line-height: 1.35;
+}
+.ig-lead {
+  font-family: var(--font-display); font-size: 13.5px; line-height: 1.5;
+  color: #36342e; margin: 12px 0 0;
+  border-top: 1px solid var(--line); padding-top: 10px;
+}
+
+.ig-seclabel { display: flex; align-items: center; gap: 11px; margin: 0 0 16px; }
+.ig-seclabel-num {
+  flex: 0 0 auto; font-family: var(--font-ui); font-weight: 700; font-size: 11px;
+  letter-spacing: 0.04em; color: var(--on-accent); background: var(--accent);
+  padding: 3px 7px; border-radius: 2px; line-height: 1;
+}
+.ig-seclabel-text {
+  font-family: var(--font-ui); font-weight: 700; font-size: 12px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--leit-dark); white-space: nowrap;
+}
+.ig-seclabel-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--line); }
+
+.ig-block { margin-top: 26px; }
+.ig-block:first-child { margin-top: 0; }
+
+/* ---- STUFEN-LISTE (Timeline-Variante, vertikale Achse) ---- */
+.ig-timeline { display: flex; flex-direction: column; gap: 0; }
+.ig-tl-item { display: grid; grid-template-columns: 74px 24px 1fr; gap: 0 14px; padding-bottom: 17px; position: relative; }
+.ig-tl-item:last-child { padding-bottom: 0; }
+.ig-tl-when {
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); text-align: right; padding-top: 3px; line-height: 1.3;
+}
+.ig-tl-spine { display: flex; flex-direction: column; align-items: center; }
+.ig-tl-dot {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--accent);
+  color: var(--on-accent); font-family: var(--font-ui); font-weight: 700; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px; flex: 0 0 auto;
+}
+.ig-tl-line { width: 2px; flex: 1 1 auto; background: var(--line); margin-top: 3px; }
+.ig-tl-item:last-child .ig-tl-line { display: none; }
+.ig-tl-item.is-key .ig-tl-dot { background: var(--leit); }
+.ig-tl-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--leit-dark); margin: 0 0 2px; }
+.ig-tl-motto { font-family: var(--font-display); font-style: italic; font-size: 12.5px; color: var(--accent); margin: 0 0 4px; }
+.ig-tl-body { font-family: var(--font-display); font-size: 12.5px; color: var(--ink); margin: 0; line-height: 1.46; }
+.ig-tl-body b { color: var(--leit-dark); font-weight: 600; }
+
+/* ---- BANNER / KEY ---- */
+.ig-banner {
+  border: var(--hair) solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: var(--accent-soft); border-radius: var(--radius);
+  padding: 13px 20px; text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.ig-banner-text {
+  font-family: var(--font-display); font-weight: 600; font-size: 15.5px;
+  color: var(--leit-dark); margin: 0; line-height: 1.3;
+}
+.ig-banner-text em { color: var(--accent); font-style: normal; }
+
+/* ---- ZWEI WEGE (Vergleich) ---- */
+.ig-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ig-comp { border: var(--hair) solid var(--card-line); border-radius: var(--radius); padding: 15px 18px 13px; background: var(--card); }
+.ig-comp--b { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+.ig-comp-tag { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 9px; }
+.ig-comp--b .ig-comp-tag { color: var(--accent-deep); }
+.ig-comp-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--leit-dark); margin: 0 0 7px; }
+.ig-comp ul { margin: 0; padding: 0; list-style: none; }
+.ig-comp li { font-family: var(--font-display); font-size: 12.5px; color: var(--ink); line-height: 1.42; padding: 4px 0 4px 18px; position: relative; }
+.ig-comp li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+.ig-comp--b li::before { content: "→"; color: var(--accent); }
+
+/* ---- EINORDNUNG-KASTEN ---- */
+.ig-note {
+  border: var(--hair) solid var(--card-line);
+  border-left: 3px solid var(--leit);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--leit-tint2); padding: 14px 18px;
+}
+.ig-note-tag { font-family: var(--font-ui); font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.ig-note-body { font-family: var(--font-display); font-size: 12.5px; color: var(--ink); line-height: 1.5; margin: 0; }
+.ig-note-body b { color: var(--leit-dark); font-weight: 600; }
+.ig-note-body + .ig-note-body { margin-top: 7px; }
+
+/* ---- FAUSTREGEL ---- */
+.ig-rule-box {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;
+  border: var(--hair) solid var(--card-line); border-top: 3px solid var(--accent);
+  border-radius: var(--radius); background: var(--card); padding: 16px 20px;
+}
+.ig-rule-shield { flex: 0 0 auto; width: 54px; height: 54px; color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.ig-rule-shield svg { width: 100%; height: 100%; }
+.ig-rule-label { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.ig-rule-text { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; color: var(--leit-dark); line-height: 1.3; margin: 0; }
+.ig-rule-text em { color: var(--accent); font-style: normal; }
+.ig-rule-foot { font-family: var(--font-display); font-size: 12.5px; color: var(--muted); margin: 7px 0 0; font-style: italic; }
+
+/* ---- FOOTER ---- */
+.ig-footer {
+  display: flex; align-items: center; gap: 14px;
+  border-top: 1px solid var(--line); padding-top: 12px; margin-top: 26px;
+  font-family: var(--font-ui);
+}
+.ig-logo {
+  flex: 0 0 auto; height: 24px; min-width: 24px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; letter-spacing: 0.04em; color: var(--muted);
+  border: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent); padding: 0 8px;
+}
+.ig-footer-meta { font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+.ig-footer-tag { margin-left: auto; font-family: var(--font-display); font-size: 11px; font-style: italic; color: var(--accent); text-align: right; }
+
+.ig-footnote { font-family: var(--font-display); font-size: 11px; color: var(--muted); line-height: 1.45; margin: 14px 0 0; }
+
+.ig-page--dense { padding: 40px 46px 30px; }
+.ig-page--dense .ig-block { margin-top: 18px; }
+.ig-page--dense .ig-masthead { margin-bottom: 16px; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff !important; padding: 0 !important; }
+  .ig-page--a4 { box-shadow: none !important; height: 297mm; min-height: 297mm; overflow: hidden; }
+}
+</style>
+</head>
+<body style="margin:0;background:#e7e4de;padding:24px 0;">
+<div class="ig-page ig-page--a4 ig-page--dense" style="margin:0 auto;box-shadow:0 4px 22px rgba(0,0,0,.16);">
+
+  <!-- MASTHEAD -->
+  <div class="ig-masthead">
+    <div class="ig-brand">
+      <div class="ig-brand-mark">MS</div>
+      <div>
+        <div class="ig-brand-name">Michael Schippers</div>
+        <div class="ig-brand-sub">KI als Werkzeug für Lehrkräfte</div>
+      </div>
+    </div>
+    <div class="ig-masthead-meta">Selbst-Check · Sek I/II<br>Fünf Stufen der KI-Nutzung</div>
+  </div>
+
+  <!-- TITELBLOCK -->
+  <p class="ig-kicker">KI im Lehrerzimmer · Selbst-Check · Sek I/II</p>
+  <h1 class="ig-title">Wo stehst du? Fünf Stufen, KI als Lehrkraft zu <em>nutzen</em></h1>
+  <p class="ig-subtitle">Eine Landkarte, kein Treppenhaus.</p>
+  <p class="ig-lead">Jede Lehrkraft, die KI nutzt, fängt irgendwo an — meistens heimlich. Diese Karte zeigt fünf Stufen: vom schnellen „frag ich mal die KI" bis zu der Frage, was Lernen überhaupt noch heißt. Der wichtigste Satz vorweg: <b>Höher ist nicht besser.</b> Die meisten holen den größten Nutzen auf Stufe 2 und 3 — und bleiben dort genau richtig.</p>
+
+  <!-- 01 · DIE FÜNF STUFEN -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">01</span><span class="ig-seclabel-text">Die fünf Stufen</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-timeline">
+
+      <div class="ig-tl-item">
+        <div class="ig-tl-when">Backstage</div>
+        <div class="ig-tl-spine"><div class="ig-tl-dot">1</div><div class="ig-tl-line"></div></div>
+        <div>
+          <p class="ig-tl-title">KI statt Google</p>
+          <p class="ig-tl-motto">„Frag ich mal kurz die KI."</p>
+          <p class="ig-tl-body"><b>Antwortmaschine statt Suchmaschine.</b> Einzelfragen, die man früher gegoogelt hätte — sporadisch, neugierig, oft noch mit schlechtem Gewissen und im Kollegium lieber unerwähnt.</p>
+        </div>
+      </div>
+
+      <div class="ig-tl-item">
+        <div class="ig-tl-when">Backstage</div>
+        <div class="ig-tl-spine"><div class="ig-tl-dot">2</div><div class="ig-tl-line"></div></div>
+        <div>
+          <p class="ig-tl-title">Entlastet</p>
+          <p class="ig-tl-motto">„KI macht den Papierkram."</p>
+          <p class="ig-tl-body"><b>KI übernimmt die wiederkehrende Routine.</b> Arbeitsblatt formulieren, Elternbrief-Entwurf, Text vereinfachen, Quizfragen. Hier holen die meisten 80 % des Nutzens — und das ist völlig okay, kein Defizit.</p>
+        </div>
+      </div>
+
+      <div class="ig-tl-item">
+        <div class="ig-tl-when">Backstage</div>
+        <div class="ig-tl-spine"><div class="ig-tl-dot">3</div><div class="ig-tl-line"></div></div>
+        <div>
+          <p class="ig-tl-title">Differenziert</p>
+          <p class="ig-tl-motto">„Das hätte ich allein nie geschafft."</p>
+          <p class="ig-tl-body"><b>KI ermöglicht, was vorher an Zeit scheiterte</b> — ein Qualitätssprung, nicht nur Tempo. Dasselbe Material in drei echten Niveaustufen, individuelles Feedback für eine ganze Klasse, sprachsensible Varianten. Hier wird KI didaktisch wirksam.</p>
+        </div>
+      </div>
+
+      <div class="ig-tl-item is-key">
+        <div class="ig-tl-when">Wendepunkt</div>
+        <div class="ig-tl-spine"><div class="ig-tl-dot">4</div><div class="ig-tl-line"></div></div>
+        <div>
+          <p class="ig-tl-title">Selbstgebaut</p>
+          <p class="ig-tl-motto">„Ich bau mir, was es nicht gibt."</p>
+          <p class="ig-tl-body"><b>KI baut wiederverwendbare Werkzeuge,</b> nicht nur Einzelantworten: ein Korrektur-Bot mit festem Raster, ein Übungsgenerator, ein Custom-GPT. Sieht nach Zauberei aus — ist aber heute ohne Programmierkenntnisse erreichbar.</p>
+        </div>
+      </div>
+
+      <div class="ig-tl-item is-key">
+        <div class="ig-tl-when">Bühne</div>
+        <div class="ig-tl-spine"><div class="ig-tl-dot">5</div><div class="ig-tl-line"></div></div>
+        <div>
+          <p class="ig-tl-title">Neu gedacht</p>
+          <p class="ig-tl-motto">„Die Frage ist nicht mehr, wie ich Zeit spare."</p>
+          <p class="ig-tl-body"><b>KI rückt in den Unterricht selbst</b> und ins Bildungsverständnis. Schüler arbeiten mit KI-Tutoren und lernen, sie zu hinterfragen; Prüfungskultur wird neu gedacht; KI-Mündigkeit wird eigenes Lernziel. Der Adressat wechselt von <i>mir</i> zu <i>den Schülern</i>.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ANTI-HYPE-BANNER -->
+  <div class="ig-block">
+    <div class="ig-banner">
+      <p class="ig-banner-text">Höher ist <em>nicht</em> besser. Stufe 2–3 ist für die meisten genau richtig — Stufe 5 ist kein Statussymbol.</p>
+    </div>
+  </div>
+
+  <!-- 02 · ZWEI WEGE STATT EINER SPITZE -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">02</span><span class="ig-seclabel-text">Oben gabelt sich die Karte</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-compare">
+      <div class="ig-comp">
+        <p class="ig-comp-tag">Der Werkzeug-Weg · Stufe 4</p>
+        <p class="ig-comp-title">Ich baue mir meine Werkzeuge</p>
+        <ul>
+          <li>Routinen einmal einrichten, immer wieder nutzen</li>
+          <li>KI als gemanagter Mitarbeiter mit festen Rollen</li>
+          <li>spart Arbeit am eigenen Schreibtisch</li>
+        </ul>
+      </div>
+      <div class="ig-comp ig-comp--b">
+        <p class="ig-comp-tag">Der Pädagogik-Weg · Stufe 5</p>
+        <p class="ig-comp-title">Ich verändere, wie Kinder lernen</p>
+        <ul>
+          <li>KI wird Teil des Unterrichts, nicht der Vorbereitung</li>
+          <li>Mündigkeit und Prozess rücken in den Mittelpunkt</li>
+          <li>gestaltet Bildung, statt nur zu entlasten</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ig-footnote">Stufe 4 und 5 stehen <b>nicht</b> streng übereinander — man kann das eine ohne das andere. Deshalb gabelt sich die Karte oben in zwei Wege, statt in eine Spitze zu laufen.</p>
+  </div>
+
+  <!-- 03 · EINORDNUNG -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">03</span><span class="ig-seclabel-text">Was diese Karte nicht ist</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-note">
+      <p class="ig-note-tag">Ehrliche Einordnung</p>
+      <p class="ig-note-body">Das hier ist <b>kein neues Reifegradmodell</b>, sondern ein augenzwinkernder Selbst-Check — frei adaptiert nach Peter Yangs „5 Levels of AI-native".</p>
+      <p class="ig-note-body">Klassische Modelle wie <b>SAMR</b> fragen, was im <i>Unterricht</i> passiert; erst unsere Stufe 5 berührt deren Feld. Diese Karte fragt zuerst etwas Ehrlicheres: Was passiert auf deinem <i>Schreibtisch</i>? Genau diese Vorbereitungs- und Entlastungswelt blenden die Fachmodelle aus — das ist die Lücke, die sie füllt.</p>
+    </div>
+  </div>
+
+  <!-- FAUSTREGEL -->
+  <div class="ig-block">
+    <div class="ig-rule-box">
+      <div class="ig-rule-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 9 9l4 5 3-4 2 3"/><circle cx="6" cy="6" r="2"/><path d="M3 21h18"/></svg></div>
+      <div>
+        <p class="ig-rule-label">Faustregel</p>
+        <p class="ig-rule-text">Der Punkt ist nicht, hochzuklettern. Der Punkt ist, KI dort einzusetzen, wo sie <em>dir und deinen Schülern</em> wirklich hilft.</p>
+        <p class="ig-rule-foot">Sieh das als Landkarte, nicht als Leiter, die du erklimmen musst.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ig-footer">
+    <div class="ig-logo">LOGO</div>
+    <div class="ig-footer-meta">Michael Schippers · KI als Werkzeug für Lehrkräfte</div>
+    <div class="ig-footer-tag">„eine Landkarte, kein Treppenhaus"</div>
+  </div>
+
+</div>
+</body>
+</html>

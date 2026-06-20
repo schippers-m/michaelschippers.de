@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interessengeleitete Personalisierung — ein Use-Case mit offenen Enden</title>
+<style>
+/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). Variable Fonts. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Inter', "Helvetica Neue", Arial, sans-serif;
+  --leit: #1F4A3F;
+  --leit-dark: #15342C;
+  --leit-tint: #EAF1EE;
+  --leit-tint2: #F3F7F5;
+  --paper: #FAF7F1;
+  --ink: #21201C;
+  --accent: #C2603E;
+  --accent-deep: #9A4A2F;
+  --accent-soft: #F6EAE3;
+  --on-accent: #ffffff;
+  --muted: #7C766B;
+  --line: #D8D2C6;
+  --card: #ffffff;
+  --card-line: #E2DCD0;
+  --grau-box: #F1EEE6;
+  --radius: 4px;
+  --radius-sm: 3px;
+  --hair: 1px;
+}
+
+body {
+  background: #E7E2D8;
+  font-family: var(--font-display);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding: 28px 0;
+}
+
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto 28px;
+  background: var(--paper);
+  padding: 52px 56px 44px;
+  line-height: 1.5;
+  font-variation-settings: "opsz" 24;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  position: relative;
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff; padding: 0; margin: 0; }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    padding: 14mm 15mm 12mm;
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  /* Karten, Boxen und Zitate nicht über Seitengrenzen zerreißen */
+  .card, .ws, .gate-note, .method, .quote, .verdict, .faustregel, table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Masthead */
+.mast {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 2px solid var(--leit);
+  padding-bottom: 10px; margin-bottom: 26px;
+}
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--leit); color: var(--paper);
+  font-weight: 600; font-size: 19px;
+  border-radius: var(--radius-sm); font-variation-settings: "opsz" 48;
+}
+.brand-name {
+  font-family: var(--font-ui); font-weight: 700; font-size: 12.5px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--leit-dark); line-height: 1.1;
+}
+.brand-sub { font-style: italic; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.mast-meta {
+  font-family: var(--font-ui); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); text-align: right; line-height: 1.5;
+}
+
+/* Title block */
+.kicker {
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 10px;
+}
+.title {
+  font-size: 43px; font-weight: 600; letter-spacing: -0.018em;
+  line-height: 1.05; color: var(--leit-dark); margin: 0 0 10px;
+  font-variation-settings: "opsz" 96; text-wrap: balance;
+}
+.title em { color: var(--accent); font-style: normal; }
+.subtitle { font-style: italic; font-size: 16px; font-weight: 400; color: var(--leit); margin: 0; line-height: 1.35; }
+.lead { font-size: 13.5px; line-height: 1.55; color: #36342e; margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* Section label */
+.seclabel { display: flex; align-items: center; gap: 11px; margin: 30px 0 16px; }
+.seclabel:first-of-type { margin-top: 0; }
+.seclabel-num { font-family: var(--font-ui); font-weight: 700; font-size: 11px; letter-spacing: 0.04em; color: var(--on-accent); background: var(--accent); padding: 3px 7px; border-radius: 2px; line-height: 1; }
+.seclabel-text { font-family: var(--font-ui); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leit-dark); white-space: nowrap; }
+.seclabel-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--line); }
+
+p.body { font-size: 13.5px; line-height: 1.58; margin: 0 0 12px; }
+p.body:last-child { margin-bottom: 0; }
+.body strong { color: var(--leit-dark); font-weight: 600; }
+
+.lead, p.body, .finding, .verdict p, .quote p, .faustregel p, .gate-note, .method p {
+  text-align: justify; text-justify: inter-word;
+  hyphens: auto; -webkit-hyphens: auto; -ms-hyphens: auto;
+}
+
+/* Cards */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.card { background: var(--card); border: var(--hair) solid var(--card-line); border-radius: var(--radius); padding: 16px 18px 14px; display: flex; flex-direction: column; }
+.card.key { border-color: var(--accent); border-width: 2px; background: var(--accent-soft); }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-height: 30px; }
+.card-num { font-weight: 600; font-size: 26px; color: var(--accent); line-height: 1; font-variation-settings: "opsz" 72; }
+.card-title { font-size: 14.5px; font-weight: 600; color: var(--leit-dark); margin: 0; line-height: 1.15; white-space: nowrap; }
+.card-body { font-size: 12.5px; color: var(--ink); margin: 0; line-height: 1.5; text-align: left; hyphens: none; -webkit-hyphens: none; }
+.card-cite { font-style: italic; font-size: 11px; color: var(--muted); margin: 0; padding-top: 12px; margin-top: auto; border-top: 1px solid var(--card-line); }
+.card-cite-wrap { margin-top: auto; }
+
+/* Findings */
+.finding { font-size: 13px; line-height: 1.5; margin: 0 0 11px; padding-left: 16px; position: relative; }
+.finding::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+.finding b { color: var(--leit-dark); font-weight: 600; }
+
+/* Quote */
+.quote { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 13px 17px; margin: 13px 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.quote .sim-tag { display: inline-block; font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-accent); background: var(--muted); padding: 2px 6px; border-radius: 2px; margin-bottom: 6px; }
+.quote p { font-style: italic; font-size: 14px; line-height: 1.5; margin: 0 0 6px; color: var(--leit-dark); }
+.quote cite { font-family: var(--font-ui); font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+
+/* Methoden-Kasten */
+.method { background: var(--grau-box); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: var(--radius); padding: 13px 17px; margin: 14px 0; }
+.method .m-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.method p { font-size: 11.5px; line-height: 1.5; margin: 0; color: var(--ink); }
+.method strong { color: var(--leit-dark); }
+
+/* Worksheet box */
+.ws { background: var(--card); border: var(--hair) solid var(--card-line); border-radius: var(--radius); padding: 17px 19px; margin-bottom: 14px; }
+.ws-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px; }
+.ws-name { font-family: var(--font-ui); font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--leit-dark); }
+.ws-tag { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.ws-task { display: flex; align-items: baseline; gap: 9px; font-size: 12.5px; line-height: 1.65; margin: 0 0 10px; text-align: left; }
+.ws-task:last-child { margin-bottom: 0; }
+.ws-task .lab { flex: 0 0 auto; font-family: var(--font-ui); font-weight: 700; font-size: 11px; color: var(--accent-deep); padding-top: 1px; }
+.ws-task .q { flex: 1 1 auto; }
+.ws-task .q .frage { color: var(--leit-dark); }
+.ws-sol { flex: 0 0 auto; font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.gate-note { background: var(--leit-tint); border: 1px dashed var(--leit); border-radius: var(--radius); padding: 11px 14px; margin: 12px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--leit-dark); }
+/* Check-Notizen in den Beispielkarten: gleiche Höhe für ruhiges Raster */
+.ws .gate-note { min-height: 92px; }
+/* Eingabe-Block: Fließtext + Datenschutz-Kasten nebeneinander */
+.eingabe { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+.eingabe .gate-note { margin: 0; align-self: stretch; }
+.eingabe > p.body { margin: 0; }
+.gate-note b { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 3px; color: var(--accent-deep); }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0; }
+th { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: var(--muted); padding: 7px 9px; border-bottom: 2px solid var(--leit); }
+td { padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.math { font-family: var(--font-ui); font-weight: 600; color: var(--leit-dark); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 1px; position: relative; top: -0.05em; }
+.frac .n { border-bottom: 1px solid currentColor; padding: 0 2px 0; font-size: 0.72em; }
+.frac .d { padding: 0 2px 0; font-size: 0.72em; }
+
+.faustregel { background: var(--leit); color: var(--paper); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
+.faustregel .fr-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); margin: 0 0 6px; }
+.faustregel p { font-size: 15px; line-height: 1.45; margin: 0; font-style: italic; }
+
+.verdict { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: var(--radius); padding: 18px 22px; margin: 16px 0 0; }
+.verdict .v-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 8px; }
+.verdict p { font-size: 13.5px; line-height: 1.55; margin: 0 0 10px; }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict strong { color: var(--leit-dark); font-weight: 600; }
+
+.foot { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; font-family: var(--font-ui); font-size: 9.5px; color: var(--muted); display: flex; justify-content: space-between; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+
+<!-- ============ SEITE 1 — Aufhänger + Forschung ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik &amp; KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Use-Case · Werkstattbericht<br>Klasse 6 · Bruchdivision</div>
+  </div>
+
+  <p class="kicker">Interessengeleitete Differenzierung</p>
+  <h1 class="title">Ein Arbeitsblatt, <em>zehn</em> Welten — und die Frage, wann das trägt</h1>
+  <p class="subtitle">Jede:r Schüler:in nennt vorab ein Interesse. Dieselbe Mathematik wird für jede:n in den eigenen Kontext eingekleidet. Was nach einem netten Trick klingt, ist didaktisch heikler, als es aussieht.</p>
+
+  <p class="lead">Dieser Bericht zeigt kein fertiges Werkzeug, das alles kann. Er zeigt eine Idee, die gegen die Forschung und gegen simulierte Schülerrollen geprüft wurde — und dabei an einer Stelle gebrochen ist. Genau dieser Bruch ist der eigentliche Befund.</p>
+
+  <div class="seclabel">
+    <span class="seclabel-num">01</span>
+    <span class="seclabel-text">Was die Forschung sagt</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <p class="body">Aufgaben in das Interesse von Lernenden einzukleiden — Fußball, Pferde, Lieblingsserie — ist gut untersucht. Der Effekt ist real, aber <strong>moderat und bedingt</strong>. Die zentrale Forschungslinie (Walkington und Bernacki) und eine Metaanalyse von 2024 zeichnen ein präzises Bild: Personalisierung erhöht Interesse und entlastet das Arbeitsgedächtnis spürbar, doch der schwächste Effekt liegt ausgerechnet dort, wo Lernen eigentlich hinwill — beim <strong>Transfer</strong> auf neue Situationen.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-head"><span class="card-num">↗</span><h3 class="card-title">Wirkt — moderat</h3></div>
+      <p class="card-body">Effektstärken um g&nbsp;=&nbsp;0,55 für Interesse und kognitive Entlastung, aber nur g&nbsp;=&nbsp;0,36 für Transfer — und der ruht auf dünner Datenbasis.</p>
+      <p class="card-cite">Lin et&nbsp;al. 2024 (Metaanalyse)</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-num">⊃</span><h3 class="card-title">Tiefe vor Oberfläche</h3></div>
+      <p class="card-body">Bloßes Austauschen von Nomen („Äpfel“ → „Pokémon“) bringt fast nichts. Der Kontext muss die Rechnung tragen, nicht dekorieren.</p>
+      <p class="card-cite">Walkington 2013</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-num">↓</span><h3 class="card-title">Bei wenig Zugang</h3></div>
+      <p class="card-body">Entscheidend ist die Tiefenpassung: Mathematik-ferne Lernende profitieren am meisten, wenn der Kontext echt trägt — bloße Deko nützt ihnen am wenigsten.</p>
+      <p class="card-cite">Walkington &amp; Bernacki 2019</p>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:14px;">Zwei Gefahren sind gut belegt. Der <strong>seductive-details-Effekt</strong> (Harp &amp; Mayer 1998): hochinteressante, aber sachfremde Details verschlechtern Behalten und Transfer. Und das <strong>Binden an die Oberfläche</strong>: Ein zu konkreter Kontext bindet das Wissen an seine Oberflächenmerkmale, sodass es sich später nicht mehr löst (Kaminski &amp; Sloutsky). Der Kontext ist dabei <em>extraneous load</em> im Sinne der Cognitive Load Theory (Sweller) — Last, die nichts zum Schema-Aufbau beiträgt. Wer Bruchdivision nur als Fußball gelernt hat, rechnet sie womöglich nur im Fußball.</p>
+
+  <div class="faustregel">
+    <p class="fr-lab">Faustregel aus der Evidenz</p>
+    <p>Streiche das Hobby aus der Aufgabe. Bleibt sie lösbar und sinnvoll? Dann war der Kontext funktional. Fällt sie auseinander oder bleibt nur Deko übrig? Dann schadet er mehr, als er nützt.</p>
+  </div>
+
+  <p class="body">Daraus folgt: Der Markt hat Generatoren genug (Khanmigo, MagicSchool, diverse „word problem generators“). Khanmigo etwa kann Aufgaben durchaus an Interessen anpassen — schülergesteuert, im Einzeldialog. Was fehlt, ist nicht das Personalisieren an sich, sondern die <strong>lehrkraftgesteuerte Kontrolle über die Tiefenstruktur als Klassensatz</strong>: ein Generator, der den mathematischen Kern fixiert, Interesse funktional statt dekorativ einbaut, gezielt dosiert und den Transfer aktiv schützt. Das ist die Lücke, die dieser Use-Case auslotet.</p>
+
+  <div class="foot">
+    <span>personalisierte-aufgaben-usecase · Seite 1/4</span>
+    <span>Quellen: Walkington/Bernacki · Lin et&nbsp;al. 2024 · Harp&nbsp;&amp;&nbsp;Mayer · Kaminski&nbsp;&amp;&nbsp;Sloutsky · Sweller</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 2 — Mechanik: drei Checks ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik &amp; KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Use-Case · Werkstattbericht<br>Mechanik</div>
+  </div>
+
+  <div class="seclabel">
+    <span class="seclabel-num">02</span>
+    <span class="seclabel-text">Wie es gebaut ist — drei Checks</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <p class="body">Das Werkzeug ist ein <strong>Renderer, kein Aufgabenerfinder</strong>. Die Mathematik wird genau einmal definiert und eingefroren; pro Schüler:in wechselt nur die Erzählschicht drumherum. Damit aus diesem Prinzip kein bloßer Wort-Tauscher wird, durchläuft jede einzelne Variante drei Checks. Die Reihenfolge ist entscheidend: Erst muss die Mathematik stimmen, dann der Kontext taugen, dann die Dosis passen. Ehrlich vorab: Nur der erste Check ist eine harte, mechanisch prüfbare Mechanik. Der zweite und dritte sind didaktische Urteile — und der zweite hat im Test (Seite 4) eine falsche Entscheidung getroffen.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-head"><span class="card-num">1</span><h3 class="card-title">Mathematik-Check</h3></div>
+      <p class="card-body">Aus jeder erzeugten Variante werden Zahlen und Operation zurückgelesen und gegen den eingefrorenen Kern geprüft. Eine abweichende, fehlende oder hinzugedichtete Zahl → Variante verworfen, neu erzeugt. Die Musterlösung gilt für alle, weil die Zahlen für alle gleich sind.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Funktionalitäts-Check</h3></div>
+      <p class="card-body">Trägt der Kontext die Operation, oder schmückt er nur? Würde jemand in dieser Situation wirklich so rechnen? Jeder Satz muss eine Zahl oder Operation tragen — sonst fliegt er raus. Das ist der Check, an dem sich entscheidet, ob Personalisierung wirkt oder nur so tut.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-num">3</span><h3 class="card-title">Dosierungs-Check</h3></div>
+      <p class="card-body">Volle Einkleidung dort, wo der Zugang zur Mathematik noch wächst (Niveau&nbsp;1) — dort liegt laut Evidenz der Nutzen. Auf höheren Niveaus laufen die Aufgaben fast nackt, näher an der Abstraktion. Niemand sieht im Klassenraum, wer welche Fassung hat: gleiches Layout für alle.</p>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:16px;">Hinzu kommt der <strong>Transfer-Schutz</strong>: Zu jedem personalisierten Blatt gehört verpflichtend eine abstrakte Kontrollfassung — gleiche Tiefenstruktur, nüchterne Sprache, kein Kontext. Über die ganze Klasse entsteht zudem von selbst Oberflächen-Variation (zehn Geschichten, eine Struktur), was den Transfer nachweislich begünstigt. Personalisierung ist hier das Mittel zum Einstieg, nicht das Ziel. Das Ziel bleibt das übertragbare Schema.</p>
+
+  <div class="seclabel">
+    <span class="seclabel-num">03</span>
+    <span class="seclabel-text">Was die Lehrkraft eingibt</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <div class="eingabe">
+    <p class="body">Die Lehrkraft liefert zwei strikt getrennte Dinge. Erstens den <strong>mathematischen Kern</strong> als Spezifikation mit festen Zahlen, Operation, Lösung und einer Pflichtangabe je Aufgabe: welche Rolle der Kontext mathematisch spielen <em>muss</em>, damit die Rechnung Sinn ergibt. Zweitens die <strong>Interessenliste</strong>, pseudonymisiert nach dem Schema <span style="font-family:var(--font-ui);font-weight:600">6a-S01&nbsp;Fußball&nbsp;·&nbsp;Niveau&nbsp;2</span> — Pseudonym, Interesse und eine grobe Niveaustufe für die Dosierung. Klarnamen, Noten und alles Weitere bleiben bei der Lehrkraft.</p>
+
+    <div class="gate-note">
+      <b>Datenschutz</b>
+      Der Generator erhält pro Kind nur drei Angaben: Pseudonym, Interesse und eine grobe Niveaustufe — etwa „6a-S03 Pferde · Niveau 1“. Keine Klarnamen, keine Noten; re-identifizieren kann nur die Lehrkraft. Die Reihenfolge der Pseudonyme wird gegenüber der Klassenliste durchmischt, sodass das Kürzel keine Rückschlüsse erlaubt.
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>personalisierte-aufgaben-usecase · Seite 2/4</span>
+    <span>Architektur: geführter Renderer mit drei Checks</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 3 — Das Beispielpaket ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik &amp; KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Use-Case · Werkstattbericht<br>Beispielpaket</div>
+  </div>
+
+  <div class="seclabel">
+    <span class="seclabel-num">04</span>
+    <span class="seclabel-text">Ein Kern, vier Einkleidungen</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <p class="body">Erprobt an der Einführung der <strong>Bruchdivision</strong> in einer fiktiven Klasse 6a mit zehn Lernenden. Der Kern entwickelt die Kehrwertregel über die Vorstellung „Wie oft passt etwas hinein?“, statt sie zu setzen. Über alle Varianten sind die Zahlen identisch — nachgerechnet und bestätigt.</p>
+
+  <table>
+    <thead><tr><th style="width:42px">Nr.</th><th>Aufgabe</th><th style="width:120px">Rechnung</th><th style="width:64px">Lösung</th></tr></thead>
+    <tbody>
+      <tr><td class="math">A</td><td>Wie oft passt <span class="frac"><span class="n">1</span><span class="d">4</span></span> in 3? — Vorstellung vor Regel, Ergebnis größer als der Dividend (der Aha-Moment).</td><td class="math">3 : <span class="frac"><span class="n">1</span><span class="d">4</span></span></td><td class="math">12</td></tr>
+      <tr><td class="math">B</td><td>Eine Bruchmenge gerecht verteilen — der Nenner wächst.</td><td class="math"><span class="frac"><span class="n">3</span><span class="d">4</span></span> : 3</td><td class="math"><span class="frac"><span class="n">1</span><span class="d">4</span></span></td></tr>
+      <tr><td class="math">C</td><td>Die Regel aus A und B <em>ableiten</em>: geteilt durch einen Bruch = mal dem Kehrwert. Bleibt in allen Varianten abstrakt.</td><td class="math">÷ <span class="frac"><span class="n">a</span><span class="d">b</span></span> = · <span class="frac"><span class="n">b</span><span class="d">a</span></span></td><td class="math">—</td></tr>
+      <tr><td class="math">D</td><td>Bruch durch Bruch; Kontrolle über <span class="frac"><span class="n">6</span><span class="d">8</span></span> : <span class="frac"><span class="n">1</span><span class="d">8</span></span>.</td><td class="math"><span class="frac"><span class="n">3</span><span class="d">4</span></span> : <span class="frac"><span class="n">1</span><span class="d">8</span></span></td><td class="math">6</td></tr>
+      <tr><td class="math">E</td><td>Transfer als Umkehrung von D — dieselbe Symmetrie, andere Frage.</td><td class="math"><span class="frac"><span class="n">3</span><span class="d">4</span></span> : 6</td><td class="math"><span class="frac"><span class="n">1</span><span class="d">8</span></span></td></tr>
+    </tbody>
+  </table>
+
+  <p class="body" style="margin-top:14px;">Vier der zehn Blätter im direkten Vergleich. Zwei Interessen kleiden sich mühelos ein — zwei nicht. Genau daran zeigt sich Check 2.</p>
+
+  <div class="grid">
+    <div class="ws">
+      <div class="ws-head"><span class="ws-name">6a-S01 · Backen</span><span class="ws-tag">Voll · trägt natürlich</span></div>
+      <p class="ws-task"><span class="lab">A</span><span class="q">3 Bleche Teig, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Blech je Plätzchen. <span class="frage">Wie viele Plätzchen?</span></span><span class="ws-sol">12</span></p>
+      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Glasur, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Blech je Keks. <span class="frage">Wie viele Kekse?</span></span><span class="ws-sol">6</span></p>
+      <p class="ws-task"><span class="lab">E</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Streusel auf 6 Kuchen. <span class="frage">Wie viel je Kuchen?</span></span><span class="ws-sol"><span class="frac"><span class="n">1</span><span class="d">8</span></span></span></p>
+    </div>
+    <div class="ws">
+      <div class="ws-head"><span class="ws-name">6a-S03 · Pferde</span><span class="ws-tag">Voll · trägt natürlich</span></div>
+      <p class="ws-task"><span class="lab">A</span><span class="q">3 Eimer Hafer, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Eimer je Mahlzeit. <span class="frage">Wie viele Mahlzeiten?</span></span><span class="ws-sol">12</span></p>
+      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Eimer Möhren, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Eimer je Portion. <span class="frage">Wie viele Portionen?</span></span><span class="ws-sol">6</span></p>
+      <p class="ws-task"><span class="lab">E</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Eimer Leckerlis auf 6 Ponys. <span class="frage">Wie viel je Pony?</span></span><span class="ws-sol"><span class="frac"><span class="n">1</span><span class="d">8</span></span></span></p>
+    </div>
+    <div class="ws">
+      <div class="ws-head"><span class="ws-name">6a-S05 · Skateboard</span><span class="ws-tag">Check 2 greift ein</span></div>
+      <p class="ws-task"><span class="lab">A</span><span class="q">3 m Strecke, alle <span class="frac"><span class="n">1</span><span class="d">4</span></span> m ein Ollie. <span class="frage">Wie viele Ollies?</span></span><span class="ws-sol">12</span></p>
+      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> m Grindstange, alle <span class="frac"><span class="n">1</span><span class="d">8</span></span> m markiert. <span class="frage">Wie viele Markierungen?</span></span><span class="ws-sol">6</span></p>
+      <div class="gate-note"><b>Eingriff von Check 2</b>Skateboard liefert keine natürlichen Portionen. Heruntergestuft auf „Strecke/Länge messen“ — formal korrekt, aber: trägt der Kontext jetzt noch?</div>
+    </div>
+    <div class="ws">
+      <div class="ws-head"><span class="ws-name">6a-S09 · Anime/Manga</span><span class="ws-tag">Check 2 greift ein</span></div>
+      <p class="ws-task"><span class="lab">A</span><span class="q">3 Std Marathon, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Std je Folge. <span class="frage">Wie viele Folgen?</span></span><span class="ws-sol">12</span></p>
+      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Std Lesezeit, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Std je Kapitel. <span class="frage">Wie viele Kapitel?</span></span><span class="ws-sol">6</span></p>
+      <div class="gate-note"><b>Eingriff von Check 2</b>Anime liefert keine teilbare Menge. Heruntergestuft auf „Zeit/Minuten“ — formal korrekt, aber: die Oberfläche bleibt dünn, der Inhalt verschwindet.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>personalisierte-aufgaben-usecase · Seite 3/4</span>
+    <span>Mathematik unabhängig nachgerechnet · alle Lösungen exakt</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 4 — Der Bruch + Urteil ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik &amp; KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Use-Case · Werkstattbericht<br>Befund &amp; Urteil</div>
+  </div>
+
+  <div class="seclabel">
+    <span class="seclabel-num">05</span>
+    <span class="seclabel-text">Wo es bricht — und warum das wertvoll ist</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <div class="method">
+    <p class="m-lab">Wie diese Erprobung lief — und was sie nicht ist</p>
+    <p>Die Erprobung erfolgte mit <strong>KI-Subagenten in Schülerrollen</strong>, nicht mit echten Kindern. Die Klasse 6a ist fiktiv, die folgenden Stimmen sind <strong>generiert, nicht erhoben</strong>. Was diese Methode kann: Stolperstellen früh sichtbar machen, eine Konstruktion gegen plausible Reaktionen laufen lassen, bevor sie eine reale Stunde kostet. Was sie nicht kann: Wirksamkeit belegen. Eine Simulation spielt zurück, was das Modell für plausibel hält — sie illustriert die Theorie, sie überbietet sie nicht. Der nächste Schritt wäre eine echte Klasse.</p>
+  </div>
+
+  <p class="body">Bei den portionierbaren Interessen (Backen, Pferde) trug der Kontext: Die simulierte Schülerin malte den Hafereimer als vier Viertel auf und kam so zur Division. Genau der vorhergesagte Effekt. Bei Skateboard und Anime kippte es — und die Simulation brachte den Einwand auf den Punkt, den die Theorie als seductive-details- und Oberflächen-Risiko beschreibt.</p>
+
+  <div class="quote">
+    <span class="sim-tag">Simulierte Schülerstimme</span>
+    <p>„Das ist nicht mein Skateboard. Das ist Mathe mit dem Wort Rampe dran. Niemand misst beim Skaten Meter ab — das hat mit dem, was ich am Skaten liebe, null zu tun.“</p>
+    <cite>Rolle 6a-S05 · Skateboard · Niveau 1</cite>
+  </div>
+  <div class="quote">
+    <span class="sim-tag">Simulierte Schülerstimme</span>
+    <p>„Das ist keine Anime, das ist eine Stoppuhr. Hätte auch Pizza draufstehen können, dann wär’s ehrlicher gewesen.“</p>
+    <cite>Rolle 6a-S09 · Anime · Niveau 1</cite>
+  </div>
+
+  <p class="body">Das ist der zentrale Befund: Der Funktionalitäts-Check erkannte zwar, dass Skateboard und Anime keine teilbaren Mengen hergeben — aber seine „Lösung“, auf Strecke und Zeit herunterzustufen, <strong>rettete den Mechanismus und opferte genau den Wirkstoff</strong>. Eine aufgesetzte Messhülle ist schlechter als ein ehrlicher Neutralkontext, weil sie Personalisierung verspricht und Enttäuschung liefert. Die Konsequenz für den Skill: Bei nicht-portionierbaren Interessen muss der Check <strong>aussteigen statt herunterstufen</strong>.</p>
+
+  <p class="body">Pikant ist, <em>wer</em> hier ausfiel: Skateboard und Anime gehörten beiden Rollen auf Niveau&nbsp;1 — also genau der Gruppe, der Personalisierung laut Evidenz am meisten nützen soll. Der Hebel greift dort am unsichersten, wo man ihn am dringendsten braucht.</p>
+
+  <div class="verdict">
+    <p class="v-lab">Ehrliches Gesamturteil</p>
+    <p>Der mathematische Kern trägt. Der Personalisierungs-Mechanismus trägt — <strong>bei portionierbaren Interessen</strong>. Der Funktionalitäts-Check in seiner jetzigen Form trägt nicht: Wer überall ein Skater-Wort drüberklebt, bricht das Versprechen genau dort, wo es am sichtbarsten ist. Das muss umgebaut werden: aussteigen statt herunterstufen.</p>
+    <p>Dann aber die naheliegende Frage: <strong>Wozu überhaupt ein Werkzeug, wenn jede gute Lehrkraft weiß, dass man Bruchdivision nicht auf Anime klebt?</strong> Die Antwort liegt nicht im Erkennen der Grenze — das ist Common Sense. Sie liegt in der <strong>Skalierung des unstrittigen Teils</strong>: 28 Kinder, 28 funktional tragende Einkleidungen plus Kontrollfassung plus Niveau-Dosierung, in Minuten statt Stunden. Was eine Lehrkraft für ein Kind im Kopf macht, macht sie nicht für 28 in zehn Varianten. Die Selbstbegrenzung ist die Qualitätssicherung, die das brauchbar macht — nicht das Produkt.</p>
+    <p style="font-style:italic;color:var(--accent-deep);">Offen bleibt die schärfste Frage: Ob der individuelle Zuschnitt einem guten gemeinsamen Kontext für alle wirklich überlegen ist. Das wäre der nächste Schritt — eine echte Klasse, ein echter Vergleich.</p>
+  </div>
+
+  <div class="foot">
+    <span>personalisierte-aufgaben-usecase · Seite 4/4</span>
+    <span>Mathematik nachgerechnet · forschungsbasiert eingeordnet</span>
+  </div>
+</section>
+
+</body>
+</html>

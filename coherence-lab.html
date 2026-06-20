@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coherence Lab — Beyond Static Coherence</title>
+<style>
+  :root{
+    --bg:#0e1320; --panel:#161d2e; --panel2:#1c2536; --ink:#e8edf6; --muted:#93a0b8;
+    --line:#283248; --accentO:#4aa3ff; --accentD:#ff5a5a; --accentM:#f4b740;
+    --good:#46d39a; --warn:#ffb454;
+    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#172339 0,var(--bg) 55%);
+    color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 70px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;border-bottom:1px solid var(--line);padding-bottom:16px}
+  h1{font-size:23px;margin:0;letter-spacing:.2px;font-weight:650}
+  .sub{color:var(--muted);font-size:13.5px}
+  .thesis{margin:16px 0 22px;padding:13px 16px;background:linear-gradient(90deg,#16203400,#1b2740 8%,#16203400);
+    border-left:2px solid var(--accentO);border-radius:6px;font-size:14px;color:#c8d3e6}
+  .thesis b{color:#fff;font-weight:600}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px 16px}
+  .panel h2{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .right{display:grid;gap:16px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.twocol{grid-template-columns:1fr}}
+  label.ctl{display:block;margin:0 0 14px}
+  .ctl .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+  .ctl .top .nm{color:#cdd8ec}
+  .ctl .top .vl{font-family:var(--mono);color:#fff}
+  input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:3px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+    background:#dfe8f6;border:2px solid #4a597a;cursor:pointer;box-shadow:0 1px 4px #0006}
+  input[type=range]:disabled{opacity:.4}
+  .derived{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:4px}
+  .derived div{display:flex;justify-content:space-between;padding:1.5px 0}
+  .derived b{color:#dbe5f5;font-weight:500}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .seg button,.preset button{font:inherit;font-size:12px;color:#cdd8ec;background:var(--panel2);
+    border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;transition:.12s}
+  .seg button:hover,.preset button:hover{border-color:#3d4d70;color:#fff}
+  .seg button.on{background:#26365a;border-color:#4a76c4;color:#fff}
+  .vals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .val{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+  .val .k{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .val .v{font-family:var(--mono);font-size:21px;margin-top:5px;font-weight:600}
+  .val .rng{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:3px}
+  canvas{display:block;width:100%;border-radius:8px}
+  .cap{font-size:11.5px;color:var(--muted);margin-top:9px}
+  .preset{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .badge{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:20px;background:#21304e;color:#bcd0f0}
+  .busy{color:var(--warn)}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
+  code{font-family:var(--mono);color:#cfe0ff;background:#1b2740;padding:1px 5px;border-radius:4px;font-size:12px}
+  .warnline{color:var(--warn);font-size:12px;margin-top:8px;min-height:16px}
+  a{color:var(--accentO)}
+
+  /* ============================================================
+     PRINT-VARIANTE (heller Buch-Stil) — aktiv via ?print / body.print.
+     Reine Optik: setzt die Theme-Variablen + die im Basis-CSS hart
+     kodierten Hell-auf-Dunkel-Textfarben auf druckbare Werte um.
+     ============================================================ */
+  body.print{
+    --bg:#ffffff; --panel:#ffffff; --panel2:#f5f7fb; --ink:#1b2230; --muted:#55617a;
+    --line:#d6dde9; --accentO:#1f6fd0; --accentD:#cc3a3a; --accentM:#b5840a;
+    background:#ffffff;
+  }
+  body.print .thesis{background:#eef3fb;color:#26303f}
+  body.print .thesis b{color:#0d1b2e}
+  body.print .badge{background:#e7eefb;color:#1f4e8f}
+  body.print .ctl .top .vl{color:#10151f}
+  body.print .ctl .top .nm{color:#33405d}
+  body.print .derived b{color:#1b2230}
+  body.print .seg button,body.print .preset button{color:#33405d}
+  body.print .seg button.on{background:#dbe7fb;border-color:#1f6fd0;color:#0d2747}
+  body.print input[type=range]{background:#d6dde9}
+  body.print input[type=range]::-webkit-slider-thumb{background:#1f6fd0;border-color:#0d2747}
+  body.print code{background:#eef3fb;color:#1f4e8f}
+  body.print .panel{box-shadow:0 1px 2px #0000000d}
+
+  /* ============================================================
+     FIGUR-MODI — eine Abbildung pro Render. Aktiv via ?fig=...
+     fig-illustration: Punktwerte + Simplex   (Kap. 9)
+     fig-fragility:    nur Fragilitätskurve    (Kap. 10)
+     fig-profile:      nur Robustes Profil      (Kap. 11)
+     ============================================================ */
+  body[class*="fig-"] header,
+  body[class*="fig-"] .thesis,
+  body[class*="fig-"] footer{display:none}
+  body[class*="fig-"] .wrap{padding:14px 14px 16px;max-width:none}
+  body[class*="fig-"] .grid{grid-template-columns:1fr;gap:14px}
+  body[class*="fig-"] #panelControls{display:none}
+
+  body.fig-illustration #panelFrag,
+  body.fig-illustration #panelProfile{display:none}
+
+  body.fig-fragility #panelPoint,
+  body.fig-fragility #panelSimplex,
+  body.fig-fragility #panelProfile{display:none}
+
+  body.fig-profile #panelPoint,
+  body.fig-profile #panelSimplex,
+  body.fig-profile #panelFrag{display:none}
+
+  body.fig-simplex #panelPoint,
+  body.fig-simplex #panelProfile,
+  body.fig-simplex #panelFrag{display:none}
+
+  body[class*="fig-"] .seg{display:none}   /* Interaktions-Buttons in Figuren aus */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Coherence&nbsp;Lab</h1>
+    <span class="sub">Beyond Static Coherence — interaktiv · zwei Aussagen A, B · 3-Simplex Δ³</span>
+  </header>
+
+  <div class="thesis">
+    Kohärenz ist <b>kein statischer Punkt</b>. Setze einen epistemischen Zustand P, ziehe eine
+    Unsicherheits-Umgebung 𝒩<sub>ε</sub>(P) auf — und sieh, wie weit jedes Maß darin <b>variieren kann</b>
+    (Range Δ<sub>C</sub>). Live per Monte-Carlo über den Simplex.
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: controls -->
+    <div class="panel" id="panelControls">
+      <h2>Epistemischer Zustand&nbsp;P</h2>
+
+      <label class="ctl" id="wrapPA">
+        <div class="top"><span class="nm">P(A)</span><span class="vl" id="vPA">0.60</span></div>
+        <input type="range" id="PA" min="0.02" max="0.98" step="0.005" value="0.60">
+      </label>
+      <label class="ctl" id="wrapPB">
+        <div class="top"><span class="nm">P(B)</span><span class="vl" id="vPB">0.60</span></div>
+        <input type="range" id="PB" min="0.02" max="0.98" step="0.005" value="0.60">
+      </label>
+      <label class="ctl" id="wrapX">
+        <div class="top"><span class="nm">P(A∧B) <span style="color:#7d8aa6">· Fréchet</span></span><span class="vl" id="vX">0.45</span></div>
+        <input type="range" id="X" min="0" max="1" step="0.005" value="0.45">
+      </label>
+
+      <div class="derived" id="derived"></div>
+      <div class="warnline" id="warn"></div>
+
+      <h2 style="margin-top:18px">Unsicherheit</h2>
+      <label class="ctl">
+        <div class="top"><span class="nm">Radius ε</span><span class="vl" id="vEps">0.05</span></div>
+        <input type="range" id="EPS" min="0.005" max="0.30" step="0.005" value="0.05">
+      </label>
+      <div style="font-size:12px;color:var(--muted);margin:-6px 0 8px">Distanz der Umgebung</div>
+      <div class="seg" id="distSeg">
+        <button data-d="tv" class="on">Total Variation</button>
+        <button data-d="hell">Hellinger</button>
+      </div>
+
+      <h2 style="margin-top:18px">Presets</h2>
+      <div class="preset" id="presets">
+        <button data-p="indep">Unabhängigkeit</button>
+        <button data-p="olsson">Paper: Olsson δ=0,75</button>
+        <button data-p="shogenji">Paper: Shogenji δ=0,75</button>
+        <button data-p="singular">Nahe Singularität</button>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="panel" id="panelPoint">
+        <h2>Kohärenz am Punkt&nbsp;P&nbsp;<span class="badge" id="mcBadge">Monte-Carlo</span></h2>
+        <div class="vals">
+          <div class="val">
+            <div class="k"><span class="dot" style="background:var(--accentD)"></span>Deviation 𝒟</div>
+            <div class="v" id="valD" style="color:var(--accentD)">–</div>
+            <div class="rng" id="rngD">Range –</div>
+          </div>
+          <div class="val">
+            <div class="k"><span class="dot" style="background:var(--accentO)"></span>Overlap 𝒪</div>
+            <div class="v" id="valO" style="color:var(--accentO)">–</div>
+            <div class="rng" id="rngO">Range –</div>
+          </div>
+          <div class="val">
+            <div class="k"><span class="dot" style="background:var(--accentM)"></span>Mutual ℳ</div>
+            <div class="v" id="valM" style="color:var(--accentM)">–</div>
+            <div class="rng" id="rngM">Range –</div>
+          </div>
+        </div>
+        <div class="cap">𝒟 = P(A∧B)/[P(A)·P(B)] · 𝒪 = P(A∧B)/P(A∨B) · ℳ = ½[P(A|B)+P(B|A)].
+          „Range" = sup−inf des Maßes über 𝒩<sub>ε</sub>(P), geschätzt aus <span id="nProfile">–</span> Stichproben.</div>
+      </div>
+
+      <div class="twocol">
+        <div class="panel" id="panelSimplex">
+          <h2>Simplex Δ³ · Feld über 𝒩<sub>ε</sub>(P)</h2>
+          <canvas id="cvSimplex" height="300"></canvas>
+          <div class="seg" id="heatSeg" style="margin-top:10px">
+            <button data-m="O" class="on">färbe nach 𝒪</button>
+            <button data-m="D">𝒟</button>
+            <button data-m="M">ℳ</button>
+          </div>
+          <div class="cap">Tetraeder-Ecken = reine Atome ω. Roter Punkt = P. Wolke = die ε-Umgebung,
+            eingefärbt nach Kohärenzwert (dunkel→niedrig, hell→hoch).</div>
+        </div>
+
+        <div class="panel" id="panelProfile">
+          <h2>Robustes Profil 𝓡<sub>C</sub> &amp; Range</h2>
+          <canvas id="cvProfile" height="300"></canvas>
+          <div class="legend">
+            <span><span class="dot" style="background:var(--accentD)"></span>𝒟</span>
+            <span><span class="dot" style="background:var(--accentO)"></span>𝒪</span>
+            <span><span class="dot" style="background:var(--accentM)"></span>ℳ</span>
+            <span>│ Balken = [inf, sup], ◆ = Wert am Punkt</span>
+          </div>
+          <div class="cap">Aus dem statischen Punkt wird ein Intervall. Je breiter der Balken,
+            desto fragiler das Maß bei diesem P und ε.</div>
+        </div>
+      </div>
+
+      <div class="panel" id="panelFrag">
+        <h2>Fragilitäts-Signatur · Δ<sub>C</sub>(ε): empirisch vs. Lipschitz-Schranke</h2>
+        <canvas id="cvFrag" height="270"></canvas>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--accentO)"></span>𝒪 empirisch</span>
+          <span id="legBoundO" style="color:var(--accentO)">– – 4ε/δ (Schranke)</span>
+          <span><span class="dot" style="background:var(--accentD)"></span>𝒟 empirisch</span>
+          <span id="legBoundD" style="color:var(--accentD)">– – 12ε/δ² (Schranke)</span>
+          <span>┊ aktuelles ε</span>
+        </div>
+        <div class="cap" id="fragCap">Dein Hauptresultat, lebendig: Overlap (blau) wächst linear in 1/δ,
+          Deviation (rot) quadratisch in 1/δ² — deshalb spreizt 𝒟 schneller auf. Die Lücke zwischen
+          empirischem Range und Schranke zeigt, wie konservativ der Faktor 2L ist.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Mathematik 1:1 aus dem Manuskript: <code>Appendix_C</code> (Definitionen, Atome, TV/Hellinger) und
+    <span id="footSrc">Theoreme aus dem Buch (Kap. 12, tight constants): L<sub>𝒪</sub>=1/δ, L<sub>𝒟</sub>=1/δ² · Δ≤2ε/δ bzw. 2ε/δ²</span>.
+    Reine Geometrie, kein Datenversand — läuft offline. · v0.1
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- Mathematik (zwei Aussagen, Atome p=[p11,p10,p01,p00]) ---------- */
+// p11=P(A∧B), p10=P(A∧¬B), p01=P(¬A∧B), p00=P(¬A∧¬B)
+const CLR={D:'#ff5a5a',O:'#4aa3ff',M:'#f4b740'};
+function atoms(PA,PB,x){ return [x, PA-x, PB-x, 1-PA-PB+x]; }
+function dvD(p){ const PA=p[0]+p[1],PB=p[0]+p[2],den=PA*PB; return den<=1e-12?Infinity:p[0]/den; } // Deviation
+function dvO(p){ const den=p[0]+p[1]+p[2]; return den<=1e-12?Infinity:p[0]/den; }                  // Overlap
+function dvM(p){ const PA=p[0]+p[1],PB=p[0]+p[2]; if(PA<=1e-12||PB<=1e-12) return Infinity;
+                 return 0.5*(p[0]/PB + p[0]/PA); }                                                   // Mutual agreement
+const MEAS={D:dvD,O:dvO,M:dvM};
+function dTV(p,q){ let s=0; for(let i=0;i<4;i++) s+=Math.abs(p[i]-q[i]); return s/2; }
+function dHell(p,q){ let s=0; for(let i=0;i<4;i++){const d=Math.sqrt(Math.max(0,p[i]))-Math.sqrt(Math.max(0,q[i])); s+=d*d;} return Math.sqrt(s/2); }
+function frechet(PA,PB){ return [Math.max(0,PA+PB-1), Math.min(PA,PB)]; }
+
+/* ---------- Sampling der ε-Umgebung (korrekt für TV & Hellinger) ----------
+   Richtung g (zero-sum), Zielpunkt am Simplex-Rand, dann Bisektion auf das
+   Segment [P,Ziel], so dass d(P,q)=r für r∈(0,ε]. q bleibt im Simplex (Konvexkombi). */
+let _g1=0,_g2=0,_haveG=false;
+function gauss(){ if(_haveG){_haveG=false;return _g2;} let u=0,v=0,s=0;
+  do{u=Math.random()*2-1;v=Math.random()*2-1;s=u*u+v*v;}while(s===0||s>=1);
+  const m=Math.sqrt(-2*Math.log(s)/s); _g2=v*m;_haveG=true;return u*m; }
+const distFn={tv:dTV,hell:dHell};
+function sampleNeighbor(p,eps,dist){
+  const d=distFn[dist];
+  let g=[gauss(),gauss(),gauss(),gauss()];
+  const mean=(g[0]+g[1]+g[2]+g[3])/4; for(let i=0;i<4;i++) g[i]-=mean;
+  let amax=Infinity;
+  for(let i=0;i<4;i++){ if(g[i]<-1e-12){ const lim=-p[i]/g[i]; if(lim<amax) amax=lim; } }
+  if(!isFinite(amax)||amax<=1e-9) return p.slice();
+  const target=p.map((pi,i)=>Math.max(0,pi+amax*g[i]));
+  const dmax=d(p,target);
+  if(dmax<1e-12) return p.slice();
+  // Radius: betont Randnähe (gute Extrema-Abdeckung), deckt aber den ganzen Ball ab
+  const r=eps*Math.pow(Math.random(),0.28);
+  if(dmax<=r) return target;
+  let lo=0,hi=1;
+  for(let it=0;it<26;it++){ const f=(lo+hi)/2;
+    const q=[p[0]+f*(target[0]-p[0]),p[1]+f*(target[1]-p[1]),p[2]+f*(target[2]-p[2]),p[3]+f*(target[3]-p[3])];
+    if(d(p,q)<r) lo=f; else hi=f; }
+  const f=(lo+hi)/2;
+  return [p[0]+f*(target[0]-p[0]),p[1]+f*(target[1]-p[1]),p[2]+f*(target[2]-p[2]),p[3]+f*(target[3]-p[3])];
+}
+// Cloud + Range-Statistik
+function sampleStats(p,eps,dist,n){
+  const cloud=new Array(n);
+  const ext={D:[Infinity,-Infinity],O:[Infinity,-Infinity],M:[Infinity,-Infinity]};
+  let singular=false;
+  for(let i=0;i<n;i++){
+    const q=sampleNeighbor(p,eps,dist);
+    const vD=dvD(q),vO=dvO(q),vM=dvM(q);
+    if(!isFinite(vD)||!isFinite(vM)) singular=true;
+    cloud[i]={q,D:vD,O:vO,M:vM};
+    for(const k of ['D','O','M']){ const v=cloud[i][k];
+      if(isFinite(v)){ if(v<ext[k][0])ext[k][0]=v; if(v>ext[k][1])ext[k][1]=v; } }
+  }
+  return {cloud,ext,singular};
+}
+function rangeOnly(p,eps,dist,n){
+  const ext={D:[Infinity,-Infinity],O:[Infinity,-Infinity]};
+  for(let i=0;i<n;i++){
+    const q=sampleNeighbor(p,eps,dist);
+    const vD=dvD(q),vO=dvO(q);
+    if(isFinite(vD)){ if(vD<ext.D[0])ext.D[0]=vD; if(vD>ext.D[1])ext.D[1]=vD; }
+    if(isFinite(vO)){ if(vO<ext.O[0])ext.O[0]=vO; if(vO>ext.O[1])ext.O[1]=vO; }
+  }
+  return ext;
+}
+
+/* ---------- State ---------- */
+const S={PA:0.6,PB:0.6,x:0.45,eps:0.05,dist:'tv',heat:'O'};
+const N_PROFILE=7000, N_CLOUD=2600, N_FRAG=2200, FRAG_STEPS=34;
+/* Schranken-Modus + Canvas-Palette (für Print/Buch-Figuren via URL-Parameter) */
+let BOUNDS='book';    // 'book'=tight constants (Buch Kap.12: L_O=1/δ, L_D=1/δ²) | 'paper'=konservativ (Standalone-Paper)
+let PAL={ edge:'#3a4b5d', edgeBack:'#2a3650', label:'#8c9bd0', axis:'#2b3650',
+          grid:'#1f2940', tick:'#7e8cab', text:'#c3cee2', eps:'#9fb0d0',
+          point:'#ff3b3b', pointEdge:'#ffffff', halo:'#161d2e' };
+let lastStats=null;
+
+/* ---------- DOM ---------- */
+const $=id=>document.getElementById(id);
+const elPA=$('PA'),elPB=$('PB'),elX=$('X'),elEPS=$('EPS');
+
+function syncFrechet(){
+  const [lo,hi]=frechet(S.PA,S.PB);
+  elX.min=lo.toFixed(4); elX.max=hi.toFixed(4);
+  if(S.x<lo) S.x=lo; if(S.x>hi) S.x=hi;
+  elX.value=S.x;
+}
+function fmt(v,d=3){ if(v===Infinity) return '∞'; if(!isFinite(v))return '—'; return v.toFixed(d); }
+
+function renderDerived(){
+  const p=atoms(S.PA,S.PB,S.x);
+  const PAvB=p[0]+p[1]+p[2], PAgB=p[0]/Math.max(1e-12,S.PB), PBgA=p[0]/Math.max(1e-12,S.PA);
+  const [lo,hi]=frechet(S.PA,S.PB);
+  $('derived').innerHTML=
+    `<div><span>Atome (ω₁..ω₄)</span><b>${p.map(v=>v.toFixed(2)).join(' · ')}</b></div>`+
+    `<div><span>P(A∨B)</span><b>${fmt(PAvB)}</b></div>`+
+    `<div><span>P(A|B) · P(B|A)</span><b>${fmt(PAgB)} · ${fmt(PBgA)}</b></div>`+
+    `<div><span>Fréchet-Bereich für P(A∧B)</span><b>[${lo.toFixed(2)}, ${hi.toFixed(2)}]</b></div>`;
+  $('vPA').textContent=S.PA.toFixed(3); $('vPB').textContent=S.PB.toFixed(3);
+  $('vX').textContent=S.x.toFixed(3); $('vEps').textContent=S.eps.toFixed(3);
+  let w='';
+  if(p[3]<0.02) w='⚠ P(A∨B) nahe 1 — Overlap-Nenner stabil, aber A,B fast sicher.';
+  if(S.PA<0.12||S.PB<0.12) w='⚠ Marginale klein → Deviation nähert sich der Singularität (δ⁻²).';
+  if(PAvB<0.12) w='⚠ P(A∨B) klein → Overlap nähert sich der Singularität (δ⁻¹).';
+  $('warn').textContent=w;
+}
+
+/* ---------- Canvas-Helfer ---------- */
+function setupCanvas(cv,h){
+  const dpr=window.devicePixelRatio||1;
+  const w=cv.clientWidth||cv.parentElement.clientWidth;
+  cv.width=w*dpr; cv.height=h*dpr;
+  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w,h};
+}
+function heatColor(t){ // t in [0,1] dunkel→hell, kühl→warm
+  t=Math.max(0,Math.min(1,t));
+  const r=Math.round(30+t*225), g=Math.round(40+t*150), b=Math.round(90+(1-t)*120);
+  return `rgb(${r},${g},${b})`;
+}
+
+/* ---------- Simplex ---------- */
+function renderSimplex(){
+  const cv=$('cvSimplex'); const {ctx,w,h}=setupCanvas(cv,300);
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2+12, R=Math.min(w,h)*0.40;
+  // Tetraeder-Eckprojektion: ω1 oben, ω2 unten-links, ω3 unten-rechts, ω4 zentrum-hinten
+  const V=[[cx,cy-R],[cx-R*0.92,cy+R*0.72],[cx+R*0.92,cy+R*0.72],[cx,cy+R*0.02]];
+  const lab=['ω₁=A∧B','ω₂=A∧¬B','ω₃=¬A∧B','ω₄=¬A∧¬B'];
+  // Kanten
+  ctx.strokeStyle=PAL.edge; ctx.lineWidth=1;
+  const E=[[0,1],[0,2],[1,2],[0,3],[1,3],[2,3]];
+  for(const [a,b] of E){ ctx.beginPath();
+    if(a===3||b===3){ctx.setLineDash([4,4]);ctx.strokeStyle=PAL.edgeBack;} else {ctx.setLineDash([]);ctx.strokeStyle=PAL.edge;}
+    ctx.moveTo(V[a][0],V[a][1]);ctx.lineTo(V[b][0],V[b][1]);ctx.stroke(); }
+  ctx.setLineDash([]);
+  function proj(p){ return [p[0]*V[0][0]+p[1]*V[1][0]+p[2]*V[2][0]+p[3]*V[3][0],
+                            p[0]*V[0][1]+p[1]*V[1][1]+p[2]*V[2][1]+p[3]*V[3][1]]; }
+  // Wolke
+  if(lastStats){
+    const k=S.heat, vals=lastStats.cloud.map(c=>c[k]).filter(isFinite);
+    let mn=Math.min(...vals), mx=Math.max(...vals); if(mx-mn<1e-9)mx=mn+1;
+    for(const c of lastStats.cloud){
+      const [px,py]=proj(c.q); const v=c[k];
+      ctx.fillStyle=isFinite(v)?heatColor((v-mn)/(mx-mn)):'#ff5a5a';
+      ctx.globalAlpha=0.55; ctx.beginPath(); ctx.arc(px,py,1.7,0,7); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  // Punkt P
+  const pp=proj(atoms(S.PA,S.PB,S.x));
+  ctx.fillStyle=PAL.point; ctx.strokeStyle=PAL.pointEdge; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.arc(pp[0],pp[1],4.5,0,7); ctx.fill(); ctx.stroke();
+  // Labels
+  ctx.font='10px var(--mono)'; ctx.lineWidth=3; ctx.lineJoin='round'; ctx.strokeStyle=PAL.halo;
+  const lbl=(t,x,y,al)=>{ ctx.textAlign=al; ctx.strokeText(t,x,y); ctx.fillStyle=PAL.label; ctx.fillText(t,x,y); };
+  lbl(lab[0],V[0][0],V[0][1]-8,'center');
+  lbl(lab[1],V[1][0]-2,V[1][1]+14,'right');
+  lbl(lab[2],V[2][0]+2,V[2][1]+14,'left');
+  lbl(lab[3],V[3][0],V[3][1]+22,'center');
+}
+
+/* ---------- Profil (Range-Balken + Histogramm) ---------- */
+function renderProfile(){
+  const cv=$('cvProfile'); const {ctx,w,h}=setupCanvas(cv,300);
+  ctx.clearRect(0,0,w,h);
+  if(!lastStats) return;
+  const padL=16,padR=16,padT=14,padB=22;
+  const keys=['D','O','M']; const rowH=(h-padT-padB)/3;
+  // gemeinsame Skala je Zeile separat (Maße haben verschiedene Wertebereiche)
+  keys.forEach((k,ri)=>{
+    const y0=padT+ri*rowH; const cyc=y0+rowH*0.40;
+    const vals=lastStats.cloud.map(c=>c[k]).filter(isFinite);
+    let mn=Math.min(...vals), mx=Math.max(...vals);
+    const pVal=MEAS[k](atoms(S.PA,S.PB,S.x));
+    if(isFinite(pVal)){ mn=Math.min(mn,pVal); mx=Math.max(mx,pVal); }
+    // Anzeige-Cap für Deviation (kann groß werden)
+    if(k==='D'){ mx=Math.min(mx, Math.max(pVal*3+0.5, 6)); }
+    let span=mx-mn; if(span<1e-9)span=1;
+    const x=v=>padL+((Math.min(v,mx)-mn)/span)*(w-padL-padR);
+    // Histogramm
+    const BINS=46, hist=new Array(BINS).fill(0);
+    for(const v of vals){ if(v>mx)continue; let b=Math.floor(((v-mn)/span)*BINS); if(b<0)b=0;if(b>=BINS)b=BINS-1; hist[b]++; }
+    const hmax=Math.max(...hist,1); const bw=(w-padL-padR)/BINS;
+    ctx.fillStyle=CLR[k]+'33';
+    for(let b=0;b<BINS;b++){ const hh=(hist[b]/hmax)*(rowH*0.42);
+      ctx.fillRect(padL+b*bw, cyc-hh, bw-0.6, hh); }
+    // Range-Balken [inf,sup]
+    const lo=lastStats.ext[k][0], hi=lastStats.ext[k][1];
+    ctx.strokeStyle=CLR[k]; ctx.lineWidth=2.5; ctx.beginPath();
+    ctx.moveTo(x(lo),cyc); ctx.lineTo(x(hi),cyc); ctx.stroke();
+    ctx.lineWidth=1.5;
+    [lo,hi].forEach(v=>{ ctx.beginPath(); ctx.moveTo(x(v),cyc-6); ctx.lineTo(x(v),cyc+6); ctx.stroke(); });
+    // Punktwert ◆
+    if(isFinite(pVal)){ const px=x(pVal); ctx.fillStyle=CLR[k]; ctx.save();
+      ctx.translate(px,cyc); ctx.rotate(Math.PI/4); ctx.fillRect(-3.5,-3.5,7,7); ctx.restore(); }
+    // Beschriftung
+    ctx.fillStyle=PAL.text; ctx.font='11px var(--mono)'; ctx.textAlign='left';
+    const dlt=(isFinite(hi)&&isFinite(lo))?(hi-lo):Infinity;
+    ctx.fillText(`${k==='D'?'𝒟':k==='O'?'𝒪':'ℳ'}  Δ=${fmt(dlt,3)}`, padL, y0+11);
+    ctx.textAlign='right'; ctx.fillStyle=PAL.tick;
+    ctx.fillText(`[${fmt(lo,2)}, ${fmt(hi,2)}]${lastStats.singular&&k!=='O'?'  (Singularität im Ball → ∞)':''}`, w-padR, y0+11);
+  });
+}
+
+/* ---------- Fragilitäts-Kurve ---------- */
+function renderFragility(){
+  const cv=$('cvFrag'); const {ctx,w,h}=setupCanvas(cv,270);
+  ctx.clearRect(0,0,w,h);
+  const p=atoms(S.PA,S.PB,S.x);
+  const epsMax=0.30;
+  const deltaO=p[0]+p[1]+p[2];               // δ für Overlap = P(A∨B)
+  const deltaD=Math.min(S.PA,S.PB);          // δ für Deviation = min(P(A),P(B))
+  // empirische Kurven
+  const xs=[],empO=[],empD=[];
+  for(let s=1;s<=FRAG_STEPS;s++){
+    const e=epsMax*s/FRAG_STEPS; xs.push(e);
+    const ext=rangeOnly(p,e,S.dist,N_FRAG);
+    empO.push(isFinite(ext.O[1]-ext.O[0])?ext.O[1]-ext.O[0]:NaN);
+    empD.push(isFinite(ext.D[1]-ext.D[0])?ext.D[1]-ext.D[0]:NaN);
+  }
+  // Schranken (TV-Form; bei Hellinger ×√2). Koeffizienten je Modus:
+  //   paper: Δ_O≤4ε/δ, Δ_D≤12ε/δ²   (konservativ, Standalone-Paper)
+  //   book : Δ_O≤2ε/δ, Δ_D≤2ε/δ²     (tight constants, Buch Kap.10)
+  const kH=S.dist==='hell'?Math.SQRT2:1;
+  const cO=BOUNDS==='book'?2:4, cD=BOUNDS==='book'?2:12;
+  const boundO=e=>cO*e/Math.max(1e-6,deltaO)*kH;
+  const boundD=e=>cD*e/Math.max(1e-6,deltaD*deltaD)*kH;
+  // Skala: empirische Kurven + Olsson-Schranke voll sichtbar; Deviation-Schranke darf oben rauslaufen
+  const padL=40,padR=14,padT=12,padB=28;
+  let yMax=0;
+  for(let i=0;i<xs.length;i++){ if(isFinite(empO[i]))yMax=Math.max(yMax,empO[i]); if(isFinite(empD[i]))yMax=Math.max(yMax,empD[i]); }
+  yMax=Math.max(yMax, boundO(epsMax))*1.15;
+  if(yMax<=0||!isFinite(yMax)) yMax=1;
+  const X=e=>padL+(e/epsMax)*(w-padL-padR);
+  const Y=v=>padT+(1-Math.min(v,yMax)/yMax)*(h-padT-padB);
+  // Achsen
+  ctx.strokeStyle=PAL.axis; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,h-padB); ctx.lineTo(w-padR,h-padB); ctx.stroke();
+  ctx.fillStyle=PAL.tick; ctx.font='10px var(--mono)';
+  ctx.textAlign='right';
+  for(let g=0;g<=4;g++){ const v=yMax*g/4; const y=Y(v);
+    ctx.fillText(v.toFixed(2),padL-5,y+3);
+    ctx.strokeStyle=PAL.grid; ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke(); }
+  ctx.textAlign='center';
+  for(let g=0;g<=3;g++){ const e=epsMax*g/3; ctx.fillText(e.toFixed(2),X(e),h-padB+14); }
+  ctx.fillText('ε →',w-padR-12,h-padB+14);
+  ctx.save();ctx.translate(11,padT+8);ctx.rotate(-Math.PI/2);ctx.textAlign='left';ctx.fillText('Δ_C',0,0);ctx.restore();
+  function line(arr,fn,color,dash){ ctx.strokeStyle=color;ctx.lineWidth=dash?1.3:2;ctx.setLineDash(dash?[5,4]:[]);
+    ctx.beginPath();let started=false;
+    for(let i=0;i<xs.length;i++){ const v=fn?fn(xs[i]):arr[i]; if(!isFinite(v)){started=false;continue;}
+      const over=v>yMax, px=X(xs[i]), py=Y(Math.min(v,yMax));
+      if(!started){ if(over)continue; ctx.moveTo(px,py);started=true; }
+      else { ctx.lineTo(px,py); if(over) break; } }
+    ctx.stroke();ctx.setLineDash([]); }
+  // Schranken (gestrichelt) zuerst
+  line(null,boundO,CLR.O,true);
+  line(null,boundD,CLR.D,true);
+  // empirisch (durchgezogen)
+  line(empO,null,CLR.O,false);
+  line(empD,null,CLR.D,false);
+  // aktuelles ε
+  ctx.strokeStyle=PAL.eps;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(X(S.eps),padT);ctx.lineTo(X(S.eps),h-padB);ctx.stroke();ctx.setLineDash([]);
+  const sO=BOUNDS==='book'?'2ε/δ':'4ε/δ', sD=BOUNDS==='book'?'2ε/δ²':'12ε/δ²';
+  const lbO=$('legBoundO'), lbD=$('legBoundD');
+  if(lbO) lbO.textContent='– – '+sO+' (Schranke)';
+  if(lbD) lbD.textContent='– – '+sD+' (Schranke)';
+  $('fragCap').innerHTML=`δ<sub>𝒪</sub>=P(A∨B)=<b style="color:var(--accentO)">${deltaO.toFixed(2)}</b> → Schranke ${sO} · `+
+    `δ<sub>𝒟</sub>=min(P(A),P(B))=<b style="color:var(--accentD)">${deltaD.toFixed(2)}</b> → Schranke ${sD}. `+
+    `Senke ein δ und sieh die rote Kurve aufspreizen.`;
+}
+
+/* ---------- Werte am Punkt + Recompute ---------- */
+function renderPointValues(){
+  const p=atoms(S.PA,S.PB,S.x);
+  $('valD').textContent=fmt(dvD(p),3); $('valO').textContent=fmt(dvO(p),3); $('valM').textContent=fmt(dvM(p),3);
+  if(lastStats){
+    const r=k=>{const lo=lastStats.ext[k][0],hi=lastStats.ext[k][1];
+      return isFinite(hi-lo)?`Range Δ=${(hi-lo).toFixed(3)}`:'Range → ∞';};
+    $('rngD').textContent=r('D'); $('rngO').textContent=r('O'); $('rngM').textContent=r('M');
+    $('nProfile').textContent=N_PROFILE.toLocaleString('de');
+  }
+}
+let pending=null;
+function recompute(){
+  renderDerived(); renderPointValues();
+  $('mcBadge').textContent='rechne…'; $('mcBadge').classList.add('busy');
+  clearTimeout(pending);
+  pending=setTimeout(()=>{
+    const p=atoms(S.PA,S.PB,S.x);
+    lastStats=sampleStats(p,S.eps,S.dist,N_PROFILE);
+    renderPointValues(); renderSimplex(); renderProfile(); renderFragility();
+    $('mcBadge').textContent='Monte-Carlo · N='+N_PROFILE.toLocaleString('de'); $('mcBadge').classList.remove('busy');
+  },20);
+}
+// leichte Updates (nur Punkt/Geometrie) während des Ziehens, schwere Rechnung gedrosselt
+function quickThenFull(){ renderDerived(); renderPointValues(); recompute(); }
+
+/* ---------- Events ---------- */
+elPA.addEventListener('input',e=>{S.PA=+e.target.value;syncFrechet();S.x=+elX.value;quickThenFull();});
+elPB.addEventListener('input',e=>{S.PB=+e.target.value;syncFrechet();S.x=+elX.value;quickThenFull();});
+elX.addEventListener('input',e=>{S.x=+e.target.value;quickThenFull();});
+elEPS.addEventListener('input',e=>{S.eps=+e.target.value;quickThenFull();});
+$('distSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  S.dist=b.dataset.d;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));recompute();});
+$('heatSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  S.heat=b.dataset.m;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));renderSimplex();});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const pr=b.dataset.p;
+  if(pr==='indep'){S.PA=0.6;S.PB=0.6;S.x=0.36;S.eps=0.05;}
+  if(pr==='olsson'){ // P(A∨B)=0.75 → δ=0.75; wähle P(A)=P(B)=0.5, x=0.25 → P(A∨B)=0.75
+    S.PA=0.5;S.PB=0.5;S.x=0.25;S.eps=0.05;}
+  if(pr==='shogenji'){S.PA=0.75;S.PB=0.75;S.x=0.5625;S.eps=0.05;} // δ=0.75, Unabhängigkeit
+  if(pr==='singular'){S.PA=0.16;S.PB=0.16;S.x=0.06;S.eps=0.05;}
+  elPA.value=S.PA;elPB.value=S.PB;elEPS.value=S.eps;syncFrechet();S.x=Math.min(S.x,+elX.max);elX.value=S.x;
+  recompute();});
+
+window.addEventListener('resize',()=>{ if(lastStats){renderSimplex();renderProfile();renderFragility();} });
+
+/* ---------- Init: URL-Parameter (Print / Figur-Modus / Schranken / Zustand) ----------
+   Beispiele:
+     ?print&fig=illustration&PA=0.5&PB=0.6&X=0.35&EPS=0.05
+     ?print&fig=fragility&bounds=book&PA=0.75&PB=0.75&X=0.5625
+     ?print&fig=profile&PA=0.5&PB=0.5&X=0.25                                   */
+(function(){
+  const u=new URLSearchParams(location.search);
+  if(u.has('print')) document.body.classList.add('print');
+  const fig=u.get('fig'); if(['illustration','fragility','profile','simplex'].includes(fig)) document.body.classList.add('fig-'+fig);
+  { const b=u.get('bounds'); if(b==='paper'||b==='book') BOUNDS=b; }
+  const num=(k,set)=>{ if(u.has(k)){ const v=parseFloat(u.get(k)); if(isFinite(v)) set(v); } };
+  num('PA',v=>S.PA=v); num('PB',v=>S.PB=v); num('X',v=>S.x=v); num('EPS',v=>S.eps=v);
+  if(u.get('dist')==='hell'||u.get('dist')==='tv') S.dist=u.get('dist');
+  if(['O','D','M'].includes(u.get('heat'))) S.heat=u.get('heat');
+  if(document.body.classList.contains('print')){
+    PAL={ edge:'#9aa6bd', edgeBack:'#c3cbd9', label:'#3a4660', axis:'#9aa6bd',
+          grid:'#e7eaf1', tick:'#5a6678', text:'#2a3446', eps:'#7f8ba3',
+          point:'#cc3a3a', pointEdge:'#13233f', halo:'#ffffff' };
+  }
+  elPA.value=S.PA; elPB.value=S.PB; elEPS.value=S.eps;
+  [...document.querySelectorAll('#distSeg button')].forEach(b=>b.classList.toggle('on',b.dataset.d===S.dist));
+  [...document.querySelectorAll('#heatSeg button')].forEach(b=>b.classList.toggle('on',b.dataset.m===S.heat));
+  const fs=$('footSrc'); if(fs) fs.innerHTML = (BOUNDS==='book')
+    ? 'Theoreme aus dem Buch (Kap. 12, tight constants): L<sub>𝒪</sub>=1/δ, L<sub>𝒟</sub>=1/δ² · Δ≤2ε/δ bzw. 2ε/δ²'
+    : '<code>RCD_Lipschitz_revision</code> (konservativ: L<sub>𝒪</sub>=2/δ, L<sub>𝒟</sub>=6/δ² · Δ≤4ε/δ bzw. 12ε/δ²)';
+})();
+
+syncFrechet(); recompute();
+</script>
+</body>
+</html>
