@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vier Rollen der KI im Unterricht — nach Ethan Mollick</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Inter', "Helvetica Neue", Arial, sans-serif;
+  --leit: #1F4A3F;
+  --leit-dark: #15342C;
+  --leit-tint: #EAF1EE;
+  --leit-tint2: #F3F7F5;
+  --paper: #FAF7F1;
+  --ink: #21201C;
+  --accent: #C2603E;
+  --accent-deep: #9A4A2F;
+  --accent-soft: #F6EAE3;
+  --on-accent: #ffffff;
+  --muted: #7C766B;
+  --line: #D8D2C6;
+  --card: #ffffff;
+  --card-line: #E2DCD0;
+  --grau-box: #F1EEE6;
+  --radius: 4px;
+  --radius-sm: 3px;
+  --hair: 1px;
+}
+
+body {
+  background: #E7E2D8;
+  font-family: var(--font-display);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding: 28px 0;
+}
+
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto 28px;
+  background: var(--paper);
+  padding: 52px 56px 44px;
+  line-height: 1.5;
+  font-variation-settings: "opsz" 24;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  position: relative;
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff; padding: 0; margin: 0; }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    padding: 14mm 15mm 12mm;
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .card, .ws, .gate-note, .method, .quote, .verdict, .faustregel, table, .chat, .rolle {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Masthead */
+.mast {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 2px solid var(--leit);
+  padding-bottom: 10px; margin-bottom: 26px;
+}
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--leit); color: var(--paper);
+  font-weight: 600; font-size: 19px;
+  border-radius: var(--radius-sm); font-variation-settings: "opsz" 48;
+}
+.brand-name {
+  font-family: var(--font-ui); font-weight: 700; font-size: 12.5px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--leit-dark); line-height: 1.1;
+}
+.brand-sub { font-style: italic; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.mast-meta {
+  font-family: var(--font-ui); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); text-align: right; line-height: 1.5;
+}
+
+/* Title block */
+.kicker {
+  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 10px;
+}
+.title {
+  font-size: 43px; font-weight: 600; letter-spacing: -0.018em;
+  line-height: 1.05; color: var(--leit-dark); margin: 0 0 10px;
+  font-variation-settings: "opsz" 96; text-wrap: balance;
+}
+.title em { color: var(--accent); font-style: normal; }
+.subtitle { font-style: italic; font-size: 16px; font-weight: 400; color: var(--leit); margin: 0; line-height: 1.35; }
+.lead { font-size: 13.5px; line-height: 1.55; color: #36342e; margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* Section label */
+.seclabel { display: flex; align-items: center; gap: 11px; margin: 30px 0 16px; }
+.seclabel:first-of-type { margin-top: 0; }
+.seclabel-num { font-family: var(--font-ui); font-weight: 700; font-size: 11px; letter-spacing: 0.04em; color: var(--on-accent); background: var(--accent); padding: 3px 7px; border-radius: 2px; line-height: 1; }
+.seclabel-text { font-family: var(--font-ui); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leit-dark); white-space: nowrap; }
+.seclabel-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--line); }
+
+p.body { font-size: 13.5px; line-height: 1.58; margin: 0 0 12px; }
+p.body:last-child { margin-bottom: 0; }
+.body strong { color: var(--leit-dark); font-weight: 600; }
+
+.lead, p.body, .finding, .verdict p, .quote p, .faustregel p, .gate-note, .method p {
+  text-align: justify; text-justify: inter-word;
+  hyphens: auto; -webkit-hyphens: auto; -ms-hyphens: auto;
+}
+
+/* Cards */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.card { background: var(--card); border: var(--hair) solid var(--card-line); border-radius: var(--radius); padding: 16px 18px 14px; display: flex; flex-direction: column; }
+.card.key { border-color: var(--accent); border-width: 2px; background: var(--accent-soft); }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-height: 30px; }
+.card-num { font-weight: 600; font-size: 26px; color: var(--accent); line-height: 1; font-variation-settings: "opsz" 72; }
+.card-title { font-size: 14.5px; font-weight: 600; color: var(--leit-dark); margin: 0; line-height: 1.15; }
+.card-body { font-size: 12.5px; color: var(--ink); margin: 0; line-height: 1.5; text-align: left; hyphens: none; -webkit-hyphens: none; }
+
+/* Findings */
+.finding { font-size: 13px; line-height: 1.5; margin: 0 0 11px; padding-left: 16px; position: relative; }
+.finding::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+.finding b { color: var(--leit-dark); font-weight: 600; }
+
+/* Methoden-Kasten */
+.method { background: var(--grau-box); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: var(--radius); padding: 13px 17px; margin: 14px 0; }
+.method .m-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.method p { font-size: 11.5px; line-height: 1.5; margin: 0; color: var(--ink); }
+.method strong { color: var(--leit-dark); }
+
+/* Rollen-Block (Seite 2/3) */
+.rolle { border: var(--hair) solid var(--card-line); border-radius: var(--radius); overflow: hidden; margin: 0 0 16px; background: var(--card); }
+.rolle-head { display: flex; align-items: baseline; gap: 12px; background: var(--leit); color: var(--paper); padding: 10px 16px; }
+.rolle-num { font-family: var(--font-ui); font-weight: 700; font-size: 11px; letter-spacing: 0.06em; background: var(--accent); color: var(--on-accent); padding: 3px 8px; border-radius: 2px; line-height: 1; }
+.rolle-name { font-weight: 600; font-size: 16px; line-height: 1.1; }
+.rolle-name span { font-style: italic; font-weight: 400; font-size: 13px; opacity: 0.85; }
+.rolle-tag { margin-left: auto; font-family: var(--font-ui); font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-soft); }
+.rolle-body { padding: 13px 16px 14px; }
+.rolle-body .def { font-size: 12.5px; line-height: 1.5; margin: 0 0 10px; text-align: left; }
+.rolle-body .def b { color: var(--leit-dark); font-weight: 600; }
+.praxis { background: var(--leit-tint2); border-left: 3px solid var(--leit); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 9px 12px; margin: 0; }
+.praxis .pl { display: block; font-family: var(--font-ui); font-weight: 700; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 4px; }
+.praxis p { font-size: 11.5px; line-height: 1.48; margin: 0 0 6px; text-align: left; }
+.praxis p:last-child { margin-bottom: 0; }
+.praxis .fach { font-family: var(--font-ui); font-weight: 600; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--leit-dark); }
+
+/* Quote */
+.quote { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 13px 17px; margin: 13px 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.quote p { font-style: italic; font-size: 14px; line-height: 1.5; margin: 0; color: var(--leit-dark); }
+.quote .src { display: block; font-style: normal; font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-deep); margin-top: 7px; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+th { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--leit); }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; text-align: left; }
+td.lab { font-family: var(--font-ui); font-weight: 600; color: var(--leit-dark); white-space: nowrap; width: 26%; }
+tr:last-child td { border-bottom: 0; }
+
+.faustregel { background: var(--leit); color: var(--paper); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
+.faustregel .fr-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); margin: 0 0 6px; }
+.faustregel p { font-size: 15px; line-height: 1.45; margin: 0; font-style: italic; }
+
+.gate-note { background: var(--leit-tint); border: 1px dashed var(--leit); border-radius: var(--radius); padding: 11px 14px; margin: 12px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--leit-dark); }
+.gate-note b { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 3px; color: var(--accent-deep); }
+
+.verdict { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: var(--radius); padding: 18px 22px; margin: 16px 0 0; }
+.verdict .v-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 8px; }
+.verdict p { font-size: 13.5px; line-height: 1.55; margin: 0 0 10px; }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict strong { color: var(--leit-dark); font-weight: 600; }
+
+.foot { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; font-family: var(--font-ui); font-size: 9.5px; color: var(--muted); display: flex; justify-content: space-between; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+
+<!-- ============ SEITE 1 — Leitidee ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik, Werte &amp; Normen · KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Übersicht · Rollenmodell<br>nach Ethan Mollick</div>
+  </div>
+
+  <p class="kicker">Nicht eine KI — vier verschiedene</p>
+  <h1 class="title">Vier Rollen der <em>KI im Unterricht</em></h1>
+  <p class="subtitle">Tutor, Mentor, Co-Pilot, Student. Ethan Mollick zeigt, dass dasselbe Sprachmodell vier grundverschiedene Dinge tun kann — je nachdem, welche Rolle man ihm zuweist. Wer die Rollen nicht trennt, nutzt die KI als bloße Antwortmaschine. Wer sie trennt, bekommt vier Werkzeuge.</p>
+
+  <p class="lead">Diese Übersicht überträgt Mollicks Rollenmodell aus „Co-Intelligence" (2024) auf den konkreten Unterricht in Mathematik und Werte &amp; Normen. Jede Rolle wird definiert, an einem realen Beispiel gezeigt und didaktisch eingeordnet — mit einem ehrlichen Wort dazu, wo die Grenze liegt. Grundhaltung über allem: <strong>Always be the human in the loop.</strong> Die KI ist Partner, nicht Ersatz; die Verantwortung fürs Ergebnis bleibt bei der Lehrkraft.</p>
+
+  <div class="seclabel">
+    <span class="seclabel-num">01</span>
+    <span class="seclabel-text">Warum das Rollenmodell zählt</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit persönlichem Einzelunterricht schneiden rund zwei Standardabweichungen besser ab als im normalen Klassenunterricht — ein riesiger Effekt, den niemand bezahlen kann, weil ein Tutor pro Kind unbezahlbar bleibt. Mollick sieht in KI die erste Technologie, die diese Vision von skalierbarem Einzelunterricht technisch und wirtschaftlich in Reichweite bringt. Aber: nur, wenn man die KI in der <strong>richtigen Rolle</strong> einsetzt. Ein Tutor, der einfach die Lösung verrät, reproduziert nicht den 2-Sigma-Effekt — er zerstört ihn.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><span class="card-num">∑</span><h3 class="card-title">Das 2-Sigma-Versprechen</h3></div>
+      <p class="card-body">Bloom zeigte: 1-zu-1-Betreuung hebt Leistung dramatisch. Bisher nicht skalierbar. Mollick: KI macht individuelles Begleiten erstmals für alle erreichbar — wenn die Rolle stimmt.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num">⚙</span><h3 class="card-title">Der „Alien Manager"</h3></div>
+      <p class="card-body">Man steuert keine normale Software, sondern eine fähige, aber fremdartige Intelligenz. Sie führen heißt: Rolle klar zuweisen, Ergebnis prüfen, Verantwortung behalten. Die KI denkt anders — nicht schlechter, nicht besser, anders.</p>
+    </div>
+  </div>
+
+  <div class="method">
+    <p class="m-lab">Die didaktische Übersetzung</p>
+    <p>Mollicks vier Rollen sind keine Spielerei, sondern decken sich mit dem, was guter Unterricht ohnehin braucht: gestuftes Begleiten (Tutor), Feedback auf den Prozess (Mentor), Entlastung bei der Vorbereitung (Co-Pilot) und Lernen durch Lehren (Student). Die KI ersetzt keine dieser Funktionen — sie macht sie <strong>verfügbar, wenn die Lehrkraft gerade nicht neben jedem Kind stehen kann</strong>. Genau das ist der Kern des 2-Sigma-Gedankens.</p>
+  </div>
+
+  <div class="faustregel">
+    <p class="fr-lab">Die Leitfrage</p>
+    <p>Bevor man die KI einsetzt, klärt man eine Sache: In welcher Rolle? Wer das nicht entscheidet, bekommt eine Antwortmaschine. Wer es entscheidet, bekommt einen Tutor, Mentor, Co-Piloten oder Lernpartner — je nach Auftrag.</p>
+  </div>
+
+  <div class="foot">
+    <span>vier-ki-rollen · Seite 1/4</span>
+    <span>Frei nach Ethan Mollick (Co-Intelligence 2024 &amp; „Assigning AI" 2023) · Rollenauswahl und Begriff „Co-Pilot" eigene Adaption</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 2 — Tutor + Mentor ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik, Werte &amp; Normen · KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Übersicht · Rollen 1 + 2<br>Tutor · Mentor</div>
+  </div>
+
+  <div class="seclabel">
+    <span class="seclabel-num">02</span>
+    <span class="seclabel-text">Die KI begleitet den Lernenden</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <p class="body">Die ersten beiden Rollen richten sich an die Schüler:innen selbst. Als <strong>Tutor</strong> hilft die KI, einen Stoff zu verstehen; als <strong>Mentor</strong> gibt sie Feedback auf den Lernprozess. Beide leben davon, dass die KI nicht die Arbeit abnimmt, sondern den nächsten Schritt einfordert — das ist die Übersetzung von Mollicks „Tutor" in echtes Scaffolding.</p>
+
+  <div class="rolle">
+    <div class="rolle-head">
+      <span class="rolle-num">Rolle 1</span>
+      <span class="rolle-name">Tutor <span>— erklärt, ohne zu verraten</span></span>
+      <span class="rolle-tag">für Schüler:innen</span>
+    </div>
+    <div class="rolle-body">
+      <p class="def">Die KI führt im <b>sokratischen Dialog</b> durch ein schwieriges Konzept. Sie gibt gestufte Hinweise, stellt Rückfragen, passt das Tempo an — und bricht ab, bevor sie die Lösung ausplaudert. Das ist adaptives Scaffolding: Unterstützung, die sich zurückzieht, sobald der Lernende sie nicht mehr braucht.</p>
+      <div class="praxis">
+        <span class="pl">Beispiel aus der Praxis</span>
+        <p><span class="fach">Mathematik ·</span> Ein Schüler versteht nicht, warum man beim Bruchrechnen nicht einfach Zähler und Nenner addiert. Die KI rechnet nichts vor, sondern fragt: „Du hast ½ Pizza und isst noch ⅓ dazu — kann das Ergebnis kleiner sein als ½?" Der Schüler merkt selbst, dass ⅖ nicht stimmen kann, und arbeitet sich zum gemeinsamen Nenner vor.</p>
+        <p><span class="fach">Werte &amp; Normen ·</span> Eine Schülerin soll den Kategorischen Imperativ verstehen. Die KI erklärt ihn nicht fertig, sondern lässt sie eine eigene Regel testen: „Würde das funktionieren, wenn es alle täten?" — und führt so an Kants Gedanken heran, statt ihn zu diktieren.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rolle">
+    <div class="rolle-head">
+      <span class="rolle-num">Rolle 2</span>
+      <span class="rolle-name">Mentor <span>— Feedback auf den Prozess</span></span>
+      <span class="rolle-tag">für Schüler:innen</span>
+    </div>
+    <div class="rolle-body">
+      <p class="def">Der Mentor bewertet nicht das fertige Ergebnis, sondern spiegelt den <b>Weg dorthin</b>: Wo war die Argumentation stark, wo dünn? Welcher Gedanke trägt, welcher ist nur behauptet? Das ist formatives Feedback (Wiliam) — verfügbar in dem Moment, in dem die Lehrkraft es nicht 28 Mal parallel geben kann.</p>
+      <div class="praxis">
+        <span class="pl">Beispiel aus der Praxis</span>
+        <p><span class="fach">Werte &amp; Normen ·</span> Eine Schülerin hat eine Stellungnahme zur Sterbehilfe geschrieben. Die KI als Mentor markiert: „Dein zweites Argument ist eigentlich dasselbe wie dein erstes, nur umformuliert — hier fehlt ein neuer Gedanke." Sie bewertet nicht die Haltung, sondern die Qualität der Begründung.</p>
+        <p><span class="fach">Mathematik ·</span> Nach einer Beweisaufgabe spiegelt die KI: „Deine Schritte stimmen, aber du springst von Zeile 3 zu 4 ohne Begründung. Was rechtfertigt diesen Schritt?" — Feedback auf die Beweisführung, nicht nur aufs Ergebnis.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gate-note">
+    <b>Der gemeinsame Sperrriegel</b>
+    Tutor wie Mentor funktionieren nur mit einem festen Verbot im Prompt: keine fertige Lösung, keine Note, kein Ersetzen des eigenen Denkens. Ohne diesen Riegel kippt der Tutor zum Lösungslieferanten und der Mentor zum Korrekturautomaten — und der 2-Sigma-Effekt ist dahin.
+  </div>
+
+  <div class="foot">
+    <span>vier-ki-rollen · Seite 2/4</span>
+    <span>Tutor: erklärt · Mentor: spiegelt den Prozess</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 3 — Co-Pilot + Student ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik, Werte &amp; Normen · KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Übersicht · Rollen 3 + 4<br>Co-Pilot · Student</div>
+  </div>
+
+  <div class="seclabel">
+    <span class="seclabel-num">03</span>
+    <span class="seclabel-text">Die KI als Werkzeug — und als Schüler</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <p class="body">Die letzten beiden Rollen drehen die Richtung um. Der <strong>Co-Pilot</strong> hilft der Lehrkraft beim Bauen von Strukturen — Lernpläne, Aufgaben, Differenzierung. Und in der vielleicht klügsten Rolle wird die KI selbst zum <strong>Student</strong>: Der Schüler erklärt ihr etwas und muss ihre Fehler finden. Lernen durch Lehren — mit einem Gegenüber, das nie müde wird.</p>
+
+  <div class="rolle">
+    <div class="rolle-head">
+      <span class="rolle-num">Rolle 3</span>
+      <span class="rolle-name">Co-Pilot <span>— baut Strukturen mit</span></span>
+      <span class="rolle-tag">für die Lehrkraft</span>
+    </div>
+    <div class="rolle-body">
+      <p class="def">Der Co-Pilot entwirft mit, statt zu ersetzen: Er liefert einen <b>ersten Entwurf</b> für Lernpläne, differenzierte Aufgaben, Stundenstrukturen — den die Lehrkraft prüft, schärft und verantwortet. Mollick betont, dass KI die „Einsamkeit" der Vorbereitung aufhebt: ständiges Gegenüber statt leeres Blatt.</p>
+      <div class="praxis">
+        <span class="pl">Beispiel aus der Praxis</span>
+        <p><span class="fach">Mathematik ·</span> Für ein Thema braucht es dieselbe Aufgabe auf drei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Aus 40 Minuten Tippen werden 10 Minuten Prüfen.</p>
+        <p><span class="fach">Werte &amp; Normen ·</span> Für eine Einheit zu „Gerechtigkeit" entwirft die KI eine Dilemma-Geschichte als Einstieg. Die Lehrkraft passt sie an die Lebenswelt der Klasse an — der Co-Pilot liefert das Gerüst, nicht das fertige Material.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rolle">
+    <div class="rolle-head">
+      <span class="rolle-num">Rolle 4</span>
+      <span class="rolle-name">Student <span>— der Lernende lehrt die KI</span></span>
+      <span class="rolle-tag">für Schüler:innen</span>
+    </div>
+    <div class="rolle-body">
+      <p class="def">Hier kehrt sich alles um: Die KI gibt absichtlich eine <b>fehlerhafte oder unvollständige</b> Antwort, und der Schüler muss sie korrigieren. Wer einen Fehler in einer KI-Antwort findet, hat den Stoff durchdrungen — das ist „Lernen durch Lehren" in Reinform und zugleich ein Training im kritischen Prüfen von KI-Output.</p>
+      <div class="praxis">
+        <span class="pl">Beispiel aus der Praxis</span>
+        <p><span class="fach">Mathematik ·</span> Die KI „löst" eine Gleichung mit einem eingebauten Vorzeichenfehler und behauptet, sie sei richtig. Auftrag: „Ich habe einen Fehler gemacht — finde ihn und erklär mir, warum mein Schritt falsch war." Der Schüler wird zum Prüfer.</p>
+        <p><span class="fach">Werte &amp; Normen ·</span> Die KI vertritt eine bewusst schwache Begründung („Stehlen ist okay, wenn man es braucht"). Die Schüler:innen müssen ihr erklären, warum das Argument nicht trägt — und schärfen dabei ihr eigenes Urteilen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote">
+    <p>„Invite AI to the table." — Nicht draußen halten, nicht blind übernehmen, sondern bewusst eine Rolle zuweisen und am Ergebnis mitarbeiten.
+    <span class="src">Ethan Mollick · Co-Intelligence</span></p>
+  </div>
+
+  <div class="foot">
+    <span>vier-ki-rollen · Seite 3/4</span>
+    <span>Co-Pilot: baut mit · Student: der Schüler lehrt</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 4 — Überblick, Grenzen, Urteil ============ -->
+<section class="sheet">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Mathematik, Werte &amp; Normen · KI im Unterricht</div>
+      </div>
+    </div>
+    <div class="mast-meta">Übersicht · Überblick<br>Grenzen &amp; Urteil</div>
+  </div>
+
+  <div class="seclabel">
+    <span class="seclabel-num">04</span>
+    <span class="seclabel-text">Die vier Rollen auf einen Blick</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <table>
+    <tr>
+      <th>Rolle</th><th>Wer profitiert</th><th>Was die KI tut</th><th>Wozu</th>
+    </tr>
+    <tr>
+      <td class="lab">Tutor</td>
+      <td>Schüler:in</td>
+      <td>Erklärt im sokratischen Dialog, gibt gestufte Hinweise</td>
+      <td>Verstehen schwieriger Konzepte</td>
+    </tr>
+    <tr>
+      <td class="lab">Mentor</td>
+      <td>Schüler:in</td>
+      <td>Spiegelt den Lern- und Denkprozess, formatives Feedback</td>
+      <td>Besser werden, nicht nur bewertet werden</td>
+    </tr>
+    <tr>
+      <td class="lab">Co-Pilot</td>
+      <td>Lehrkraft</td>
+      <td>Entwirft Strukturen, Aufgaben, Lernpläne mit</td>
+      <td>Vorbereitung entlasten</td>
+    </tr>
+    <tr>
+      <td class="lab">Student</td>
+      <td>Schüler:in</td>
+      <td>Macht absichtlich Fehler, lässt sich korrigieren</td>
+      <td>Lernen durch Lehren, KI prüfen lernen</td>
+    </tr>
+  </table>
+
+  <div class="seclabel">
+    <span class="seclabel-num">05</span>
+    <span class="seclabel-text">Wo es nicht trägt</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <p class="body">Das Rollenmodell ist kein Selbstläufer. Vier Stolperstellen sind real — und gehören offen benannt, sonst verkauft man eine Idee, die im Klassenraum bricht.</p>
+
+  <table>
+    <tr>
+      <td class="lab">Rollen-Verwischung</td>
+      <td>Wird die Rolle nicht klar gesetzt, kippt jede zur Antwortmaschine: Der Tutor verrät die Lösung, der Co-Pilot liefert ungeprüftes Fertigmaterial. Die Rolle muss im Prompt stehen und durchgehalten werden.</td>
+    </tr>
+    <tr>
+      <td class="lab">Halluzination</td>
+      <td>Die KI kann selbstbewusst Falsches behaupten — gefährlich besonders in der Tutor- und Co-Pilot-Rolle. „Human in the loop" ist hier keine Floskel: Jeder KI-Output, der Schüler:innen erreicht, wird vorher geprüft.</td>
+    </tr>
+    <tr>
+      <td class="lab">Datenschutz</td>
+      <td>Keine Klarnamen, keine personenbezogenen Schülerdaten an externe Dienste. Pseudonymisieren nach Schema <span style="font-family:var(--font-ui);font-weight:600">&lt;klasse&gt;-S&lt;nr&gt;</span>. Die Rollen arbeiten an Stoff und Denkwegen — die brauchen keine echten Namen.</td>
+    </tr>
+    <tr>
+      <td class="lab">Falsche Phase</td>
+      <td>Beim ersten Kontakt mit einem Stoff braucht es Instruktion und klare Modelle (Rosenshine), nicht sokratisches Bohren. Tutor, Mentor und Student gehören in Übung und Vertiefung — wenn schon etwas da ist, an dem man arbeiten kann.</td>
+    </tr>
+  </table>
+
+  <div class="seclabel">
+    <span class="seclabel-num">06</span>
+    <span class="seclabel-text">Ehrliches Urteil</span>
+    <span class="seclabel-rule"></span>
+  </div>
+
+  <div class="verdict">
+    <p class="v-lab">Was Mollicks Rollenmodell für den Unterricht wirklich bedeutet</p>
+    <p>Der Gewinn liegt nicht in der KI, sondern in der <strong>Trennung der Rollen</strong>. Wer „die KI nutzt", nutzt meist die schwächste Variante — eine Maschine, die Antworten ausspuckt. Wer dagegen vorab entscheidet, ob er gerade einen Tutor, einen Mentor, einen Co-Piloten oder einen Lernpartner braucht, bekommt vier verschiedene, jeweils didaktisch sinnvolle Werkzeuge aus demselben Modell.</p>
+    <p>Mollicks 2-Sigma-Versprechen — individuelles Begleiten für alle — wird damit greifbar, aber nicht geschenkt. Es trägt nur, solange die Lehrkraft <strong>im Loop bleibt</strong>: die Rolle setzt, den Output prüft, die Verantwortung behält. Die KI ist der „Alien Manager"-Fall: extrem fähig, grundlegend andersartig, und nur so gut wie die Führung, die man ihr gibt.</p>
+  </div>
+
+  <div class="foot">
+    <span>vier-ki-rollen · Seite 4/4</span>
+    <span>Michael Schippers · nach Ethan Mollick, Co-Intelligence</span>
+  </div>
+</section>
+
+</body>
+</html>

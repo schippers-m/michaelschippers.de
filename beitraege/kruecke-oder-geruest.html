@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krücke oder Gerüst — was die 17-Prozent-Studie wirklich zeigt</title>
+<style>
+/* ============================================================
+   PERSPEKTIVE — EDITORIAL-Stil (Tannengrün + Off-White + Terrakotta)
+   Strukturgleich zu ki-stufen-lehrkraefte.html (identische ig-*-Klassen).
+   Display: Fraunces. Funktion/Labels: Inter. EINE Akzentfarbe.
+   ============================================================ */
+/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). Variable Fonts. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui:      'Inter', "Helvetica Neue", Arial, sans-serif;
+  --leit:        #1F4A3F;
+  --leit-dark:   #15342C;
+  --leit-tint:   #EAF1EE;
+  --leit-tint2:  #F3F7F5;
+  --paper:       #FAF7F1;
+  --ink:         #21201C;
+  --accent:      #C2603E;
+  --accent-deep: #9A4A2F;
+  --accent-soft: #F6EAE3;
+  --on-accent:   #ffffff;
+  --muted:       #7C766B;
+  --line:        #D8D2C6;
+  --card:        #ffffff;
+  --card-line:   #E2DCD0;
+  --grau-box:    #F1EEE6;
+  --radius:    4px;
+  --radius-sm: 3px;
+  --hair: 1px;
+}
+
+body { background:#e7e4de; padding:24px 0; }
+
+.ig-page {
+  font-family: var(--font-display);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  font-variation-settings: "opsz" 24;
+  margin:0 auto 24px;
+  box-shadow:0 4px 22px rgba(0,0,0,.16);
+}
+.ig-page--a4 { width: 794px; min-height: 1123px; padding: 52px 50px 36px; }
+.ig-page--dense { padding: 42px 48px 32px; }
+.ig-page--dense .ig-block { margin-top: 20px; }
+.ig-page--dense .ig-masthead { margin-bottom: 18px; }
+
+.ig-masthead { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:2px solid var(--leit); padding-bottom:10px; margin-bottom:22px; }
+.ig-brand { display:flex; align-items:center; gap:11px; }
+.ig-brand-mark { flex:0 0 auto; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:var(--leit); color:var(--paper); font-family:var(--font-display); font-weight:600; font-size:19px; border-radius:var(--radius-sm); font-variation-settings:"opsz" 48; }
+.ig-brand-name { font-family:var(--font-ui); font-weight:700; font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--leit-dark); line-height:1.1; }
+.ig-brand-sub { font-family:var(--font-display); font-style:italic; font-size:12px; color:var(--muted); font-weight:400; margin-top:2px; }
+.ig-masthead-meta { font-family:var(--font-ui); font-size:9.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); text-align:right; line-height:1.5; }
+
+.ig-kicker { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
+.ig-title { font-family:var(--font-display); font-size:44px; font-weight:600; letter-spacing:-0.018em; line-height:1.04; color:var(--leit-dark); margin:0 0 8px; font-variation-settings:"opsz" 96; text-wrap:balance; }
+.ig-title em { color:var(--accent); font-style:normal; }
+.ig-subtitle { font-family:var(--font-display); font-style:italic; font-size:16px; font-weight:400; color:var(--leit); margin:0; line-height:1.35; }
+.ig-lead { font-family:var(--font-display); font-size:13.5px; line-height:1.55; color:#36342e; margin:14px 0 0; border-top:1px solid var(--line); padding-top:11px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+
+.ig-seclabel { display:flex; align-items:center; gap:11px; margin:0 0 16px; }
+.ig-seclabel-num { flex:0 0 auto; font-family:var(--font-ui); font-weight:700; font-size:11px; letter-spacing:0.04em; color:var(--on-accent); background:var(--accent); padding:3px 7px; border-radius:2px; line-height:1; }
+.ig-seclabel-text { font-family:var(--font-ui); font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--leit-dark); white-space:nowrap; }
+.ig-seclabel-rule { flex:1 1 auto; height:0; border-top:1px solid var(--line); }
+
+.ig-block { margin-top:26px; }
+.ig-block:first-child { margin-top:0; }
+.ig-p { font-family:var(--font-display); font-size:13px; line-height:1.55; margin:0 0 10px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+.ig-p:last-child { margin-bottom:0; }
+.ig-p strong { color:var(--leit-dark); font-weight:600; }
+
+/* GROSSE KENNZAHL */
+.ig-stat { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:20px; border:var(--hair) solid var(--card-line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--card); padding:16px 22px; }
+.ig-stat-num { font-family:var(--font-display); font-weight:600; font-size:52px; color:var(--accent); line-height:.9; font-variation-settings:"opsz" 144; }
+.ig-stat-text { font-family:var(--font-display); font-size:13.5px; color:var(--ink); line-height:1.4; margin:0; }
+.ig-stat-text strong { color:var(--leit-dark); font-weight:600; }
+
+.ig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ig-card { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 17px 13px; display:flex; flex-direction:column; }
+.ig-card-head { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+.ig-card-num { flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:24px; color:var(--accent); line-height:.8; font-variation-settings:"opsz" 72; }
+.ig-card-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0; line-height:1.12; }
+.ig-card-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); margin:0; line-height:1.46; text-align:left; }
+
+/* ZWEI WEGE / Vergleich */
+.ig-compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ig-comp { border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 18px 13px; background:var(--card); }
+.ig-comp--b { background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 22%, transparent); }
+.ig-comp-tag { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0 0 9px; }
+.ig-comp--b .ig-comp-tag { color:var(--accent-deep); }
+.ig-comp-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0 0 7px; }
+.ig-comp ul { margin:0; padding:0; list-style:none; }
+.ig-comp li { font-family:var(--font-display); font-size:12.5px; color:var(--ink); line-height:1.42; padding:4px 0 4px 18px; position:relative; }
+.ig-comp li::before { content:"—"; position:absolute; left:0; color:var(--muted); }
+.ig-comp--b li::before { content:"→"; color:var(--accent); }
+
+/* BELEG-KARTE */
+.ig-evidence { background:var(--leit-tint2); border:var(--hair) solid var(--card-line); border-left:3px solid var(--leit); border-radius:0 var(--radius) var(--radius) 0; padding:13px 16px; }
+.ig-evidence-lab { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+.ig-evidence-text { font-family:var(--font-display); font-size:12.5px; line-height:1.48; color:var(--ink); margin:0; }
+.ig-evidence-text strong { color:var(--leit-dark); font-weight:600; }
+.ig-evidence-src { font-family:var(--font-ui); font-size:9.5px; color:var(--muted); margin:7px 0 0; line-height:1.4; }
+
+/* EINORDNUNG-KASTEN */
+.ig-note { border:var(--hair) solid var(--card-line); border-left:3px solid var(--leit); border-radius:0 var(--radius) var(--radius) 0; background:var(--leit-tint2); padding:14px 18px; }
+.ig-note-tag { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+.ig-note-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); line-height:1.5; margin:0; }
+.ig-note-body b { color:var(--leit-dark); font-weight:600; }
+.ig-note-body + .ig-note-body { margin-top:7px; }
+
+/* FAUSTREGEL */
+.ig-rule-box { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:18px; border:var(--hair) solid var(--card-line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--card); padding:16px 20px; }
+.ig-rule-shield { flex:0 0 auto; width:54px; height:54px; color:var(--accent); display:flex; align-items:center; justify-content:center; }
+.ig-rule-shield svg { width:100%; height:100%; }
+.ig-rule-label { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+.ig-rule-text { font-family:var(--font-display); font-size:16.5px; font-weight:600; color:var(--leit-dark); line-height:1.3; margin:0; }
+.ig-rule-text em { color:var(--accent); font-style:normal; }
+.ig-rule-foot { font-family:var(--font-display); font-size:12.5px; color:var(--muted); margin:7px 0 0; font-style:italic; }
+
+/* VERDICT */
+.ig-verdict { background:var(--accent-soft); border:2px solid var(--accent); border-radius:var(--radius); padding:16px 20px; }
+.ig-verdict-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-deep); margin:0 0 8px; }
+.ig-verdict p { font-family:var(--font-display); font-size:13px; line-height:1.5; margin:0 0 9px; text-align:justify; hyphens:auto; }
+.ig-verdict p:last-child { margin-bottom:0; }
+.ig-verdict strong { color:var(--leit-dark); font-weight:600; }
+
+.ig-footnote { font-family:var(--font-display); font-size:11px; color:var(--muted); line-height:1.45; margin:14px 0 0; }
+
+.ig-footer { display:flex; align-items:center; gap:14px; border-top:1px solid var(--line); padding-top:12px; margin-top:26px; font-family:var(--font-ui); }
+.ig-footer-meta { font-size:9.5px; font-weight:600; letter-spacing:0.06em; color:var(--muted); text-transform:uppercase; }
+.ig-footer-tag { margin-left:auto; font-family:var(--font-display); font-size:11px; font-style:italic; color:var(--accent); text-align:right; }
+
+@media print {
+  @page { size:A4; margin:0; }
+  body { background:#fff !important; padding:0 !important; }
+  .ig-page { box-shadow:none !important; margin:0; }
+  .ig-page--a4 { height:297mm; min-height:297mm; overflow:hidden; }
+  .ig-card, .ig-evidence, .ig-stat, .ig-rule-box, .ig-verdict, .ig-note, .ig-comp { break-inside:avoid; page-break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SEITE 1 — Befund + Einordnung ============ -->
+<div class="ig-page ig-page--a4 ig-page--dense">
+
+  <div class="ig-masthead">
+    <div class="ig-brand">
+      <div class="ig-brand-mark">MS</div>
+      <div>
+        <div class="ig-brand-name">Michael Schippers</div>
+        <div class="ig-brand-sub">Perspektive · Studienlage &amp; Schulpraxis</div>
+      </div>
+    </div>
+    <div class="ig-masthead-meta">Perspektive · Sek I/II<br>Lernwirksamkeit von KI-Tutoren</div>
+  </div>
+
+  <p class="ig-kicker">Eine vielzitierte Studie · richtig gelesen</p>
+  <h1 class="ig-title">Krücke oder <em>Gerüst</em></h1>
+  <p class="ig-subtitle">Was die 17-Prozent-Studie wirklich zeigt — und was nicht.</p>
+  <p class="ig-lead">Eine Zahl macht die Runde: Lernende, die mit einem KI-Tutor übten, schnitten in der anschließenden Prüfung ohne KI rund 17 Prozent schlechter ab als die Vergleichsgruppe. Mal dient sie als Beweis, dass KI dumm macht, mal wird sie weggewischt. Beides verfehlt den Befund. Er handelt nicht von der Technik, sondern vom Design ihrer Einbettung — und genau darin liegt eine gute Nachricht für den Unterricht.</p>
+
+  <!-- KENNZAHL -->
+  <div class="ig-block">
+    <div class="ig-stat">
+      <div class="ig-stat-num">−17 %</div>
+      <p class="ig-stat-text"><strong>schlechter in der Prüfung ohne KI</strong> — bei Lernenden, die zuvor mit einem Tutor übten, der fertige Lösungen lieferte. Eine umgebaute Version desselben Tutors, die nur Hinweise gab, hob den Nachteil auf.</p>
+    </div>
+    <p class="ig-footnote">Quelle: Die 17 Prozent stammen aus einem kontrollierten Experiment, in dem eine Gruppe mit einem lösenden KI-Tutor („GPT-Base") übte, eine andere mit einer umgebauten Variante, die nur Hinweise gab — die Lösungs-Variante schnitt in der anschließenden Prüfung ohne KI rund 17 Prozent schlechter ab (Bastani et&nbsp;al., „Generative AI without guardrails can harm learning", PNAS 2025; Berichterstattung u.&nbsp;a. im Hechinger Report). Didaktisch verwandt, aber eine eigene Untersuchung: die Befragung „Scaffold or Crutch? Examining College Students' Use and Views of Generative AI Tools for STEM Education" (2024). Die Prozentzahl bezeichnet eine Größenordnung aus einem konkreten Setting, kein Naturgesetz.</p>
+  </div>
+
+  <!-- 01 · WAS WIRKLICH VERGLICHEN WURDE -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">01</span><span class="ig-seclabel-text">Was wirklich verglichen wurde</span><span class="ig-seclabel-rule"></span></div>
+    <p class="ig-p">Entscheidend ist, dass nicht „KI" gegen „keine KI" stand, sondern <strong>zwei Bauweisen desselben Werkzeugs</strong> gegeneinander. Die eine nahm den Lernenden die Denkarbeit ab, die andere gab sie zurück. Der Unterschied im Lernergebnis folgte exakt dieser Trennlinie.</p>
+    <div class="ig-compare">
+      <div class="ig-comp">
+        <p class="ig-comp-tag">Die Krücke</p>
+        <p class="ig-comp-title">Die KI löst</p>
+        <ul>
+          <li>liefert die fertige Antwort auf Nachfrage</li>
+          <li>die Übung fühlt sich erfolgreich an — flüssig, schnell, richtig</li>
+          <li>geübt wird das Abrufen der KI, nicht das eigene Verfahren</li>
+          <li>fällt die Stütze weg, fehlt das Gelernte</li>
+        </ul>
+      </div>
+      <div class="ig-comp ig-comp--b">
+        <p class="ig-comp-tag">Das Gerüst</p>
+        <p class="ig-comp-title">Die KI fragt</p>
+        <ul>
+          <li>gibt nur Hinweise, hält die Lösung zurück</li>
+          <li>die Übung fühlt sich anstrengender an — und trägt</li>
+          <li>geübt wird der Denkschritt, den die Prüfung verlangt</li>
+          <li>fällt die Stütze weg, bleibt das Verfahren</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 · DER WIDERHALL -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">02</span><span class="ig-seclabel-text">Kein Einzelbefund</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-grid">
+      <div class="ig-evidence">
+        <p class="ig-evidence-lab">Befund · kognitive Auslagerung</p>
+        <p class="ig-evidence-text">Ein Quasi-Experiment fand: <strong>strukturiertes</strong>, didaktisch gerüstetes Auslagern von Teilaufgaben an die KI verbesserte das kritische Denken. Auslagern ist nicht per se schädlich — die Bedingungen entscheiden.</p>
+        <p class="ig-evidence-src">„Cognitive Offload Instruction with Generative AI", Quasi-Experiment (2025)</p>
+      </div>
+      <div class="ig-evidence">
+        <p class="ig-evidence-lab">Befund · OECD</p>
+        <p class="ig-evidence-text">Generative KI erzeugt Lerngewinne nur bei klarem pädagogischem Zweck. Ohne didaktische Führung verbessert das Auslagern an die KI nur das <strong>Produkt</strong>, ohne echten Lernzuwachs.</p>
+        <p class="ig-evidence-src">OECD, Digital Education Outlook 2026</p>
+      </div>
+    </div>
+    <p class="ig-footnote">Über die Einzelstudie hinaus zeigt sich derselbe Mechanismus: Nicht das Werkzeug entscheidet über den Lernerfolg, sondern ob es die Denkarbeit abnimmt oder zurückgibt.</p>
+  </div>
+
+  <div class="ig-footer">
+    <div class="ig-footer-meta">Michael Schippers · Seite 1/2</div>
+    <div class="ig-footer-tag">„nicht Technik, sondern Bauweise"</div>
+  </div>
+</div>
+
+<!-- ============ SEITE 2 — Konsequenz + Urteil ============ -->
+<div class="ig-page ig-page--a4 ig-page--dense">
+
+  <div class="ig-masthead">
+    <div class="ig-brand">
+      <div class="ig-brand-mark">MS</div>
+      <div>
+        <div class="ig-brand-name">Michael Schippers</div>
+        <div class="ig-brand-sub">Perspektive · Studienlage &amp; Schulpraxis</div>
+      </div>
+    </div>
+    <div class="ig-masthead-meta">Vom Befund zur Praxis<br>Gerüst statt Krücke bauen</div>
+  </div>
+
+  <!-- 03 · WAS FOLGT -->
+  <div class="ig-seclabel"><span class="ig-seclabel-num">03</span><span class="ig-seclabel-text">Was daraus folgt</span><span class="ig-seclabel-rule"></span></div>
+  <p class="ig-p">Wenn der Unterschied in der Bauweise liegt, ist er gestaltbar. Ein KI-Tutor lässt sich so einrichten, dass er fragt statt vorzusagen — das ist eine Frage des Auftrags an die Maschine, nicht der Maschine selbst. Drei Bedingungen machen aus der Krücke ein Gerüst.</p>
+  <div class="ig-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="ig-card">
+      <div class="ig-card-head"><span class="ig-card-num">1</span><h3 class="ig-card-title">Hinweise statt Lösungen</h3></div>
+      <p class="ig-card-body">Der Tutor endet jede Hilfe mit einer Frage und verrät das Ergebnis nicht. Die Anstrengung bleibt bei der Lernenden — sie ist der Lernertrag, nicht sein Hindernis.</p>
+    </div>
+    <div class="ig-card">
+      <div class="ig-card-head"><span class="ig-card-num">2</span><h3 class="ig-card-title">Prüfen ohne Stütze</h3></div>
+      <p class="ig-card-body">Was mit KI geübt wurde, muss ohne KI gezeigt werden können. Die Prüfung trennt geliehene von eigener Leistung — und macht sichtbar, ob das Gerüst getragen hat.</p>
+    </div>
+    <div class="ig-card">
+      <div class="ig-card-head"><span class="ig-card-num">3</span><h3 class="ig-card-title">Auslagern bewusst wählen</h3></div>
+      <p class="ig-card-body">Nicht jeder Denkschritt muss selbst gegangen werden. Aber die Entscheidung, welchen man abgibt und welchen nicht, gehört zum Lernen — nicht der Maschine überlassen.</p>
+    </div>
+  </div>
+
+  <!-- 04 · ABGRENZUNG -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">04</span><span class="ig-seclabel-text">Was dieser Beitrag nicht behauptet</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-note">
+      <p class="ig-note-tag">Ehrliche Einordnung</p>
+      <p class="ig-note-body">Die 17 Prozent sind <b>kein Verbots-Argument</b>. Sie stammen aus einem bestimmten Fach, Alter und Aufbau; die Übertragung auf andere Settings ist offen, und die Zahl selbst ist eine Größenordnung, kein Messwert für jede Klasse. Wer daraus „KI macht dumm" macht, überdehnt den Befund.</p>
+      <p class="ig-note-body">Ebenso falsch ist das Wegwischen. Der Mechanismus — eine Stütze, die das Üben erleichtert und das Lernen verhindert — ist in mehreren Studien dieselbe Linie. Die nüchterne Lesart liegt dazwischen: <b>Es kommt darauf an, wie man das Werkzeug baut.</b></p>
+    </div>
+  </div>
+
+  <!-- FAUSTREGEL -->
+  <div class="ig-block">
+    <div class="ig-rule-box">
+      <div class="ig-rule-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></div>
+      <div>
+        <p class="ig-rule-label">Faustregel</p>
+        <p class="ig-rule-text">Eine KI, die <em>löst</em>, ist eine Krücke. Eine KI, die <em>fragt</em>, ist ein Gerüst. Den Unterschied baut man ein, er entsteht nicht von selbst.</p>
+        <p class="ig-rule-foot">Was leicht durch die Übung trägt, trägt selten durch die Prüfung.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- URTEIL -->
+  <div class="ig-block">
+    <div class="ig-verdict">
+      <p class="ig-verdict-lab">Worauf es hinausläuft</p>
+      <p>Die 17-Prozent-Studie ist kein Urteil über KI, sondern über eine bestimmte Art, sie einzusetzen. Sie bestätigt, was gute Didaktik längst weiß: <strong>Lernen entsteht in der Anstrengung, nicht in ihrer Umgehung.</strong> Ein Werkzeug, das die Anstrengung wegnimmt, optimiert das Ergebnis und untergräbt das Lernen zugleich.</p>
+      <p>Das ist befreiend, weil es gestaltbar ist. Die Frage lautet nicht „KI ja oder nein", sondern: Gibt mein Werkzeug die Denkarbeit zurück oder nimmt es sie ab? Wer das prüft, hat aus einer Schlagzeile eine Konstruktionsregel gemacht.</p>
+    </div>
+  </div>
+
+  <div class="ig-footer">
+    <div class="ig-footer-meta">Michael Schippers · Seite 2/2</div>
+    <div class="ig-footer-tag">„die Anstrengung ist der Lernertrag"</div>
+  </div>
+</div>
+
+</body>
+</html>

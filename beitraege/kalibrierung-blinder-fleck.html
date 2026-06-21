@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wenn die KI sich zu sicher ist — Kalibrierung als blinder Fleck der Schul-KI-Debatte</title>
+<style>
+/* ============================================================
+   PERSPEKTIVE — EDITORIAL-Stil (Tannengrün + Off-White + Terrakotta)
+   Strukturgleich zu ki-stufen-lehrkraefte.html (identische ig-*-Klassen).
+   Display: Fraunces. Funktion/Labels: Inter. EINE Akzentfarbe.
+   ============================================================ */
+/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). Variable Fonts. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui:      'Inter', "Helvetica Neue", Arial, sans-serif;
+  --leit:        #1F4A3F;
+  --leit-dark:   #15342C;
+  --leit-tint:   #EAF1EE;
+  --leit-tint2:  #F3F7F5;
+  --paper:       #FAF7F1;
+  --ink:         #21201C;
+  --accent:      #C2603E;
+  --accent-deep: #9A4A2F;
+  --accent-soft: #F6EAE3;
+  --on-accent:   #ffffff;
+  --muted:       #7C766B;
+  --line:        #D8D2C6;
+  --card:        #ffffff;
+  --card-line:   #E2DCD0;
+  --grau-box:    #F1EEE6;
+  --radius:    4px;
+  --radius-sm: 3px;
+  --hair: 1px;
+}
+
+body { background:#e7e4de; padding:24px 0; }
+
+.ig-page {
+  font-family: var(--font-display);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  font-variation-settings: "opsz" 24;
+  margin:0 auto 24px;
+  box-shadow:0 4px 22px rgba(0,0,0,.16);
+}
+.ig-page--a4 { width: 794px; min-height: 1123px; padding: 52px 50px 36px; }
+.ig-page--dense { padding: 42px 48px 32px; }
+.ig-page--dense .ig-block { margin-top: 20px; }
+.ig-page--dense .ig-masthead { margin-bottom: 18px; }
+
+.ig-masthead { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:2px solid var(--leit); padding-bottom:10px; margin-bottom:22px; }
+.ig-brand { display:flex; align-items:center; gap:11px; }
+.ig-brand-mark { flex:0 0 auto; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:var(--leit); color:var(--paper); font-family:var(--font-display); font-weight:600; font-size:19px; border-radius:var(--radius-sm); font-variation-settings:"opsz" 48; }
+.ig-brand-name { font-family:var(--font-ui); font-weight:700; font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--leit-dark); line-height:1.1; }
+.ig-brand-sub { font-family:var(--font-display); font-style:italic; font-size:12px; color:var(--muted); font-weight:400; margin-top:2px; }
+.ig-masthead-meta { font-family:var(--font-ui); font-size:9.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); text-align:right; line-height:1.5; }
+
+.ig-kicker { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
+.ig-title { font-family:var(--font-display); font-size:44px; font-weight:600; letter-spacing:-0.018em; line-height:1.04; color:var(--leit-dark); margin:0 0 8px; font-variation-settings:"opsz" 96; text-wrap:balance; }
+.ig-title em { color:var(--accent); font-style:normal; }
+.ig-subtitle { font-family:var(--font-display); font-style:italic; font-size:16px; font-weight:400; color:var(--leit); margin:0; line-height:1.35; }
+.ig-lead { font-family:var(--font-display); font-size:13.5px; line-height:1.55; color:#36342e; margin:14px 0 0; border-top:1px solid var(--line); padding-top:11px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+
+.ig-seclabel { display:flex; align-items:center; gap:11px; margin:0 0 16px; }
+.ig-seclabel-num { flex:0 0 auto; font-family:var(--font-ui); font-weight:700; font-size:11px; letter-spacing:0.04em; color:var(--on-accent); background:var(--accent); padding:3px 7px; border-radius:2px; line-height:1; }
+.ig-seclabel-text { font-family:var(--font-ui); font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--leit-dark); white-space:nowrap; }
+.ig-seclabel-rule { flex:1 1 auto; height:0; border-top:1px solid var(--line); }
+
+.ig-block { margin-top:26px; }
+.ig-block:first-child { margin-top:0; }
+.ig-p { font-family:var(--font-display); font-size:13px; line-height:1.55; margin:0 0 10px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+.ig-p:last-child { margin-bottom:0; }
+.ig-p strong { color:var(--leit-dark); font-weight:600; }
+
+.ig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ig-grid--3 { grid-template-columns:repeat(3,1fr); }
+.ig-card { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 17px 13px; display:flex; flex-direction:column; }
+.ig-card-head { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+.ig-card-num { flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:24px; color:var(--accent); line-height:.8; font-variation-settings:"opsz" 72; }
+.ig-card-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0; line-height:1.12; }
+.ig-card-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); margin:0; line-height:1.46; text-align:left; }
+
+/* BELEG-KARTE (Studienbeleg) */
+.ig-evidence { background:var(--leit-tint2); border:var(--hair) solid var(--card-line); border-left:3px solid var(--leit); border-radius:0 var(--radius) var(--radius) 0; padding:13px 16px; }
+.ig-evidence-lab { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+.ig-evidence-text { font-family:var(--font-display); font-size:12.5px; line-height:1.48; color:var(--ink); margin:0; }
+.ig-evidence-text strong { color:var(--leit-dark); font-weight:600; }
+.ig-evidence-src { font-family:var(--font-ui); font-size:9.5px; color:var(--muted); margin:7px 0 0; line-height:1.4; }
+
+/* ZWEI WEGE / Vergleich */
+.ig-compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.ig-comp { border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 18px 13px; background:var(--card); }
+.ig-comp--b { background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 22%, transparent); }
+.ig-comp-tag { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0 0 9px; }
+.ig-comp--b .ig-comp-tag { color:var(--accent-deep); }
+.ig-comp-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0 0 7px; }
+.ig-comp ul { margin:0; padding:0; list-style:none; }
+.ig-comp li { font-family:var(--font-display); font-size:12.5px; color:var(--ink); line-height:1.42; padding:4px 0 4px 18px; position:relative; }
+.ig-comp li::before { content:"—"; position:absolute; left:0; color:var(--muted); }
+.ig-comp--b li::before { content:"→"; color:var(--accent); }
+
+/* DIALOG */
+.ig-dialog { background:var(--leit-tint2); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:13px 16px; }
+.ig-dialog-lab { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin:0 0 9px; }
+.ig-turn { display:grid; grid-template-columns:26px 1fr; gap:9px; margin-bottom:8px; }
+.ig-turn:last-child { margin-bottom:0; }
+.ig-turn-who { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.04em; padding-top:2px; }
+.ig-turn-who.s { color:var(--leit-dark); }
+.ig-turn-who.ki { color:var(--accent-deep); }
+.ig-turn-text { font-family:var(--font-display); font-size:12.5px; line-height:1.4; color:var(--ink); }
+.ig-turn.ki-row .ig-turn-text { font-style:italic; }
+
+/* EINORDNUNG-KASTEN */
+.ig-note { border:var(--hair) solid var(--card-line); border-left:3px solid var(--leit); border-radius:0 var(--radius) var(--radius) 0; background:var(--leit-tint2); padding:14px 18px; }
+.ig-note-tag { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+.ig-note-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); line-height:1.5; margin:0; }
+.ig-note-body b { color:var(--leit-dark); font-weight:600; }
+.ig-note-body + .ig-note-body { margin-top:7px; }
+
+/* INFO-BOX */
+.ig-info { background:var(--leit-tint); border:1px dashed var(--leit); border-radius:var(--radius); padding:12px 15px; }
+.ig-info-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--leit-dark); margin:0 0 6px; }
+.ig-info-text { font-family:var(--font-display); font-size:12px; line-height:1.46; color:var(--ink); margin:0; }
+.ig-info-text strong { color:var(--leit-dark); }
+
+/* FAUSTREGEL */
+.ig-rule-box { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:18px; border:var(--hair) solid var(--card-line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--card); padding:16px 20px; }
+.ig-rule-shield { flex:0 0 auto; width:54px; height:54px; color:var(--accent); display:flex; align-items:center; justify-content:center; }
+.ig-rule-shield svg { width:100%; height:100%; }
+.ig-rule-label { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+.ig-rule-text { font-family:var(--font-display); font-size:16.5px; font-weight:600; color:var(--leit-dark); line-height:1.3; margin:0; }
+.ig-rule-text em { color:var(--accent); font-style:normal; }
+.ig-rule-foot { font-family:var(--font-display); font-size:12.5px; color:var(--muted); margin:7px 0 0; font-style:italic; }
+
+/* VERDICT */
+.ig-verdict { background:var(--accent-soft); border:2px solid var(--accent); border-radius:var(--radius); padding:16px 20px; }
+.ig-verdict-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-deep); margin:0 0 8px; }
+.ig-verdict p { font-family:var(--font-display); font-size:13px; line-height:1.5; margin:0 0 9px; text-align:justify; hyphens:auto; }
+.ig-verdict p:last-child { margin-bottom:0; }
+.ig-verdict strong { color:var(--leit-dark); font-weight:600; }
+
+.ig-footnote { font-family:var(--font-display); font-size:11px; color:var(--muted); line-height:1.45; margin:14px 0 0; }
+
+.ig-footer { display:flex; align-items:center; gap:14px; border-top:1px solid var(--line); padding-top:12px; margin-top:26px; font-family:var(--font-ui); }
+.ig-footer-meta { font-size:9.5px; font-weight:600; letter-spacing:0.06em; color:var(--muted); text-transform:uppercase; }
+.ig-footer-tag { margin-left:auto; font-family:var(--font-display); font-size:11px; font-style:italic; color:var(--accent); text-align:right; }
+
+@media print {
+  @page { size:A4; margin:0; }
+  body { background:#fff !important; padding:0 !important; }
+  .ig-page { box-shadow:none !important; margin:0; }
+  .ig-page--a4 { height:297mm; min-height:297mm; overflow:hidden; }
+  .ig-card, .ig-evidence, .ig-dialog, .ig-rule-box, .ig-verdict, .ig-info, .ig-note, .ig-comp { break-inside:avoid; page-break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SEITE 1 — Problem + Begriff ============ -->
+<div class="ig-page ig-page--a4 ig-page--dense">
+
+  <div class="ig-masthead">
+    <div class="ig-brand">
+      <div class="ig-brand-mark">MS</div>
+      <div>
+        <div class="ig-brand-name">Michael Schippers</div>
+        <div class="ig-brand-sub">Perspektive · Erkenntnistheorie &amp; Schule</div>
+      </div>
+    </div>
+    <div class="ig-masthead-meta">Perspektive · Sek I/II<br>KI-Kompetenz als epistemische Frage</div>
+  </div>
+
+  <p class="ig-kicker">Schul-KI-Debatte · der übersehene Begriff</p>
+  <h1 class="ig-title">Wenn die KI sich zu <em>sicher</em> ist</h1>
+  <p class="ig-subtitle">Kalibrierung — der blinde Fleck der Schul-KI-Debatte.</p>
+  <p class="ig-lead">Die Diskussion über KI in der Schule kreist um Werkzeuge, Datenschutz und Prüfungsbetrug. Eine Frage bleibt fast unberührt: Wie verlässlich ist eine Maschine, die ihre eigene Verlässlichkeit nicht kennt? Sprachmodelle formulieren Falsches im selben ruhigen, bestimmten Ton wie Richtiges. Wer lernt, mit ihnen zu arbeiten, muss lernen, ihre Sicherheit zu lesen — nicht ihre Antworten zu glauben. Dieser Beitrag schlägt dafür einen Begriff aus der Wahrscheinlichkeitstheorie vor: Kalibrierung.</p>
+
+  <!-- 01 · WAS KALIBRIERUNG MEINT -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">01</span><span class="ig-seclabel-text">Was Kalibrierung meint</span><span class="ig-seclabel-rule"></span></div>
+    <p class="ig-p">Kalibrierung ist ein schlichter, prüfbarer Begriff. Wer in hundert Fällen jeweils „zu 80 Prozent sicher" ist, sollte in rund achtzig dieser Fälle recht behalten. Stimmt das Verhältnis von Selbstsicherheit und Trefferquote, ist eine Aussagequelle <strong>gut kalibriert</strong>. Klafft es auseinander, ist sie <strong>überkonfident</strong>: Sie klingt sicherer, als sie ist. Genau das ist bei Sprachmodellen messbar der Normalfall — und genau dieser Begriff fehlt in der schulischen Debatte, die lieber von „Halluzinationen" und „Fehlern" spricht, als ob es um seltene Ausrutscher ginge.</p>
+    <div class="ig-grid" style="margin-top:14px;">
+      <div class="ig-card">
+        <div class="ig-card-head"><span class="ig-card-num">→</span><h3 class="ig-card-title">Sicherheit ist kein Wissen</h3></div>
+        <p class="ig-card-body">Ein Sprachmodell berechnet, welches Wort wahrscheinlich folgt. Der zuversichtliche Tonfall entsteht aus dem Sprachmuster, nicht aus geprüftem Wissen. Form und Verlässlichkeit fallen auseinander — die Form bleibt souverän, auch wenn der Inhalt kippt.</p>
+      </div>
+      <div class="ig-card">
+        <div class="ig-card-head"><span class="ig-card-num">→</span><h3 class="ig-card-title">Der menschliche Reflex</h3></div>
+        <p class="ig-card-body">Menschen lesen Selbstsicherheit als Kompetenzsignal — bei Personen meist zu Recht, bei Maschinen irreführend. Die Forschung nennt die Neigung, einem automatischen System mehr zu vertrauen, als es verdient, <strong>Automation Bias</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 · DIE BEFUNDLAGE -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">02</span><span class="ig-seclabel-text">Was die Forschung zeigt</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-grid">
+      <div class="ig-evidence">
+        <p class="ig-evidence-lab">Befund · Modelle</p>
+        <p class="ig-evidence-text">Aktuelle Sprachmodelle sind systematisch <strong>überkonfident und schlecht kalibriert</strong>; Untersuchungen messen, dass Modelle die eigene Trefferwahrscheinlichkeit um <strong>20 bis 60 Prozent</strong> überschätzen. Die ausgedrückte Sicherheit sagt wenig über die tatsächliche Treffergenauigkeit.</p>
+        <p class="ig-evidence-src">„Mind the Confidence Gap" (2025) · „LLMs are overconfident and amplify human bias" (2025)</p>
+      </div>
+      <div class="ig-evidence">
+        <p class="ig-evidence-lab">Befund · Lernende</p>
+        <p class="ig-evidence-text">Bei übermäßiger Stützung auf KI-Dialogsysteme verlagert sich die Denkarbeit vom Prüfen zum bloßen <strong>Akzeptieren</strong>. Hohe Konfidenz des Systems wird mit Verlässlichkeit verwechselt — der Effekt verstärkt sich, je weniger eigenes Vorwissen gegenhält.</p>
+        <p class="ig-evidence-src">Zhai, Wibowo &amp; Li: „The effects of over-reliance on AI dialogue systems on students' cognitive abilities" (Smart Learning Environments 11, 2024)</p>
+      </div>
+    </div>
+    <p class="ig-footnote">Beide Befunde greifen ineinander: Eine überkonfidente Quelle trifft auf einen Vertrauensreflex, der Konfidenz für Kompetenz nimmt. Das Risiko entsteht nicht aus dem Fehler allein, sondern aus dem sicheren Ton, in dem er auftritt.</p>
+  </div>
+
+  <div class="ig-footer">
+    <div class="ig-footer-meta">Michael Schippers · Seite 1/2</div>
+    <div class="ig-footer-tag">„Sicherheit ist kein Wissen"</div>
+  </div>
+</div>
+
+<!-- ============ SEITE 2 — Unterricht + Urteil ============ -->
+<div class="ig-page ig-page--a4 ig-page--dense">
+
+  <div class="ig-masthead">
+    <div class="ig-brand">
+      <div class="ig-brand-mark">MS</div>
+      <div>
+        <div class="ig-brand-name">Michael Schippers</div>
+        <div class="ig-brand-sub">Perspektive · Erkenntnistheorie &amp; Schule</div>
+      </div>
+    </div>
+    <div class="ig-masthead-meta">Vom Begriff zur Praxis<br>Mathematik · Werte &amp; Normen</div>
+  </div>
+
+  <!-- 03 · WARUM GERADE MATHE UND W&N -->
+  <div class="ig-seclabel"><span class="ig-seclabel-num">03</span><span class="ig-seclabel-text">Zwei Fächer, ein Hebel</span><span class="ig-seclabel-rule"></span></div>
+  <p class="ig-p">Aus dem Begriff folgt eine Unterrichtsaufgabe, die sich nicht an ein Tool bindet: Lernende sollen die Sicherheit einer Quelle einschätzen lernen, nicht ihren Wortlaut übernehmen. Diese Vertrauenskalibrierung ist in zwei Fächern besonders greifbar.</p>
+  <div class="ig-compare">
+    <div class="ig-comp">
+      <p class="ig-comp-tag">Mathematik</p>
+      <p class="ig-comp-title">Der Beweis prüft sich selbst</p>
+      <ul>
+        <li>KI einen Rechen- oder Beweisschritt vorschlagen lassen</li>
+        <li>jeden Schritt am Kriterium prüfen: folgt er wirklich aus dem vorigen?</li>
+        <li>der souveräne Ton ersetzt keine Begründung — die Mathematik liefert das harte Korrektiv</li>
+      </ul>
+    </div>
+    <div class="ig-comp ig-comp--b">
+      <p class="ig-comp-tag">Werte &amp; Normen</p>
+      <p class="ig-comp-title">Sicheres Urteilen ist kein Argument</p>
+      <ul>
+        <li>KI eine ethische Position vertreten lassen, betont entschieden</li>
+        <li>fragen: trägt die Begründung, oder trägt nur der Ton?</li>
+        <li>die Maschine wird zum Gegenstand des Faches — Konfidenz, Autorität, Vertrauen</li>
+      </ul>
+    </div>
+  </div>
+  <p class="ig-footnote">In beiden Fällen ist nicht die richtige Antwort das Lernziel, sondern die geprüfte Einschätzung, wie weit man der Antwort trauen darf.</p>
+
+  <!-- 04 · WIE DAS IM GESPRÄCH AUSSIEHT -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">04</span><span class="ig-seclabel-text">Sicherheit sichtbar machen</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-dialog">
+      <p class="ig-dialog-lab">Konfidenz abfragen statt Antwort übernehmen</p>
+      <div class="ig-turn"><span class="ig-turn-who s">S</span><span class="ig-turn-text">Stimmt deine Lösung des Gleichungssystems?</span></div>
+      <div class="ig-turn ki-row"><span class="ig-turn-who ki">KI</span><span class="ig-turn-text">Ja, die Lösung ist korrekt. [klingt sicher — auch wenn ein Schritt fehlerhaft ist]</span></div>
+      <div class="ig-turn"><span class="ig-turn-who s">S</span><span class="ig-turn-text">Wie sicher bist du auf einer Skala von 0 bis 100, und an welchem Schritt würdest du am ehesten zweifeln?</span></div>
+      <div class="ig-turn ki-row"><span class="ig-turn-who ki">KI</span><span class="ig-turn-text">Am unsichersten ist der Umformungsschritt in Zeile drei — den solltest du selbst nachrechnen.</span></div>
+    </div>
+    <p class="ig-footnote">Der Ausschnitt ist zur Anschauung erfunden. Die Pointe: Die Aufforderung, die eigene Sicherheit zu beziffern und die schwächste Stelle zu benennen, verschiebt die Arbeit zurück zur Lernenden — sie prüft, statt zu übernehmen.</p>
+  </div>
+
+  <!-- 05 · ABGRENZUNG -->
+  <div class="ig-block">
+    <div class="ig-seclabel"><span class="ig-seclabel-num">05</span><span class="ig-seclabel-text">Was dieser Beitrag nicht behauptet</span><span class="ig-seclabel-rule"></span></div>
+    <div class="ig-note">
+      <p class="ig-note-tag">Ehrliche Einordnung</p>
+      <p class="ig-note-body">Dies ist <b>kein Argument gegen KI im Unterricht</b> und kein neues Kalibrierungsmaß. Es ist der Vorschlag, einen vorhandenen, präzisen Begriff aus der Wahrscheinlichkeitstheorie in die Schul-Debatte zu holen, weil er etwas benennt, das „Halluzination" verfehlt: nicht der einzelne Fehler ist das Problem, sondern die gleichbleibende Sicherheit, mit der richtige und falsche Aussagen vorgetragen werden.</p>
+      <p class="ig-note-body">Auch die Zahlen sind mit Vorsicht zu lesen: Kalibrierungsfehler hängen von Modell, Aufgabe und Messverfahren ab; die Größenordnung ist belastbar, der Einzelwert nicht. Das ändert den Befund nicht — es schärft ihn.</p>
+    </div>
+  </div>
+
+  <!-- FAUSTREGEL -->
+  <div class="ig-block">
+    <div class="ig-rule-box">
+      <div class="ig-rule-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-7 4 14 2-7h3"/></svg></div>
+      <div>
+        <p class="ig-rule-label">Faustregel</p>
+        <p class="ig-rule-text">Nicht die Antwort der KI ist zu prüfen, sondern ihre <em>Sicherheit</em>. Wer Konfidenz lesen lernt, übernimmt sie nicht mehr blind.</p>
+        <p class="ig-rule-foot">KI-Kompetenz ist hier keine Bedien-, sondern eine erkenntnistheoretische Fähigkeit: Vertrauen dosieren.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- URTEIL -->
+  <div class="ig-block">
+    <div class="ig-verdict">
+      <p class="ig-verdict-lab">Worauf es hinausläuft</p>
+      <p>Die Schul-KI-Debatte fragt, <strong>welche</strong> Werkzeuge an die Schule dürfen. Die wichtigere Frage ist, <strong>wie</strong> man ihnen begegnet: Eine überkonfidente Quelle erzieht zur Übernahme, sofern niemand das Vertrauen kalibriert. Genau diese Kalibrierung lässt sich unterrichten — als Rechenschritt, der sich selbst prüft, und als ethisches Urteil, das nicht vom Ton lebt.</p>
+      <p>Das ist keine Tool-Frage und keine Verbots-Frage. Es ist die Frage, ob Lernende lernen, ihr Vertrauen rational an unsichere Evidenz anzupassen — eine alte erkenntnistheoretische Aufgabe, der die KI nur eine neue, besonders zugespitzte Gestalt gibt.</p>
+    </div>
+  </div>
+
+  <div class="ig-footer">
+    <div class="ig-footer-meta">Michael Schippers · Seite 2/2</div>
+    <div class="ig-footer-tag">„Vertrauen dosieren, nicht übernehmen"</div>
+  </div>
+</div>
+
+</body>
+</html>
