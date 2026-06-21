@@ -1,6 +1,9 @@
 # macOS
 .DS_Store
 
+# temporäre FUSE-/Sync-Dateien (Cloud-Mount)
+.fuse_hidden*
+
 # interne Notizen & Archiv — nicht veröffentlichen
 KONZEPT-prompt-pakete.md
 _alt/
