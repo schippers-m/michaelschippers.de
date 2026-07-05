@@ -6,7 +6,7 @@
 <title>KI-Operatoren — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen — fachgebunden für Mathematik und Werte & Normen. Mit Beispielaufgabe, Datenschutz-Klausel und Bewertungshinweis.">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=9">
 <style>
 /* ---- Operatoren-Seite: lokale Ergänzungen auf den globalen Tokens ---- */
 .intro-note{font-family:var(--font-ui);font-size:.92rem;line-height:1.6;color:var(--muted);max-width:62ch;margin:18px 0 0;}
@@ -31,9 +31,9 @@
 .op h3{margin:0 0 8px;font-size:1.1rem;letter-spacing:-.01em;}
 .op .zweck{font-size:.9rem;color:var(--muted);line-height:1.55;margin:0 0 14px;}
 
-.op-beispiel{border-left:2px solid var(--leit-tint);padding:2px 0 2px 16px;margin:0 0 14px;}
+.op-beispiel{background:var(--surface,#f7f7f5);border-left:3px solid var(--leit);padding:10px 14px;margin:0 0 14px;border-radius:0 3px 3px 0;}
 .op-beispiel .lab{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--leit);margin:0 0 5px;}
-.op-beispiel p{font-size:.86rem;color:var(--lead);line-height:1.55;margin:0;}
+.op-beispiel p{font-size:.86rem;color:var(--lead);line-height:1.55;margin:0;font-style:italic;}
 
 .op-detail{margin-top:auto;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.02em;color:var(--leit);background:transparent;border:none;padding:8px 0 0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-align:left;}
 .op-detail .chev{transition:transform .2s;display:inline-block;}
@@ -54,7 +54,7 @@
 }
 </style>
 </head>
-<body>
+<body class="mono">
 
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -62,7 +62,7 @@
       <span class="brand-mark">MS</span>
       <span>
         <span class="brand-name">Michael Schippers</span><br>
-        <span class="brand-sub">KI-Werkzeuge / Klassenzimmer</span>
+        <span class="brand-sub">KI-Werkzeuge aus dem Klassenzimmer</span>
       </span>
     </a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
@@ -78,11 +78,12 @@
 
 <main>
 <header class="page-header">
+  <img class="page-motif" src="assets/kreismuster-n73-k10-ink.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="eyebrow">KI-Operatoren</p>
     <h1>Aufgaben, die KI-Nutzung verlangen.</h1>
-    <p class="lead">Nicht erkennen, ob KI im Spiel war, sondern Aufgaben so stellen, dass der Einsatz offen erwartet wird — und das Lernen trotzdem sichtbar bleibt. Operatoren sind die Verben, die das leisten: dokumentieren, prüfen, widerlegen, vergleichen.</p>
-    <p class="intro-note">Detektion trägt nicht: KI-geschriebene Arbeiten lassen sich nicht zuverlässig erkennen. Die Alternative ist, die Aufgabe selbst KI-fest zu machen. Diese Operatoren setzen <strong>die KI-Nutzung voraus</strong> und bewerten den Umgang damit — die Prüfung der Maschine, nicht ihr Produkt. Jeder Operator ist fachgebunden für Mathematik oder Werte &amp; Normen, mit Beispielaufgabe und Bewertungshinweis. Datenschutz ist eingebaut, nicht nachgereicht.</p>
+    <p class="lead">Ein KI-Operator ist ein Aufgabentyp, der KI-Einsatz nicht erlaubt, sondern <em>einfordert</em> — und dabei eigenes Denken bewertet, nicht das Produkt der Maschine.</p>
+    <p class="intro-note"><strong>KI-feste Aufgaben</strong> setzen die Nutzung voraus und bewerten den Umgang damit — nicht das Produkt der Maschine. So gestaltet, dass wer nicht denkt, nicht bestehen kann. Die Operatoren hier sind fachgebunden für Mathematik und Werte &amp; Normen, mit Beispielaufgabe, Bewertungshinweis und eingebautem Datenschutz-Hinweis.</p>
   </div>
 </header>
 
@@ -101,32 +102,33 @@
         <div class="left">
           <span class="paket-num">Fach 01</span>
           <h2>Mathematik</h2>
-          <p>Die KI rechnet zuverlässig falsch genug, um sie zum Prüfgegenstand zu machen. Bewertet wird nicht die Lösung, sondern das Nachvollziehen, Prüfen und Korrigieren — der Kern mathematischer Arbeit.</p>
+          <p>Die KI kann beauftragt werden, gezielt Fehler einzubauen — das macht sie zum kontrollierten Prüfgegenstand. Bewertet wird nicht die Lösung, sondern das Nachvollziehen, Lokalisieren und Korrigieren — der Kern mathematischer Arbeit.</p>
         </div>
         <span class="paket-count">3 Operatoren</span>
       </div>
       <div class="op-grid">
 
         <article class="op">
-          <div class="op-top"><span class="op-verb">prüfen &amp; widerlegen</span><span class="op-badge">Mathe</span></div>
-          <h3>Den KI-Beweis zerlegen</h3>
-          <p class="zweck">Die KI liefert einen Beweis oder eine Lösung; bewertet wird, ob die Lernenden jeden Schritt auf Gültigkeit prüfen und Lücken benennen.</p>
+          <div class="op-top"><span class="op-verb">vermuten &amp; bestätigen lassen</span><span class="op-badge">Mathe ab Kl. 7</span></div>
+          <h3>Erst urteilen, dann die KI fragen</h3>
+          <p class="zweck">Die KI präsentiert eine Schritt-für-Schritt-Lösung einer Gleichung mit einem von drei benannten Fehlertypen. Bewertet wird nicht das Finden allein, sondern die Reihenfolge: erst schriftlich urteilen, dann die KI um Bestätigung bitten — wer zuerst fragt, bewertet eine leere Seite.</p>
           <div class="op-beispiel">
             <p class="lab">Beispielaufgabe</p>
-            <p>„Lass dir von einer KI beweisen, dass die Summe zweier ungerader Zahlen gerade ist. Prüfe jeden Schritt: Folgt er aus dem vorigen? Markiere die Stelle, an der die Begründung am schwächsten ist, und bessere sie nach."</p>
+            <p>„Bitte eine KI, eine lineare Gleichung Schritt für Schritt zu lösen — und dabei genau einen Fehler einzubauen: entweder einen Vorzeichenfehler, einen Fehler bei der Äquivalenzumformung oder einen Vereinfachungsfehler. Die KI soll den Fehlertyp erst ganz am Ende verraten. Halte vorher schriftlich fest: Welcher Schritt? Was stimmt nicht? Rechne ihn korrekt nach. Erst dann: Lass dir den Fehler bestätigen."</p>
           </div>
           <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Mechanik &amp; Bewertung</button>
           <div class="op-body">
-            <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Die KI kann den Beweis liefern — die bewertete Leistung ist das Prüfen ihrer Schritte. Wer nicht versteht, kann nicht prüfen.</p></div>
-            <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Lückenlosigkeit der Prüfung, Treffsicherheit beim Aufspüren der schwächsten Stelle, Qualität der Nachbesserung.</p></div>
+            <div class="op-row"><p class="op-typ">Ablauf</p><p class="op-text">Erst Vermutung schriftlich festhalten, dann KI fragen. Die KI benennt den Fehlertyp erst am Ende — kein Auflösen vorher. Wer zuerst fragt, bewertet eine leere Seite.</p></div>
+            <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Der Fehler ist im Prompt dokumentiert — die KI kann ihn nicht still wegrechnen. Lokalisieren und erklären setzt voraus, den Lösungsweg selbst zu beherrschen; wer rät, schreibt eine leere Erklärung.</p></div>
+            <div class="op-row"><p class="op-typ">Abgabe &amp; Bewertung</p><p class="op-text">Schriftliches Ergebnis in drei Punkten: (1) Schritt benennen, (2) Fehlertyp erklären — nicht nur „falsch", sondern warum —, (3) korrekter Schritt ausgerechnet. Das ist gleichzeitig das Bewertungsraster.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Nur Fachinhalt in die KI, keine Schülerdaten. Funktioniert mit jedem datenschutzkonformen Chatbot (etwa AIS.chat oder fobizz).</p></div>
           </div>
         </article>
 
         <article class="op">
-          <div class="op-top"><span class="op-verb">Fehler erzeugen lassen</span><span class="op-badge">Mathe</span></div>
-          <h3>Den Fehler finden, den die KI macht</h3>
-          <p class="zweck">Die KI wird gebeten, eine Aufgabe mit einem typischen Fehler zu lösen; die Lernenden müssen ihn lokalisieren und erklären, warum er einer ist.</p>
+          <div class="op-top"><span class="op-verb">Fehlvorstellung diagnostizieren</span><span class="op-badge">Mathe · Brüche</span></div>
+          <h3>Die Fehlvorstellung dahinter benennen</h3>
+          <p class="zweck">Die KI löst eine Bruchaufgabe absichtlich mit dem häufigsten Anfängerfehler. Bewertet wird nicht der Fehlerort allein, sondern ob die Lernenden die dahinterliegende Fehlvorstellung erklären können — die eigentliche diagnostische Leistung.</p>
           <div class="op-beispiel">
             <p class="lab">Beispielaufgabe</p>
             <p>„Bitte eine KI, diese Bruchaufgabe absichtlich mit dem häufigsten Anfängerfehler zu lösen. Finde den Fehler, erkläre die dahinterliegende Fehlvorstellung und rechne richtig vor."</p>
@@ -221,7 +223,7 @@
       </div>
     </div>
 
-    <p class="legende">Jeder Operator setzt KI-Nutzung voraus und bewertet den Umgang mit ihr — nicht ihr Produkt. Datenschutz ist fest verankert: nur Fachstoff in die KI, keine Klarnamen, keine personenbezogenen Daten an externe Dienste. Die Operatoren ergänzen die Prompt-Pakete: dort steht, wie man die KI einrichtet, hier, wie man die Aufgabe stellt.</p>
+    <p class="legende">Jeder Operator setzt KI-Nutzung voraus und bewertet den Umgang mit ihr — nicht ihr Produkt. Datenschutz ist fest eingebaut: nur Fachstoff in die KI, keine Schülerdaten, keine Klarnamen an externe Dienste. Empfohlene Tools für den Unterrichtseinsatz: <strong>AIS.chat</strong> (Niedersachsen, datenschutzkonform) und <strong>fobizz</strong> (Schullizenz, DSGVO-konform). Die Operatoren ergänzen die Prompt-Pakete: dort steht, wie man die KI einrichtet, hier, wie man die Aufgabe stellt.</p>
 
   </div>
 </section>
@@ -229,19 +231,20 @@
 <section class="cta">
   <div class="wrap">
     <div>
-      <span class="kicker">// Kontakt</span>
-      <h2>Ein Operator für ein anderes Fach?</h2>
-      <p>Fehlt ein Operator für deinen Fall, oder soll einer auf eine konkrete Lerngruppe zugeschnitten werden? Ein fachlicher Austausch ist willkommen.</p>
+      <span class="kicker">Kontakt</span>
+      <h2>Anderes Fach, konkrete Lerngruppe?</h2>
+      <p>Die Operatoren hier decken Mathematik und Werte &amp; Normen ab. Wer einen Ansatz für ein anderes Fach oder eine bestimmte Jahrgangsstufe sucht — meld dich. Ich entwickle Operatoren auch fachbezogen weiter.</p>
     </div>
-    <a class="btn on-deep" href="index.html#kontakt">Kontakt aufnehmen <span class="arr">→</span></a>
+    <a class="btn on-deep" href="index.html#kontakt">Fachgespräch anfragen <span class="arr">→</span></a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap footer-inner">
-    <span>© 2026 michael schippers · ki-werkzeuge fürs klassenzimmer</span>
+    <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
     <span class="footer-links">
+      <a href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">newsletter</a>
       <a href="werke.html">werkzeuge</a>
       <a href="perspektiven.html">perspektiven</a>
       <a href="forschung.html">forschung</a>

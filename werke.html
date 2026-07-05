@@ -6,9 +6,9 @@
 <title>Werkzeuge — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Erprobte KI-Werkzeuge aus dem Schulalltag — zum Ausprobieren im Browser oder kostenlos zum Download.">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
-<body>
+<body class="mono">
 
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -16,7 +16,7 @@
       <span class="brand-mark">MS</span>
       <span>
         <span class="brand-name">Michael Schippers</span><br>
-        <span class="brand-sub">KI-Werkzeuge / Klassenzimmer</span>
+        <span class="brand-sub">KI-Werkzeuge aus dem Klassenzimmer</span>
       </span>
     </a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
@@ -32,26 +32,83 @@
 
 <main>
 <header class="page-header">
+  <img class="page-motif" src="assets/kreismuster-n155-k44-ink.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="eyebrow">Werkzeuge</p>
     <h1>Werkzeuge im Überblick</h1>
-    <p class="lead">Erprobte Werkzeuge aus der Schulpraxis. Einige laufen direkt im Browser, andere stehen kostenlos zum Download bereit. Die Sammlung wird fortlaufend erweitert.</p>
+    <p class="lead">Erprobte Werkzeuge aus der Schulpraxis. Einige laufen direkt im Browser, andere stehen frei zum Download bereit. Die Sammlung wird fortlaufend erweitert.</p>
   </div>
 </header>
 
 <section class="section">
   <div class="wrap">
-    <div class="filter-row" aria-label="Werke filtern">
-      <button class="is-active" data-filter="all">Alle</button>
-      <button data-filter="download">Downloads</button>
-      <button data-filter="web">Web-Tools</button>
-    </div>
-
     <div class="grid-net cols-3 werke-grid">
+
+      <article class="cell" data-kind="web">
+        <div class="cell-visual pq">
+          <span class="cell-new">Neu</span>
+          <div class="pq-inner">
+            <span class="pq-text">KI nutzen, nicht verbieten —<br>Aufgaben, die das einfordern.</span>
+            <span class="pq-sub">Mathe &amp; Werte/Normen</span>
+          </div>
+        </div>
+        <div class="cell-top"><span class="cell-num">01</span><span class="cell-tag">Didaktischer Leitfaden</span></div>
+        <h3>KI-Operatoren</h3>
+        <p>Aufgaben, die KI-Nutzung nicht verbieten, sondern einfordern — für Mathematik und Werte&nbsp;&amp;&nbsp;Normen. Jede kommt fertig: Beispielaufgabe, Bewertungshinweis, Datenschutzklausel. Der konkrete Schritt weg vom Verbots-Reflex.</p>
+        <a class="t-link" href="operatoren.html">Operatoren ansehen <span class="arr">→</span></a>
+      </article>
+
+      <article class="cell" data-kind="web download">
+        <div class="cell-visual pq">
+          <div class="pq-inner">
+            <span class="pq-text">Den richtigen Prompt parat —<br>aufklappen, anpassen, nutzen.</span>
+            <span class="pq-sub">Differenzieren · Üben · Material</span>
+          </div>
+        </div>
+        <div class="cell-top"><span class="cell-num">02</span><span class="cell-tag">Didaktischer Leitfaden</span></div>
+        <h3>Prompt-Pakete</h3>
+        <p>Wer einen Prompt aufklappt, sieht seinen Aufbau — und passt ihn direkt für die eigene Lerngruppe an. Gebündelt nach Anlass: differenzieren, üben, Material erstellen, Rückmeldung geben. Kein Raten mehr, was die KI braucht.</p>
+        <a class="t-link" href="prompts.html">Pakete ansehen <span class="arr">→</span></a>
+      </article>
+
+      <article class="cell" data-kind="web download">
+        <div class="cell-visual pq">
+          <div class="pq-inner">
+            <span class="pq-text">Zwei Lösungswege.<br>Einer davon falsch.</span>
+            <span class="pq-sub">Mathematik · Jg. 8 · zwei Niveaus</span>
+          </div>
+        </div>
+        <div class="cell-top"><span class="cell-num">03</span><span class="cell-tag">Arbeitsblatt · ganz ohne KI</span></div>
+        <h3>Fehlersuche</h3>
+        <p>Klassisches Diagnose-Arbeitsblatt, kein Chatbot beteiligt: zwei fiktive Lösungswege, einer davon falsch. Jahrgang 8, zwei Niveaus: mit Hinweis oder ohne. Trainiert wird die Rückprobe — das Ergebnis einsetzen und prüfen, statt es zu glauben. Druckfertig, Lösungsblatt mit Fehlerort und Begründung liegt bei.</p>
+        <a class="t-link" href="uebersichten/fehlersuche-arbeitsblatt.html" target="_blank" rel="noopener">Arbeitsblatt ansehen <span class="arr">→</span></a>
+      </article>
+
+      <article class="cell" data-kind="web download">
+        <div class="cell-visual">
+          <span class="cell-new">Neu</span>
+          <div class="viz viz-sym">
+            <svg viewBox="0 0 200 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line class="axis" x1="100" y1="12" x2="100" y2="84"/>
+              <polygon class="orig" points="38,74 78,74 58,36"/>
+              <polygon class="mirror" points="162,74 122,74 142,36"/>
+              <circle class="vtx" cx="58" cy="36" r="2.6"/>
+              <circle class="vtx" cx="142" cy="36" r="2.6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cell-top"><span class="cell-num">04</span><span class="cell-tag">Interaktiv</span></div>
+        <h3>Symmetrie-Werkstatt</h3>
+        <p>Ein interaktives GeoGebra-Tool für Klasse 5: Achsen- und Punktspiegelung, Verschiebung — live am Bild gezogen, mit Aufträgen, Selbstkontrolle und Quiz. Nach Erprobung mit verschiedenen Lerntypen überarbeitet. Zum Herunterladen und lokalen Öffnen im Browser.</p>
+        <a class="t-link" href="werkzeuge/symmetrie-labor.html" download>Tool herunterladen <span class="arr">→</span></a>
+      </article>
+
+      <!-- IN VORBEREITUNG · beim Launch ausgeblendet (sichere Basis: nur fertige Werke zeigen).
+           Jede Karte einzeln wieder einkommentieren, sobald das Werkzeug wirklich nutzbar ist.
+           Nummern (04/05/06) ggf. anpassen.
 
       <article class="cell" data-kind="download">
         <div class="cell-visual">
-          <span class="cell-new">Neu</span>
           <div class="viz viz-lzk">
             <div class="row"></div><div class="row s"></div>
             <div class="cols">
@@ -60,7 +117,7 @@
             </div>
           </div>
         </div>
-        <div class="cell-top"><span class="cell-num">01</span><span class="cell-tag">Werkzeug · Kostenlos</span></div>
+        <div class="cell-top"><span class="cell-num">04</span><span class="cell-tag">Werkzeug · Frei verfügbar</span></div>
         <h3>LZK-Generator</h3>
         <p>Aus einer Aufgabenbeschreibung entsteht eine sauber gesetzte, zweistufige Lernzielkontrolle — zwei Niveaustufen, druckfertig. Vorlage zur eigenen Nutzung.</p>
         <span class="t-link is-soon">In Vorbereitung</span>
@@ -76,7 +133,7 @@
             <div class="leb-col"><b>Prüfung</b><i class="ok"></i><i class="ok"></i><i></i></div>
           </div>
         </div>
-        <div class="cell-top"><span class="cell-num">02</span><span class="cell-tag">Werkzeug · Lokal</span></div>
+        <div class="cell-top"><span class="cell-num">05</span><span class="cell-tag">Werkzeug · Lokal</span></div>
         <h3>LEB-Generator</h3>
         <p>Lernentwicklungsberichte im eigenen Stil: ein lokaler, datensparsamer Workflow erzeugt prüfbare Textentwürfe — die Bewertung bleibt vollständig beim Menschen.</p>
         <span class="t-link is-soon">In Vorbereitung</span>
@@ -89,56 +146,12 @@
             <div class="pill">3/6 markiert · Rückmeldung aktiv</div>
           </div>
         </div>
-        <div class="cell-top"><span class="cell-num">03</span><span class="cell-tag">Web-Demo · Unterricht</span></div>
+        <div class="cell-top"><span class="cell-num">06</span><span class="cell-tag">Web-Demo · Unterricht</span></div>
         <h3>Bruchwerkstatt</h3>
         <p>Ein browserbasierter Lern-Prototyp für Jahrgang 6: passt Aufgaben und Rückmeldung an typische Fehlvorstellungen beim Bruchrechnen an.</p>
         <span class="t-link is-soon">In Vorbereitung</span>
       </article>
-
-      <article class="cell" data-kind="web download">
-        <div class="cell-visual">
-          <span class="cell-new">Neu</span>
-          <div class="viz viz-prompt">
-            <div class="pr">› Differenzieren &amp; Prüfen …</div>
-            <div class="pr">› Üben &amp; Festigen …</div>
-            <div class="pr">› Material &amp; Rückmeldung …</div>
-          </div>
-        </div>
-        <div class="cell-top"><span class="cell-num">04</span><span class="cell-tag">Sammlung · Kostenlos</span></div>
-        <h3>Prompt-Pakete</h3>
-        <p>Erprobte Prompts, nach Anlass gebündelt statt lose gesammelt: differenzieren, üben, Material erstellen, Rückmeldung geben. Jeder Prompt aufklappbar mit seinem Aufbau — zum Verstehen und Umbauen für die eigene Lerngruppe.</p>
-        <a class="t-link" href="prompts.html">Pakete ansehen <span class="arr">→</span></a>
-      </article>
-
-      <article class="cell" data-kind="web">
-        <div class="cell-visual">
-          <span class="cell-new">Neu</span>
-          <div class="viz viz-prompt">
-            <div class="pr">› prüfen &amp; widerlegen …</div>
-            <div class="pr">› Fehler finden …</div>
-            <div class="pr">› dokumentieren · vergleichen …</div>
-          </div>
-        </div>
-        <div class="cell-top"><span class="cell-num">05</span><span class="cell-tag">Sammlung · Kostenlos</span></div>
-        <h3>KI-Operatoren</h3>
-        <p>Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen — fachgebunden für Mathematik und Werte &amp; Normen. Jeder Operator mit Beispielaufgabe, Bewertungshinweis und eingebauter Datenschutz-Klausel. Die Antwort auf „Detektion trägt nicht".</p>
-        <a class="t-link" href="operatoren.html">Operatoren ansehen <span class="arr">→</span></a>
-      </article>
-
-      <article class="cell" data-kind="web download">
-        <div class="cell-visual">
-          <span class="cell-new">Neu</span>
-          <div class="viz viz-prompt">
-            <div class="pr">› Weg A oder Weg B? …</div>
-            <div class="pr">› Wo kippt die Probe? …</div>
-            <div class="pr">› Fehlerort begründen …</div>
-          </div>
-        </div>
-        <div class="cell-top"><span class="cell-num">06</span><span class="cell-tag">Arbeitsblatt · Kostenlos</span></div>
-        <h3>Fehlersuche</h3>
-        <p>Zwei Lösungswege, einer versteckt falsch — die Lernenden finden den Fehler. Jahrgang 8, zwei Niveaus: ein technischer Fehler (Gleichung) mit Hinweis, ein konzeptueller (Prozent) ohne. Mit separatem Lösungsblatt: Fehlerort, Begründung und die Rückprobe, an der der Fehler kippt.</p>
-        <a class="t-link" href="../uebersichten/fehlersuche-arbeitsblatt.html" target="_blank" rel="noopener">Arbeitsblatt ansehen <span class="arr">→</span></a>
-      </article>
+      -->
 
     </div>
   </div>
@@ -148,11 +161,11 @@
   <div class="wrap">
     <div class="kontakt-karte">
       <div class="kk-text">
-        <span class="kicker">// Kontakt</span>
+        <span class="kicker">Kontakt</span>
         <h2>Fragen oder fachlicher Austausch</h2>
         <p>Eine Frage, ein Gedanke zu KI im Unterricht oder ein fachlicher Austausch — eine kurze Nachricht genügt. Sensible Daten gehören nicht in die erste Nachricht.</p>
       </div>
-      <a class="mail-link" href="mailto:m_schippers@web.de">m_schippers@web.de <span class="arr">→</span></a>
+      <a class="mail-link" href="mailto:mail@michaelschippers.de">mail@michaelschippers.de <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -160,8 +173,9 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <span>© 2026 michael schippers · ki-werkzeuge fürs klassenzimmer</span>
+    <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
     <span class="footer-links">
+      <a href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">newsletter</a>
       <a href="werke.html">werkzeuge</a>
       <a href="perspektiven.html">perspektiven</a>
       <a href="forschung.html">forschung</a>
