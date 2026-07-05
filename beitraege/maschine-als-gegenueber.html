@@ -1,396 +1,617 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Die Maschine als Gegenüber — KI im Werte-und-Normen-Unterricht</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
-/* ============================================================
-   INFOGRAFIK — EDITORIAL-Stil (Tannengrün + Off-White + Terrakotta)
-   Display: Fraunces. Funktion/Labels: Inter. EINE Akzentfarbe.
-   Strukturgleich zur bestehenden uebersichten/-Seite.
-   ============================================================ */
-/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). */
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+/* ================================================
+   sw-minimal — Design-System CSS
+   Monochromes editorial Design für A4-Print-Dokumente
+   ================================================ */
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* ---------- sw-minimal Fonts (lokale Dateien, PDF-sandbox-sicher) ---------- */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: italic; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-italic.woff2') format('woff2'); }
 
+/* ---------- Tokens ---------- */
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-ui:      'Inter', "Helvetica Neue", Arial, sans-serif;
-  --leit:        #1F4A3F;
-  --leit-dark:   #15342C;
-  --leit-tint:   #EAF1EE;
-  --leit-tint2:  #F3F7F5;
-  --paper:       #FAF7F1;
-  --ink:         #21201C;
-  --accent:      #C2603E;
-  --accent-deep: #9A4A2F;
-  --accent-soft: #F6EAE3;
-  --on-accent:   #ffffff;
-  --muted:       #7C766B;
-  --line:        #D8D2C6;
-  --card:        #ffffff;
-  --card-line:   #E2DCD0;
-  --grau-box:    #F1EEE6;
-  --radius:    4px;
-  --radius-sm: 3px;
-  --hair: 1px;
+  --ink:      #121211;
+  --ink-soft: #3c3c38;
+  --gray:     #8a8a85;
+  --gray-2:   #b3b3ad;
+  --hair:     #e4e4de;
+  --hair-2:   #d3d3cb;
+  --paper:    #fcfcfa;
+  --fill:     #f2f2ee;
+  --fill-2:   #ebebe6;
+  --box:      #8f8f8c;
+  --serif: "Newsreader", Georgia, serif;
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
 }
 
-body { background:#e7e4de; padding:24px 0; }
-
-/* PAGE / SHEET */
-.ig-page {
-  font-family: var(--font-display);
-  color: var(--ink);
-  background: var(--paper);
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  line-height: 1.5;
-  font-variation-settings: "opsz" 24;
-  margin:0 auto 24px;
-  box-shadow:0 4px 22px rgba(0,0,0,.16);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
-.ig-page--a4 { width: 794px; min-height: 1123px; padding: 52px 50px 36px; }
-.ig-page--dense { padding: 42px 48px 32px; }
-.ig-page--dense .ig-block { margin-top: 20px; }
-.ig-page--dense .ig-masthead { margin-bottom: 18px; }
+body { margin: 0; color: var(--ink); font-family: var(--serif); }
+em, i { font-style: italic; }
+strong { font-weight: 500; color: var(--ink); }
+a { color: inherit; }
 
-/* MASTHEAD */
-.ig-masthead { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:2px solid var(--leit); padding-bottom:10px; margin-bottom:22px; }
-.ig-brand { display:flex; align-items:center; gap:11px; }
-.ig-brand-mark { flex:0 0 auto; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:var(--leit); color:var(--paper); font-family:var(--font-display); font-weight:600; font-size:19px; border-radius:var(--radius-sm); font-variation-settings:"opsz" 48; }
-.ig-brand-name { font-family:var(--font-ui); font-weight:700; font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--leit-dark); line-height:1.1; }
-.ig-brand-sub { font-family:var(--font-display); font-style:italic; font-size:12px; color:var(--muted); font-weight:400; margin-top:2px; }
-.ig-masthead-meta { font-family:var(--font-ui); font-size:9.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); text-align:right; line-height:1.5; }
+/* ================================================
+   MODUS A: SHEET (gestapelte A4-Blätter)
+   body.sw-screen + section.sheet je Seite
+   ================================================ */
 
-/* TITLE */
-.ig-kicker { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
-.ig-title { font-family:var(--font-display); font-size:46px; font-weight:600; letter-spacing:-0.018em; line-height:1.04; color:var(--leit-dark); margin:0 0 8px; font-variation-settings:"opsz" 96; text-wrap:balance; }
-.ig-title em { color:var(--accent); font-style:normal; }
-.ig-subtitle { font-family:var(--font-display); font-style:italic; font-size:16px; font-weight:400; color:var(--leit); margin:0; line-height:1.35; }
-.ig-lead { font-family:var(--font-display); font-size:13.5px; line-height:1.55; color:#36342e; margin:14px 0 0; border-top:1px solid var(--line); padding-top:11px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+body.sw-screen {
+  padding: 30px 0;
+  background: #e6e4dd;
+}
 
-/* SECTION LABEL */
-.ig-seclabel { display:flex; align-items:center; gap:11px; margin:0 0 16px; }
-.ig-seclabel-num { flex:0 0 auto; font-family:var(--font-ui); font-weight:700; font-size:11px; letter-spacing:0.04em; color:var(--on-accent); background:var(--accent); padding:3px 7px; border-radius:2px; line-height:1; }
-.ig-seclabel-text { font-family:var(--font-ui); font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--leit-dark); white-space:nowrap; }
-.ig-seclabel-rule { flex:1 1 auto; height:0; border-top:1px solid var(--line); }
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto 30px;
+  background: var(--paper);
+  padding: 60px 64px 50px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 26px 70px -38px rgba(0,0,0,.30);
+  display: flex;
+  flex-direction: column;
+}
 
-.ig-block { margin-top:26px; }
-.ig-block:first-child { margin-top:0; }
-.ig-p { font-family:var(--font-display); font-size:13px; line-height:1.55; margin:0 0 10px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
-.ig-p:last-child { margin-bottom:0; }
-.ig-p strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Masthead ---- */
+.mast {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 11px; margin-bottom: 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .02em;
+}
+.brand-name {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .17em; text-transform: uppercase; color: var(--ink); line-height: 1.1;
+}
+.brand-sub { font-style: italic; font-size: 13px; color: var(--gray); margin-top: 3px; }
+.mast-meta {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gray); text-align: right; line-height: 1.6;
+}
 
-/* CARDS */
-.ig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.ig-grid--3 { grid-template-columns:repeat(3,1fr); }
-.ig-card { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 17px 13px; display:flex; flex-direction:column; }
-.ig-card-head { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
-.ig-card-num { flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:24px; color:var(--accent); line-height:.8; font-variation-settings:"opsz" 72; }
-.ig-card-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0; line-height:1.12; }
-.ig-card-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); margin:0; line-height:1.46; text-align:left; }
+/* ---- Kicker / Titel / Untertitel / Lead (Seite 1) ---- */
+.kicker {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--gray); margin: 0 0 12px;
+}
+.title {
+  font-family: var(--serif); font-size: 42px; font-weight: 340;
+  letter-spacing: -.02em; line-height: 1.06; color: var(--ink);
+  margin: 0 0 14px; text-wrap: balance;
+}
+.title em { font-style: italic; color: var(--ink); }
+.subtitle {
+  font-family: var(--serif); font-style: italic; font-size: 16.5px;
+  font-weight: 300; color: var(--ink-soft); margin: 0; line-height: 1.45;
+}
+.lead {
+  font-size: 14px; line-height: 1.6; color: var(--ink-soft);
+  margin: 18px 0 0; border-top: 1px solid var(--hair); padding-top: 14px;
+}
 
-/* PROMPT-BOX (neuer Baustein) */
-.ig-prompt { background:var(--grau-box); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:var(--radius); padding:11px 14px; margin:9px 0 0; }
-.ig-prompt-lab { font-family:var(--font-ui); font-size:9px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-deep); margin:0 0 5px; }
-.ig-prompt-text { font-family:var(--font-ui); font-size:11px; line-height:1.5; color:var(--ink); margin:0; font-style:italic; }
+/* ---- Abschnittstrenner ---- */
+.sec { display: flex; align-items: center; gap: 13px; margin: 25px 0 13px; }
+.sec-num {
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  color: var(--paper); background: var(--ink); padding: 3px 7px; line-height: 1;
+}
+.sec-text {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.sec-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--hair); }
 
-/* VERFAHRENSKARTE mit Prompt */
-.ig-vf { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:14px 16px; display:flex; flex-direction:column; }
-.ig-vf-head { display:flex; align-items:baseline; gap:10px; margin-bottom:5px; }
-.ig-vf-num { flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:22px; color:var(--accent); line-height:.8; font-variation-settings:"opsz" 72; }
-.ig-vf-title { font-family:var(--font-display); font-size:14.5px; font-weight:600; color:var(--leit-dark); margin:0; line-height:1.12; }
-.ig-vf-role { font-family:var(--font-ui); font-size:9.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-left:auto; white-space:nowrap; }
-.ig-vf-desc { font-family:var(--font-display); font-size:12px; color:var(--ink); margin:0; line-height:1.42; }
+/* ---- Fließtext ---- */
+p.body { font-size: 13.5px; line-height: 1.62; margin: 0 0 12px; color: var(--ink-soft); }
+p.body:last-child { margin-bottom: 0; }
+.body strong { color: var(--ink); font-weight: 500; }
 
-/* DIALOG (neuer Baustein) */
-.ig-dialog { background:var(--leit-tint2); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:13px 16px; }
-.ig-dialog-lab { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin:0 0 9px; }
-.ig-turn { display:grid; grid-template-columns:26px 1fr; gap:9px; margin-bottom:8px; }
-.ig-turn:last-child { margin-bottom:0; }
-.ig-turn-who { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.04em; padding-top:2px; }
-.ig-turn-who.s { color:var(--leit-dark); }
-.ig-turn-who.ki { color:var(--accent-deep); }
-.ig-turn-text { font-family:var(--font-display); font-size:12.5px; line-height:1.4; color:var(--ink); }
-.ig-turn.ki-row .ig-turn-text { font-style:italic; }
+/* Blocksatz + Silbentrennung auf Text-Elementen */
+.lead, p.body, .card-body, .finding, .verdict p, .faustregel p,
+.loop-text, .gate-note p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
 
-/* LOOP */
-.ig-loop { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:stretch; gap:0 6px; }
-.ig-step { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:14px 15px; text-align:center; }
-.ig-step.is-key { border-color:var(--accent); border-width:2px; background:var(--accent-soft); }
-.ig-step-title { font-family:var(--font-display); font-size:14px; font-weight:600; color:var(--leit-dark); margin:0 0 6px; }
-.ig-step-body { font-family:var(--font-ui); font-size:11.5px; color:var(--ink); margin:0; line-height:1.4; }
-.ig-arrow { align-self:center; color:var(--accent); font-size:18px; line-height:1; display:flex; align-items:center; justify-content:center; min-width:22px; }
+/* ---- Karten-Grids ---- */
+.grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 
-/* TABLE */
-.ig-table { width:100%; border-collapse:collapse; font-family:var(--font-ui); font-size:12px; }
-.ig-table th { text-align:left; font-weight:700; color:var(--on-accent); background:var(--leit); padding:7px 12px; font-size:11px; }
-.ig-table td { padding:8px 12px; border-bottom:var(--hair) solid var(--card-line); color:var(--ink); vertical-align:top; }
-.ig-table tr:nth-child(even) td { background:var(--leit-tint2); }
-.ig-table td:first-child { font-weight:700; color:var(--leit-dark); }
+/* ---- Karte ---- */
+.card {
+  background: #fff; border: 1px solid var(--hair-2); padding: 17px 18px 15px;
+  display: flex; flex-direction: column;
+}
+.card.compact { padding: 9px 14px 8px; }
+.card.compact .card-head { margin-bottom: 4px; }
+.card.compact .card-body { font-size: 11.5px; line-height: 1.42; }
+.card.key {
+  background: var(--fill); border: none; border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+.card-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 9px; }
+.card-num {
+  font-family: var(--serif); font-weight: 300; font-size: 28px;
+  color: var(--ink); line-height: .8;
+}
+.card-num.dia { font-size: 15px; color: var(--gray); }
+.card-title {
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  color: var(--ink); margin: 0; line-height: 1.2;
+}
+.card-title-role {
+  margin-left: auto; font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--gray); white-space: nowrap;
+  padding-top: 2px;
+}
+.card-body { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+.card-cite {
+  font-family: var(--serif); font-style: italic; font-size: 11.5px;
+  color: var(--gray); margin: 11px 0 0; padding-top: 9px;
+}
 
-/* INFO-BOX (Tool/Datenschutz) */
-.ig-info { background:var(--leit-tint); border:1px dashed var(--leit); border-radius:var(--radius); padding:12px 15px; }
-.ig-info-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--leit-dark); margin:0 0 6px; }
-.ig-info-text { font-family:var(--font-display); font-size:12px; line-height:1.46; color:var(--ink); margin:0; }
-.ig-info-text strong { color:var(--leit-dark); }
+/* ---- Fokusbox (Faustregel) ---- */
+.faustregel { background: var(--box); color: var(--paper); padding: 15px 24px; margin: 13px 0; }
+.faustregel .fr-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray-2); margin: 0 0 9px;
+}
+.faustregel p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 18px; line-height: 1.42; margin: 0; color: #f4f3ef;
+}
+.faustregel p.fr-foot {
+  font-size: 12.5px; font-weight: 300; color: var(--gray-2); margin-top: 8px;
+}
 
-/* FAUSTREGEL / Schild */
-.ig-rule-box { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:18px; border:var(--hair) solid var(--card-line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--card); padding:15px 19px; }
-.ig-rule-shield { flex:0 0 auto; width:48px; height:48px; color:var(--accent); display:flex; align-items:center; justify-content:center; }
-.ig-rule-shield svg { width:100%; height:100%; }
-.ig-rule-label { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin:0 0 5px; }
-.ig-rule-text { font-family:var(--font-display); font-size:15.5px; font-weight:600; color:var(--leit-dark); line-height:1.3; margin:0; }
-.ig-rule-text em { color:var(--accent); font-style:normal; }
-.ig-rule-foot { font-family:var(--font-display); font-size:12px; color:var(--muted); margin:6px 0 0; font-style:italic; }
+/* ---- Timeline (Loop) ---- */
+.loop { margin: 6px 0 0; border-left: 1.5px solid var(--hair-2); padding-left: 0; }
+.loop-step {
+  display: flex; align-items: baseline; gap: 14px; position: relative;
+  padding: 9px 0 9px 18px;
+}
+.loop-step::before {
+  content: ""; position: absolute; left: -5px; top: 15px;
+  width: 8px; height: 8px; background: var(--gray); border-radius: 50%;
+}
+.loop-step.adapt::before {
+  width: 9px; height: 9px; left: -5.5px; background: var(--ink);
+  border-radius: 0; transform: rotate(45deg); top: 15px;
+}
+.loop-time {
+  font-family: var(--mono); font-weight: 500; font-size: 10px;
+  letter-spacing: .04em; color: var(--ink); white-space: nowrap;
+  min-width: 60px; padding-top: 1px;
+}
+.loop-text { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.loop-text b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
 
-/* VERDICT */
-.ig-verdict { background:var(--accent-soft); border:2px solid var(--accent); border-radius:var(--radius); padding:16px 20px; }
-.ig-verdict-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-deep); margin:0 0 8px; }
-.ig-verdict p { font-family:var(--font-display); font-size:13px; line-height:1.5; margin:0 0 9px; text-align:justify; hyphens:auto; }
-.ig-verdict p:last-child { margin-bottom:0; }
-.ig-verdict strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Prozess-Schritte im Grid (3 Schritte nebeneinander) ---- */
+.steps3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0 8px; margin-top: 6px; }
+.step-box { background: #fff; border: 1px solid var(--hair-2); padding: 14px 15px; text-align: center; }
+.step-box.key { border: none; background: var(--fill); border-top: 2px solid var(--ink); }
+.step-title { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.step-body { font-size: 11.5px; color: var(--ink-soft); margin: 0; line-height: 1.42; }
+.step-arrow { align-self: center; color: var(--gray); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; min-width: 18px; font-family: var(--sans); }
 
-/* FOOTER */
-.ig-footer { display:flex; align-items:center; gap:14px; border-top:1px solid var(--line); padding-top:12px; margin-top:26px; font-family:var(--font-ui); }
-.ig-footer-meta { font-size:9.5px; font-weight:600; letter-spacing:0.06em; color:var(--muted); text-transform:uppercase; }
-.ig-footer-tag { margin-left:auto; font-family:var(--font-display); font-size:11px; font-style:italic; color:var(--accent); text-align:right; }
+/* ---- Gate-Notiz (gestrichelter Kasten) ---- */
+.gate-note { border: 1px dashed var(--gray); padding: 10px 16px; margin: 10px 0 0; }
+.gate-note .gn-lab {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  display: block; margin-bottom: 5px;
+}
+.gate-note p { font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+.gate-note .ttip { font-family: var(--mono); font-size: 11px; color: var(--ink); }
+
+/* ---- Prompt-Kasten (Mono, in Verfahrenskarte) ---- */
+.prompt-box { background: var(--fill); border-left: 2px solid var(--ink); padding: 7px 12px; margin: 7px 0 0; }
+.prompt-lab {
+  font-family: var(--mono); font-size: 8px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin: 0 0 4px;
+}
+.prompt-text {
+  font-family: var(--mono); font-size: 9.5px; line-height: 1.42; color: var(--ink-soft);
+  margin: 0; text-align: left; hyphens: none; -webkit-hyphens: none;
+}
+
+/* ---- Dialog-Kasten (S: / KI:-Turns) ---- */
+.dialog-box { border: 1px solid var(--hair-2); padding: 13px 16px; background: #fff; }
+.dialog-lab {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin: 0 0 9px;
+}
+.turn { display: grid; grid-template-columns: 22px 1fr; gap: 9px; margin-bottom: 8px; }
+.turn:last-child { margin-bottom: 0; }
+.turn-who { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .02em; color: var(--ink); padding-top: 2px; }
+.turn-who.ki { color: var(--gray); }
+.turn-text { font-size: 12.5px; line-height: 1.42; color: var(--ink-soft); }
+.turn.ki-row .turn-text { font-style: italic; }
+
+/* ---- Tabelle ---- */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+th {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; text-align: left;
+  color: var(--gray); padding: 6px 10px; border-bottom: 1.5px solid var(--ink);
+}
+td {
+  padding: 7px 10px; border-bottom: 1px solid var(--hair);
+  vertical-align: middle; color: var(--ink-soft);
+}
+td.math { font-family: var(--sans); font-weight: 600; color: var(--ink); }
+tr:last-child td { border-bottom: 0; }
+
+.badge {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 7px; white-space: nowrap; display: inline-block;
+}
+.badge.voll { background: var(--ink); color: var(--paper); }
+.badge.basis { border: 1px solid var(--ink); color: var(--ink); }
+
+/* ---- Blockquote (Sheet-Stil mit linker Linie) ---- */
+blockquote.quote { margin: 22px 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink); }
+blockquote.quote p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 21px; line-height: 1.38; color: var(--ink); margin: 0;
+}
+blockquote.quote cite {
+  display: block; font-family: var(--mono); font-style: normal;
+  font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray); margin-top: 13px;
+}
+
+/* ---- Befunde / Findings (Quadrat-Marker) ---- */
+.finding {
+  font-size: 13px; line-height: 1.55; margin: 0 0 12px; padding-left: 18px;
+  position: relative; color: var(--ink-soft);
+}
+.finding::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 6px; height: 6px; background: var(--ink);
+}
+.finding b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
+
+/* ---- Urteils-Box / Verdict ---- */
+.verdict {
+  background: var(--fill); border-top: 2px solid var(--ink);
+  padding: 15px 22px; margin: 13px 0 0;
+}
+.verdict .v-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gray); margin: 0 0 10px;
+}
+.verdict p { font-size: 13.5px; line-height: 1.6; margin: 0 0 10px; color: var(--ink-soft); }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict p.em { font-style: italic; color: var(--ink); }
+
+/* ---- Footer (Sheet) ---- */
+.foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair);
+  font-family: var(--mono); font-size: 9px; color: var(--gray);
+  display: flex; justify-content: space-between; letter-spacing: .06em;
+}
+.foot span:first-child { white-space: nowrap; flex-shrink: 0; }
+.foot span:last-child { text-align: right; margin-left: 20px; }
+
+/* ================================================
+   DIAGRAMME (beide Modi) — hier ungenutzt, Vollständigkeit halber drin
+   ================================================ */
+figure.fig { margin: 44px 0; }
+.fig-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-top: 1px solid var(--hair-2); padding-top: 12px; margin-bottom: 26px;
+}
+.fig-head .abb {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+}
+.fig-head .ti { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
+figcaption {
+  font-family: var(--sans); font-size: 12px; line-height: 1.5; color: var(--gray);
+  margin-top: 20px; max-width: 32rem;
+  border-left: 1px solid var(--hair-2); padding-left: 14px;
+}
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--mono); }
+.lbl-sans { font-family: var(--sans) !important; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 34px; }
+figure.fig.tight { margin: 0 0 6px; }
+
+/* ================================================
+   PRINT-BUTTON (screen-only)
+   ================================================ */
+.print-btn {
+  position: fixed; top: 22px; right: 22px; z-index: 50;
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; background: var(--ink); color: #fff;
+  border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.5);
+}
+.print-btn:hover { background: #000; }
+
+/* ================================================
+   MOBIL (schmale Bildschirme, nicht Druck)
+   ================================================ */
+@media screen and (max-width: 860px) {
+  body.sw-screen { padding: 0; background: var(--paper); }
+  .sheet {
+    width: 100%; min-height: auto; margin: 0; padding: 36px 22px 32px;
+    box-shadow: none;
+  }
+  .mast { flex-wrap: wrap; gap: 10px 16px; padding-right: 132px; }
+  .mast-meta { text-align: left; }
+  .sec-text { white-space: normal; min-width: 0; }
+  .title { font-size: clamp(26px, 8vw, 36px); }
+  .steps3 { grid-template-columns: 1fr; }
+  .step-arrow { transform: rotate(90deg); margin: 2px 0; }
+  .grid, .grid-3, .grid2 { grid-template-columns: 1fr; }
+  .foot { flex-wrap: wrap; gap: 6px 16px; }
+  .foot span:last-child { text-align: left; margin-left: 0; }
+  .print-btn { top: 14px; right: 14px; padding: 9px 16px; font-size: 11px; }
+}
+
+/* ================================================
+   PRINT (@media print)
+   ================================================ */
+@page { size: A4; margin: 0; }
 
 @media print {
-  @page { size:A4; margin:0; }
-  body { background:#fff !important; padding:0 !important; }
-  .ig-page { box-shadow:none !important; margin:0; }
-  .ig-page--a4 { height:297mm; min-height:297mm; overflow:hidden; }
-  .ig-card, .ig-vf, .ig-dialog, .ig-rule-box, .ig-verdict, .ig-info, table { break-inside:avoid; page-break-inside:avoid; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .screen-only { display: none !important; }
+
+  .sheet {
+    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: block;
+  }
+  .sheet:last-child { break-after: auto; }
+  .card, .faustregel, .loop-step, .gate-note, .dialog-box, .step-box,
+  blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
+  .sec { break-after: avoid; }
+  p.body { orphans: 3; widows: 3; }
+  .foot { margin-top: 28px; }
 }
 </style>
 </head>
-<body>
+<body class="sw-screen">
+
+<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
 
 <!-- ============ SEITE 1 — Leitidee + ehrliche KI ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 1 — Leitidee">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">Philosophieren mit KI · Werte &amp; Normen</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Philosophieren mit KI · Werte &amp; Normen</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">Übersicht · Sekundarstufe II<br>Werte &amp; Normen · Philosophie</div>
+    <div class="mast-meta">Übersicht · Sekundarstufe II<br>Werte &amp; Normen · Philosophie</div>
   </div>
 
-  <p class="ig-kicker">KI im Unterricht · fünf Verfahren · Oberstufe</p>
-  <h1 class="ig-title">Die Maschine als <em>Gegenüber</em></h1>
-  <p class="ig-subtitle">Künstliche Intelligenz als philosophischer Gesprächspartner — nicht als Wissensautomat.</p>
-  <p class="ig-lead">Der größte Nutzen der KI im Werte-und-Normen-Unterricht liegt nicht darin, dass sie Wissen liefert. Er liegt darin, dass sie ein Gespräch führt: einen Einwand formuliert, eine Position vertritt, eine Rückfrage stellt — mit allen Schüler:innen gleichzeitig. Wo im Plenum immer nur einer spricht und der Rest wartet, denkt hier jede:r selbst und im Dialog.</p>
+  <p class="kicker">KI im Unterricht · fünf Verfahren · Oberstufe</p>
+  <h1 class="title">Die Maschine als <em>Gegenüber</em></h1>
+  <p class="subtitle">Künstliche Intelligenz als philosophischer Gesprächspartner — nicht als Wissensautomat.</p>
+  <p class="lead">Der größte Nutzen der KI im Werte-und-Normen-Unterricht liegt weniger darin, dass sie Wissen liefert, als darin, dass sie ein Gespräch führt: einen Einwand formuliert, eine Position vertritt, eine Rückfrage stellt — und dies mit allen Schüler:innen gleichzeitig. Wo im Plenum immer nur einer spricht und der Rest wartet, denkt hier jede:r selbst und im Dialog.</p>
 
-  <!-- 01 · WARUM ANDERS -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">01</span><span class="ig-seclabel-text">Warum KI im Wertunterricht etwas anderes ist</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-grid">
-      <div class="ig-card">
-        <div class="ig-card-head"><span class="ig-card-num">→</span><h3 class="ig-card-title">Das Gesprächsfach</h3></div>
-        <p class="ig-card-body">Philosophieren heißt argumentieren, Einwände prüfen, die eigene Position revidieren — das gelingt nur im Dialog. Im Klassenraum ist der Dialog ein Nadelöhr: Eine Lehrkraft kann nicht mit 28 Schüler:innen gleichzeitig streiten. Die KI hebt das Nadelöhr auf.</p>
-      </div>
-      <div class="ig-card">
-        <div class="ig-card-head"><span class="ig-card-num">→</span><h3 class="ig-card-title">Werkzeug und Gegenstand</h3></div>
-        <p class="ig-card-body">Was eine Maschine ist, ob sie denken kann, wer für ihre Fehler haftet — das sind Fragen des Faches selbst. Wer mit einer KI argumentiert, erlebt ihre Eigenheiten unmittelbar: dass sie überzeugend klingt und trotzdem irrt. Diese Erfahrung ist Unterrichtsstoff, kein Betriebsunfall.</p>
-      </div>
+  <div class="sec" style="margin:18px 0 10px;"><span class="sec-num">01</span><span class="sec-text">Warum KI im Wertunterricht etwas anderes ist</span><span class="sec-rule"></span></div>
+
+  <div class="grid" style="margin-top:4px;">
+    <div class="card key">
+      <div class="card-head"><span class="card-num">1</span><h3 class="card-title">Das Gesprächsfach</h3></div>
+      <p class="card-body">Philosophieren heißt argumentieren, Einwände prüfen, die eigene Position revidieren: Das gelingt nur im Dialog. Im Klassenraum ist der Dialog ein Nadelöhr — eine Lehrkraft kann nicht mit 28 Schüler:innen gleichzeitig streiten. Die KI kann dieses Nadelöhr umgehen: Sie führt das Gespräch mit jeder und jedem einzeln, gleichzeitig.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Werkzeug und Gegenstand</h3></div>
+      <p class="card-body">Was eine Maschine ist, ob sie denken kann, wer für ihre Fehler haftet — das sind Fragen des Faches selbst. Wer mit einer KI argumentiert, erlebt ihre Eigenheiten unmittelbar: dass sie überzeugend klingt und trotzdem irrt. Diese Erfahrung ist Unterrichtsstoff, kein Betriebsunfall.</p>
     </div>
   </div>
 
-  <!-- 02 · DIE KI EHRLICH -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">02</span><span class="ig-seclabel-text">Die KI ehrlich betrachtet</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-grid--3" style="display:grid;gap:14px;">
-      <div class="ig-card">
-        <h3 class="ig-card-title" style="margin-bottom:6px;">Sie weiß nichts —<br>sie sagt voraus</h3>
-        <p class="ig-card-body">Ein Sprachmodell versteht keine Bedeutung im menschlichen Sinn. Es berechnet, welches Wort wahrscheinlich folgt. Es simuliert ein Gespräch, es führt keines.</p>
-      </div>
-      <div class="ig-card">
-        <h3 class="ig-card-title" style="margin-bottom:6px;">Sie halluziniert</h3>
-        <p class="ig-card-body">Sie erfindet Zitate und Quellen im selben sicheren Ton wie korrekte Aussagen. „Kant" sagt Sätze, die Kant nie schrieb. Die Aufgabe „Prüfe das am Original" macht daraus Quellenkritik.</p>
-      </div>
-      <div class="ig-card">
-        <h3 class="ig-card-title" style="margin-bottom:6px;">Sie ist nicht neutral</h3>
-        <p class="ig-card-body">Sie tendiert zu glättenden, ausgewogen klingenden Antworten — was in einer ethischen Debatte gerade fehlt, weil die Zuspitzung verloren geht. Wer das weiß, steuert per Rollen-Prompt gegen.</p>
-      </div>
+  <div class="sec" style="margin:18px 0 10px;"><span class="sec-num">02</span><span class="sec-text">Die KI nüchtern betrachtet</span><span class="sec-rule"></span></div>
+
+  <div class="grid-3" style="margin-top:4px;">
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:7px;">Souverän im Ton, offen im Verstehen</h3>
+      <p class="card-body">Ein Sprachmodell berechnet, welches Wort wahrscheinlich folgt. Ob darin schon „Verstehen" im menschlichen Sinn steckt, ist selbst eine Frage des Faches; sicher ist nur, dass es ein Gespräch souverän simuliert, auch wo es nichts geprüft hat.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:7px;">Sie halluziniert</h3>
+      <p class="card-body">Sie erfindet Zitate und Quellen im selben sicheren Ton wie korrekte Aussagen. „Kant" sagt Sätze, die Kant nie schrieb. Die Aufgabe „Prüfe das am Original" macht daraus Quellenkritik.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:7px;">Sie ist nicht neutral</h3>
+      <p class="card-body">Sie tendiert zu glättenden, ausgewogen klingenden Antworten. Gerade die Zuspitzung, die eine ethische Debatte braucht, geht dabei verloren. Wer das weiß, steuert per Rollen-Prompt gegen.</p>
     </div>
   </div>
 
-  <!-- FAUSTREGEL -->
-  <div class="ig-block">
-    <div class="ig-rule-box">
-      <div class="ig-rule-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.5 7 9.6 4-1.1 7-5.2 7-9.6V6z"/><path d="m9 12 2 2 4-4.5"/></svg></div>
-      <div>
-        <p class="ig-rule-label">Merksatz</p>
-        <p class="ig-rule-text">Die KI ist kein Orakel und kein Lehrer. Sie ist ein <em>Trainingspartner</em>, dessen Fehler man einplanen muss — und im Wertunterricht einplanen darf.</p>
-        <p class="ig-rule-foot">Nicht das fertige Urteil zählt, sondern der Weg dorthin — sichtbar gemacht im Dialog.</p>
-      </div>
-    </div>
+  <div class="faustregel">
+    <p class="fr-lab">Merksatz</p>
+    <p>Die KI ist kein Orakel und kein Lehrer. Sie ist ein <em>Trainingspartner</em>, dessen Fehler man einplanen muss — und im Wertunterricht einplanen darf.</p>
+    <p class="fr-foot">Nicht das fertige Urteil zählt, sondern der Weg dorthin — sichtbar gemacht im Dialog.</p>
   </div>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 1/3</div>
-    <div class="ig-footer-tag">„die Maschine als Gegenüber"</div>
+  <div class="foot">
+    <span>maschine-als-gegenueber · Seite 1/3</span>
+    <span>„die Maschine als Gegenüber"</span>
   </div>
-</div>
+</section>
 
 <!-- ============ SEITE 2 — Fünf Verfahren mit echten Prompts ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 2 — Fünf Verfahren">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">Philosophieren mit KI · Werte &amp; Normen</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Philosophieren mit KI · Werte &amp; Normen</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">Fünf Verfahren<br>mit kopierfertigen Prompts</div>
+    <div class="mast-meta">Fünf Verfahren<br>mit kopierfertigen Prompts</div>
   </div>
 
-  <div class="ig-seclabel"><span class="ig-seclabel-num">03</span><span class="ig-seclabel-text">Fünf erprobte Verfahren</span><span class="ig-seclabel-rule"></span></div>
-  <p class="ig-p">Die Verfahren unterscheiden sich darin, welche Rolle die KI übernimmt. Allen gemeinsam: Die Schüler:innen arbeiten aktiv, die KI reagiert, der Lernertrag entsteht im Dialog. Der erste Satz jedes Prompts legt fest, dass die KI <strong>herausfordert statt liefert</strong>.</p>
+  <div class="sec" style="margin:23px 0 13px;"><span class="sec-num">03</span><span class="sec-text">Fünf Verfahren</span><span class="sec-rule"></span></div>
+  <p class="body" style="margin-bottom:8px;">Die Verfahren unterscheiden sich darin, welche Rolle die KI übernimmt. Gemeinsam ist allen, dass die Schüler:innen aktiv arbeiten, die KI reagiert und der Lernertrag im Dialog entsteht; der erste Satz jedes Prompts legt darum fest, dass die KI <strong>herausfordert statt liefert</strong>.</p>
 
-  <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
-    <div class="ig-vf">
-      <div class="ig-vf-head"><span class="ig-vf-num">1</span><h3 class="ig-vf-title">Eine Position verteidigen</h3><span class="ig-vf-role">kritischer Gegner</span></div>
-      <p class="ig-vf-desc">Die Schüler:innen verteidigen eine philosophische Position gegen die Einwände der KI. Sie greift nicht an, um zu gewinnen, sondern um die stärksten erreichbaren Gegenargumente zu liefern.</p>
-      <div class="ig-prompt">
-        <p class="ig-prompt-lab">Prompt zum Kopieren</p>
-        <p class="ig-prompt-text">Du bist ein kritischer Philosoph. Ich verteidige folgende Position: [Position]. Stelle mir Nachfragen, formuliere Einwände und prüfe meine Argumentation. Gib keine Bewertungen ab und übernimm nicht meine Arbeit — mach die Schwachstellen meiner Argumente sichtbar.</p>
+  <div style="display:flex;flex-direction:column;gap:4px;margin-top:5px;">
+    <div class="card compact">
+      <div class="card-head"><span class="card-num dia">1</span><h3 class="card-title">Eine Position verteidigen</h3><span class="card-title-role">kritischer Gegner</span></div>
+      <p class="card-body">Die Schüler:innen verteidigen eine philosophische Position gegen die Einwände der KI. Sie greift nicht an, um zu gewinnen, sondern um die stärksten erreichbaren Gegenargumente zu liefern.</p>
+      <div class="prompt-box">
+        <p class="prompt-lab">Prompt zum Kopieren</p>
+        <p class="prompt-text">Du bist ein kritischer Philosoph. Ich verteidige folgende Position: [Position]. Stelle mir Nachfragen, formuliere Einwände und prüfe meine Argumentation. Gib keine Bewertungen ab und übernimm nicht meine Arbeit — mach die Schwachstellen meiner Argumente sichtbar.</p>
       </div>
     </div>
 
-    <div class="ig-vf">
-      <div class="ig-vf-head"><span class="ig-vf-num">2</span><h3 class="ig-vf-title">Begriffe schärfen am Grenzfall</h3><span class="ig-vf-role">wechselnde Positionen</span></div>
-      <p class="ig-vf-desc">Ein provokanter Grenzfall („Ist das Fliegende Spaghettimonster eine Religion?") zwingt zur Begriffsarbeit. Bewertet wird keine reale Religion, sondern der Begriff selbst — ideal für heterogene Gruppen.</p>
-      <div class="ig-prompt">
-        <p class="ig-prompt-lab">Prompt zum Kopieren</p>
-        <p class="ig-prompt-text">Wir diskutieren, ob [Grenzfall] unter den Begriff [Begriff] fällt. Vertritt in deiner nächsten Antwort die Position, dass es zutrifft, und begründe sie so stark wie möglich. Ich werde widersprechen. Danach drehen wir die Rollen um.</p>
+    <div class="card compact">
+      <div class="card-head"><span class="card-num dia">2</span><h3 class="card-title">Begriffe schärfen am Grenzfall</h3><span class="card-title-role">wechselnde Positionen</span></div>
+      <p class="card-body">Ein Grenzfall — vom provokanten „Ist das Fliegende Spaghettimonster eine Religion?" bis zum ernsten „Ist der Buddhismus ohne Schöpfergott eine Religion?" — zwingt zur Begriffsarbeit. Bewertet wird keine reale Religion, sondern der Begriff selbst; gerade heterogene Gruppen entlastet das.</p>
+      <div class="prompt-box">
+        <p class="prompt-lab">Prompt zum Kopieren</p>
+        <p class="prompt-text">Wir diskutieren, ob [Grenzfall] unter den Begriff [Begriff] fällt. Vertritt in deiner nächsten Antwort die Position, dass es zutrifft, und begründe sie so stark wie möglich. Ich werde widersprechen. Danach drehen wir die Rollen um.</p>
       </div>
     </div>
 
-    <div class="ig-vf">
-      <div class="ig-vf-head"><span class="ig-vf-num">3</span><h3 class="ig-vf-title">Im Gespräch mit Philosophen</h3><span class="ig-vf-role">historische Gestalt</span></div>
-      <p class="ig-vf-desc">Die KI wird Kant, Hume, Aristoteles oder Mill — im Interview, im Streitgespräch oder zur Beurteilung eines modernen Problems. Pflicht: mindestens eine Aussage am Originaltext prüfen (Quellenkritik).</p>
-      <div class="ig-prompt">
-        <p class="ig-prompt-lab">Prompt zum Kopieren</p>
-        <p class="ig-prompt-text">Du übernimmst die Rolle von [Philosoph]. Antworte aus seiner Perspektive und auf Grundlage seiner Schriften. Wenn du dir bei einer Aussage nicht sicher bist, ob sie wirklich von ihm stammt, sage das offen. Ich werde dir Fragen stellen und dir auch widersprechen.</p>
+    <div class="card compact">
+      <div class="card-head"><span class="card-num dia">3</span><h3 class="card-title">Im Gespräch mit Philosophen</h3><span class="card-title-role">historische Gestalt</span></div>
+      <p class="card-body">Die KI wird Kant, Hume, Aristoteles oder Mill: im Interview, im Streitgespräch oder zur Beurteilung eines modernen Problems. Pflicht: mindestens eine Aussage am Originaltext prüfen (Quellenkritik).</p>
+      <div class="prompt-box">
+        <p class="prompt-lab">Prompt zum Kopieren</p>
+        <p class="prompt-text">Du übernimmst die Rolle von [Philosoph]. Antworte aus seiner Perspektive und auf Grundlage seiner Schriften. Wenn du dir bei einer Aussage nicht sicher bist, ob sie wirklich von ihm stammt, sage das offen. Ich werde dir Fragen stellen und dir auch widersprechen.</p>
       </div>
     </div>
 
-    <div class="ig-vf">
-      <div class="ig-vf-head"><span class="ig-vf-num">4</span><h3 class="ig-vf-title">Ethische Theorien im Wettstreit</h3><span class="ig-vf-role">konkurrierende Vertreter</span></div>
-      <p class="ig-vf-desc">Utilitarist, Kantianer und Tugendethiker beurteilen denselben Fall getrennt. Die Schüler:innen vergleichen die Urteile. Der Prompt muss Zuspitzung verlangen — sonst verwischt die KI die Positionen.</p>
-      <div class="ig-prompt">
-        <p class="ig-prompt-lab">Prompt zum Kopieren (je Rolle einzeln)</p>
-        <p class="ig-prompt-text">Du bist ein überzeugter Vertreter [des Utilitarismus / der kantischen Pflichtethik / der Tugendethik]. Beurteile folgenden Fall ausschließlich aus dieser Perspektive und vertritt sie zugespitzt, nicht ausgewogen: [Fall]. Begründe mit den zentralen Begriffen deiner Theorie.</p>
+    <div class="card compact">
+      <div class="card-head"><span class="card-num dia">4</span><h3 class="card-title">Ethische Theorien im Wettstreit</h3><span class="card-title-role">konkurrierende Vertreter</span></div>
+      <p class="card-body">Utilitarist, Kantianer und Tugendethiker beurteilen denselben Fall getrennt. Die Schüler:innen vergleichen die Urteile. Der Prompt muss Zuspitzung verlangen — sonst verwischt die KI die Positionen.</p>
+      <div class="prompt-box">
+        <p class="prompt-lab">Prompt zum Kopieren (je Rolle einzeln)</p>
+        <p class="prompt-text">Du bist ein überzeugter Vertreter [des Utilitarismus / der kantischen Pflichtethik / der Tugendethik]. Beurteile folgenden Fall ausschließlich aus dieser Perspektive und vertritt sie zugespitzt, nicht ausgewogen: [Fall]. Begründe mit den zentralen Begriffen deiner Theorie.</p>
       </div>
     </div>
 
-    <div class="ig-vf">
-      <div class="ig-vf-head"><span class="ig-vf-num">5</span><h3 class="ig-vf-title">Der sokratische Tutor</h3><span class="ig-vf-role">nur Rückfragen</span></div>
-      <p class="ig-vf-desc">Die KI beantwortet nichts direkt, sondern fragt zurück und macht eigene Annahmen sichtbar. Die philosophischste und voraussetzungsärmste Rolle — kein Material, jederzeit einsetzbar.</p>
-      <div class="ig-prompt">
-        <p class="ig-prompt-lab">Prompt zum Kopieren</p>
-        <p class="ig-prompt-text">Du bist ein sokratischer Philosophietutor. Beantworte keine Fragen direkt. Stelle ausschließlich weiterführende Fragen. Hilf mir, meine eigenen Annahmen sichtbar zu machen und kritisch zu prüfen. Gib keine Lösungen vor.</p>
+    <div class="card compact">
+      <div class="card-head"><span class="card-num dia">5</span><h3 class="card-title">Der sokratische Tutor</h3><span class="card-title-role">nur Rückfragen</span></div>
+      <p class="card-body">Die KI beantwortet nichts direkt, sondern fragt zurück und macht eigene Annahmen sichtbar. Die voraussetzungsärmste der fünf Rollen: kein Material, jederzeit einsetzbar.</p>
+      <div class="prompt-box">
+        <p class="prompt-lab">Prompt zum Kopieren</p>
+        <p class="prompt-text">Du bist ein sokratischer Philosophietutor. Beantworte keine Fragen direkt. Stelle ausschließlich weiterführende Fragen. Hilf mir, meine eigenen Annahmen sichtbar zu machen und kritisch zu prüfen. Gib keine Lösungen vor.</p>
       </div>
     </div>
   </div>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 2/3</div>
-    <div class="ig-footer-tag">„herausfordern, nicht liefern"</div>
+  <div class="foot">
+    <span>maschine-als-gegenueber · Seite 2/3</span>
+    <span>„herausfordern, nicht liefern"</span>
   </div>
-</div>
+</section>
 
 <!-- ============ SEITE 3 — Dialog, Ablauf, Bewertung, Urteil ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 3 — Ablauf, Rahmen, Bewertung">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">Philosophieren mit KI · Werte &amp; Normen</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Philosophieren mit KI · Werte &amp; Normen</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">So sieht es aus<br>Ablauf · Rahmen · Urteil</div>
+    <div class="mast-meta">So sieht es aus<br>Ablauf · Rahmen · Urteil</div>
   </div>
 
-  <!-- 04 · DIALOG -->
-  <div class="ig-seclabel"><span class="ig-seclabel-num">04</span><span class="ig-seclabel-text">So sieht ein Dialog aus</span><span class="ig-seclabel-rule"></span></div>
-  <div class="ig-grid">
-    <div class="ig-dialog">
-      <p class="ig-dialog-lab">Sokratischer Tutor (Verfahren 5)</p>
-      <div class="ig-turn"><span class="ig-turn-who s">S</span><span class="ig-turn-text">Was ist Gerechtigkeit?</span></div>
-      <div class="ig-turn ki-row"><span class="ig-turn-who ki">KI</span><span class="ig-turn-text">Was macht eine Handlung deiner Meinung nach gerecht?</span></div>
-      <div class="ig-turn"><span class="ig-turn-who s">S</span><span class="ig-turn-text">Wenn alle gleich behandelt werden.</span></div>
-      <div class="ig-turn ki-row"><span class="ig-turn-who ki">KI</span><span class="ig-turn-text">Sollte man wirklich immer alle gleich behandeln?</span></div>
+  <div class="sec" style="margin:0 0 10px;"><span class="sec-num">04</span><span class="sec-text">So sieht ein Dialog aus</span><span class="sec-rule"></span></div>
+
+  <div class="grid" style="margin-top:4px;">
+    <div class="dialog-box" style="padding:10px 14px;">
+      <p class="dialog-lab">Sokratischer Tutor (Verfahren 5)</p>
+      <div class="turn"><span class="turn-who">S</span><span class="turn-text">Was ist Gerechtigkeit?</span></div>
+      <div class="turn ki-row"><span class="turn-who ki">KI</span><span class="turn-text">Was macht eine Handlung deiner Meinung nach gerecht?</span></div>
+      <div class="turn"><span class="turn-who">S</span><span class="turn-text">Wenn alle gleich behandelt werden.</span></div>
+      <div class="turn ki-row"><span class="turn-who ki">KI</span><span class="turn-text">Sollte man wirklich immer alle gleich behandeln?</span></div>
     </div>
-    <div class="ig-dialog">
-      <p class="ig-dialog-lab">Position verteidigen — Gottesbeweis (Verfahren 1)</p>
-      <div class="ig-turn"><span class="ig-turn-who s">S</span><span class="ig-turn-text">Etwas, das wirklich existiert, ist größer als etwas, das nur gedacht ist. Also muss Gott existieren.</span></div>
-      <div class="ig-turn ki-row"><span class="ig-turn-who ki">KI</span><span class="ig-turn-text">Du setzt voraus, Existenz mache etwas „größer". Hundert wirkliche und hundert vorgestellte Taler — sind es durch die Wirklichkeit mehr Taler?</span></div>
+    <div class="dialog-box" style="padding:10px 14px;">
+      <p class="dialog-lab">Position verteidigen — Gottesbeweis (Verfahren 1)</p>
+      <div class="turn"><span class="turn-who">S</span><span class="turn-text">Etwas, das wirklich existiert, ist größer als etwas, das nur gedacht ist. Also muss Gott existieren.</span></div>
+      <div class="turn ki-row"><span class="turn-who ki">KI</span><span class="turn-text">Du setzt voraus, Existenz mache etwas „größer". Hundert wirkliche und hundert vorgestellte Taler — sind es durch die Wirklichkeit mehr Taler?</span></div>
     </div>
   </div>
-  <p class="ig-p" style="margin-top:9px;font-style:italic;color:var(--muted);font-size:11.5px;">Beide Ausschnitte sind zur Anschauung erfunden und bilden keinen realen Schülerchat ab.</p>
+  <p class="body" style="margin-top:6px;font-style:italic;color:var(--gray);font-size:10.5px;">Beide Ausschnitte sind zur Anschauung erfunden und bilden keinen realen Schülerchat ab.</p>
 
-  <!-- 05 · ABLAUF -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">05</span><span class="ig-seclabel-text">Wie ein KI-Gespräch abläuft</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-loop">
-      <div class="ig-step"><h4 class="ig-step-title">1 · Textarbeit</h4><p class="ig-step-body">Ohne KI: Frage, Prämissen, Schluss und mögliche Schwachstellen herausarbeiten.</p></div>
-      <div class="ig-arrow">→</div>
-      <div class="ig-step is-key"><h4 class="ig-step-title">2 · KI-Debatte</h4><p class="ig-step-body">Die KI übernimmt eine Rolle. Position vortragen, auf jeden Einwand reagieren, Verlauf exportieren.</p></div>
-      <div class="ig-arrow">→</div>
-      <div class="ig-step"><h4 class="ig-step-title">3 · Reflexion</h4><p class="ig-step-body">Schriftlich, ohne KI: Welcher Einwand saß? Hat sich meine Position verändert?</p></div>
-    </div>
+  <div class="sec" style="margin:16px 0 8px;"><span class="sec-num">05</span><span class="sec-text">Wie ein KI-Gespräch abläuft</span><span class="sec-rule"></span></div>
+
+  <div class="steps3">
+    <div class="step-box"><h4 class="step-title">1 · Textarbeit</h4><p class="step-body">Ohne KI: Frage, Prämissen, Schluss und mögliche Schwachstellen herausarbeiten.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box key"><h4 class="step-title">2 · KI-Debatte</h4><p class="step-body">Die KI übernimmt eine Rolle. Position vortragen, auf jeden Einwand reagieren, Verlauf exportieren.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><h4 class="step-title">3 · Reflexion</h4><p class="step-body">Schriftlich, ohne KI: Welcher Einwand saß? Hat sich meine Position verändert?</p></div>
   </div>
 
-  <!-- 06 · RAHMEN -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">06</span><span class="ig-seclabel-text">Rahmen &amp; Bewertung</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-grid">
-      <div class="ig-info">
-        <p class="ig-info-lab">Tool &amp; Datenschutz</p>
-        <p class="ig-info-text">Entscheidend ist nicht die Marke, sondern Datenschutzkonformität. Schulische Lösungen wie <strong>fobizz</strong> (Zugang per Pseudonym) oder der staatliche Chatbot <strong>AIS.chat</strong> (EU-Server, kein Training mit Eingaben) halten Schülerdaten aus der KI heraus. Keine Klarnamen, keine Angaben über Dritte — Pseudonymschema <strong>&lt;klasse&gt;-S&lt;nr&gt;</strong>. Die Prompts funktionieren mit jedem Chatbot.</p>
-      </div>
-      <div class="ig-info" style="background:var(--accent-soft);border-style:solid;border-color:color-mix(in srgb, var(--accent) 24%, transparent);">
-        <p class="ig-info-lab" style="color:var(--accent-deep);">Bewertet wird der Prozess</p>
-        <p class="ig-info-text">Nicht das KI-Ergebnis zählt, sondern der <strong>Chatverlauf</strong>: wie eine Position vertreten, wie auf Einwände reagiert, wie ein Argument weiterentwickelt wurde. Die schriftliche Reflexion ohne KI sichert ab, dass die Auseinandersetzung wirklich stattfand. Weil jeder Verlauf anders aussieht, lässt sich nichts abschreiben.</p>
-      </div>
+  <div class="sec" style="margin:16px 0 8px;"><span class="sec-num">06</span><span class="sec-text">Rahmen &amp; Bewertung</span><span class="sec-rule"></span></div>
+
+  <div class="grid" style="margin-top:4px;">
+    <div class="gate-note" style="margin-top:0;padding:9px 14px;">
+      <span class="gn-lab">Tool &amp; Datenschutz</span>
+      <p>Entscheidend ist nicht die Marke, sondern Datenschutzkonformität. Schulische Lösungen wie <strong>fobizz</strong> (Zugang per Pseudonym) oder der von den Ländern beim FWU beauftragte <strong>AIS.chat</strong> (EU-Server, kein Training mit Eingaben) halten Schülerdaten aus der KI heraus. Keine Klarnamen, keine Angaben über Dritte — Pseudonymschema <span class="ttip">&lt;klasse&gt;-S&lt;nr&gt;</span>. Die Prompts funktionieren mit jedem Chatbot.</p>
     </div>
-    <table class="ig-table" style="margin-top:14px;">
-      <thead><tr><th style="width:42%;">Sechs Bewertungskriterien</th><th>Worauf geachtet wird</th></tr></thead>
-      <tbody>
-        <tr><td>Argumentative Klarheit</td><td>Position erkennbar, Gedankengang nachvollziehbar</td></tr>
-        <tr><td>Begründungstiefe</td><td>Behauptungen begründet, Voraussetzungen sichtbar gemacht</td></tr>
-        <tr><td>Umgang mit Einwänden</td><td>Gegenargumente aufgegriffen statt ignoriert</td></tr>
-        <tr><td>Logische Struktur</td><td>Schlüsse folgen aus den Prämissen, Begriffe konsistent</td></tr>
-        <tr><td>Perspektivwechsel</td><td>andere Sicht einnehmen oder Positionen vergleichen</td></tr>
-        <tr><td>Reflexionsfähigkeit</td><td>Stärken und Schwächen der eigenen Position erkannt</td></tr>
-      </tbody>
-    </table>
+    <div class="gate-note" style="margin-top:0;padding:9px 14px;">
+      <span class="gn-lab">Bewertet wird der Prozess</span>
+      <p>Nicht das KI-Ergebnis zählt, sondern der <strong>Chatverlauf</strong>: wie eine Position vertreten, wie auf Einwände reagiert, wie ein Argument weiterentwickelt wurde. Die schriftliche Reflexion ohne KI sichert ab, dass die Auseinandersetzung wirklich stattfand. Weil jeder Verlauf anders aussieht, lässt sich nichts abschreiben.</p>
+    </div>
   </div>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 3/3</div>
-    <div class="ig-footer-tag">„bewertet wird das Denken, nicht das Vorwissen"</div>
+  <table style="margin-top:6px;">
+    <thead><tr><th style="width:38%;">Sechs Bewertungskriterien</th><th>Worauf geachtet wird</th></tr></thead>
+    <tbody>
+      <tr><td class="math">Argumentative Klarheit</td><td>Position erkennbar, Gedankengang nachvollziehbar</td></tr>
+      <tr><td class="math">Begründungstiefe</td><td>Behauptungen begründet, Voraussetzungen sichtbar gemacht</td></tr>
+      <tr><td class="math">Umgang mit Einwänden</td><td>Gegenargumente aufgegriffen statt ignoriert</td></tr>
+      <tr><td class="math">Logische Struktur</td><td>Schlüsse folgen aus den Prämissen, Begriffe konsistent</td></tr>
+      <tr><td class="math">Perspektivwechsel</td><td>andere Sicht einnehmen oder Positionen vergleichen</td></tr>
+      <tr><td class="math">Reflexionsfähigkeit</td><td>Stärken und Schwächen der eigenen Position erkannt</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-family:var(--sans);font-size:8.5px;line-height:1.48;color:var(--gray);margin:7px 0 0;padding-top:6px;border-top:1px solid var(--hair);">
+    <strong style="color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:8px;font-family:var(--sans);">Quellen &amp; Hinweise</strong><br>
+    Gottesbeweis-Dialog: Anselm von Canterbury, <em>Proslogion</em> (Kap. II–IV); Kants Einwand „Sein ist kein reales Prädikat": Immanuel Kant, <em>Kritik der reinen Vernunft</em>, B 620–630. ·
+    Tools: fobizz (fobizz.com) · AIS.chat, betrieben vom FWU im Auftrag der Länder (ais-chat.schule). ·
+    Die Dialog-Ausschnitte sind zur Anschauung erfunden.
+  </p>
+
+  <div class="foot">
+    <span>maschine-als-gegenueber · Seite 3/3 · teacher <em>on</em> the loop</span>
+    <span>„bewertet wird das Denken, nicht das Vorwissen"</span>
   </div>
-</div>
+</section>
+
+<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>

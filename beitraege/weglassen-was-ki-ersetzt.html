@@ -1,398 +1,621 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weglassen, was die KI ersetzt — De-Implementierung im KI-Zeitalter</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
-/* ============================================================
-   EDITORIAL-Stil (Tannengrün + Off-White + Terrakotta)
-   Display: Fraunces. Funktion/Labels: Inter. EINE Akzentfarbe.
-   Strukturgleich zu maschine-als-gegenueber.html.
-   ============================================================ */
-/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). */
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+/* ================================================
+   sw-minimal — Design-System CSS
+   Monochromes editorial Design für A4-Print-Dokumente
+   ================================================ */
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* ---------- sw-minimal Fonts (lokale Dateien, PDF-sandbox-sicher) ---------- */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: italic; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-italic.woff2') format('woff2'); }
 
+/* ---------- Tokens ---------- */
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-ui:      'Inter', "Helvetica Neue", Arial, sans-serif;
-  --leit:        #1F4A3F;
-  --leit-dark:   #15342C;
-  --leit-tint:   #EAF1EE;
-  --leit-tint2:  #F3F7F5;
-  --paper:       #FAF7F1;
-  --ink:         #21201C;
-  --accent:      #C2603E;
-  --accent-deep: #9A4A2F;
-  --accent-soft: #F6EAE3;
-  --on-accent:   #ffffff;
-  --muted:       #7C766B;
-  --line:        #D8D2C6;
-  --card:        #ffffff;
-  --card-line:   #E2DCD0;
-  --grau-box:    #F1EEE6;
-  --radius:    4px;
-  --radius-sm: 3px;
-  --hair: 1px;
+  --ink:      #121211;
+  --ink-soft: #3c3c38;
+  --gray:     #8a8a85;
+  --gray-2:   #b3b3ad;
+  --hair:     #e4e4de;
+  --hair-2:   #d3d3cb;
+  --paper:    #fcfcfa;
+  --fill:     #f2f2ee;
+  --fill-2:   #ebebe6;
+  --box:      #8f8f8c;
+  --serif: "Newsreader", Georgia, serif;
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
 }
 
-body { background:#e7e4de; padding:24px 0; }
-
-/* PAGE / SHEET */
-.ig-page {
-  font-family: var(--font-display);
-  color: var(--ink);
-  background: var(--paper);
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  line-height: 1.5;
-  font-variation-settings: "opsz" 24;
-  margin:0 auto 24px;
-  box-shadow:0 4px 22px rgba(0,0,0,.16);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
-.ig-page--a4 { width: 794px; min-height: 1123px; padding: 52px 50px 36px; }
-.ig-page--dense { padding: 42px 48px 32px; }
-.ig-page--dense .ig-block { margin-top: 20px; }
-.ig-page--dense .ig-masthead { margin-bottom: 18px; }
+body { margin: 0; color: var(--ink); font-family: var(--serif); }
+em, i { font-style: italic; }
+strong { font-weight: 500; color: var(--ink); }
+a { color: inherit; }
 
-/* MASTHEAD */
-.ig-masthead { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:2px solid var(--leit); padding-bottom:10px; margin-bottom:22px; }
-.ig-brand { display:flex; align-items:center; gap:11px; }
-.ig-brand-mark { flex:0 0 auto; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:var(--leit); color:var(--paper); font-family:var(--font-display); font-weight:600; font-size:19px; border-radius:var(--radius-sm); font-variation-settings:"opsz" 48; }
-.ig-brand-name { font-family:var(--font-ui); font-weight:700; font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--leit-dark); line-height:1.1; }
-.ig-brand-sub { font-family:var(--font-display); font-style:italic; font-size:12px; color:var(--muted); font-weight:400; margin-top:2px; }
-.ig-masthead-meta { font-family:var(--font-ui); font-size:9.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); text-align:right; line-height:1.5; }
+/* ================================================
+   MODUS A: SHEET (gestapelte A4-Blätter)
+   ================================================ */
 
-/* TITLE */
-.ig-kicker { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
-.ig-title { font-family:var(--font-display); font-size:46px; font-weight:600; letter-spacing:-0.018em; line-height:1.04; color:var(--leit-dark); margin:0 0 8px; font-variation-settings:"opsz" 96; text-wrap:balance; }
-.ig-title em { color:var(--accent); font-style:normal; }
-.ig-subtitle { font-family:var(--font-display); font-style:italic; font-size:16px; font-weight:400; color:var(--leit); margin:0; line-height:1.35; }
-.ig-lead { font-family:var(--font-display); font-size:13.5px; line-height:1.55; color:#36342e; margin:14px 0 0; border-top:1px solid var(--line); padding-top:11px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+body.sw-screen {
+  padding: 30px 0;
+  background: #e6e4dd;
+}
 
-/* SECTION LABEL */
-.ig-seclabel { display:flex; align-items:center; gap:11px; margin:0 0 16px; }
-.ig-seclabel-num { flex:0 0 auto; font-family:var(--font-ui); font-weight:700; font-size:11px; letter-spacing:0.04em; color:var(--on-accent); background:var(--accent); padding:3px 7px; border-radius:2px; line-height:1; }
-.ig-seclabel-text { font-family:var(--font-ui); font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--leit-dark); white-space:nowrap; }
-.ig-seclabel-rule { flex:1 1 auto; height:0; border-top:1px solid var(--line); }
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto 30px;
+  background: var(--paper);
+  padding: 60px 64px 50px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 26px 70px -38px rgba(0,0,0,.30);
+  display: flex;
+  flex-direction: column;
+}
 
-.ig-block { margin-top:26px; }
-.ig-block:first-child { margin-top:0; }
-.ig-p { font-family:var(--font-display); font-size:13px; line-height:1.55; margin:0 0 10px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
-.ig-p:last-child { margin-bottom:0; }
-.ig-p strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Masthead ---- */
+.mast {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 10px; margin-bottom: 22px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .02em;
+}
+.brand-name {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .17em; text-transform: uppercase; color: var(--ink); line-height: 1.1;
+}
+.brand-sub { font-style: italic; font-size: 13px; color: var(--gray); margin-top: 3px; }
+.mast-meta {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gray); text-align: right; line-height: 1.6;
+}
 
-/* CARDS */
-.ig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.ig-grid--3 { grid-template-columns:repeat(3,1fr); }
-.ig-card { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 17px 13px; display:flex; flex-direction:column; }
-.ig-card-head { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
-.ig-card-num { flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:24px; color:var(--accent); line-height:.8; font-variation-settings:"opsz" 72; }
-.ig-card-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0; line-height:1.12; }
-.ig-card-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); margin:0; line-height:1.46; text-align:left; }
+/* ---- Kicker / Titel / Untertitel / Lead (Seite 1) ---- */
+.kicker {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--gray); margin: 0 0 12px;
+}
+.title {
+  font-family: var(--serif); font-size: 42px; font-weight: 340;
+  letter-spacing: -.02em; line-height: 1.06; color: var(--ink);
+  margin: 0 0 14px; text-wrap: balance;
+}
+.title em { font-style: italic; color: var(--ink); }
+.subtitle {
+  font-family: var(--serif); font-style: italic; font-size: 16.5px;
+  font-weight: 300; color: var(--ink-soft); margin: 0; line-height: 1.45;
+}
+.lead {
+  font-size: 13.5px; line-height: 1.56; color: var(--ink-soft);
+  margin: 14px 0 0; border-top: 1px solid var(--hair); padding-top: 11px;
+}
 
-/* DEFINITIONS-BOX */
-.ig-def { background:var(--leit-tint); border:1px solid var(--leit); border-left:4px solid var(--leit); border-radius:var(--radius); padding:13px 16px; }
-.ig-def-lab { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--leit-dark); margin:0 0 6px; }
-.ig-def-text { font-family:var(--font-display); font-size:13.5px; line-height:1.5; color:var(--ink); margin:0; }
-.ig-def-text strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Abschnittstrenner ---- */
+.sec { display: flex; align-items: center; gap: 13px; margin: 19px 0 11px; }
+.sec-num {
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  color: var(--paper); background: var(--ink); padding: 3px 7px; line-height: 1;
+}
+.sec-text {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.sec-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--hair); }
 
-/* MATRIX 2x2 */
-.ig-matrix-wrap { display:grid; grid-template-columns:22px 1fr; grid-template-rows:1fr 22px; gap:8px; margin-top:6px; }
-.ig-matrix-ylab { grid-column:1; grid-row:1; writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; justify-content:center; }
-.ig-matrix { grid-column:2; grid-row:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:8px; }
-.ig-matrix-xlab { grid-column:2; grid-row:2; text-align:center; font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
-.ig-quad { border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:11px 13px; background:var(--card); min-height:118px; display:flex; flex-direction:column; }
-.ig-quad-corner { font-family:var(--font-ui); font-size:8.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0 0 4px; }
-.ig-quad-title { font-family:var(--font-display); font-size:14px; font-weight:600; line-height:1.12; margin:0 0 5px; }
-.ig-quad-body { font-family:var(--font-display); font-size:11px; line-height:1.38; color:var(--ink); margin:0; }
-.ig-quad-tag { font-family:var(--font-ui); font-size:9px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin:auto 0 0; padding-top:6px; }
-.ig-quad.keep { border-top:3px solid var(--leit); }
-.ig-quad.keep .ig-quad-title, .ig-quad.keep .ig-quad-tag { color:var(--leit-dark); }
-.ig-quad.cut { border-top:3px solid var(--accent); background:var(--accent-soft); }
-.ig-quad.cut .ig-quad-title, .ig-quad.cut .ig-quad-tag { color:var(--accent-deep); }
-.ig-quad.watch { border-top:3px solid var(--muted); }
-.ig-quad.watch .ig-quad-title { color:var(--leit-dark); }
-.ig-quad.watch .ig-quad-tag { color:var(--muted); }
+/* ---- Fließtext ---- */
+p.body { font-size: 13.5px; line-height: 1.62; margin: 0 0 12px; color: var(--ink-soft); }
+p.body:last-child { margin-bottom: 0; }
+.body strong { color: var(--ink); font-weight: 500; }
 
-/* FAUSTREGEL / Schild */
-.ig-rule-box { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:18px; border:var(--hair) solid var(--card-line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--card); padding:15px 19px; }
-.ig-rule-shield { flex:0 0 auto; width:48px; height:48px; color:var(--accent); display:flex; align-items:center; justify-content:center; }
-.ig-rule-shield svg { width:100%; height:100%; }
-.ig-rule-label { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin:0 0 5px; }
-.ig-rule-text { font-family:var(--font-display); font-size:15.5px; font-weight:600; color:var(--leit-dark); line-height:1.3; margin:0; }
-.ig-rule-text em { color:var(--accent); font-style:normal; }
-.ig-rule-foot { font-family:var(--font-display); font-size:12px; color:var(--muted); margin:6px 0 0; font-style:italic; }
+/* Blocksatz + Silbentrennung auf Text-Elementen */
+.lead, p.body, .card-body, .finding, .verdict p, .faustregel p,
+.loop-text, .gate-note p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
 
-/* PRAXIS-FALL */
-.ig-fall { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:14px 16px; display:flex; flex-direction:column; }
-.ig-fall-head { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
-.ig-fall-num { flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:22px; color:var(--accent); line-height:.8; font-variation-settings:"opsz" 72; }
-.ig-fall-title { font-family:var(--font-display); font-size:14.5px; font-weight:600; color:var(--leit-dark); margin:0; line-height:1.12; }
-.ig-fall-type { font-family:var(--font-ui); font-size:9.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-left:auto; white-space:nowrap; }
-.ig-fall-body { font-family:var(--font-display); font-size:12px; color:var(--ink); margin:0; line-height:1.44; }
-.ig-fall-body strong { color:var(--leit-dark); font-weight:600; }
-.ig-fall-cost { font-family:var(--font-ui); font-size:10.5px; line-height:1.4; color:var(--accent-deep); margin:8px 0 0; padding-top:7px; border-top:1px dashed var(--line); }
-.ig-fall-cost strong { font-weight:700; }
+/* ---- Karten-Grids ---- */
+.grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 
-/* INFO-BOX */
-.ig-info { background:var(--leit-tint); border:1px dashed var(--leit); border-radius:var(--radius); padding:12px 15px; }
-.ig-info-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--leit-dark); margin:0 0 6px; }
-.ig-info-text { font-family:var(--font-display); font-size:12px; line-height:1.46; color:var(--ink); margin:0; }
-.ig-info-text strong { color:var(--leit-dark); }
+/* ---- Karte ---- */
+.card {
+  background: #fff; border: 1px solid var(--hair-2); padding: 17px 18px 15px;
+  display: flex; flex-direction: column;
+}
+.card.key {
+  background: var(--fill); border: none; border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+.card-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 9px; }
+.card-num {
+  font-family: var(--serif); font-weight: 300; font-size: 28px;
+  color: var(--ink); line-height: .8;
+}
+.card-num.dia { font-size: 15px; color: var(--gray); }
+.card-title {
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  color: var(--ink); margin: 0; line-height: 1.2;
+}
+.card-body { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+.card-cite {
+  font-family: var(--serif); font-style: italic; font-size: 11.5px;
+  color: var(--gray); margin: 11px 0 0; padding-top: 9px;
+}
 
-/* TABLE */
-.ig-table { width:100%; border-collapse:collapse; font-family:var(--font-ui); font-size:12px; }
-.ig-table th { text-align:left; font-weight:700; color:var(--on-accent); background:var(--leit); padding:7px 12px; font-size:11px; }
-.ig-table td { padding:8px 12px; border-bottom:var(--hair) solid var(--card-line); color:var(--ink); vertical-align:top; }
-.ig-table tr:nth-child(even) td { background:var(--leit-tint2); }
-.ig-table td:first-child { font-weight:700; color:var(--leit-dark); }
+/* ---- Fokusbox (Faustregel) ---- */
+.faustregel { background: var(--box); color: var(--paper); padding: 13px 24px; margin: 10px 0; }
+.faustregel .fr-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray-2); margin: 0 0 9px;
+}
+.faustregel p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 18px; line-height: 1.42; margin: 0; color: #f4f3ef;
+}
 
-/* VERDICT */
-.ig-verdict { background:var(--accent-soft); border:2px solid var(--accent); border-radius:var(--radius); padding:16px 20px; }
-.ig-verdict-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-deep); margin:0 0 8px; }
-.ig-verdict p { font-family:var(--font-display); font-size:13px; line-height:1.5; margin:0 0 9px; text-align:justify; hyphens:auto; }
-.ig-verdict p:last-child { margin-bottom:0; }
-.ig-verdict strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Timeline (Loop) ---- */
+.loop { margin: 6px 0 0; border-left: 1.5px solid var(--hair-2); padding-left: 0; }
+.loop-step {
+  display: flex; align-items: baseline; gap: 14px; position: relative;
+  padding: 9px 0 9px 18px;
+}
+.loop-step::before {
+  content: ""; position: absolute; left: -5px; top: 15px;
+  width: 8px; height: 8px; background: var(--gray); border-radius: 50%;
+}
+.loop-step.adapt::before {
+  width: 9px; height: 9px; left: -5.5px; background: var(--ink);
+  border-radius: 0; transform: rotate(45deg); top: 15px;
+}
+.loop-time {
+  font-family: var(--mono); font-weight: 500; font-size: 10px;
+  letter-spacing: .04em; color: var(--ink); white-space: nowrap;
+  min-width: 60px; padding-top: 1px;
+}
+.loop-text { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.loop-text b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
 
-/* QUELLE / FUSSNOTE */
-.ig-source { font-family:var(--font-ui); font-size:10px; line-height:1.45; color:var(--muted); margin:14px 0 0; padding-top:10px; border-top:1px solid var(--line); }
-.ig-source strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Gate-Notiz (gestrichelter Kasten) ---- */
+.gate-note { border: 1px dashed var(--gray); padding: 9px 16px; margin: 7px 0 0; }
+.gate-note .gn-lab {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  display: block; margin-bottom: 5px;
+}
+.gate-note p { font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+.gate-note .ttip { font-family: var(--mono); font-size: 11px; color: var(--ink); }
 
-/* FOOTER */
-.ig-footer { display:flex; align-items:center; gap:14px; border-top:1px solid var(--line); padding-top:12px; margin-top:26px; font-family:var(--font-ui); }
-.ig-footer-meta { font-size:9.5px; font-weight:600; letter-spacing:0.06em; color:var(--muted); text-transform:uppercase; }
-.ig-footer-tag { margin-left:auto; font-family:var(--font-display); font-size:11px; font-style:italic; color:var(--accent); text-align:right; }
+/* ---- Tabelle ---- */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+th {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; text-align: left;
+  color: var(--gray); padding: 6px 10px; border-bottom: 1.5px solid var(--ink);
+}
+td {
+  padding: 7px 10px; border-bottom: 1px solid var(--hair);
+  vertical-align: middle; color: var(--ink-soft);
+}
+td.math { font-family: var(--sans); font-weight: 600; color: var(--ink); }
+tr:last-child td { border-bottom: 0; }
+
+.badge {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 7px; white-space: nowrap; display: inline-block;
+}
+.badge.voll { background: var(--ink); color: var(--paper); }
+.badge.basis { border: 1px solid var(--ink); color: var(--ink); }
+
+/* ---- Blockquote (Sheet-Stil mit linker Linie) ---- */
+blockquote.quote { margin: 22px 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink); }
+blockquote.quote p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 21px; line-height: 1.38; color: var(--ink); margin: 0;
+}
+blockquote.quote cite {
+  display: block; font-family: var(--mono); font-style: normal;
+  font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray); margin-top: 13px;
+}
+
+/* ---- Befunde / Findings (Quadrat-Marker) ---- */
+.finding {
+  font-size: 13px; line-height: 1.55; margin: 0 0 12px; padding-left: 18px;
+  position: relative; color: var(--ink-soft);
+}
+.finding::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 6px; height: 6px; background: var(--ink);
+}
+.finding b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
+
+/* ---- Urteils-Box / Verdict ---- */
+.verdict {
+  background: var(--fill); border-top: 2px solid var(--ink);
+  padding: 15px 22px; margin: 13px 0 0;
+}
+.verdict .v-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gray); margin: 0 0 10px;
+}
+.verdict p { font-size: 13.5px; line-height: 1.6; margin: 0 0 10px; color: var(--ink-soft); }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict p.em { font-style: italic; color: var(--ink); }
+
+/* ---- Footer (Sheet) ---- */
+.foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair);
+  font-family: var(--mono); font-size: 9px; color: var(--gray);
+  display: flex; justify-content: space-between; letter-spacing: .06em;
+}
+.foot span:first-child { white-space: nowrap; flex-shrink: 0; }
+.foot span:last-child { text-align: right; margin-left: 20px; }
+
+/* ================================================
+   MATRIX 2x2 (eigener Baustein — Randstärke/-stil statt Farbe)
+   ================================================ */
+.matrix-wrap { display: grid; grid-template-columns: 18px 1fr; grid-template-rows: 1fr 16px; gap: 6px; margin: 6px 0 0; }
+.matrix-ylab {
+  grid-column: 1; grid-row: 1; writing-mode: vertical-rl; transform: rotate(180deg);
+  text-align: center; font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+  display: flex; align-items: center; justify-content: center;
+}
+.matrix {
+  grid-column: 2; grid-row: 1; display: grid;
+  grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px;
+}
+.matrix-xlab {
+  grid-column: 2; grid-row: 2; text-align: center; font-family: var(--sans);
+  font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+}
+.quad {
+  border: 1px solid var(--hair-2); padding: 11px 14px; min-height: 98px;
+  display: flex; flex-direction: column; background: #fff;
+}
+.quad-corner {
+  font-family: var(--mono); font-size: 8.5px; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--gray); margin: 0 0 4px;
+}
+.quad-title { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.1; margin: 0 0 4px; }
+.quad-body { font-size: 11px; line-height: 1.36; color: var(--ink-soft); margin: 0; }
+.quad-tag {
+  font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--gray); margin: auto 0 0; padding-top: 5px;
+}
+/* Zuerst streichen — dicker durchgezogener Rand oben + Fill (stärkste Dringlichkeit) */
+.quad.cut { border-top: 3px solid var(--ink); background: var(--fill); }
+.quad.cut .quad-tag { color: var(--ink); font-weight: 600; }
+/* Schützen — dicker Rand, aber weißer Grund (hohe Wirkung, kein Streichkandidat) */
+.quad.keep { border-top: 3px solid var(--ink); }
+/* Beobachten — dünn gestrichelt (geringe Dringlichkeit, kein akuter Fall) */
+.quad.watch { border-top: 1.5px dashed var(--gray); }
+.quad.watch .quad-tag { color: var(--gray); }
+/* Behalten — schlichter Haarlinien-Rahmen (unauffällig, unproblematisch) */
+.quad.hold { border-top: 1px solid var(--hair-2); }
+
+/* ================================================
+   PRAXISFALL (eigener Baustein — angelehnt an .card/.finding)
+   ================================================ */
+.fall { background: #fff; border: 1px solid var(--hair-2); padding: 11px 16px 10px; display: flex; flex-direction: column; }
+.fall-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 5px; }
+.fall-num { font-family: var(--serif); font-weight: 300; font-size: 22px; color: var(--ink); line-height: .8; }
+.fall-title { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.2; }
+.fall-type {
+  font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--gray); margin-left: auto; white-space: nowrap;
+  border: 1px solid var(--hair-2); padding: 2px 6px;
+}
+.fall-body { font-size: 11.8px; line-height: 1.44; color: var(--ink-soft); margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.fall-body strong { color: var(--ink); font-weight: 500; }
+.fall-cost {
+  font-family: var(--sans); font-size: 10.5px; line-height: 1.35; color: var(--ink-soft);
+  margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--hair-2);
+}
+.fall-cost strong { color: var(--ink); font-weight: 600; }
+
+/* ================================================
+   DIAGRAMME (beide Modi) — hier ungenutzt, Vollständigkeit halber drin
+   ================================================ */
+figure.fig { margin: 44px 0; }
+.fig-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-top: 1px solid var(--hair-2); padding-top: 12px; margin-bottom: 26px;
+}
+.fig-head .abb {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+}
+.fig-head .ti { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
+figcaption {
+  font-family: var(--sans); font-size: 12px; line-height: 1.5; color: var(--gray);
+  margin-top: 20px; max-width: 32rem;
+  border-left: 1px solid var(--hair-2); padding-left: 14px;
+}
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--mono); }
+.lbl-sans { font-family: var(--sans) !important; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 34px; }
+figure.fig.tight { margin: 0 0 6px; }
+
+/* ================================================
+   PRINT-BUTTON (screen-only)
+   ================================================ */
+.print-btn {
+  position: fixed; top: 22px; right: 22px; z-index: 50;
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; background: var(--ink); color: #fff;
+  border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.5);
+}
+.print-btn:hover { background: #000; }
+
+/* ================================================
+   MOBIL (schmale Bildschirme, nicht Druck)
+   ================================================ */
+@media screen and (max-width: 860px) {
+  body.sw-screen { padding: 0; background: var(--paper); }
+  .sheet {
+    width: 100%; min-height: auto; margin: 0; padding: 36px 22px 32px;
+    box-shadow: none;
+  }
+  .mast { flex-wrap: wrap; gap: 10px 16px; padding-right: 132px; }
+  .mast-meta { text-align: left; }
+  .sec-text { white-space: normal; min-width: 0; }
+  .title { font-size: clamp(26px, 8vw, 36px); }
+  .grid, .grid-3, .grid2 { grid-template-columns: 1fr; }
+  .foot { flex-wrap: wrap; gap: 6px 16px; }
+  .foot span:last-child { text-align: left; margin-left: 0; }
+  .print-btn { top: 14px; right: 14px; padding: 9px 16px; font-size: 11px; }
+}
+
+/* ================================================
+   PRINT (@media print)
+   ================================================ */
+@page { size: A4; margin: 0; }
 
 @media print {
-  @page { size:A4; margin:0; }
-  body { background:#fff !important; padding:0 !important; }
-  .ig-page { box-shadow:none !important; margin:0; }
-  .ig-page--a4 { height:297mm; min-height:297mm; overflow:hidden; }
-  .ig-card, .ig-fall, .ig-rule-box, .ig-verdict, .ig-info, .ig-def, .ig-quad, table { break-inside:avoid; page-break-inside:avoid; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .screen-only { display: none !important; }
+
+  .sheet {
+    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: block;
+  }
+  .sheet:last-child { break-after: auto; }
+  .card, .faustregel, .loop-step, .gate-note,
+  blockquote.quote, .verdict, table, tr, .finding, .quad, .fall { break-inside: avoid; }
+  .sec { break-after: avoid; }
+  p.body { orphans: 3; widows: 3; }
+  .foot { margin-top: 28px; }
 }
 </style>
 </head>
-<body>
+<body class="sw-screen">
+
+<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
 
 <!-- ============ SEITE 1 — Leitidee + Matrix ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 1 — Leitidee + Matrix">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">KI &amp; Schule · Perspektiven</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">KI &amp; Schule · Perspektiven</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">Beitrag · Schulentwicklung<br>Evidenz &amp; KI</div>
+    <div class="mast-meta">Beitrag · Schulentwicklung<br>Evidenz &amp; KI</div>
   </div>
 
-  <p class="ig-kicker">De-Implementierung · der unterschätzte KI-Hebel</p>
-  <h1 class="ig-title">Weglassen, was die <em>KI ersetzt</em></h1>
-  <p class="ig-subtitle">Eine wichtige Frage zu KI in der Schule ist nicht, was sie ermöglicht — sondern was sie überflüssig macht.</p>
-  <p class="ig-lead">Die Debatte über KI im Unterricht dreht sich fast immer um Addition: ein Tool mehr, eine Methode mehr, eine Aufgabe mehr. Doch jede neue Praxis kostet Zeit, die irgendwo fehlt. Wer ernsthaft über KI nachdenkt, stößt deshalb schnell auf eine ältere, unbequemere Frage aus der Schulentwicklung — die des <strong>De-Implementierens</strong>: das gezielte Aufgeben von Praktiken, die nicht wirken, schwächer wirken als Alternativen oder deren Aufwand in keinem Verhältnis zum Nutzen steht. KI ist hier weniger ein Werkzeug zum Draufpacken als ein Anlass zum Streichen.</p>
+  <p class="kicker">De-Implementierung · der unterschätzte KI-Hebel</p>
+  <h1 class="title">Weglassen, was die <em>KI ersetzt</em></h1>
+  <p class="subtitle">Eine wichtige Frage zu KI in der Schule ist nicht, was sie ermöglicht, sondern was sie überflüssig macht.</p>
+  <p class="lead">Die Debatte über KI im Unterricht dreht sich fast immer um Addition: ein Tool mehr, eine Methode mehr, eine Aufgabe mehr. Doch jede neue Praxis kostet Zeit, die irgendwo fehlt. Wer ernsthaft über KI nachdenkt, stößt deshalb auf eine ältere, unbequemere Frage aus der Schulentwicklung — die des <strong>De-Implementierens</strong>: das gezielte Aufgeben von Praktiken, die nicht wirken oder deren Aufwand in keinem Verhältnis zum Nutzen steht. KI ist hier weniger ein Werkzeug zum Draufpacken als ein Anlass zum Streichen.</p>
 
-  <!-- 01 · DIE STAPELKULTUR -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">01</span><span class="ig-seclabel-text">Das Problem: die Stapelkultur</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-def">
-      <p class="ig-def-lab">Worum es geht</p>
-      <p class="ig-def-text"><strong>De-Implementieren</strong> heißt nicht „weniger arbeiten", sondern <strong>Platz für Wirksamkeit schaffen</strong>. Schulen legen neue Methoden gern obenauf, ohne alte zu entfernen — der Stapel wächst, die Zeit bleibt gleich. Jede Minute für eine wirkungsarme Praxis fehlt für eine wirksame.</p>
-    </div>
-    <div class="ig-grid" style="margin-top:14px;">
-      <div class="ig-card">
-        <div class="ig-card-head"><span class="ig-card-num">→</span><h3 class="ig-card-title">Die Implementierungsfalle</h3></div>
-        <p class="ig-card-body">Neues wird eingeführt, ohne zu prüfen, ob es das Lernen wirklich verbessert. Was einmal im System ist, bleibt — auch ohne Beleg für seinen Nutzen. KI droht der nächste Stapel zu werden, wenn man sie nur addiert.</p>
-      </div>
-      <div class="ig-card">
-        <div class="ig-card-head"><span class="ig-card-num">→</span><h3 class="ig-card-title">Opportunitätskosten</h3></div>
-        <p class="ig-card-body">Zeit ist die knappste Größe im Schulalltag. Was in Verwaltung, Routinekorrektur oder wirkungsarme Methoden fließt, fehlt für das, was nachweislich trägt: gezieltes Feedback, geführte Instruktion, individuelle Rückmeldung.</p>
-      </div>
-    </div>
+  <div class="sec"><span class="sec-num">01</span><span class="sec-text">Das Problem: die Stapelkultur</span><span class="sec-rule"></span></div>
+
+  <div class="gate-note">
+    <span class="gn-lab">Worum es geht</span>
+    <p><strong>De-Implementieren</strong> heißt nicht „weniger arbeiten", sondern <strong>Platz für Wirksamkeit schaffen</strong>. Schulen legen neue Methoden gern obenauf, ohne alte zu entfernen: Der Stapel wächst, die Zeit bleibt gleich.</p>
   </div>
 
-  <!-- 02 · MATRIX -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">02</span><span class="ig-seclabel-text">Das Werkzeug: die Entscheidungsmatrix</span><span class="ig-seclabel-rule"></span></div>
-    <p class="ig-p">Welche Praxis steht zur Disposition? Zwei Fragen genügen für eine erste Einordnung: <strong>Wie viel bringt sie nachweislich?</strong> (Evidenz/Wirksamkeit) und <strong>wie viel kostet sie?</strong> (Zeit/Aufwand). Aus beiden ergibt sich ein Feld mit vier Quadranten — und die KI verschiebt vor allem eines davon.</p>
-    <div class="ig-matrix-wrap">
-      <div class="ig-matrix-ylab">Aufwand →</div>
-      <div class="ig-matrix">
-        <div class="ig-quad cut">
-          <p class="ig-quad-corner">hoher Aufwand · geringe Wirkung</p>
-          <h4 class="ig-quad-title">Zuerst streichen</h4>
-          <p class="ig-quad-body">Frisst Zeit, bringt wenig. Der erste Kandidat fürs De-Implementieren — oft genau hier setzt KI als Ersatz an.</p>
-          <p class="ig-quad-tag">→ ersetzen / weglassen</p>
-        </div>
-        <div class="ig-quad keep">
-          <p class="ig-quad-corner">hoher Aufwand · hohe Wirkung</p>
-          <h4 class="ig-quad-title">Schützen</h4>
-          <p class="ig-quad-body">Teuer, aber wirksam — etwa individuelles Feedback. Hier soll KI Zeit <em>freiräumen</em>, nicht die Sache ersetzen.</p>
-          <p class="ig-quad-tag">→ Zeit dafür gewinnen</p>
-        </div>
-        <div class="ig-quad watch">
-          <p class="ig-quad-corner">geringer Aufwand · geringe Wirkung</p>
-          <h4 class="ig-quad-title">Beobachten</h4>
-          <p class="ig-quad-body">Tut nicht weh, hilft aber kaum. Kein dringender Fall — bei Gelegenheit hinterfragen, nicht zwingend behalten.</p>
-          <p class="ig-quad-tag">→ kritisch prüfen</p>
-        </div>
-        <div class="ig-quad keep">
-          <p class="ig-quad-corner">geringer Aufwand · hohe Wirkung</p>
-          <h4 class="ig-quad-title">Behalten</h4>
-          <p class="ig-quad-body">Günstig und wirksam. Das Fundament guten Unterrichts — anfassen nur, um es noch besser zu machen.</p>
-          <p class="ig-quad-tag">→ pflegen</p>
-        </div>
-      </div>
-      <div class="ig-matrix-xlab">Wirkung / Evidenz →</div>
+  <div class="grid" style="margin-top:12px;">
+    <div class="card">
+      <div class="card-head"><span class="card-num dia">→</span><h3 class="card-title">Die Implementierungsfalle</h3></div>
+      <p class="card-body">Neues wird eingeführt, ohne zu prüfen, ob es das Lernen wirklich verbessert. Was einmal im System ist, bleibt — auch ohne Beleg für seinen Nutzen. KI droht der nächste Stapel zu werden, wenn man sie nur addiert.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-num dia">→</span><h3 class="card-title">Opportunitätskosten</h3></div>
+      <p class="card-body">Zeit ist die knappste Größe im Schulalltag. Was in Verwaltung oder wirkungsarme Methoden fließt, fehlt für das, was nachweislich trägt: gezieltes Feedback, geführte Instruktion, individuelle Rückmeldung.</p>
     </div>
   </div>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 1/3</div>
-    <div class="ig-footer-tag">„nicht das Richtige aufs Falsche stapeln"</div>
+  <div class="sec"><span class="sec-num">02</span><span class="sec-text">Das Werkzeug: die Entscheidungsmatrix</span><span class="sec-rule"></span></div>
+  <p class="body">Zwei Fragen genügen für eine erste Einordnung: <strong>Wie viel bringt sie nachweislich?</strong> (Evidenz/Wirksamkeit) und <strong>wie viel kostet sie?</strong> (Zeit/Aufwand). Aus beiden ergibt sich ein Feld mit vier Quadranten; die KI verschiebt vor allem einen davon.</p>
+
+  <div class="matrix-wrap">
+    <div class="matrix-ylab">Aufwand →</div>
+    <div class="matrix">
+      <div class="quad cut">
+        <p class="quad-corner">hoher Aufwand · geringe Wirkung</p>
+        <h4 class="quad-title">Zuerst streichen</h4>
+        <p class="quad-body">Frisst Zeit, bringt wenig. Der erste Kandidat: Oft genau hier setzt KI als Ersatz an.</p>
+        <p class="quad-tag">→ ersetzen / weglassen</p>
+      </div>
+      <div class="quad keep">
+        <p class="quad-corner">hoher Aufwand · hohe Wirkung</p>
+        <h4 class="quad-title">Schützen</h4>
+        <p class="quad-body">Teuer, aber wirksam — etwa individuelles Feedback. Hier soll KI Zeit <em>freiräumen</em>, nicht ersetzen.</p>
+        <p class="quad-tag">→ Zeit dafür gewinnen</p>
+      </div>
+      <div class="quad watch">
+        <p class="quad-corner">geringer Aufwand · geringe Wirkung</p>
+        <h4 class="quad-title">Beobachten</h4>
+        <p class="quad-body">Tut nicht weh, hilft aber kaum. Kein dringender Fall: bei Gelegenheit hinterfragen.</p>
+        <p class="quad-tag">→ kritisch prüfen</p>
+      </div>
+      <div class="quad hold">
+        <p class="quad-corner">geringer Aufwand · hohe Wirkung</p>
+        <h4 class="quad-title">Behalten</h4>
+        <p class="quad-body">Günstig und wirksam. Das Fundament guten Unterrichts: anfassen nur, um es besser zu machen.</p>
+        <p class="quad-tag">→ pflegen</p>
+      </div>
+    </div>
+    <div class="matrix-xlab">Wirkung / Evidenz →</div>
   </div>
-</div>
+
+  <div class="foot">
+    <span>weglassen-was-ki-ersetzt · Seite 1/3</span>
+    <span>„nicht das Richtige aufs Falsche stapeln"</span>
+  </div>
+</section>
 
 <!-- ============ SEITE 2 — Wie KI de-implementiert + Praxisfälle ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 2 — Wege + Praxisfälle">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">KI &amp; Schule · Perspektiven</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">KI &amp; Schule · Perspektiven</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">Wie KI streicht<br>zwei Wege · drei Fälle</div>
+    <div class="mast-meta">Wie KI streicht<br>zwei Wege · drei Fälle</div>
   </div>
 
-  <!-- 03 · ZWEI WEGE -->
-  <div class="ig-seclabel"><span class="ig-seclabel-num">03</span><span class="ig-seclabel-text">Zwei Wege, wie KI streichen hilft</span><span class="ig-seclabel-rule"></span></div>
-  <p class="ig-p">KI de-implementiert selten radikal. Sie wirkt meist auf eine von zwei Arten — und beide setzen am roten Quadranten der Matrix an: hoher Aufwand, geringe Wirkung.</p>
-  <div class="ig-grid" style="margin-top:12px;">
-    <div class="ig-card">
-      <div class="ig-card-head"><span class="ig-card-num">1</span><h3 class="ig-card-title">Ersetzen (Replacement)</h3></div>
-      <p class="ig-card-body">Eine schwache Praxis weicht einer stärkeren. Statt verspätetem, oft folgenlosem Korrektur-Feedback tritt — wo es passt — zeitnahe, dialogische Rückmeldung. Die Funktion bleibt, der Träger wechselt.</p>
-      <p class="ig-fall-cost" style="margin-top:auto;"><strong>Prüffrage:</strong> Trägt die KI-Variante nachweislich mindestens so weit wie das, was sie ablöst?</p>
-    </div>
-    <div class="ig-card">
-      <div class="ig-card-head"><span class="ig-card-num">2</span><h3 class="ig-card-title">Einschränken (Partial Reduction)</h3></div>
-      <p class="ig-card-body">Eine Praxis wird nicht abgeschafft, sondern auf die Fälle begrenzt, in denen sie trägt. Beispiel: autonome Lernplanarbeit nicht für Anfänger, wohl aber für Fortgeschrittene.</p>
-      <p class="ig-fall-cost" style="margin-top:auto;"><strong>Prüffrage:</strong> Für wen genau wirkt sie — und wo lässt sich der Rest abschneiden?</p>
-    </div>
-  </div>
+  <div class="sec"><span class="sec-num">03</span><span class="sec-text">Zwei Wege, wie KI streichen hilft</span><span class="sec-rule"></span></div>
+  <p class="body">KI de-implementiert selten radikal. Sie wirkt meist auf eine von zwei Arten; beide setzen am Streich-Quadranten der Matrix an: hoher Aufwand, geringe Wirkung.</p>
 
-  <!-- FAUSTREGEL als Rhythmus zwischen den Sektionen -->
-  <div class="ig-block">
-    <div class="ig-rule-box">
-      <div class="ig-rule-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6l2-5 2 10 2-5h6"/></svg></div>
-      <div>
-        <p class="ig-rule-label">Faustregel</p>
-        <p class="ig-rule-text">KI rechtfertigt das Weglassen nur dort, wo sie eine Praxis <em>besser</em> erfüllt — nicht dort, wo sie sie bloß <em>billiger</em> macht.</p>
-        <p class="ig-rule-foot">Sonst ersetzt man eine wirkungsarme Routine durch die nächste.</p>
-      </div>
+  <div class="grid" style="margin-top:10px;">
+    <div class="card">
+      <div class="card-head"><span class="card-num">1</span><h3 class="card-title">Ersetzen (Replacement)</h3></div>
+      <p class="card-body">Eine schwache Praxis weicht einer stärkeren. Statt verspätetem, oft folgenlosem Korrektur-Feedback tritt — wo es passt — zeitnahe, dialogische Rückmeldung. Die Funktion bleibt, der Träger wechselt.</p>
+      <p class="fall-cost" style="margin-top:auto;"><strong>Prüffrage:</strong> Trägt die KI-Variante nachweislich mindestens so weit wie das, was sie ablöst?</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Einschränken (Partial Reduction)</h3></div>
+      <p class="card-body">Eine Praxis wird nicht abgeschafft, sondern auf die Fälle begrenzt, in denen sie trägt. Beispiel: autonome Lernplanarbeit nicht für Anfänger, wohl aber für Fortgeschrittene.</p>
+      <p class="fall-cost" style="margin-top:auto;"><strong>Prüffrage:</strong> Für wen genau wirkt sie — und wo lässt sich der Rest abschneiden?</p>
     </div>
   </div>
 
-  <!-- 04 · DREI FÄLLE -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">04</span><span class="ig-seclabel-text">Drei Kandidaten aus dem Schulalltag</span><span class="ig-seclabel-rule"></span></div>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <div class="ig-fall">
-        <div class="ig-fall-head"><span class="ig-fall-num">1</span><h3 class="ig-fall-title">Hausaufgaben-Kontrolle im Plenum</h3><span class="ig-fall-type">einschränken</span></div>
-        <p class="ig-fall-body">Das gemeinsame Vergleichen von Lösungen bindet die ganze Klasse für etwas, das die meisten in Minuten allein klären könnten. Ein KI-Tutor kann individuelle Rückmeldung zur eigenen Lösung geben — <strong>parallel, nicht nacheinander</strong>. Die Plenumsphase schrumpft auf das, was wirklich gemeinsam besprochen werden muss.</p>
-        <p class="ig-fall-cost"><strong>Gewinn:</strong> Unterrichtszeit, die heute im Wartemodus verstreicht, wird frei.</p>
-      </div>
-      <div class="ig-fall">
-        <div class="ig-fall-head"><span class="ig-fall-num">2</span><h3 class="ig-fall-title">Routine-Korrektur am Ende</h3><span class="ig-fall-type">ersetzen — mit Vorbehalt</span></div>
-        <p class="ig-fall-body">Fehler werden oft erst Tage später angestrichen — wenn die Aufgabe längst aus dem Kopf ist. Rückmeldung, die <strong>im Moment des Arbeitens</strong> kommt, hat bessere Chancen anzukommen — gerade bei schwierigeren Aufgaben und schwächeren Lernern. Hier kann KI Lehrkraftzeit entlasten.</p>
-        <p class="ig-fall-cost"><strong>Achtung:</strong> Korrektur-Feedback ist nicht pauschal wirkungslos — gut gemachtes ist wirksam. De-implementiert gehört die <strong>wirkungsarme Form</strong> (spät, summativ, ohne Anschluss), nicht das Feedback selbst.</p>
-      </div>
-      <div class="ig-fall">
-        <div class="ig-fall-head"><span class="ig-fall-num">3</span><h3 class="ig-fall-title">Autonome Lernplanarbeit für Novizen</h3><span class="ig-fall-type">einschränken</span></div>
-        <p class="ig-fall-body">Wer ein Gebiet neu betritt, profitiert von Führung, nicht von Selbststeuerung — freies Arbeiten kann Anfänger überfordern (Expertise-Reversal-Effekt). Für sie ist geführte Instruktion oder ein adaptiver KI-Tutor als Gerüst meist die stärkere Wahl; die offene Lernphase bleibt den Fortgeschrittenen.</p>
-        <p class="ig-fall-cost"><strong>Gewinn:</strong> weniger Leerlauf bei denen, die Struktur am dringendsten brauchen.</p>
-      </div>
+  <div class="faustregel">
+    <p class="fr-lab">Faustregel</p>
+    <p>KI rechtfertigt das Weglassen nur dort, wo sie eine Praxis <em>besser</em> erfüllt — nicht dort, wo sie sie bloß <em>billiger</em> macht. Sonst ersetzt man eine wirkungsarme Routine durch die nächste.</p>
+  </div>
+
+  <div class="sec"><span class="sec-num">04</span><span class="sec-text">Drei Kandidaten aus dem Schulalltag</span><span class="sec-rule"></span></div>
+
+  <div style="display:flex;flex-direction:column;gap:9px;">
+    <div class="fall">
+      <div class="fall-head"><span class="fall-num">1</span><h3 class="fall-title">Hausaufgaben-Kontrolle im Plenum</h3><span class="fall-type">einschränken</span></div>
+      <p class="fall-body">Das gemeinsame Vergleichen von Lösungen bindet die ganze Klasse an das Tempo der Langsamsten — reine Organisationszeit, kein Lerngewinn. Anders als bei der Routine-Korrektur (Fall 2) geht es hier nicht um den richtigen Zeitpunkt der Rückmeldung, sondern um die verlorene Unterrichtszeit selbst: Ein KI-Tutor arbeitet mit allen <strong>gleichzeitig</strong>, die Plenumsphase schrumpft auf das, was wirklich gemeinsam besprochen werden muss.</p>
+      <p class="fall-cost"><strong>Gewinn:</strong> Unterrichtszeit, die heute im Wartemodus verstreicht, wird frei.</p>
+    </div>
+    <div class="fall">
+      <div class="fall-head"><span class="fall-num">2</span><h3 class="fall-title">Routine-Korrektur am Ende</h3><span class="fall-type">ersetzen — mit Vorbehalt</span></div>
+      <p class="fall-body">Fehler werden oft erst Tage später angestrichen — wenn die Aufgabe längst aus dem Kopf ist. Rückmeldung <strong>im Moment des Arbeitens</strong> kommt oft besser an: gerade bei schwierigeren Aufgaben und leistungsschwächeren Lernenden. (Ausnahme: Bei sehr einfachen Aufgaben schadet auch verzögertes Feedback kaum — hier zählt vor allem die Schwierigkeit der Aufgabe, nicht nur das Timing.) Hier kann KI Lehrkraftzeit entlasten.</p>
+      <p class="fall-cost"><strong>Achtung:</strong> Korrektur-Feedback ist nicht pauschal wirkungslos — gut gemachtes Feedback ist hochwirksam (Wisniewski, Zierer &amp; Hattie 2020). De-implementiert gehört die <strong>wirkungsarme Form</strong> (spät, summativ, ohne Anschluss), nicht das Feedback selbst.</p>
+    </div>
+    <div class="fall">
+      <div class="fall-head"><span class="fall-num">3</span><h3 class="fall-title">Autonome Lernplanarbeit für Novizen</h3><span class="fall-type">einschränken</span></div>
+      <p class="fall-body">Wer ein Gebiet neu betritt, profitiert von Führung, nicht von Selbststeuerung — freies Arbeiten kann Anfänger überfordern (Expertise-Reversal-Effekt). Für sie ist geführte Instruktion oder ein adaptiver KI-Tutor als Gerüst meist die stärkere Wahl; die offene Lernphase bleibt den Fortgeschrittenen.</p>
+      <p class="fall-cost"><strong>Gewinn:</strong> weniger Leerlauf bei denen, die Struktur am dringendsten brauchen.</p>
     </div>
   </div>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 2/3</div>
-    <div class="ig-footer-tag">„ersetzen oder einschränken — selten abschaffen"</div>
+  <div class="foot">
+    <span>weglassen-was-ki-ersetzt · Seite 2/3</span>
+    <span>„ersetzen oder einschränken — selten abschaffen"</span>
   </div>
-</div>
+</section>
 
 <!-- ============ SEITE 3 — Vorgehen, Stolpersteine, Urteil ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 3 — Vorgehen + Urteil">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">KI &amp; Schule · Perspektiven</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">KI &amp; Schule · Perspektiven</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">In die Praxis<br>Vorgehen · Urteil</div>
+    <div class="mast-meta">In die Praxis<br>Vorgehen · Urteil</div>
   </div>
 
-  <!-- 05 · VORGEHEN -->
-  <div class="ig-seclabel"><span class="ig-seclabel-num">05</span><span class="ig-seclabel-text">Ein nüchternes Vorgehen</span><span class="ig-seclabel-rule"></span></div>
-  <table class="ig-table">
-    <thead><tr><th style="width:30%;">Schritt</th><th>Was zu tun ist</th></tr></thead>
+  <div class="sec"><span class="sec-num">05</span><span class="sec-text">Ein nüchternes Vorgehen</span><span class="sec-rule"></span></div>
+
+  <table>
+    <thead><tr><th style="width:20%;">Schritt</th><th>Was zu tun ist</th></tr></thead>
     <tbody>
-      <tr><td>1 · Auflisten</td><td>Welche Praktiken kosten viel Zeit? Ehrliche Bestandsaufnahme statt Bauchgefühl.</td></tr>
-      <tr><td>2 · Einordnen</td><td>Jede Praxis in die Matrix: Wirkung gegen Aufwand. Der rote Quadrant ist die Kandidatenliste.</td></tr>
-      <tr><td>3 · Entscheiden</td><td>Ersetzen, einschränken oder behalten — und benennen, was die KI hier konkret übernimmt.</td></tr>
-      <tr><td>4 · Beobachten</td><td>Wird das Lernen schlechter? Dann zurück. De-Implementieren ist ein Versuch, kein Dogma.</td></tr>
+      <tr><td class="math">1 · Auflisten</td><td>Welche Praktiken kosten viel Zeit? Ehrliche Bestandsaufnahme statt Bauchgefühl.</td></tr>
+      <tr><td class="math">2 · Einordnen</td><td>Jede Praxis in die Matrix: Wirkung gegen Aufwand. Der Streich-Quadrant ist die Kandidatenliste.</td></tr>
+      <tr><td class="math">3 · Entscheiden</td><td>Ersetzen, einschränken oder behalten — und benennen, was die KI hier konkret übernimmt.</td></tr>
+      <tr><td class="math">4 · Beobachten</td><td>Wird das Lernen schlechter? Dann zurück. De-Implementieren ist ein Versuch, kein Dogma.</td></tr>
     </tbody>
   </table>
 
-  <!-- 06 · STOLPERSTEINE -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">06</span><span class="ig-seclabel-text">Drei Stolpersteine</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-grid--3" style="display:grid;gap:14px;">
-      <div class="ig-card">
-        <h3 class="ig-card-title" style="margin-bottom:6px;">„Weglassen" ≠ „Sparen"</h3>
-        <p class="ig-card-body">Wer de-implementiert, um Zeit anders zu sparen statt sie ins Wirksame zu lenken, hat das Prinzip verfehlt. Es geht um Umschichten, nicht um Kürzen.</p>
-      </div>
-      <div class="ig-card">
-        <h3 class="ig-card-title" style="margin-bottom:6px;">KI ist nicht automatisch besser</h3>
-        <p class="ig-card-body">Eine Praxis durch KI zu ersetzen lohnt nur, wenn die KI-Variante nachweislich mindestens so gut trägt. Sonst tauscht man eine wirkungsarme Praxis gegen die nächste.</p>
-      </div>
-      <div class="ig-card">
-        <h3 class="ig-card-title" style="margin-bottom:6px;">Datenschutz bleibt die Grenze</h3>
-        <p class="ig-card-body">Was KI an Routine übernimmt, darf keine Schülerdaten preisgeben. Pseudonyme, Anonymisierung, datenschutzkonforme Tools — die Entlastung endet dort, wo der Schutz beginnt.</p>
-      </div>
+  <div class="sec"><span class="sec-num">06</span><span class="sec-text">Drei Stolpersteine</span><span class="sec-rule"></span></div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:6px;">„Weglassen" ≠ „Sparen"</h3>
+      <p class="card-body">Wer de-implementiert, um Zeit anders zu sparen statt sie ins Wirksame zu lenken, hat das Prinzip verfehlt. Es geht um Umschichten, nicht um Kürzen.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:6px;">KI ist nicht automatisch besser</h3>
+      <p class="card-body">Eine Praxis durch KI zu ersetzen lohnt nur, wenn die KI-Variante nachweislich mindestens so gut trägt. Sonst tauscht man eine wirkungsarme Praxis gegen die nächste.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title" style="margin-bottom:6px;">Datenschutz bleibt die Grenze</h3>
+      <p class="card-body">Was KI an Routine übernimmt, darf keine Schülerdaten preisgeben. Pseudonyme, Anonymisierung, datenschutzkonforme Tools: Die Entlastung endet dort, wo der Schutz beginnt.</p>
     </div>
   </div>
 
-  <!-- URTEIL -->
-  <div class="ig-block">
-    <div class="ig-verdict">
-      <p class="ig-verdict-lab">Das Urteil</p>
-      <p>Eine produktive Art, über KI in der Schule nachzudenken, ist nicht die Frage „<strong>Was kann ich jetzt zusätzlich tun?</strong>", sondern „<strong>Was kann ich jetzt guten Gewissens lassen?</strong>". Erst das Streichen macht die Zeit frei, in der KI ihren eigentlichen Wert entfaltet — und schützt davor, sie zum nächsten Stapel auf einem ohnehin überladenen System zu machen.</p>
-      <p>De-Implementieren ist dabei kein Aufruf zum Abbau, sondern zur Sorgfalt: genau hinsehen, was wirkt, und den Mut haben, den Rest gehen zu lassen.</p>
-    </div>
+  <div class="verdict">
+    <p class="v-lab">Das Urteil</p>
+    <p>Die nächstliegende Frage zu KI in der Schule lautet „<strong>Was kann ich jetzt zusätzlich tun?</strong>"; die produktivere beginnt am anderen Ende: „<strong>Was kann ich jetzt guten Gewissens lassen?</strong>". Erst das Streichen macht die Zeit frei, in der KI ihren eigentlichen Wert entfaltet; zugleich schützt es davor, sie zum nächsten Stapel auf einem ohnehin überladenen System zu machen.</p>
+    <p>De-Implementieren ist dabei kein Aufruf zum Abbau, sondern zur Sorgfalt: genau hinsehen, was wirkt, und den Mut haben, den Rest gehen zu lassen.</p>
   </div>
 
-  <p class="ig-source"><strong>Anregung &amp; Hintergrund:</strong> Der Begriff der De-Implementierung und das Bild der „Stapelkultur" stammen aus der Schulentwicklungs-Literatur (u. a. B. Wisniewski). Dieser Beitrag überträgt die Idee eigenständig auf den Umgang mit KI im Unterricht; die zugespitzte Formel „nicht das Richtige aufs Falsche stapeln" ist eine freie Paraphrase, kein wörtliches Zitat. Der Expertise-Reversal-Effekt bezeichnet den gut belegten Befund, dass für Anfänger hilfreiche Unterstützung für Fortgeschrittene hinderlich werden kann.</p>
+  <p style="font-family:var(--sans);font-size:9.5px;line-height:1.6;color:var(--gray);margin:10px 0 0;padding-top:8px;border-top:1px solid var(--hair);">
+    <strong style="color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:9px;font-family:var(--sans);">Quellen &amp; Hinweise</strong><br>
+    Das Konzept der <em>De-Implementierung</em> im Bildungswesen geht auf Hamilton, Hattie &amp; Wiliam (2023): <em>Making Room for Impact: A De-implementation Guide for Educators</em> (Corwin) zurück; im deutschsprachigen Raum bekannt gemacht durch Wisniewski &amp; Gottschling (2025): <em>Weniger macht Schule</em> (Kohlhammer). Das Bild der „Stapelkultur" und die Formel „nicht das Richtige aufs Falsche stapeln" sind eine eigene Zuspitzung, kein Zitat. Der <em>Expertise-Reversal-Effekt</em> (Kalyuga, Ayres, Chandler &amp; Sweller 2003) bezeichnet den Befund, dass für Anfänger hilfreiche Unterstützung Fortgeschrittene hemmen kann. Zur Wirksamkeit von Feedback: Wisniewski, Zierer &amp; Hattie (2020): The Power of Feedback Revisited, <em>Frontiers in Psychology</em>.
+  </p>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 3/3</div>
-    <div class="ig-footer-tag">„was kann ich guten Gewissens lassen?"</div>
+  <div class="foot">
+    <span>weglassen-was-ki-ersetzt · Seite 3/3 · teacher <em>on</em> the loop</span>
+    <span>„was kann ich guten Gewissens lassen?"</span>
   </div>
-</div>
+</section>
+
+<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>

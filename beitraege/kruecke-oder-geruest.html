@@ -1,310 +1,499 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krücke oder Gerüst — was die 17-Prozent-Studie wirklich zeigt</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
-/* ============================================================
-   PERSPEKTIVE — EDITORIAL-Stil (Tannengrün + Off-White + Terrakotta)
-   Strukturgleich zu ki-stufen-lehrkraefte.html (identische ig-*-Klassen).
-   Display: Fraunces. Funktion/Labels: Inter. EINE Akzentfarbe.
-   ============================================================ */
-/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). Variable Fonts. */
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+/* ================================================
+   sw-minimal — Design-System CSS
+   Monochromes editorial Design für A4-Print-Dokumente
+   ================================================ */
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* ---------- sw-minimal Fonts (lokale Dateien, PDF-sandbox-sicher) ---------- */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: italic; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-italic.woff2') format('woff2'); }
 
+/* ---------- Tokens ---------- */
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-ui:      'Inter', "Helvetica Neue", Arial, sans-serif;
-  --leit:        #1F4A3F;
-  --leit-dark:   #15342C;
-  --leit-tint:   #EAF1EE;
-  --leit-tint2:  #F3F7F5;
-  --paper:       #FAF7F1;
-  --ink:         #21201C;
-  --accent:      #C2603E;
-  --accent-deep: #9A4A2F;
-  --accent-soft: #F6EAE3;
-  --on-accent:   #ffffff;
-  --muted:       #7C766B;
-  --line:        #D8D2C6;
-  --card:        #ffffff;
-  --card-line:   #E2DCD0;
-  --grau-box:    #F1EEE6;
-  --radius:    4px;
-  --radius-sm: 3px;
-  --hair: 1px;
+  --ink:      #121211;
+  --ink-soft: #3c3c38;
+  --gray:     #8a8a85;
+  --gray-2:   #b3b3ad;
+  --hair:     #e4e4de;
+  --hair-2:   #d3d3cb;
+  --paper:    #fcfcfa;
+  --fill:     #f2f2ee;
+  --fill-2:   #ebebe6;
+  --box:      #8f8f8c;
+  --serif: "Newsreader", Georgia, serif;
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
 }
 
-body { background:#e7e4de; padding:24px 0; }
-
-.ig-page {
-  font-family: var(--font-display);
-  color: var(--ink);
-  background: var(--paper);
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  line-height: 1.5;
-  font-variation-settings: "opsz" 24;
-  margin:0 auto 24px;
-  box-shadow:0 4px 22px rgba(0,0,0,.16);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
-.ig-page--a4 { width: 794px; min-height: 1123px; padding: 52px 50px 36px; }
-.ig-page--dense { padding: 42px 48px 32px; }
-.ig-page--dense .ig-block { margin-top: 20px; }
-.ig-page--dense .ig-masthead { margin-bottom: 18px; }
+body { margin: 0; color: var(--ink); font-family: var(--serif); }
+em, i { font-style: italic; }
+strong { font-weight: 500; color: var(--ink); }
+a { color: inherit; }
 
-.ig-masthead { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:2px solid var(--leit); padding-bottom:10px; margin-bottom:22px; }
-.ig-brand { display:flex; align-items:center; gap:11px; }
-.ig-brand-mark { flex:0 0 auto; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:var(--leit); color:var(--paper); font-family:var(--font-display); font-weight:600; font-size:19px; border-radius:var(--radius-sm); font-variation-settings:"opsz" 48; }
-.ig-brand-name { font-family:var(--font-ui); font-weight:700; font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--leit-dark); line-height:1.1; }
-.ig-brand-sub { font-family:var(--font-display); font-style:italic; font-size:12px; color:var(--muted); font-weight:400; margin-top:2px; }
-.ig-masthead-meta { font-family:var(--font-ui); font-size:9.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); text-align:right; line-height:1.5; }
+/* ================================================
+   MODUS A: SHEET (gestapelte A4-Blätter)
+   ================================================ */
 
-.ig-kicker { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
-.ig-title { font-family:var(--font-display); font-size:44px; font-weight:600; letter-spacing:-0.018em; line-height:1.04; color:var(--leit-dark); margin:0 0 8px; font-variation-settings:"opsz" 96; text-wrap:balance; }
-.ig-title em { color:var(--accent); font-style:normal; }
-.ig-subtitle { font-family:var(--font-display); font-style:italic; font-size:16px; font-weight:400; color:var(--leit); margin:0; line-height:1.35; }
-.ig-lead { font-family:var(--font-display); font-size:13.5px; line-height:1.55; color:#36342e; margin:14px 0 0; border-top:1px solid var(--line); padding-top:11px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+body.sw-screen {
+  padding: 30px 0;
+  background: #e6e4dd;
+}
 
-.ig-seclabel { display:flex; align-items:center; gap:11px; margin:0 0 16px; }
-.ig-seclabel-num { flex:0 0 auto; font-family:var(--font-ui); font-weight:700; font-size:11px; letter-spacing:0.04em; color:var(--on-accent); background:var(--accent); padding:3px 7px; border-radius:2px; line-height:1; }
-.ig-seclabel-text { font-family:var(--font-ui); font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--leit-dark); white-space:nowrap; }
-.ig-seclabel-rule { flex:1 1 auto; height:0; border-top:1px solid var(--line); }
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto 30px;
+  background: var(--paper);
+  padding: 60px 64px 50px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 26px 70px -38px rgba(0,0,0,.30);
+  display: flex;
+  flex-direction: column;
+}
 
-.ig-block { margin-top:26px; }
-.ig-block:first-child { margin-top:0; }
-.ig-p { font-family:var(--font-display); font-size:13px; line-height:1.55; margin:0 0 10px; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
-.ig-p:last-child { margin-bottom:0; }
-.ig-p strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Masthead ---- */
+.mast {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 11px; margin-bottom: 30px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .02em;
+}
+.brand-name {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .17em; text-transform: uppercase; color: var(--ink); line-height: 1.1;
+}
+.brand-sub { font-style: italic; font-size: 13px; color: var(--gray); margin-top: 3px; }
+.mast-meta {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gray); text-align: right; line-height: 1.6;
+}
 
-/* GROSSE KENNZAHL */
-.ig-stat { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:20px; border:var(--hair) solid var(--card-line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--card); padding:16px 22px; }
-.ig-stat-num { font-family:var(--font-display); font-weight:600; font-size:52px; color:var(--accent); line-height:.9; font-variation-settings:"opsz" 144; }
-.ig-stat-text { font-family:var(--font-display); font-size:13.5px; color:var(--ink); line-height:1.4; margin:0; }
-.ig-stat-text strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Kicker / Titel / Untertitel / Lead (Seite 1) ---- */
+.kicker {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--gray); margin: 0 0 12px;
+}
+.title {
+  font-family: var(--serif); font-size: 42px; font-weight: 340;
+  letter-spacing: -.02em; line-height: 1.06; color: var(--ink);
+  margin: 0 0 14px; text-wrap: balance;
+}
+.title em { font-style: italic; color: var(--ink); }
+.subtitle {
+  font-family: var(--serif); font-style: italic; font-size: 16.5px;
+  font-weight: 300; color: var(--ink-soft); margin: 0; line-height: 1.45;
+}
+.lead {
+  font-size: 14px; line-height: 1.6; color: var(--ink-soft);
+  margin: 18px 0 0; border-top: 1px solid var(--hair); padding-top: 14px;
+}
 
-.ig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.ig-card { background:var(--card); border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 17px 13px; display:flex; flex-direction:column; }
-.ig-card-head { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
-.ig-card-num { flex:0 0 auto; font-family:var(--font-display); font-weight:600; font-size:24px; color:var(--accent); line-height:.8; font-variation-settings:"opsz" 72; }
-.ig-card-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0; line-height:1.12; }
-.ig-card-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); margin:0; line-height:1.46; text-align:left; }
+/* ---- Abschnittstrenner ---- */
+.sec { display: flex; align-items: center; gap: 13px; margin: 25px 0 13px; }
+.sec-num {
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  color: var(--paper); background: var(--ink); padding: 3px 7px; line-height: 1;
+}
+.sec-text {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.sec-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--hair); }
 
-/* ZWEI WEGE / Vergleich */
-.ig-compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.ig-comp { border:var(--hair) solid var(--card-line); border-radius:var(--radius); padding:15px 18px 13px; background:var(--card); }
-.ig-comp--b { background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 22%, transparent); }
-.ig-comp-tag { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0 0 9px; }
-.ig-comp--b .ig-comp-tag { color:var(--accent-deep); }
-.ig-comp-title { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--leit-dark); margin:0 0 7px; }
-.ig-comp ul { margin:0; padding:0; list-style:none; }
-.ig-comp li { font-family:var(--font-display); font-size:12.5px; color:var(--ink); line-height:1.42; padding:4px 0 4px 18px; position:relative; }
-.ig-comp li::before { content:"—"; position:absolute; left:0; color:var(--muted); }
-.ig-comp--b li::before { content:"→"; color:var(--accent); }
+/* ---- Fließtext ---- */
+p.body { font-size: 13.5px; line-height: 1.62; margin: 0 0 12px; color: var(--ink-soft); }
+p.body:last-child { margin-bottom: 0; }
+.body strong { color: var(--ink); font-weight: 500; }
 
-/* BELEG-KARTE */
-.ig-evidence { background:var(--leit-tint2); border:var(--hair) solid var(--card-line); border-left:3px solid var(--leit); border-radius:0 var(--radius) var(--radius) 0; padding:13px 16px; }
-.ig-evidence-lab { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
-.ig-evidence-text { font-family:var(--font-display); font-size:12.5px; line-height:1.48; color:var(--ink); margin:0; }
-.ig-evidence-text strong { color:var(--leit-dark); font-weight:600; }
-.ig-evidence-src { font-family:var(--font-ui); font-size:9.5px; color:var(--muted); margin:7px 0 0; line-height:1.4; }
+/* Blocksatz + Silbentrennung auf Text-Elementen */
+.lead, p.body, .card-body, .finding, .verdict p, .faustregel p,
+.loop-text, .gate-note p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
 
-/* EINORDNUNG-KASTEN */
-.ig-note { border:var(--hair) solid var(--card-line); border-left:3px solid var(--leit); border-radius:0 var(--radius) var(--radius) 0; background:var(--leit-tint2); padding:14px 18px; }
-.ig-note-tag { font-family:var(--font-ui); font-size:9.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
-.ig-note-body { font-family:var(--font-display); font-size:12.5px; color:var(--ink); line-height:1.5; margin:0; }
-.ig-note-body b { color:var(--leit-dark); font-weight:600; }
-.ig-note-body + .ig-note-body { margin-top:7px; }
+/* ---- Karten-Grids ---- */
+.grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 
-/* FAUSTREGEL */
-.ig-rule-box { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:18px; border:var(--hair) solid var(--card-line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--card); padding:16px 20px; }
-.ig-rule-shield { flex:0 0 auto; width:54px; height:54px; color:var(--accent); display:flex; align-items:center; justify-content:center; }
-.ig-rule-shield svg { width:100%; height:100%; }
-.ig-rule-label { font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
-.ig-rule-text { font-family:var(--font-display); font-size:16.5px; font-weight:600; color:var(--leit-dark); line-height:1.3; margin:0; }
-.ig-rule-text em { color:var(--accent); font-style:normal; }
-.ig-rule-foot { font-family:var(--font-display); font-size:12.5px; color:var(--muted); margin:7px 0 0; font-style:italic; }
+/* ---- Karte ---- */
+.card {
+  background: #fff; border: 1px solid var(--hair-2); padding: 17px 18px 15px;
+  display: flex; flex-direction: column;
+}
+.card.key {
+  background: var(--fill); border: none; border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+.card-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 9px; }
+.card-num {
+  font-family: var(--serif); font-weight: 300; font-size: 28px;
+  color: var(--ink); line-height: .8;
+}
+.card-num.dia { font-size: 15px; color: var(--gray); }
+.card-title {
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  color: var(--ink); margin: 0; line-height: 1.2;
+}
+.card-body { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+.card-cite {
+  font-family: var(--serif); font-style: italic; font-size: 11.5px;
+  color: var(--gray); margin: 11px 0 0; padding-top: 9px;
+}
 
-/* VERDICT */
-.ig-verdict { background:var(--accent-soft); border:2px solid var(--accent); border-radius:var(--radius); padding:16px 20px; }
-.ig-verdict-lab { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-deep); margin:0 0 8px; }
-.ig-verdict p { font-family:var(--font-display); font-size:13px; line-height:1.5; margin:0 0 9px; text-align:justify; hyphens:auto; }
-.ig-verdict p:last-child { margin-bottom:0; }
-.ig-verdict strong { color:var(--leit-dark); font-weight:600; }
+/* ---- Fokusbox (Faustregel) ---- */
+.faustregel { background: var(--box); color: var(--paper); padding: 15px 24px; margin: 13px 0; }
+.faustregel .fr-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray-2); margin: 0 0 9px;
+}
+.faustregel p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 18px; line-height: 1.42; margin: 0; color: #f4f3ef;
+}
+.faustregel p.fr-foot {
+  font-family: var(--sans); font-style: normal; font-size: 11px; font-weight: 500;
+  color: var(--gray-2); margin-top: 8px; line-height: 1.5; text-align: left; hyphens: none;
+}
 
-.ig-footnote { font-family:var(--font-display); font-size:11px; color:var(--muted); line-height:1.45; margin:14px 0 0; }
+/* ---- Timeline (Loop) ---- */
+.loop { margin: 6px 0 0; border-left: 1.5px solid var(--hair-2); padding-left: 0; }
+.loop-step {
+  display: flex; align-items: baseline; gap: 14px; position: relative;
+  padding: 9px 0 9px 18px;
+}
+.loop-step::before {
+  content: ""; position: absolute; left: -5px; top: 15px;
+  width: 8px; height: 8px; background: var(--gray); border-radius: 50%;
+}
+.loop-step.adapt::before {
+  width: 9px; height: 9px; left: -5.5px; background: var(--ink);
+  border-radius: 0; transform: rotate(45deg); top: 15px;
+}
+.loop-time {
+  font-family: var(--mono); font-weight: 500; font-size: 10px;
+  letter-spacing: .04em; color: var(--ink); white-space: nowrap;
+  min-width: 60px; padding-top: 1px;
+}
+.loop-text { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.loop-text b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
 
-.ig-footer { display:flex; align-items:center; gap:14px; border-top:1px solid var(--line); padding-top:12px; margin-top:26px; font-family:var(--font-ui); }
-.ig-footer-meta { font-size:9.5px; font-weight:600; letter-spacing:0.06em; color:var(--muted); text-transform:uppercase; }
-.ig-footer-tag { margin-left:auto; font-family:var(--font-display); font-size:11px; font-style:italic; color:var(--accent); text-align:right; }
+/* ---- Gate-Notiz (gestrichelter Kasten) ---- */
+.gate-note { border: 1px dashed var(--gray); padding: 10px 16px; margin: 10px 0 0; }
+.gate-note .gn-lab {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  display: block; margin-bottom: 5px;
+}
+.gate-note p { font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+.gate-note p + p { margin-top: 7px; }
+.gate-note .ttip { font-family: var(--mono); font-size: 11px; color: var(--ink); }
+
+/* ---- Tabelle ---- */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+th {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; text-align: left;
+  color: var(--gray); padding: 6px 10px; border-bottom: 1.5px solid var(--ink);
+}
+td {
+  padding: 7px 10px; border-bottom: 1px solid var(--hair);
+  vertical-align: middle; color: var(--ink-soft);
+}
+td.math { font-family: var(--sans); font-weight: 600; color: var(--ink); }
+tr:last-child td { border-bottom: 0; }
+
+.badge {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 7px; white-space: nowrap; display: inline-block;
+}
+.badge.voll { background: var(--ink); color: var(--paper); }
+.badge.basis { border: 1px solid var(--ink); color: var(--ink); }
+
+/* ---- Blockquote (Sheet-Stil mit linker Linie) ---- */
+blockquote.quote { margin: 22px 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink); }
+blockquote.quote p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 21px; line-height: 1.38; color: var(--ink); margin: 0;
+}
+blockquote.quote cite {
+  display: block; font-family: var(--mono); font-style: normal;
+  font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray); margin-top: 13px;
+}
+
+/* ---- Befunde / Findings (Quadrat-Marker) ---- */
+.finding {
+  font-size: 13px; line-height: 1.55; margin: 0 0 12px; padding-left: 18px;
+  position: relative; color: var(--ink-soft);
+}
+.finding::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 6px; height: 6px; background: var(--ink);
+}
+.finding b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
+
+/* ---- Urteils-Box / Verdict ---- */
+.verdict {
+  background: var(--fill); border-top: 2px solid var(--ink);
+  padding: 15px 22px; margin: 13px 0 0;
+}
+.verdict .v-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gray); margin: 0 0 10px;
+}
+.verdict p { font-size: 13.5px; line-height: 1.6; margin: 0 0 10px; color: var(--ink-soft); }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict p.em { font-style: italic; color: var(--ink); }
+
+/* ---- Footer (Sheet) ---- */
+.foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair);
+  font-family: var(--mono); font-size: 9px; color: var(--gray);
+  display: flex; justify-content: space-between; letter-spacing: .06em;
+}
+.foot span:first-child { white-space: nowrap; flex-shrink: 0; }
+.foot span:last-child { text-align: right; margin-left: 20px; }
+
+/* ---- Kennzahl-Baustein (improvisiert: Mono-Zahl + Fließtext, wie .card key im Querformat) ---- */
+.stat-box {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 22px;
+  background: var(--fill); border-top: 2px solid var(--ink); padding: 18px 22px;
+}
+.stat-num {
+  font-family: var(--mono); font-weight: 500; font-size: 46px;
+  color: var(--ink); line-height: .9; letter-spacing: -.01em;
+}
+.stat-text { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.stat-text strong { color: var(--ink); font-weight: 500; }
+.footnote {
+  font-family: var(--sans); font-size: 10px; color: var(--gray); line-height: 1.48;
+  margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--hair);
+}
+
+/* ================================================
+   DIAGRAMME (beide Modi) — hier ungenutzt, Vollständigkeit halber drin
+   ================================================ */
+figure.fig { margin: 44px 0; }
+.fig-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-top: 1px solid var(--hair-2); padding-top: 12px; margin-bottom: 26px;
+}
+.fig-head .abb {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+}
+.fig-head .ti { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
+figcaption {
+  font-family: var(--sans); font-size: 12px; line-height: 1.5; color: var(--gray);
+  margin-top: 20px; max-width: 32rem;
+  border-left: 1px solid var(--hair-2); padding-left: 14px;
+}
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--mono); }
+.lbl-sans { font-family: var(--sans) !important; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 34px; }
+figure.fig.tight { margin: 0 0 6px; }
+
+/* ================================================
+   PRINT-BUTTON (screen-only)
+   ================================================ */
+.print-btn {
+  position: fixed; top: 22px; right: 22px; z-index: 50;
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; background: var(--ink); color: #fff;
+  border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.5);
+}
+.print-btn:hover { background: #000; }
+
+/* ================================================
+   MOBIL (schmale Bildschirme, nicht Druck)
+   ================================================ */
+@media screen and (max-width: 860px) {
+  body.sw-screen { padding: 0; background: var(--paper); }
+  .sheet {
+    width: 100%; min-height: auto; margin: 0; padding: 36px 22px 32px;
+    box-shadow: none;
+  }
+  .mast { flex-wrap: wrap; gap: 10px 16px; padding-right: 132px; }
+  .mast-meta { text-align: left; }
+  .sec-text { white-space: normal; min-width: 0; }
+  .title { font-size: clamp(26px, 8vw, 36px); }
+  .grid, .grid-3, .grid2 { grid-template-columns: 1fr; }
+  .foot { flex-wrap: wrap; gap: 6px 16px; }
+  .foot span:last-child { text-align: left; margin-left: 0; }
+  .print-btn { top: 14px; right: 14px; padding: 9px 16px; font-size: 11px; }
+}
+
+/* ================================================
+   PRINT (@media print)
+   ================================================ */
+@page { size: A4; margin: 0; }
 
 @media print {
-  @page { size:A4; margin:0; }
-  body { background:#fff !important; padding:0 !important; }
-  .ig-page { box-shadow:none !important; margin:0; }
-  .ig-page--a4 { height:297mm; min-height:297mm; overflow:hidden; }
-  .ig-card, .ig-evidence, .ig-stat, .ig-rule-box, .ig-verdict, .ig-note, .ig-comp { break-inside:avoid; page-break-inside:avoid; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .screen-only { display: none !important; }
+
+  .sheet {
+    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: block;
+  }
+  .sheet:last-child { break-after: auto; }
+  .card, .faustregel, .loop-step, .gate-note,
+  blockquote.quote, .verdict, table, tr, .finding, .stat-box { break-inside: avoid; }
+  .sec { break-after: avoid; }
+  p.body { orphans: 3; widows: 3; }
+  .foot { margin-top: 28px; }
 }
 </style>
 </head>
-<body>
+<body class="sw-screen">
+
+<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
 
 <!-- ============ SEITE 1 — Befund + Einordnung ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 1 — Befund + Einordnung">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">Perspektive · Studienlage &amp; Schulpraxis</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Perspektive · Studienlage &amp; Schulpraxis</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">Perspektive · Sek I/II<br>Lernwirksamkeit von KI-Tutoren</div>
+    <div class="mast-meta">Perspektive · Sek I/II<br>Lernwirksamkeit von KI-Tutoren</div>
   </div>
 
-  <p class="ig-kicker">Eine vielzitierte Studie · richtig gelesen</p>
-  <h1 class="ig-title">Krücke oder <em>Gerüst</em></h1>
-  <p class="ig-subtitle">Was die 17-Prozent-Studie wirklich zeigt — und was nicht.</p>
-  <p class="ig-lead">Eine Zahl macht die Runde: Schüler:innen, die mit einem KI-Tutor übten, schnitten in der anschließenden Prüfung ohne KI rund 17 Prozent schlechter ab als die Vergleichsgruppe. Mal dient sie als Beweis, dass KI dumm macht, mal wird sie weggewischt. Beides verfehlt den Befund. Er handelt nicht von der Technik, sondern vom Design ihrer Einbettung — und genau darin liegt eine gute Nachricht für den Unterricht.</p>
+  <p class="kicker">Eine vielzitierte Studie · richtig gelesen</p>
+  <h1 class="title">Krücke oder <em>Gerüst</em></h1>
+  <p class="subtitle">Was die 17-Prozent-Studie wirklich zeigt — und was nicht.</p>
+  <p class="lead">Eine Zahl macht die Runde: Mit KI-Tutor geübt, schnitten Schüler:innen in der Prüfung ohne KI rund 17 Prozent schlechter ab. Mal Beweis, dass KI dumm macht, mal weggewischt — beides verfehlt den Befund: Er handelt von der Bauweise der Einbettung, und darin liegt eine gute Nachricht für den Unterricht.</p>
 
-  <!-- KENNZAHL -->
-  <div class="ig-block">
-    <div class="ig-stat">
-      <div class="ig-stat-num">−17 %</div>
-      <p class="ig-stat-text"><strong>schlechter in der Prüfung ohne KI</strong> — bei Schüler:innen, die zuvor mit einem Tutor übten, der fertige Lösungen lieferte. Eine umgebaute Version desselben Tutors, die nur Hinweise gab, hob den Nachteil auf.</p>
+  <div class="stat-box" style="margin-top:10px;">
+    <div class="stat-num">−17 %</div>
+    <p class="stat-text"><strong>schlechter in der Prüfung ohne KI</strong> — bei Schüler:innen, die zuvor mit einem Tutor übten, der fertige Lösungen lieferte. Eine umgebaute Variante, die nur Hinweise gab, dämpfte den Nachteil deutlich.</p>
+  </div>
+  <p class="footnote">Quelle: kontrolliertes Experiment, drei Gruppen — ohne KI, lösender Tutor („GPT Base"), hinweisgebender Tutor („GPT Tutor"); die lösende Variante schnitt 17&nbsp;Prozent schlechter ab als ohne KI (Bastani, H., Bastani, O., Sungu, A. et&nbsp;al., 2025: Generative AI without guardrails can harm learning. <em>PNAS</em> 122(26)). Verwandt, eigene Untersuchung: „Scaffold or Crutch?" (Wang, K. D. et&nbsp;al., 2024, arXiv:2412.02653). Größenordnung aus einem Setting, kein Naturgesetz.</p>
+
+  <div class="sec" style="margin-top:14px;"><span class="sec-num">01</span><span class="sec-text">Was wirklich verglichen wurde</span><span class="sec-rule"></span></div>
+  <p class="body">Entscheidend: Die Studie stellte nicht nur „KI" gegen „keine KI", sondern <strong>zwei Bauweisen desselben Werkzeugs</strong> gegeneinander. Die eine nahm den Schüler:innen die Denkarbeit ab, die andere gab sie zurück. Das Lernergebnis folgte dieser Trennlinie, nicht der bloßen Anwesenheit von KI.</p>
+
+  <div class="grid" style="margin-top:6px;">
+    <div class="card">
+      <div class="card-head"><span class="card-num dia">—</span><h3 class="card-title">Die Krücke — die KI löst</h3></div>
+      <p class="card-body">Liefert die fertige Antwort. Die Übung fühlt sich erfolgreich an, flüssig und richtig. Geübt wird das Abrufen der KI, nicht das eigene Verfahren. Fällt die Stütze weg, fehlt das Gelernte.</p>
     </div>
-    <p class="ig-footnote">Quelle: Die 17 Prozent stammen aus einem kontrollierten Experiment, in dem eine Gruppe mit einem lösenden KI-Tutor („GPT-Base") übte, eine andere mit einer umgebauten Variante, die nur Hinweise gab — die Lösungs-Variante schnitt in der anschließenden Prüfung ohne KI rund 17 Prozent schlechter ab (Bastani et&nbsp;al., „Generative AI without guardrails can harm learning", PNAS 2025). Didaktisch verwandt, aber eine eigene Untersuchung: die Befragung „Scaffold or Crutch? Examining College Students' Use and Views of Generative AI Tools for STEM Education" (2024). Die Prozentzahl bezeichnet eine Größenordnung aus einem konkreten Setting, kein Naturgesetz.</p>
-  </div>
-
-  <!-- 01 · WAS WIRKLICH VERGLICHEN WURDE -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">01</span><span class="ig-seclabel-text">Was wirklich verglichen wurde</span><span class="ig-seclabel-rule"></span></div>
-    <p class="ig-p">Entscheidend ist, dass nicht „KI" gegen „keine KI" stand, sondern <strong>zwei Bauweisen desselben Werkzeugs</strong> gegeneinander. Die eine nahm den Schüler:innen die Denkarbeit ab, die andere gab sie zurück. Der Unterschied im Lernergebnis folgte exakt dieser Trennlinie.</p>
-    <div class="ig-compare">
-      <div class="ig-comp">
-        <p class="ig-comp-tag">Die Krücke</p>
-        <p class="ig-comp-title">Die KI löst</p>
-        <ul>
-          <li>liefert die fertige Antwort auf Nachfrage</li>
-          <li>die Übung fühlt sich erfolgreich an — flüssig, schnell, richtig</li>
-          <li>geübt wird das Abrufen der KI, nicht das eigene Verfahren</li>
-          <li>fällt die Stütze weg, fehlt das Gelernte</li>
-        </ul>
-      </div>
-      <div class="ig-comp ig-comp--b">
-        <p class="ig-comp-tag">Das Gerüst</p>
-        <p class="ig-comp-title">Die KI fragt</p>
-        <ul>
-          <li>gibt nur Hinweise, hält die Lösung zurück</li>
-          <li>die Übung fühlt sich anstrengender an — und trägt</li>
-          <li>geübt wird der Denkschritt, den die Prüfung verlangt</li>
-          <li>fällt die Stütze weg, bleibt das Verfahren</li>
-        </ul>
-      </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num dia">→</span><h3 class="card-title">Das Gerüst — die KI fragt</h3></div>
+      <p class="card-body">Gibt nur Hinweise, hält die Lösung zurück. Die Übung fühlt sich anstrengender an — und trägt. Geübt wird der Denkschritt, den die Prüfung verlangt. Fällt die Stütze weg, bleibt das Verfahren.</p>
     </div>
   </div>
 
-  <!-- 02 · DER WIDERHALL -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">02</span><span class="ig-seclabel-text">Kein Einzelbefund</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-grid">
-      <div class="ig-evidence">
-        <p class="ig-evidence-lab">Befund · kognitive Auslagerung</p>
-        <p class="ig-evidence-text">Ein Quasi-Experiment fand: <strong>strukturiertes</strong>, didaktisch gerüstetes Auslagern von Teilaufgaben an die KI verbesserte das kritische Denken. Auslagern ist nicht per se schädlich — die Bedingungen entscheiden.</p>
-        <p class="ig-evidence-src">„Cognitive Offload Instruction with Generative AI", Quasi-Experiment (2025)</p>
-      </div>
-      <div class="ig-evidence">
-        <p class="ig-evidence-lab">Befund · OECD</p>
-        <p class="ig-evidence-text">Generative KI erzeugt Lerngewinne nur bei klarem pädagogischem Zweck. Ohne didaktische Führung verbessert das Auslagern an die KI nur das <strong>Produkt</strong>, ohne echten Lernzuwachs.</p>
-        <p class="ig-evidence-src">OECD, Digital Education Outlook 2026</p>
-      </div>
+  <div class="sec" style="margin-top:16px;"><span class="sec-num">02</span><span class="sec-text">Kein Einzelbefund</span><span class="sec-rule"></span></div>
+  <p class="body">Auslagern selbst ist damit kein Werturteil — entscheidend ist, ob es bewusst und gerüstet geschieht (wie oben) oder unreflektiert Lösungen abruft (die Krücke). Zwei weitere Befunde bestätigen das Muster:</p>
+  <div class="grid">
+    <div class="card">
+      <p class="card-cite" style="margin:0 0 6px;padding-top:0;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);">Befund · kognitive Auslagerung</p>
+      <p class="card-body"><strong>Strukturiertes</strong>, gerüstetes Auslagern von Teilaufgaben an die KI verbesserte in einem Quasi-Experiment zum Essay-Schreiben das kritische Denken. Auslagern ist nicht per se schädlich, die Bedingungen entscheiden.</p>
+      <p class="card-cite">Cognitive Offload Instruction with Generative AI (2025), <em>Forum for Linguistic Studies</em></p>
     </div>
-    <p class="ig-footnote">Über die Einzelstudie hinaus zeigt sich derselbe Mechanismus: Nicht das Werkzeug entscheidet über den Lernerfolg, sondern ob es die Denkarbeit abnimmt oder zurückgibt.</p>
+    <div class="card">
+      <p class="card-cite" style="margin:0 0 6px;padding-top:0;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);">Befund · OECD</p>
+      <p class="card-body">Generative KI erzeugt Lerngewinne nur bei klarem pädagogischem Zweck. Ohne didaktische Führung verbessert das Auslagern nur das <strong>Produkt</strong>, ohne echten Lernzuwachs.</p>
+      <p class="card-cite">OECD (2026): Digital Education Outlook 2026. OECD Publishing.</p>
+    </div>
   </div>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 1/2</div>
-    <div class="ig-footer-tag">„nicht Technik, sondern Bauweise"</div>
+  <div class="foot">
+    <span>kruecke-oder-geruest · Seite 1/2</span>
+    <span>„nicht Technik, sondern Bauweise"</span>
   </div>
-</div>
+</section>
 
 <!-- ============ SEITE 2 — Konsequenz + Urteil ============ -->
-<div class="ig-page ig-page--a4 ig-page--dense">
-
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<section class="sheet" data-screen-label="Seite 2 — Konsequenz + Urteil">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">Perspektive · Studienlage &amp; Schulpraxis</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Perspektive · Studienlage &amp; Schulpraxis</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">Vom Befund zur Praxis<br>Gerüst statt Krücke bauen</div>
+    <div class="mast-meta">Vom Befund zur Praxis<br>Gerüst statt Krücke bauen</div>
   </div>
 
-  <!-- 03 · WAS FOLGT -->
-  <div class="ig-seclabel"><span class="ig-seclabel-num">03</span><span class="ig-seclabel-text">Was daraus folgt</span><span class="ig-seclabel-rule"></span></div>
-  <p class="ig-p">Wenn der Unterschied in der Bauweise liegt, ist er gestaltbar. Ein KI-Tutor lässt sich so einrichten, dass er fragt statt vorzusagen — das ist eine Frage des Auftrags an die Maschine, nicht der Maschine selbst. Drei Bedingungen machen aus der Krücke ein Gerüst.</p>
-  <div class="ig-grid" style="grid-template-columns:repeat(3,1fr);">
-    <div class="ig-card">
-      <div class="ig-card-head"><span class="ig-card-num">1</span><h3 class="ig-card-title">Hinweise statt Lösungen</h3></div>
-      <p class="ig-card-body">Der Tutor endet jede Hilfe mit einer Frage und verrät das Ergebnis nicht. Die Anstrengung bleibt bei den Schüler:innen — sie ist der Lernertrag, nicht sein Hindernis.</p>
-    </div>
-    <div class="ig-card">
-      <div class="ig-card-head"><span class="ig-card-num">2</span><h3 class="ig-card-title">Prüfen ohne Stütze</h3></div>
-      <p class="ig-card-body">Was mit KI geübt wurde, muss ohne KI gezeigt werden können. Die Prüfung trennt geliehene von eigener Leistung — und macht sichtbar, ob das Gerüst getragen hat.</p>
-    </div>
-    <div class="ig-card">
-      <div class="ig-card-head"><span class="ig-card-num">3</span><h3 class="ig-card-title">Auslagern bewusst wählen</h3></div>
-      <p class="ig-card-body">Nicht jeder Denkschritt muss selbst gegangen werden. Aber die Entscheidung, welchen man abgibt und welchen nicht, gehört zum Lernen — nicht der Maschine überlassen.</p>
-    </div>
-  </div>
+  <div class="sec"><span class="sec-num">03</span><span class="sec-text">Was daraus folgt</span><span class="sec-rule"></span></div>
+  <p class="body">Liegt der Unterschied in der Bauweise, so ist er gestaltbar. Ein KI-Tutor lässt sich so einrichten, dass er fragt statt vorzusagen: eine Frage des Auftrags an die Maschine, nicht der Maschine selbst. Drei Bedingungen machen aus der Krücke ein Gerüst.</p>
 
-  <!-- 04 · ABGRENZUNG -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">04</span><span class="ig-seclabel-text">Was dieser Beitrag nicht behauptet</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-note">
-      <p class="ig-note-tag">Was die Zahl nicht sagt</p>
-      <p class="ig-note-body">Die 17 Prozent sind <b>kein Verbots-Argument</b>. Sie stammen aus einem bestimmten Fach, Alter und Aufbau; die Übertragung auf andere Settings ist offen, und die Zahl selbst ist eine Größenordnung, kein Messwert für jede Klasse. Wer daraus „KI macht dumm" macht, überdehnt den Befund.</p>
-      <p class="ig-note-body">Ebenso falsch ist das Wegwischen. Der Mechanismus — eine Stütze, die das Üben erleichtert und das Lernen verhindert — ist in mehreren Studien dieselbe Linie. Die nüchterne Lesart liegt dazwischen: <b>Es kommt darauf an, wie man das Werkzeug baut.</b></p>
+  <div class="grid-3" style="margin-top:10px;">
+    <div class="card key">
+      <div class="card-head"><span class="card-num">1</span><h3 class="card-title">Hinweise statt Lösungen</h3></div>
+      <p class="card-body">Der Tutor endet jede Hilfe mit einer Frage und verrät das Ergebnis nicht. Die Anstrengung bleibt bei den Schüler:innen: Sie ist der Lernertrag, nicht sein Hindernis.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Prüfen ohne Stütze</h3></div>
+      <p class="card-body">Was mit KI geübt wurde, muss ohne KI gezeigt werden können. Die Prüfung trennt geliehene von eigener Leistung und macht sichtbar, ob das Gerüst getragen hat.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num">3</span><h3 class="card-title">Auslagern bewusst wählen</h3></div>
+      <p class="card-body">Nicht jeder Denkschritt muss selbst gegangen werden. Aber die Entscheidung, welchen man abgibt und welchen nicht, gehört zum Lernen; sie darf nicht der Maschine überlassen werden.</p>
     </div>
   </div>
 
-  <!-- FAUSTREGEL -->
-  <div class="ig-block">
-    <div class="ig-rule-box">
-      <div class="ig-rule-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></div>
-      <div>
-        <p class="ig-rule-label">Faustregel</p>
-        <p class="ig-rule-text">Eine KI, die <em>löst</em>, ist eine Krücke. Eine KI, die <em>fragt</em>, ist ein Gerüst. Den Unterschied baut man ein, er entsteht nicht von selbst.</p>
-        <p class="ig-rule-foot">Was leicht durch die Übung trägt, trägt selten durch die Prüfung.</p>
-      </div>
-    </div>
+  <div class="sec"><span class="sec-num">04</span><span class="sec-text">Was dieser Beitrag nicht behauptet</span><span class="sec-rule"></span></div>
+  <div class="gate-note">
+    <span class="gn-lab">Was die Zahl nicht sagt</span>
+    <p>Die 17 Prozent sind <strong>kein Verbots-Argument</strong>. Sie stammen aus einem bestimmten Fach, Alter und Aufbau; die Übertragung auf andere Settings ist offen, und die Zahl selbst ist eine Größenordnung, kein Messwert für jede Klasse. Wer daraus „KI macht dumm" macht, überdehnt den Befund.</p>
+    <p>Ebenso falsch ist das Wegwischen. Der Mechanismus — eine Stütze, die das Üben erleichtert und das Lernen verhindert — zieht sich als dieselbe Linie durch mehrere Studien. Die nüchterne Lesart liegt dazwischen: <strong>Es kommt darauf an, wie man das Werkzeug baut.</strong></p>
   </div>
 
-  <!-- URTEIL -->
-  <div class="ig-block">
-    <div class="ig-verdict">
-      <p class="ig-verdict-lab">Worauf es hinausläuft</p>
-      <p>Die 17-Prozent-Studie ist kein Urteil über KI, sondern über eine bestimmte Art, sie einzusetzen. Sie bestätigt, was gute Didaktik längst weiß: <strong>Lernen entsteht in der Anstrengung, nicht in ihrer Umgehung.</strong> Ein Werkzeug, das die Anstrengung wegnimmt, optimiert das Ergebnis und untergräbt das Lernen zugleich.</p>
-      <p>Das ist befreiend, weil es gestaltbar ist. Die Frage lautet nicht „KI ja oder nein", sondern: Gibt mein Werkzeug die Denkarbeit zurück oder nimmt es sie ab? Wer das prüft, hat aus einer Schlagzeile eine Konstruktionsregel gemacht.</p>
-    </div>
+  <div class="faustregel">
+    <p class="fr-lab">Faustregel</p>
+    <p>Eine KI, die <em>löst</em>, ist eine Krücke. Eine KI, die <em>fragt</em>, ist ein Gerüst. Den Unterschied baut man ein, er entsteht nicht von selbst.</p>
+    <p class="fr-foot">Was leicht durch die Übung trägt, trägt selten durch die Prüfung.</p>
   </div>
 
-  <div class="ig-footer">
-    <div class="ig-footer-meta">Michael Schippers · Seite 2/2</div>
-    <div class="ig-footer-tag">„die Anstrengung ist der Lernertrag"</div>
+  <div class="verdict">
+    <p class="v-lab">Worauf es hinausläuft</p>
+    <p>Die 17-Prozent-Studie ist kein Urteil über KI, sondern über eine bestimmte Art, sie einzusetzen. Sie bestätigt, was gute Didaktik längst weiß: <strong>Lernen entsteht in der Anstrengung, nicht in ihrer Umgehung.</strong> Ein Werkzeug, das die Anstrengung wegnimmt, optimiert das Ergebnis und untergräbt das Lernen zugleich.</p>
+    <p class="em">Darin liegt eine Entlastung: Was an der Bauweise liegt, lässt sich anders bauen. Statt „KI ja oder nein" lautet die Frage: Gibt mein Werkzeug die Denkarbeit zurück, oder nimmt es sie ab? Wer so fragt, liest aus einer Schlagzeile eine Konstruktionsregel heraus.</p>
   </div>
-</div>
+
+  <div class="foot">
+    <span>kruecke-oder-geruest · Seite 2/2 · teacher <em>on</em> the loop</span>
+    <span>„die Anstrengung ist der Lernertrag"</span>
+  </div>
+</section>
+
+<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>

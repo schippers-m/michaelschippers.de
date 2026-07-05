@@ -1,406 +1,537 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernen im KI-Zeitalter</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
-/* ============================================================
-   INFOGRAFIK — EDITORIAL-Stil
-   Strukturgleich zu aufgaben-ki-zeitalter.html. Identische
-   .ig-*-Klassen, identisches Farb-/Schrift-/Detailkleid.
-   Tannengrün + warmes Off-White + Terrakotta-Akzent.
-   ============================================================ */
+/* ================================================
+   sw-minimal — Design-System CSS
+   Monochromes editorial Design für A4-Print-Dokumente
+   ================================================ */
 
-/* Lokale Schriften — self-hosted, kein externer Request (DSGVO). Variable Fonts. */
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+/* ---------- sw-minimal Fonts (lokale Dateien, PDF-sandbox-sicher) ---------- */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: italic; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-italic.woff2') format('woff2'); }
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
+/* ---------- Tokens ---------- */
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-ui:      'Inter', "Helvetica Neue", Arial, sans-serif;
-  --leit:        #1F4A3F;
-  --leit-dark:   #15342C;
-  --leit-tint:   #EAF1EE;
-  --leit-tint2:  #F3F7F5;
-  --paper:       #FAF7F1;
-  --ink:         #21201C;
-  --accent:      #C2603E;
-  --accent-deep: #9A4A2F;
-  --accent-soft: #F6EAE3;
-  --on-accent:   #ffffff;
-  --muted:       #7C766B;
-  --line:        #D8D2C6;
-  --card:        #ffffff;
-  --card-line:   #E2DCD0;
-  --grau-box:    #F1EEE6;
-  --radius:    4px;
-  --radius-sm: 3px;
-  --hair: 1px;
+  --ink:      #121211;
+  --ink-soft: #3c3c38;
+  --gray:     #8a8a85;
+  --gray-2:   #b3b3ad;
+  --hair:     #e4e4de;
+  --hair-2:   #d3d3cb;
+  --paper:    #fcfcfa;
+  --fill:     #f2f2ee;
+  --fill-2:   #ebebe6;
+  --box:      #8f8f8c;
+  --serif: "Newsreader", Georgia, serif;
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
 }
 
-.ig-page {
-  font-family: var(--font-display);
-  color: var(--ink);
-  background: var(--paper);
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  line-height: 1.5;
-  font-variation-settings: "opsz" 24;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
-.ig-page--a4 { width: 794px; min-height: 1123px; padding: 52px 50px 36px; }
+body { margin: 0; color: var(--ink); font-family: var(--serif); }
+em, i { font-style: italic; }
+strong { font-weight: 500; color: var(--ink); }
+a { color: inherit; }
+
+/* ================================================
+   MODUS A: SHEET (gestapelte A4-Blätter)
+   body.sw-screen + section.sheet je Seite
+   ================================================ */
+
+body.sw-screen {
+  padding: 30px 0;
+  background: #e6e4dd;
+}
+
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto 30px;
+  background: var(--paper);
+  padding: 42px 64px 22px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 26px 70px -38px rgba(0,0,0,.30);
+  display: flex;
+  flex-direction: column;
+}
 
 /* ---- Masthead ---- */
-.ig-masthead {
+.mast {
   display: flex; align-items: flex-end; justify-content: space-between;
-  border-bottom: 2px solid var(--leit);
-  padding-bottom: 10px; margin-bottom: 22px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 9px; margin-bottom: 20px;
 }
-.ig-brand { display: flex; align-items: center; gap: 11px; }
-.ig-brand-mark {
-  flex: 0 0 auto; width: 34px; height: 34px;
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 34px; height: 34px;
   display: flex; align-items: center; justify-content: center;
-  background: var(--leit); color: var(--paper);
-  font-family: var(--font-display); font-weight: 600; font-size: 19px;
-  border-radius: var(--radius-sm); font-variation-settings: "opsz" 48;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .02em;
 }
-.ig-brand-name {
-  font-family: var(--font-ui); font-weight: 700; font-size: 12.5px;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--leit-dark); line-height: 1.1;
+.brand-name {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .17em; text-transform: uppercase; color: var(--ink); line-height: 1.1;
 }
-.ig-brand-sub {
-  font-family: var(--font-display); font-style: italic;
-  font-size: 12px; color: var(--muted); font-weight: 400;
-  margin-top: 2px; letter-spacing: 0;
-}
-.ig-masthead-meta {
-  font-family: var(--font-ui); font-size: 9.5px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--accent); text-align: right; line-height: 1.5;
+.brand-sub { font-style: italic; font-size: 13px; color: var(--gray); margin-top: 3px; }
+.mast-meta {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gray); text-align: right; line-height: 1.6;
 }
 
-/* ---- Title ---- */
-.ig-kicker {
-  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--accent); margin: 0 0 10px;
+/* ---- Kicker / Titel / Untertitel / Lead (Seite 1) ---- */
+.kicker {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--gray); margin: 0 0 8px;
 }
-.ig-title {
-  font-family: var(--font-display); font-size: 44px; font-weight: 600;
-  letter-spacing: -0.018em; line-height: 1.04;
-  color: var(--leit-dark); margin: 0 0 8px;
-  font-variation-settings: "opsz" 96; text-wrap: balance;
+.title {
+  font-family: var(--serif); font-size: 34px; font-weight: 340;
+  letter-spacing: -.02em; line-height: 1.06; color: var(--ink);
+  margin: 0 0 9px; text-wrap: balance;
 }
-.ig-title em { color: var(--accent); font-style: normal; }
-.ig-subtitle {
-  font-family: var(--font-display); font-style: italic;
-  font-size: 16px; font-weight: 400; color: var(--leit); margin: 0; line-height: 1.35;
+.title em { font-style: italic; color: var(--ink); }
+.subtitle {
+  font-family: var(--serif); font-style: italic; font-size: 14.5px;
+  font-weight: 300; color: var(--ink-soft); margin: 0; line-height: 1.4;
 }
-.ig-lead {
-  font-family: var(--font-display); font-size: 13.5px; line-height: 1.5;
-  color: #36342e; margin: 12px 0 0;
-  border-top: 1px solid var(--line); padding-top: 10px;
+.lead {
+  font-size: 12.5px; line-height: 1.48; color: var(--ink-soft);
+  margin: 9px 0 0; border-top: 1px solid var(--hair); padding-top: 8px;
 }
 
-/* ---- Section labels ---- */
-.ig-seclabel { display: flex; align-items: center; gap: 11px; margin: 0 0 16px; }
-.ig-seclabel-num {
-  flex: 0 0 auto; font-family: var(--font-ui); font-weight: 700; font-size: 11px;
-  letter-spacing: 0.04em; color: var(--on-accent); background: var(--accent);
-  padding: 3px 7px; border-radius: 2px; line-height: 1;
+/* ---- Abschnittstrenner ---- */
+.sec { display: flex; align-items: center; gap: 13px; margin: 11px 0 7px; }
+.sec-num {
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  color: var(--paper); background: var(--ink); padding: 3px 7px; line-height: 1;
 }
-.ig-seclabel-text {
-  font-family: var(--font-ui); font-weight: 700; font-size: 12px;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--leit-dark); white-space: nowrap;
+.sec-text {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
 }
-.ig-seclabel-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--line); }
+.sec-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--hair); }
 
-.ig-block { margin-top: 26px; }
-.ig-block:first-child { margin-top: 0; }
+/* ---- Fließtext ---- */
+p.body { font-size: 13.5px; line-height: 1.62; margin: 0 0 12px; color: var(--ink-soft); }
+p.body:last-child { margin-bottom: 0; }
+.body strong { color: var(--ink); font-weight: 500; }
 
-/* ---- Icons ---- */
-.ig-icon { width: 30px; height: 30px; display: block; flex: 0 0 auto; color: var(--accent); }
-.ig-icon svg { width: 100%; height: 100%; display: block; }
+/* Blocksatz + Silbentrennung auf Text-Elementen */
+.lead, p.body, .card-body, .finding, .verdict p, .faustregel p,
+.loop-text, .gate-note p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
 
-/* ---- Method cards (mit Mini-Anleitung) ---- */
-.ig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.ig-card {
-  background: var(--card); border: var(--hair) solid var(--card-line);
-  border-radius: var(--radius); padding: 15px 17px 13px;
+/* ---- Karten-Grids ---- */
+.grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+/* ---- Karte ---- */
+.card {
+  background: #fff; border: 1px solid var(--hair-2); padding: 17px 18px 15px;
   display: flex; flex-direction: column;
 }
-.ig-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.ig-card-title {
-  font-family: var(--font-display); font-size: 15.5px; font-weight: 600;
-  color: var(--leit-dark); margin: 0; line-height: 1.15;
+.card.key {
+  background: var(--fill); border: none; border-top: 2px solid var(--ink);
+  padding-top: 16px;
 }
-.ig-card-tool {
-  font-family: var(--font-ui); font-size: 9px; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--accent-deep); background: var(--accent-soft);
-  padding: 2px 6px; border-radius: 2px; margin-left: auto; white-space: nowrap;
+.card-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 9px; }
+.card-num {
+  font-family: var(--serif); font-weight: 300; font-size: 28px;
+  color: var(--ink); line-height: .8;
 }
-.ig-card-body {
-  font-family: var(--font-display); font-size: 12.5px; color: var(--ink);
-  margin: 0 0 9px; line-height: 1.42;
+.card-num.dia { font-size: 15px; color: var(--gray); }
+.card-title {
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  color: var(--ink); margin: 0; line-height: 1.2;
 }
-.ig-howto { margin: auto 0 0; padding: 0; list-style: none; counter-reset: ht; }
-.ig-howto li {
-  font-family: var(--font-ui); font-size: 11px; color: var(--ink);
-  line-height: 1.34; padding: 3px 0 3px 22px; position: relative; counter-increment: ht;
-}
-.ig-howto li::before {
-  content: counter(ht); position: absolute; left: 0; top: 3px;
-  width: 15px; height: 15px; background: var(--leit); color: var(--on-accent);
-  font-family: var(--font-ui); font-weight: 700; font-size: 9px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 3px; line-height: 1;
+.card-body { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+.card-cite {
+  font-family: var(--serif); font-style: italic; font-size: 11.5px;
+  color: var(--gray); margin: 11px 0 0; padding-top: 9px;
 }
 
-/* ---- Transform table ---- */
-.ig-transform { display: flex; flex-direction: column; gap: 0; }
-.ig-transform-row {
-  display: grid; grid-template-columns: 1fr 38px 1fr; align-items: center; gap: 0;
-  padding: 9px 0; border-top: 1px solid var(--line);
+/* ---- Fokusbox (Faustregel) ---- */
+.faustregel { background: var(--box); color: var(--paper); padding: 9px 20px; margin: 8px 0 0; }
+.faustregel .fr-lab {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray-2); margin: 0 0 5px;
 }
-.ig-transform-row:last-child { border-bottom: 1px solid var(--line); }
-.ig-transform-from { font-family: var(--font-display); font-size: 13px; color: var(--muted); }
-.ig-transform-arrow { text-align: center; color: var(--accent); font-size: 18px; line-height: 1; }
-.ig-transform-to { font-family: var(--font-display); font-size: 13px; font-weight: 500; color: var(--leit-dark); }
+.faustregel p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 14px; line-height: 1.32; margin: 0; color: #f4f3ef;
+}
 
-/* ---- Faustregel ---- */
-.ig-rule-box {
-  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;
-  border: var(--hair) solid var(--card-line); border-top: 3px solid var(--accent);
-  border-radius: var(--radius); background: var(--card); padding: 16px 20px;
+/* ---- Timeline (Loop) ---- */
+.loop { margin: 6px 0 0; border-left: 1.5px solid var(--hair-2); padding-left: 0; }
+.loop-step {
+  display: flex; align-items: baseline; gap: 14px; position: relative;
+  padding: 9px 0 9px 18px;
 }
-.ig-rule-shield { flex: 0 0 auto; width: 54px; height: 54px; color: var(--accent);
-  display: flex; align-items: center; justify-content: center; }
-.ig-rule-shield svg { width: 100%; height: 100%; }
-.ig-rule-label {
-  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px;
+.loop-step::before {
+  content: ""; position: absolute; left: -5px; top: 15px;
+  width: 8px; height: 8px; background: var(--gray); border-radius: 50%;
 }
-.ig-rule-text {
-  font-family: var(--font-display); font-size: 16.5px; font-weight: 600;
-  color: var(--leit-dark); line-height: 1.3; margin: 0;
+.loop-step.adapt::before {
+  width: 9px; height: 9px; left: -5.5px; background: var(--ink);
+  border-radius: 0; transform: rotate(45deg); top: 15px;
 }
-.ig-rule-text em { color: var(--accent); font-style: normal; }
-.ig-rule-foot { font-family: var(--font-display); font-size: 12.5px; color: var(--muted); margin: 7px 0 0; font-style: italic; }
+.loop-time {
+  font-family: var(--mono); font-weight: 500; font-size: 10px;
+  letter-spacing: .04em; color: var(--ink); white-space: nowrap;
+  min-width: 60px; padding-top: 1px;
+}
+.loop-text { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.loop-text b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
 
-/* ---- Footer ---- */
-.ig-footer {
-  display: flex; align-items: center; gap: 14px;
-  border-top: 1px solid var(--line); padding-top: 12px; margin-top: 26px;
-  font-family: var(--font-ui);
+/* ---- Gate-Notiz (gestrichelter Kasten) ---- */
+.gate-note { border: 1px dashed var(--gray); padding: 6px 14px; margin: 4px 0 0; }
+.gate-note .gn-lab {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  display: block; margin-bottom: 4px;
 }
-.ig-logo {
-  flex: 0 0 auto; height: 24px; min-width: 24px; border-radius: var(--radius-sm);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 9px; letter-spacing: 0.04em; color: var(--muted);
-  border: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent); padding: 0 8px;
-}
-.ig-footer-meta { font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
-.ig-footer-tag { margin-left: auto; font-family: var(--font-display); font-size: 11px; font-style: italic; color: var(--accent); text-align: right; }
+.gate-note p { font-size: 11px; line-height: 1.46; color: var(--ink-soft); margin: 0; }
+.gate-note .ttip { font-family: var(--mono); font-size: 11px; color: var(--ink); }
 
-/* ---- Dense + print ---- */
-.ig-page--dense { padding: 40px 46px 30px; }
-.ig-page--dense .ig-block { margin-top: 18px; }
-.ig-page--dense .ig-masthead { margin-bottom: 16px; }
+/* ---- Tabelle ---- */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+th {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; text-align: left;
+  color: var(--gray); padding: 6px 10px; border-bottom: 1.5px solid var(--ink);
+}
+td {
+  padding: 7px 10px; border-bottom: 1px solid var(--hair);
+  vertical-align: middle; color: var(--ink-soft);
+}
+td.math { font-family: var(--sans); font-weight: 600; color: var(--ink); }
+tr:last-child td { border-bottom: 0; }
+
+.badge {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 7px; white-space: nowrap; display: inline-block;
+}
+.badge.voll { background: var(--ink); color: var(--paper); }
+.badge.basis { border: 1px solid var(--ink); color: var(--ink); }
+
+/* ---- Blockquote (Sheet-Stil mit linker Linie) ---- */
+blockquote.quote { margin: 22px 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink); }
+blockquote.quote p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 21px; line-height: 1.38; color: var(--ink); margin: 0;
+}
+blockquote.quote cite {
+  display: block; font-family: var(--mono); font-style: normal;
+  font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray); margin-top: 13px;
+}
+
+/* ---- Befunde / Findings (Quadrat-Marker) ---- */
+.finding {
+  font-size: 13px; line-height: 1.55; margin: 0 0 12px; padding-left: 18px;
+  position: relative; color: var(--ink-soft);
+}
+.finding::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 6px; height: 6px; background: var(--ink);
+}
+.finding b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
+
+/* ---- Urteils-Box / Verdict ---- */
+.verdict {
+  background: var(--fill); border-top: 2px solid var(--ink);
+  padding: 15px 22px; margin: 13px 0 0;
+}
+.verdict .v-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gray); margin: 0 0 10px;
+}
+.verdict p { font-size: 13.5px; line-height: 1.6; margin: 0 0 10px; color: var(--ink-soft); }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict p.em { font-style: italic; color: var(--ink); }
+
+/* ---- Footer (Sheet) ---- */
+.foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair);
+  font-family: var(--mono); font-size: 9px; color: var(--gray);
+  display: flex; justify-content: space-between; letter-spacing: .06em;
+}
+.foot span:first-child { white-space: nowrap; flex-shrink: 0; }
+.foot span:last-child { text-align: right; margin-left: 20px; }
+
+/* ---- Eigene ergänzende Klassen für diese Seite (innerhalb der Regeln) ---- */
+
+/* Kompakte Methodenkarte mit Tool-Label statt Icon + Mini-Howto-Liste */
+.grid.dense { gap: 8px; margin-top: 0; }
+.card.tool {
+  padding: 7px 11px 6px;
+}
+.card.tool .card-head {
+  align-items: baseline; gap: 7px; margin-bottom: 3px;
+}
+.card.tool .card-title {
+  font-size: 12.5px;
+}
+.card.tool .card-tool {
+  margin-left: auto; font-family: var(--mono); font-size: 8px; font-weight: 500;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--gray);
+  border: 1px solid var(--hair-2); padding: 2px 5px; white-space: nowrap;
+}
+.card.tool .card-body {
+  font-size: 10.6px; line-height: 1.34; margin: 0 0 4px;
+}
+.howto {
+  margin: auto 0 0; padding: 0; list-style: none; counter-reset: ht;
+}
+.howto li {
+  font-family: var(--sans); font-size: 9.7px; color: var(--ink-soft);
+  line-height: 1.28; padding: 1px 0 1px 16px; position: relative; counter-increment: ht;
+}
+.howto li::before {
+  content: counter(ht); position: absolute; left: 0; top: 1px;
+  width: 11px; height: 11px; background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-weight: 500; font-size: 7.5px;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+
+/* Transform-Zeilen (von → zu) */
+.transform { display: flex; flex-direction: column; margin: 0; }
+.transform-row {
+  display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center;
+  padding: 2px 0; border-top: 1px solid var(--hair);
+}
+.transform-row:last-child { border-bottom: 1px solid var(--hair); }
+.transform-from { font-family: var(--serif); font-size: 11.8px; color: var(--gray); font-style: italic; }
+.transform-arrow { text-align: center; color: var(--gray-2); font-size: 14px; line-height: 1; font-family: var(--mono); }
+.transform-to { font-family: var(--sans); font-size: 11.8px; font-weight: 500; color: var(--ink); }
+
+/* ================================================
+   PRINT-BUTTON (screen-only)
+   ================================================ */
+.print-btn {
+  position: fixed; top: 22px; right: 22px; z-index: 50;
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; background: var(--ink); color: #fff;
+  border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.5);
+}
+.print-btn:hover { background: #000; }
+
+/* ================================================
+   MOBIL (schmale Bildschirme, nicht Druck)
+   ================================================ */
+@media screen and (max-width: 860px) {
+  body.sw-screen { padding: 0; background: var(--paper); }
+  .sheet {
+    width: 100%; min-height: auto; margin: 0; padding: 36px 22px 32px;
+    box-shadow: none;
+  }
+  .mast { flex-wrap: wrap; gap: 10px 16px; padding-right: 132px; }
+  .mast-meta { text-align: left; }
+  .sec-text { white-space: normal; min-width: 0; }
+  .title { font-size: clamp(26px, 8vw, 36px); }
+  .grid, .grid-3, .grid2 { grid-template-columns: 1fr; }
+  .foot { flex-wrap: wrap; gap: 6px 16px; }
+  .foot span:last-child { text-align: left; margin-left: 0; }
+  .print-btn { top: 14px; right: 14px; padding: 9px 16px; font-size: 11px; }
+}
+
+/* ================================================
+   PRINT (@media print)
+   ================================================ */
+@page { size: A4; margin: 0; }
+
 @media print {
-  @page { size: A4; margin: 0; }
-  body { background: #fff !important; padding: 0 !important; }
-  .ig-page--a4 { box-shadow: none !important; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .screen-only { display: none !important; }
+
+  .sheet {
+    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: block;
+  }
+  .sheet:last-child { break-after: auto; }
+  .card, .faustregel, .loop-step, .gate-note,
+  blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
+  .sec { break-after: avoid; }
+  p.body { orphans: 3; widows: 3; }
+  .foot { margin-top: 20px; }
 }
 </style>
 </head>
-<body style="margin:0;background:#e7e4de;padding:24px 0;">
-<div class="ig-page ig-page--a4 ig-page--dense" style="margin:0 auto;box-shadow:0 4px 22px rgba(0,0,0,.16);">
+<body class="sw-screen">
 
-  <!-- MASTHEAD -->
-  <div class="ig-masthead">
-    <div class="ig-brand">
-      <div class="ig-brand-mark">MS</div>
+<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
+
+<!-- ============ SEITE 1 — Lernen im KI-Zeitalter ============ -->
+<section class="sheet" data-screen-label="Seite 1 — KI als Lernwerkzeug">
+  <div class="mast">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
       <div>
-        <div class="ig-brand-name">Michael Schippers</div>
-        <div class="ig-brand-sub">KI als Lernwerkzeug</div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">KI als Lernwerkzeug</div>
       </div>
     </div>
-    <div class="ig-masthead-meta">Lernmethoden · Sek I<br>KI zum eigenen Lernen</div>
+    <div class="mast-meta">Lernmethoden · Sek I<br>KI zum eigenen Lernen</div>
   </div>
 
-  <!-- TITELBLOCK -->
-  <p class="ig-kicker">KI im Unterricht · Lernmethoden · Sek I</p>
-  <h1 class="ig-title">Lernen im KI-Zeitalter — KI als <em>Lernwerkzeug</em></h1>
-  <p class="ig-subtitle">Nicht abschreiben lassen, sondern verstehen lernen.</p>
-  <p class="ig-lead">Dieselben Werkzeuge, die Aufgaben erledigen können, sind auch starke Lernhelfer — wenn die Denkarbeit bei den Schüler:innen bleibt. Diese Übersicht zeigt konkrete Wege, KI zum eigenen Lernen einzusetzen, je mit Kurzanleitung und passendem Werkzeug.</p>
+  <p class="kicker">KI im Unterricht · Lernmethoden · Sek I</p>
+  <h1 class="title">Lernen im <em>KI-Zeitalter</em></h1>
+  <p class="subtitle">Nicht abschreiben lassen, sondern verstehen lernen.</p>
+  <p class="lead">Dieselben Werkzeuge, die Aufgaben erledigen können, sind auch starke Lernhelfer — sofern die Denkarbeit bei dir bleibt. Diese Übersicht zeigt konkrete Wege, KI zum eigenen Lernen einzusetzen, je mit Kurzanleitung und passendem Werkzeug.</p>
 
-  <!-- 01 · NotebookLM: Material hörbar & sichtbar machen -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">01</span><span class="ig-seclabel-text">Material aufbereiten — mit NotebookLM</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-grid">
+  <div class="sec"><span class="sec-num">01</span><span class="sec-text">Material aufbereiten — mit NotebookLM</span><span class="sec-rule"></span></div>
 
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span>
-          <h3 class="ig-card-title">Podcast erstellen</h3>
-          <span class="ig-card-tool">NotebookLM</span>
-        </div>
-        <p class="ig-card-body">Aus dem eigenen Material wird ein ~10-min Dialog zweier Stimmen — ideal für unterwegs und zum Wiederholen.</p>
-        <ol class="ig-howto">
-          <li>Skript, Buchseiten oder Mitschrift hochladen.</li>
-          <li>„Audio-Übersicht" generieren lassen.</li>
-          <li>Hören, danach das Gehörte frei nacherzählen.</li>
-        </ol>
+  <div class="grid dense">
+
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Podcast erstellen</h3>
+        <span class="card-tool">NotebookLM</span>
       </div>
-
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>
-          <h3 class="ig-card-title">Lernvideo erstellen</h3>
-          <span class="ig-card-tool">NotebookLM</span>
-        </div>
-        <p class="ig-card-body">Erklärvideo mit Sprecher, das die Kernpunkte des Materials visuell aufbereitet — gut für visuelle Lerntypen.</p>
-        <ol class="ig-howto">
-          <li>Quellen laden, „Video-Übersicht" wählen.</li>
-          <li>Video ansehen, Notizen in eigenen Worten.</li>
-          <li>Unklarheiten als Rückfrage im Chat klären.</li>
-        </ol>
-      </div>
-
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6"/><path d="M12 17h.01"/></svg></span>
-          <h3 class="ig-card-title">Quiz & Lernkarten</h3>
-          <span class="ig-card-tool">NotebookLM</span>
-        </div>
-        <p class="ig-card-body">Automatische Lernkarten und Quizfragen zu Definitionen und Konzepten — direkt zum Abfragen des eigenen Wissens.</p>
-        <ol class="ig-howto">
-          <li>Material laden, „Lernkarten"/Quiz erzeugen.</li>
-          <li>Erst selbst antworten, dann auflösen.</li>
-          <li>Fehler markieren, gezielt nochmal abfragen.</li>
-        </ol>
-      </div>
-
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="9" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="M8 6.6 16 8.4M7.4 16.3 8 8.5"/></svg></span>
-          <h3 class="ig-card-title">Mindmap & Zusammenfassung</h3>
-          <span class="ig-card-tool">NotebookLM</span>
-        </div>
-        <p class="ig-card-body">Struktur-Übersicht, die zeigt, wie Begriffe zusammenhängen — plus FAQ und Kurzfassung des Stoffs.</p>
-        <ol class="ig-howto">
-          <li>Quellen laden, Mindmap generieren lassen.</li>
-          <li>Die Map selbst aus dem Kopf nachzeichnen.</li>
-          <li>Lücken im Original-Material nachschlagen.</li>
-        </ol>
-      </div>
-
+      <p class="card-body">Aus dem Material wird ein Dialog zweier Stimmen — für unterwegs und zum Wiederholen.</p>
+      <ol class="howto">
+        <li>Material hochladen, „Audio-Übersicht“ erzeugen.</li>
+        <li>Hören, danach frei nacherzählen.</li>
+      </ol>
     </div>
-  </div>
 
-  <!-- 02 · Claude: Verstehen & üben -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">02</span><span class="ig-seclabel-text">Verstehen &amp; üben — mit Claude (o. ä. Chat-KI)</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-grid">
-
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2z"/><path d="M12 8v.01M12 11a1.5 1.5 0 1 0-1.5-1.5"/></svg></span>
-          <h3 class="ig-card-title">Sokratischer Tutor</h3>
-          <span class="ig-card-tool">Claude</span>
-        </div>
-        <p class="ig-card-body">Statt fertiger Lösung stellt die KI Leitfragen, die zum eigenen Denken führen. Aktives statt passives Lernen.</p>
-        <ol class="ig-howto">
-          <li>„Sei mein sokratischer Tutor zu …".</li>
-          <li>„Gib mir nicht die Antwort, frag, was ich weiß."</li>
-          <li>Selbst antworten, erst dann Tipp einfordern.</li>
-        </ol>
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Lernvideo erstellen</h3>
+        <span class="card-tool">NotebookLM</span>
       </div>
-
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M8 5l1.5 3M16 5l-1.5 3"/><path d="M5 12h14l-1.5 8h-11z"/><path d="M9 16h6"/></svg></span>
-          <h3 class="ig-card-title">Feynman-Sparringpartner</h3>
-          <span class="ig-card-tool">Claude</span>
-        </div>
-        <p class="ig-card-body">Man erklärt der KI ein Thema in eigenen Worten; sie deckt Lücken und Trugschlüsse durch Nachfragen auf.</p>
-        <ol class="ig-howto">
-          <li>Thema so einfach wie möglich erklären.</li>
-          <li>KI bitten: „Frag nach, wo ich unklar bin."</li>
-          <li>Lücken füllen, Erklärung neu versuchen.</li>
-        </ol>
-      </div>
-
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg></span>
-          <h3 class="ig-card-title">Prüfungssimulator</h3>
-          <span class="ig-card-tool">Claude</span>
-        </div>
-        <p class="ig-card-body">Übungsklausur im Stil der echten Prüfung; nach der Antwort gibt es Musterlösung und gezieltes Feedback.</p>
-        <ol class="ig-howto">
-          <li>Themen/Niveau nennen, Probeklausur anfordern.</li>
-          <li>Ohne Hilfsmittel schriftlich beantworten.</li>
-          <li>Bewerten lassen, Schwächen nacharbeiten.</li>
-        </ol>
-      </div>
-
-      <div class="ig-card">
-        <div class="ig-card-head">
-          <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-          <h3 class="ig-card-title">Sprach-Gesprächspartner</h3>
-          <span class="ig-card-tool">Claude</span>
-        </div>
-        <p class="ig-card-body">Dialoge in der Fremdsprache üben, Vokabeln im Kontext, Korrektur mit Erklärung statt bloßer Verbesserung.</p>
-        <ol class="ig-howto">
-          <li>Sprache, Niveau und Situation festlegen.</li>
-          <li>Frei schreiben, Korrektur + Grund erfragen.</li>
-          <li>Korrigierte Sätze laut nachsprechen.</li>
-        </ol>
-      </div>
-
+      <p class="card-body">Kommentierte Folienübersicht mit Sprecher — für visuelle Lerntypen.</p>
+      <ol class="howto">
+        <li>Quellen laden, „Video-Übersicht“ wählen.</li>
+        <li>Ansehen, Notizen in eigenen Worten.</li>
+      </ol>
     </div>
-  </div>
 
-  <!-- 03 · Aus passiv mach aktiv -->
-  <div class="ig-block">
-    <div class="ig-seclabel"><span class="ig-seclabel-num">03</span><span class="ig-seclabel-text">Aus passiv mach aktiv</span><span class="ig-seclabel-rule"></span></div>
-    <div class="ig-transform">
-      <div class="ig-transform-row"><div class="ig-transform-from">KI erklärt mir das Thema</div><div class="ig-transform-arrow">→</div><div class="ig-transform-to">Ich erkläre es der KI, sie fragt nach</div></div>
-      <div class="ig-transform-row"><div class="ig-transform-from">KI fasst den Text zusammen</div><div class="ig-transform-arrow">→</div><div class="ig-transform-to">Ich fasse zusammen, KI prüft auf Lücken</div></div>
-      <div class="ig-transform-row"><div class="ig-transform-from">KI gibt mir die Lösung</div><div class="ig-transform-arrow">→</div><div class="ig-transform-to">KI stellt Leitfragen, ich löse selbst</div></div>
-      <div class="ig-transform-row"><div class="ig-transform-from">KI liefert fertige Karteikarten</div><div class="ig-transform-arrow">→</div><div class="ig-transform-to">Ich werde abgefragt und wiederhole gezielt</div></div>
-    </div>
-  </div>
-
-  <!-- FAUSTREGEL -->
-  <div class="ig-block">
-    <div class="ig-rule-box">
-      <div class="ig-rule-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.5 7 9.6 4-1.1 7-5.2 7-9.6V6z"/><path d="m9 12 2 2 4-4.5"/></svg></div>
-      <div>
-        <p class="ig-rule-label">Faustregel</p>
-        <p class="ig-rule-text">KI hilft beim Lernen, wenn sie das Denken <em>anregt</em> — nicht, wenn sie es ersetzt. Die eigene Anstrengung kommt zuerst, die KI gibt Rückmeldung.</p>
-        <p class="ig-rule-foot">Wer sich nur vorsagen lässt, lernt nichts. Wer abgefragt, korrigiert und herausgefordert wird, lernt mehr.</p>
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Quiz &amp; Lernkarten</h3>
+        <span class="card-tool">NotebookLM</span>
       </div>
+      <p class="card-body">Automatische Lernkarten und Quizfragen zu Definitionen und Konzepten.</p>
+      <ol class="howto">
+        <li>Material laden, Lernkarten/Quiz erzeugen.</li>
+        <li>Erst selbst antworten, dann auflösen.</li>
+      </ol>
     </div>
+
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Mindmap &amp; Zusammenfassung</h3>
+        <span class="card-tool">NotebookLM</span>
+      </div>
+      <p class="card-body">Struktur-Übersicht, wie Begriffe zusammenhängen, dazu FAQ und Kurzfassung.</p>
+      <ol class="howto">
+        <li>Quellen laden, Mindmap generieren.</li>
+        <li>Map selbst aus dem Kopf nachzeichnen.</li>
+      </ol>
+    </div>
+
   </div>
 
-  <!-- FOOTER -->
-  <div class="ig-footer">
-    <div class="ig-logo">LOGO</div>
-    <div class="ig-footer-meta">Michael Schippers · KI als Lernwerkzeug</div>
-    <div class="ig-footer-tag">„KI regt das Denken an, sie ersetzt es nicht"</div>
+  <div class="sec"><span class="sec-num">02</span><span class="sec-text">Verstehen &amp; üben — mit Claude</span><span class="sec-rule"></span></div>
+
+  <div class="grid dense">
+
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Sokratischer Tutor</h3>
+        <span class="card-tool">Claude</span>
+      </div>
+      <p class="card-body">Statt fertiger Lösung stellt die KI Leitfragen, die zum eigenen Denken führen.</p>
+      <ol class="howto">
+        <li>„Sei mein sokratischer Tutor zu …“</li>
+        <li>Selbst antworten, dann Tipp einfordern.</li>
+      </ol>
+    </div>
+
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Feynman-Sparringpartner</h3>
+        <span class="card-tool">Claude</span>
+      </div>
+      <p class="card-body">Man erklärt der KI ein Thema; sie deckt Lücken durch gezielte Nachfragen auf. Anders als beim Tutor lieferst du hier zuerst die Erklärung — die KI prüft nur, ob sie wirklich sitzt.</p>
+      <ol class="howto">
+        <li>Thema so einfach wie möglich erklären.</li>
+        <li>Lücken füllen, Erklärung neu versuchen.</li>
+      </ol>
+    </div>
+
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Prüfungssimulator</h3>
+        <span class="card-tool">Claude</span>
+      </div>
+      <p class="card-body">Übungsklausur im Stil der echten Prüfung, danach Musterlösung und Feedback.</p>
+      <ol class="howto">
+        <li>Themen/Niveau nennen, Probeklausur anfordern.</li>
+        <li>Beantworten, bewerten lassen, nacharbeiten.</li>
+      </ol>
+    </div>
+
+    <div class="card tool">
+      <div class="card-head">
+        <h3 class="card-title">Sprach-Gesprächspartner</h3>
+        <span class="card-tool">Claude</span>
+      </div>
+      <p class="card-body">Dialoge in der Fremdsprache üben, Korrektur mit Erklärung statt bloßer Verbesserung.</p>
+      <ol class="howto">
+        <li>Sprache, Niveau, Situation festlegen.</li>
+        <li>Frei schreiben, Korrektur + Grund erfragen.</li>
+      </ol>
+    </div>
+
   </div>
 
-</div>
+  <div class="sec"><span class="sec-num">03</span><span class="sec-text">Aus passiv mach aktiv</span><span class="sec-rule"></span></div>
+
+  <div class="transform">
+    <div class="transform-row"><div class="transform-from">KI erklärt mir das Thema</div><div class="transform-arrow">→</div><div class="transform-to">Ich erkläre es der KI, sie fragt nach</div></div>
+    <div class="transform-row"><div class="transform-from">KI fasst den Text zusammen</div><div class="transform-arrow">→</div><div class="transform-to">Ich fasse zusammen, KI prüft auf Lücken</div></div>
+    <div class="transform-row"><div class="transform-from">KI bewertet meine Arbeit</div><div class="transform-arrow">→</div><div class="transform-to">Ich schätze mich zuerst selbst ein, KI vergleicht</div></div>
+    <div class="transform-row"><div class="transform-from">KI liefert fertige Karteikarten</div><div class="transform-arrow">→</div><div class="transform-to">Ich werde abgefragt, wiederhole gezielt</div></div>
+  </div>
+
+  <div class="gate-note">
+    <span class="gn-lab">Bevor du loslegst</span>
+    <p>Altersgrenzen beachten: NotebookLM ab 16 (jünger nur über Familien-/Schulkonto), Claude erst ab 18. <strong>Keine personenbezogenen oder sensiblen Daten hochladen.</strong> Im Zweifel Lehrkraft oder Eltern fragen.</p>
+  </div>
+
+  <div class="faustregel">
+    <p class="fr-lab">Faustregel</p>
+    <p>KI hilft beim Lernen, wenn sie das Denken <em>anregt</em> — nicht, wenn sie es ersetzt. Die eigene Anstrengung kommt zuerst, die KI gibt Rückmeldung. Wer sich nur vorsagen lässt, lernt nichts.</p>
+  </div>
+
+  <div class="foot">
+    <span>lernen-ki-zeitalter · Seite 1/1 · teacher <em>on</em> the loop</span>
+    <span>Michael Schippers · „erst selbst denken, dann die KI fragen“</span>
+  </div>
+</section>
+
+<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
+
 </body>
 </html>
