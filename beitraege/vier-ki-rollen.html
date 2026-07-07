@@ -1,209 +1,366 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vier Rollen der KI im Unterricht — nach Ethan Mollick</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+/* ================================================
+   sw-minimal — Design-System CSS
+   Monochromes editorial Design für A4-Print-Dokumente
+   ================================================ */
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* ---------- sw-minimal Fonts (lokale Dateien, PDF-sandbox-sicher) ---------- */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: italic; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-italic.woff2') format('woff2'); }
 
+/* ---------- Tokens ---------- */
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-ui: 'Inter', "Helvetica Neue", Arial, sans-serif;
-  --leit: #1F4A3F;
-  --leit-dark: #15342C;
-  --leit-tint: #EAF1EE;
-  --leit-tint2: #F3F7F5;
-  --paper: #FAF7F1;
-  --ink: #21201C;
-  --accent: #C2603E;
-  --accent-deep: #9A4A2F;
-  --accent-soft: #F6EAE3;
-  --on-accent: #ffffff;
-  --muted: #7C766B;
-  --line: #D8D2C6;
-  --card: #ffffff;
-  --card-line: #E2DCD0;
-  --grau-box: #F1EEE6;
-  --radius: 4px;
-  --radius-sm: 3px;
-  --hair: 1px;
+  --ink:      #121211;
+  --ink-soft: #3c3c38;
+  --gray:     #8a8a85;
+  --gray-2:   #b3b3ad;
+  --hair:     #e4e4de;
+  --hair-2:   #d3d3cb;
+  --paper:    #fcfcfa;
+  --fill:     #f2f2ee;
+  --fill-2:   #ebebe6;
+  --box:      #8f8f8c;
+  --serif: "Newsreader", Georgia, serif;
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
 }
 
-body {
-  background: #E7E2D8;
-  font-family: var(--font-display);
-  color: var(--ink);
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  padding: 28px 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { margin: 0; color: var(--ink); font-family: var(--serif); }
+em, i { font-style: italic; }
+strong { font-weight: 500; color: var(--ink); }
+a { color: inherit; }
+
+/* ================================================
+   MODUS A: SHEET (gestapelte A4-Blätter)
+   ================================================ */
+
+body.sw-screen {
+  padding: 30px 0;
+  background: #e6e4dd;
 }
 
 .sheet {
   width: 794px;
   min-height: 1123px;
-  margin: 0 auto 28px;
+  margin: 0 auto 30px;
   background: var(--paper);
-  padding: 52px 56px 44px;
-  line-height: 1.5;
-  font-variation-settings: "opsz" 24;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  padding: 60px 64px 50px;
   position: relative;
-}
-@media print {
-  @page { size: A4; margin: 0; }
-  html, body { background: #fff; padding: 0; margin: 0; }
-  .sheet {
-    width: 210mm;
-    min-height: 297mm;
-    height: 297mm;
-    padding: 14mm 15mm 12mm;
-    box-shadow: none;
-    margin: 0;
-    page-break-after: always;
-    break-after: page;
-    overflow: hidden;
-  }
-  .sheet:last-child { page-break-after: auto; break-after: auto; }
-  .card, .ws, .gate-note, .method, .quote, .verdict, .faustregel, table, .chat, .rolle {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 26px 70px -38px rgba(0,0,0,.30);
+  display: flex;
+  flex-direction: column;
 }
 
-/* Masthead */
+/* ---- Masthead ---- */
 .mast {
   display: flex; align-items: flex-end; justify-content: space-between;
-  border-bottom: 2px solid var(--leit);
-  padding-bottom: 10px; margin-bottom: 26px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 11px; margin-bottom: 30px;
 }
-.brand { display: flex; align-items: center; gap: 11px; }
+.brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark {
   width: 34px; height: 34px;
   display: flex; align-items: center; justify-content: center;
-  background: var(--leit); color: var(--paper);
-  font-weight: 600; font-size: 19px;
-  border-radius: var(--radius-sm); font-variation-settings: "opsz" 48;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .02em;
 }
 .brand-name {
-  font-family: var(--font-ui); font-weight: 700; font-size: 12.5px;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--leit-dark); line-height: 1.1;
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .17em; text-transform: uppercase; color: var(--ink); line-height: 1.1;
 }
-.brand-sub { font-style: italic; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.brand-sub { font-style: italic; font-size: 13px; color: var(--gray); margin-top: 3px; }
 .mast-meta {
-  font-family: var(--font-ui); font-size: 9.5px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--accent); text-align: right; line-height: 1.5;
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gray); text-align: right; line-height: 1.6;
 }
 
-/* Title block */
+/* ---- Kicker / Titel / Untertitel / Lead (Seite 1) ---- */
 .kicker {
-  font-family: var(--font-ui); font-size: 11px; font-weight: 700;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--accent); margin: 0 0 10px;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--gray); margin: 0 0 12px;
 }
 .title {
-  font-size: 43px; font-weight: 600; letter-spacing: -0.018em;
-  line-height: 1.05; color: var(--leit-dark); margin: 0 0 10px;
-  font-variation-settings: "opsz" 96; text-wrap: balance;
+  font-family: var(--serif); font-size: 42px; font-weight: 340;
+  letter-spacing: -.02em; line-height: 1.06; color: var(--ink);
+  margin: 0 0 14px; text-wrap: balance;
 }
-.title em { color: var(--accent); font-style: normal; }
-.subtitle { font-style: italic; font-size: 16px; font-weight: 400; color: var(--leit); margin: 0; line-height: 1.35; }
-.lead { font-size: 13.5px; line-height: 1.55; color: #36342e; margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 12px; }
+.title em { font-style: italic; color: var(--ink); }
+.subtitle {
+  font-family: var(--serif); font-style: italic; font-size: 16.5px;
+  font-weight: 300; color: var(--ink-soft); margin: 0; line-height: 1.45;
+}
+.lead {
+  font-size: 14px; line-height: 1.6; color: var(--ink-soft);
+  margin: 18px 0 0; border-top: 1px solid var(--hair); padding-top: 14px;
+}
 
-/* Section label */
-.seclabel { display: flex; align-items: center; gap: 11px; margin: 30px 0 16px; }
-.seclabel:first-of-type { margin-top: 0; }
-.seclabel-num { font-family: var(--font-ui); font-weight: 700; font-size: 11px; letter-spacing: 0.04em; color: var(--on-accent); background: var(--accent); padding: 3px 7px; border-radius: 2px; line-height: 1; }
-.seclabel-text { font-family: var(--font-ui); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leit-dark); white-space: nowrap; }
-.seclabel-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--line); }
+/* ---- Abschnittstrenner ---- */
+.sec { display: flex; align-items: center; gap: 13px; margin: 25px 0 13px; }
+.sec-num {
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  color: var(--paper); background: var(--ink); padding: 3px 7px; line-height: 1;
+}
+.sec-text {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.sec-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--hair); }
 
-p.body { font-size: 13.5px; line-height: 1.58; margin: 0 0 12px; }
+/* ---- Fließtext ---- */
+p.body { font-size: 13.5px; line-height: 1.62; margin: 0 0 12px; color: var(--ink-soft); }
 p.body:last-child { margin-bottom: 0; }
-.body strong { color: var(--leit-dark); font-weight: 600; }
+.body strong { color: var(--ink); font-weight: 500; }
+.body strong.lead-in { font-style: italic; }
 
-.lead, p.body, .finding, .verdict p, .quote p, .faustregel p, .gate-note, .method p {
-  text-align: justify; text-justify: inter-word;
-  hyphens: auto; -webkit-hyphens: auto; -ms-hyphens: auto;
+/* Blocksatz + Silbentrennung auf Text-Elementen */
+.lead, p.body, .card-body, .finding, .verdict p, .faustregel p,
+.loop-text, .gate-note p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
 }
 
-/* Cards */
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
-.card { background: var(--card); border: var(--hair) solid var(--card-line); border-radius: var(--radius); padding: 16px 18px 14px; display: flex; flex-direction: column; }
-.card.key { border-color: var(--accent); border-width: 2px; background: var(--accent-soft); }
-.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-height: 30px; }
-.card-num { font-weight: 600; font-size: 26px; color: var(--accent); line-height: 1; font-variation-settings: "opsz" 72; }
-.card-title { font-size: 14.5px; font-weight: 600; color: var(--leit-dark); margin: 0; line-height: 1.15; }
-.card-body { font-size: 12.5px; color: var(--ink); margin: 0; line-height: 1.5; text-align: left; hyphens: none; -webkit-hyphens: none; }
+/* ---- Karten-Grids ---- */
+.grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 
-/* Findings */
-.finding { font-size: 13px; line-height: 1.5; margin: 0 0 11px; padding-left: 16px; position: relative; }
-.finding::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
-.finding b { color: var(--leit-dark); font-weight: 600; }
+/* ---- Karte ---- */
+.card {
+  background: #fff; border: 1px solid var(--hair-2); padding: 17px 18px 15px;
+  display: flex; flex-direction: column;
+}
+.card.key {
+  background: var(--fill); border: none; border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+.card-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 9px; }
+.card-num {
+  font-family: var(--serif); font-weight: 300; font-size: 28px;
+  color: var(--ink); line-height: .8;
+}
+.card-num.dia { font-size: 15px; color: var(--gray); }
+.card-title {
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  color: var(--ink); margin: 0; line-height: 1.2;
+}
+.card-body { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+.card-cite {
+  font-family: var(--serif); font-style: italic; font-size: 11.5px;
+  color: var(--gray); margin: 11px 0 0; padding-top: 9px;
+}
 
-/* Methoden-Kasten */
-.method { background: var(--grau-box); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: var(--radius); padding: 13px 17px; margin: 14px 0; }
-.method .m-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-.method p { font-size: 11.5px; line-height: 1.5; margin: 0; color: var(--ink); }
-.method strong { color: var(--leit-dark); }
+/* ---- Fokusbox (Faustregel) ---- */
+.faustregel { background: var(--box); color: var(--paper); padding: 15px 24px; margin: 13px 0; }
+.faustregel .fr-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray-2); margin: 0 0 9px;
+}
+.faustregel p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 18px; line-height: 1.42; margin: 0; color: #f4f3ef;
+}
 
-/* Rollen-Block (Seite 2/3) */
-.rolle { border: var(--hair) solid var(--card-line); border-radius: var(--radius); overflow: hidden; margin: 0 0 16px; background: var(--card); }
-.rolle-head { display: flex; align-items: baseline; gap: 12px; background: var(--leit); color: var(--paper); padding: 10px 16px; }
-.rolle-num { font-family: var(--font-ui); font-weight: 700; font-size: 11px; letter-spacing: 0.06em; background: var(--accent); color: var(--on-accent); padding: 3px 8px; border-radius: 2px; line-height: 1; }
-.rolle-name { font-weight: 600; font-size: 16px; line-height: 1.1; }
-.rolle-name span { font-style: italic; font-weight: 400; font-size: 13px; opacity: 0.85; }
-.rolle-tag { margin-left: auto; font-family: var(--font-ui); font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-soft); }
-.rolle-body { padding: 13px 16px 14px; }
-.rolle-body .def { font-size: 12.5px; line-height: 1.5; margin: 0 0 10px; text-align: left; }
-.rolle-body .def b { color: var(--leit-dark); font-weight: 600; }
-.praxis { background: var(--leit-tint2); border-left: 3px solid var(--leit); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 9px 12px; margin: 0; }
-.praxis .pl { display: block; font-family: var(--font-ui); font-weight: 700; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 4px; }
-.praxis p { font-size: 11.5px; line-height: 1.48; margin: 0 0 6px; text-align: left; }
-.praxis p:last-child { margin-bottom: 0; }
-.praxis .fach { font-family: var(--font-ui); font-weight: 600; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--leit-dark); }
+/* ---- Timeline (Loop) ---- */
+.loop { margin: 6px 0 0; border-left: 1.5px solid var(--hair-2); padding-left: 0; }
+.loop-step {
+  display: flex; align-items: baseline; gap: 14px; position: relative;
+  padding: 9px 0 9px 18px;
+}
+.loop-step::before {
+  content: ""; position: absolute; left: -5px; top: 15px;
+  width: 8px; height: 8px; background: var(--gray); border-radius: 50%;
+}
+.loop-step.adapt::before {
+  width: 9px; height: 9px; left: -5.5px; background: var(--ink);
+  border-radius: 0; transform: rotate(45deg); top: 15px;
+}
+.loop-time {
+  font-family: var(--mono); font-weight: 500; font-size: 10px;
+  letter-spacing: .04em; color: var(--ink); white-space: nowrap;
+  min-width: 60px; padding-top: 1px;
+}
+.loop-text { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.loop-text b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
 
-/* Quote */
-.quote { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 13px 17px; margin: 13px 0; border-radius: 0 var(--radius) var(--radius) 0; }
-.quote p { font-style: italic; font-size: 14px; line-height: 1.5; margin: 0; color: var(--leit-dark); }
-.quote .src { display: block; font-style: normal; font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-deep); margin-top: 7px; }
+/* ---- Gate-Notiz (gestrichelter Kasten) ---- */
+.gate-note { border: 1px dashed var(--gray); padding: 10px 16px; margin: 10px 0 0; }
+.gate-note .gn-lab {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  display: block; margin-bottom: 5px;
+}
+.gate-note p { font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+.gate-note .ttip { font-family: var(--mono); font-size: 11px; color: var(--ink); }
 
-/* Table */
+/* ---- Tabelle ---- */
 table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
-th { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--leit); }
-td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; text-align: left; }
-td.lab { font-family: var(--font-ui); font-weight: 600; color: var(--leit-dark); white-space: nowrap; width: 26%; }
+th {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; text-align: left;
+  color: var(--gray); padding: 6px 10px; border-bottom: 1.5px solid var(--ink);
+}
+td {
+  padding: 7px 10px; border-bottom: 1px solid var(--hair);
+  vertical-align: middle; color: var(--ink-soft);
+}
+td.math { font-family: var(--sans); font-weight: 600; color: var(--ink); }
 tr:last-child td { border-bottom: 0; }
 
-.faustregel { background: var(--leit); color: var(--paper); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
-.faustregel .fr-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); margin: 0 0 6px; }
-.faustregel p { font-size: 15px; line-height: 1.45; margin: 0; font-style: italic; }
+.badge {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 7px; white-space: nowrap; display: inline-block;
+}
+.badge.voll { background: var(--ink); color: var(--paper); }
+.badge.basis { border: 1px solid var(--ink); color: var(--ink); }
 
-.gate-note { background: var(--leit-tint); border: 1px dashed var(--leit); border-radius: var(--radius); padding: 11px 14px; margin: 12px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--leit-dark); }
-.gate-note b { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 3px; color: var(--accent-deep); }
+/* ---- Blockquote (Sheet-Stil mit linker Linie) ---- */
+blockquote.quote { margin: 22px 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink); }
+blockquote.quote p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 21px; line-height: 1.38; color: var(--ink); margin: 0;
+}
+blockquote.quote cite {
+  display: block; font-family: var(--mono); font-style: normal;
+  font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray); margin-top: 13px;
+}
 
-.verdict { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: var(--radius); padding: 18px 22px; margin: 16px 0 0; }
-.verdict .v-lab { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 8px; }
-.verdict p { font-size: 13.5px; line-height: 1.55; margin: 0 0 10px; }
+/* ---- Befunde / Findings (Quadrat-Marker) ---- */
+.finding {
+  font-size: 13px; line-height: 1.55; margin: 0 0 12px; padding-left: 18px;
+  position: relative; color: var(--ink-soft);
+}
+.finding::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 6px; height: 6px; background: var(--ink);
+}
+.finding b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
+.finding b.lead-in { font-style: italic; }
+
+/* ---- Urteils-Box / Verdict ---- */
+.verdict {
+  background: var(--fill); border-top: 2px solid var(--ink);
+  padding: 15px 22px; margin: 13px 0 0;
+}
+.verdict .v-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gray); margin: 0 0 10px;
+}
+.verdict p { font-size: 13.5px; line-height: 1.6; margin: 0 0 10px; color: var(--ink-soft); }
 .verdict p:last-child { margin-bottom: 0; }
-.verdict strong { color: var(--leit-dark); font-weight: 600; }
+.verdict p.em { font-style: italic; color: var(--ink); }
 
-.foot { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; font-family: var(--font-ui); font-size: 9.5px; color: var(--muted); display: flex; justify-content: space-between; letter-spacing: 0.04em; }
+/* ---- Footer (Sheet) ---- */
+.foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair);
+  font-family: var(--mono); font-size: 9px; color: var(--gray);
+  display: flex; justify-content: space-between; letter-spacing: .06em;
+}
+.foot span:first-child { white-space: nowrap; flex-shrink: 0; }
+.foot span:last-child { text-align: right; margin-left: 20px; }
+
+/* ================================================
+   DIAGRAMME (beide Modi) — hier ungenutzt, Vollständigkeit halber drin
+   ================================================ */
+figure.fig { margin: 44px 0; }
+.fig-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-top: 1px solid var(--hair-2); padding-top: 12px; margin-bottom: 26px;
+}
+.fig-head .abb {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+}
+.fig-head .ti { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
+figcaption {
+  font-family: var(--sans); font-size: 12px; line-height: 1.5; color: var(--gray);
+  margin-top: 20px; max-width: 32rem;
+  border-left: 1px solid var(--hair-2); padding-left: 14px;
+}
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--mono); }
+.lbl-sans { font-family: var(--sans) !important; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 34px; }
+figure.fig.tight { margin: 0 0 6px; }
+
+/* ================================================
+   PRINT-BUTTON (screen-only)
+   ================================================ */
+.print-btn {
+  position: fixed; top: 22px; right: 22px; z-index: 50;
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; background: var(--ink); color: #fff;
+  border: 0; border-radius: 999px; padding: 11px 20px; cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.5);
+}
+.print-btn:hover { background: #000; }
+
+/* ================================================
+   MOBIL (schmale Bildschirme, nicht Druck)
+   ================================================ */
+@media screen and (max-width: 860px) {
+  body.sw-screen { padding: 0; background: var(--paper); }
+  .sheet {
+    width: 100%; min-height: auto; margin: 0; padding: 36px 22px 32px;
+    box-shadow: none;
+  }
+  .mast { flex-wrap: wrap; gap: 10px 16px; padding-right: 132px; }
+  .mast-meta { text-align: left; }
+  .sec-text { white-space: normal; min-width: 0; }
+  .title { font-size: clamp(26px, 8vw, 36px); }
+  .grid, .grid-3, .grid2 { grid-template-columns: 1fr; }
+  .foot { flex-wrap: wrap; gap: 6px 16px; }
+  .foot span:last-child { text-align: left; margin-left: 0; }
+  .print-btn { top: 14px; right: 14px; padding: 9px 16px; font-size: 11px; }
+}
+
+/* ================================================
+   PRINT (@media print)
+   ================================================ */
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .screen-only { display: none !important; }
+
+  .sheet {
+    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: block;
+  }
+  .sheet:last-child { break-after: auto; }
+  .card, .faustregel, .loop-step, .gate-note,
+  blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
+  .sec { break-after: avoid; }
+  p.body { orphans: 3; widows: 3; }
+  .foot { margin-top: 28px; }
+}
 </style>
 </head>
-<body>
+<body class="sw-screen">
+
+<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
 
 <!-- ============ SEITE 1 — Leitidee ============ -->
-<section class="sheet">
+<section class="sheet" data-screen-label="Seite 1 — Leitidee">
   <div class="mast">
     <div class="brand">
       <div class="brand-mark">MS</div>
@@ -217,47 +374,42 @@ tr:last-child td { border-bottom: 0; }
 
   <p class="kicker">Nicht eine KI — vier verschiedene</p>
   <h1 class="title">Vier Rollen der <em>KI im Unterricht</em></h1>
-  <p class="subtitle">Tutor, Mentor, Co-Pilot, Student. In Anlehnung an Ethan Mollick: Dasselbe Sprachmodell kann vier grundverschiedene Dinge tun — je nachdem, welche Rolle man ihm zuweist. Wer die Rollen nicht trennt, nutzt die KI als bloße Antwortmaschine. Wer sie trennt, bekommt vier Werkzeuge.</p>
+  <p class="subtitle">Tutor, Mentor, Co-Pilot, Lehrling: Dasselbe Sprachmodell kann vier grundverschiedene Dinge tun — je nachdem, welche Rolle man ihm zuweist.</p>
+  <p class="lead">Ethan Mollicks „Co-Intelligence" (2024) zeigt KI nicht als Monolith, sondern als Vielzahl von Gegenübern. Diese Übersicht spitzt den Gedanken für Mathematik und Werte &amp; Normen auf vier Rollen zu (bei Mollick <em>Student</em> statt Lehrling) — eine eigene didaktische Adaption, lose an Mollick angelehnt. Über allem steht seine Grundregel <strong>„Be the human in the loop"</strong>: Die KI liefert Entwürfe — prüfen, verantworten und das letzte Wort behalten muss die Lehrkraft.</p>
 
-  <p class="lead">Diese Übersicht überträgt Mollicks Rollenmodell aus „Co-Intelligence" (2024) auf den konkreten Unterricht in Mathematik und Werte &amp; Normen. Jede Rolle wird definiert, an einem realen Beispiel gezeigt und didaktisch eingeordnet — mit einem ehrlichen Wort dazu, wo die Grenze liegt. Grundhaltung über allem: <strong>Always be the human in the loop.</strong> Die KI ist Partner, nicht Ersatz; die Verantwortung fürs Ergebnis bleibt bei der Lehrkraft.</p>
+  <div class="sec"><span class="sec-num">01</span><span class="sec-text">Warum das Rollenmodell zählt</span><span class="sec-rule"></span></div>
 
-  <div class="seclabel">
-    <span class="seclabel-num">01</span>
-    <span class="seclabel-text">Warum das Rollenmodell zählt</span>
-    <span class="seclabel-rule"></span>
-  </div>
+  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit Einzelunterricht schnitten rund zwei Standardabweichungen besser ab als im Klassenverband — eine Größenordnung, die heute als optimistisch gilt, deren Richtung aber als robust. Das eigentliche Problem ist praktisch: Ein Tutor pro Kind ist nicht bezahlbar. Mollick sieht in der KI die erste Technologie, die individuelle Begleitung wirtschaftlich in Reichweite bringt. Ein Tutor, der die Lösung verrät, untergräbt den Effekt, statt ihn zu reproduzieren.</p>
 
-  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit persönlichem Einzelunterricht schneiden rund zwei Standardabweichungen besser ab als im normalen Klassenunterricht — ein riesiger Effekt, den niemand bezahlen kann, weil ein Tutor pro Kind unbezahlbar bleibt. Mollick sieht in KI die erste Technologie, die diese Vision von skalierbarem Einzelunterricht technisch und wirtschaftlich in Reichweite bringt. Aber: nur, wenn man die KI in der <strong>richtigen Rolle</strong> einsetzt. Ein Tutor, der einfach die Lösung verrät, reproduziert nicht den 2-Sigma-Effekt — er zerstört ihn.</p>
-
-  <div class="grid">
-    <div class="card">
-      <div class="card-head"><span class="card-num">∑</span><h3 class="card-title">Das 2-Sigma-Versprechen</h3></div>
-      <p class="card-body">Bloom zeigte: 1-zu-1-Betreuung hebt Leistung dramatisch. Bisher nicht skalierbar. Mollick: KI macht individuelles Begleiten erstmals für alle erreichbar — wenn die Rolle stimmt.</p>
+  <div class="grid" style="margin-top:8px;">
+    <div class="card key">
+      <div class="card-head"><span class="card-num">1</span><h3 class="card-title">Das 2-Sigma-Versprechen</h3></div>
+      <p class="card-body">In Blooms Studien (1984) hob Einzelbetreuung die Leistung um rund zwei Standardabweichungen — ein Effekt, den sich keine Schule leisten konnte. Mollick sieht in KI die erste Technologie, die das breiter erreichbar macht. Bedingung: Die Rolle muss stimmen.</p>
     </div>
     <div class="card key">
-      <div class="card-head"><span class="card-num">⚙</span><h3 class="card-title">Der „Alien Manager"</h3></div>
-      <p class="card-body">Man steuert keine normale Software, sondern eine fähige, aber fremdartige Intelligenz. Sie führen heißt: Rolle klar zuweisen, Ergebnis prüfen, Verantwortung behalten. Die KI denkt anders — nicht schlechter, nicht besser, anders.</p>
+      <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Die KI als fremdartige Intelligenz</h3></div>
+      <p class="card-body">Mollicks Bild: Man steuert keine normale Software, sondern eine fähige, aber fremdartige Intelligenz — wie eine Kollegin, nur wesensfremd („alien intelligence"). Sie zu führen heißt, ihr eine klare Rolle zu geben, das Ergebnis zu prüfen und die Verantwortung zu behalten.</p>
     </div>
   </div>
 
-  <div class="method">
-    <p class="m-lab">Die didaktische Übersetzung</p>
-    <p>Mollicks vier Rollen sind keine Spielerei, sondern decken sich mit dem, was guter Unterricht ohnehin braucht: gestuftes Begleiten (Tutor), Feedback auf den Prozess (Mentor), Entlastung bei der Vorbereitung (Co-Pilot) und Lernen durch Lehren (Student). Die KI ersetzt keine dieser Funktionen — sie macht sie <strong>verfügbar, wenn die Lehrkraft gerade nicht neben jedem Kind stehen kann</strong>. Genau das ist der Kern des 2-Sigma-Gedankens.</p>
+  <div class="gate-note">
+    <span class="gn-lab">Die didaktische Übersetzung</span>
+    <p>Die vier Rollen sind keine Spielerei: Sie decken sich mit dem, was guter Unterricht ohnehin braucht — gestuftes Begleiten (Tutor), Prozess-Feedback (Mentor), Entlastung in der Vorbereitung (Co-Pilot), Lernen durch Lehren (Lehrling). Die KI ersetzt keine dieser Funktionen; sie macht sie <strong>verfügbar, wenn die Lehrkraft nicht neben jedem Kind stehen kann</strong>.</p>
   </div>
 
   <div class="faustregel">
     <p class="fr-lab">Die Leitfrage</p>
-    <p>Bevor man die KI einsetzt, klärt man eine Sache: In welcher Rolle? Wer das nicht entscheidet, bekommt eine Antwortmaschine. Wer es entscheidet, bekommt einen Tutor, Mentor, Co-Piloten oder Lernpartner — je nach Auftrag.</p>
+    <p>Bevor man die KI einsetzt, klärt man eine Sache: In welcher Rolle? Ohne diese Entscheidung bleibt sie eine Antwortmaschine — mit ihr wird sie zum Tutor, Mentor, Co-Piloten oder Lehrling.</p>
   </div>
 
   <div class="foot">
     <span>vier-ki-rollen · Seite 1/4</span>
-    <span>Frei nach Ethan Mollick (Co-Intelligence 2024 &amp; „Assigning AI" 2023) · Rollenauswahl und Begriff „Co-Pilot" eigene Adaption</span>
+    <span>Angelehnt an Ethan Mollick, „Co-Intelligence" (2024) · Rollen-Auswahl eigene Adaption, vgl. Mollick &amp; Mollick, „Assigning AI" (2023)</span>
   </div>
 </section>
 
 <!-- ============ SEITE 2 — Tutor + Mentor ============ -->
-<section class="sheet">
+<section class="sheet" data-screen-label="Seite 2 — Tutor + Mentor">
   <div class="mast">
     <div class="brand">
       <div class="brand-mark">MS</div>
@@ -269,49 +421,27 @@ tr:last-child td { border-bottom: 0; }
     <div class="mast-meta">Übersicht · Rollen 1 + 2<br>Tutor · Mentor</div>
   </div>
 
-  <div class="seclabel">
-    <span class="seclabel-num">02</span>
-    <span class="seclabel-text">Die KI begleitet die Schüler:innen</span>
-    <span class="seclabel-rule"></span>
-  </div>
+  <div class="sec"><span class="sec-num">02</span><span class="sec-text">Die KI begleitet die Schüler:innen</span><span class="sec-rule"></span></div>
 
   <p class="body">Die ersten beiden Rollen richten sich an die Schüler:innen selbst. Als <strong>Tutor</strong> hilft die KI, einen Stoff zu verstehen; als <strong>Mentor</strong> gibt sie Feedback auf den Lernprozess. Beide leben davon, dass die KI nicht die Arbeit abnimmt, sondern den nächsten Schritt einfordert — das ist die Übersetzung von Mollicks „Tutor" in echtes Scaffolding.</p>
 
-  <div class="rolle">
-    <div class="rolle-head">
-      <span class="rolle-num">Rolle 1</span>
-      <span class="rolle-name">Tutor <span>— erklärt, ohne zu verraten</span></span>
-      <span class="rolle-tag">für Schüler:innen</span>
-    </div>
-    <div class="rolle-body">
-      <p class="def">Die KI führt im <b>sokratischen Dialog</b> durch ein schwieriges Konzept. Sie gibt gestufte Hinweise, stellt Rückfragen, passt das Tempo an — und bricht ab, bevor sie die Lösung ausplaudert. Das ist adaptives Scaffolding: Unterstützung, die sich zurückzieht, sobald die Schüler:innen sie nicht mehr brauchen.</p>
-      <div class="praxis">
-        <span class="pl">Beispiel aus der Praxis</span>
-        <p><span class="fach">Mathematik ·</span> Eine Schüler:in versteht nicht, warum man beim Bruchrechnen nicht einfach Zähler und Nenner addiert. Die KI rechnet nichts vor, sondern fragt: „Du hast ½ Pizza und isst noch ⅓ dazu — kann das Ergebnis kleiner sein als ½?" Sie merkt selbst, dass ⅖ nicht stimmen kann, und arbeitet sich zum gemeinsamen Nenner vor.</p>
-        <p><span class="fach">Werte &amp; Normen ·</span> Eine Schüler:in soll den Kategorischen Imperativ verstehen. Die KI erklärt ihn nicht fertig, sondern lässt sie eine eigene Regel testen: „Würde das funktionieren, wenn es alle täten?" — und führt so an Kants Gedanken heran, statt ihn zu diktieren.</p>
-      </div>
-    </div>
-  </div>
+  <div class="sec"><span class="sec-num">03</span><span class="sec-text">Rolle 1 — Tutor</span><span class="sec-rule"></span></div>
 
-  <div class="rolle">
-    <div class="rolle-head">
-      <span class="rolle-num">Rolle 2</span>
-      <span class="rolle-name">Mentor <span>— Feedback auf den Prozess</span></span>
-      <span class="rolle-tag">für Schüler:innen</span>
-    </div>
-    <div class="rolle-body">
-      <p class="def">Der Mentor bewertet nicht das fertige Ergebnis, sondern spiegelt den <b>Weg dorthin</b>: Wo war die Argumentation stark, wo dünn? Welcher Gedanke trägt, welcher ist nur behauptet? Das ist formatives Feedback (Wiliam) — verfügbar in dem Moment, in dem die Lehrkraft es nicht 28 Mal parallel geben kann.</p>
-      <div class="praxis">
-        <span class="pl">Beispiel aus der Praxis</span>
-        <p><span class="fach">Werte &amp; Normen ·</span> Eine Schüler:in hat eine Stellungnahme zur Sterbehilfe geschrieben. Die KI als Mentor markiert: „Dein zweites Argument ist eigentlich dasselbe wie dein erstes, nur umformuliert — hier fehlt ein neuer Gedanke." Sie bewertet nicht die Haltung, sondern die Qualität der Begründung.</p>
-        <p><span class="fach">Mathematik ·</span> Nach einer Beweisaufgabe spiegelt die KI: „Deine Schritte stimmen, aber du springst von Zeile 3 zu 4 ohne Begründung. Was rechtfertigt diesen Schritt?" — Feedback auf die Beweisführung, nicht nur aufs Ergebnis.</p>
-      </div>
-    </div>
-  </div>
+  <p class="body"><strong class="lead-in">Erklärt, ohne zu verraten:</strong> Die KI führt im sokratischen Dialog durch ein schwieriges Konzept. Sie gibt gestufte Hinweise, stellt Rückfragen, passt das Tempo an — und bricht ab, bevor sie die Lösung ausplaudert. Das ist adaptives Scaffolding: Unterstützung, die sich zurückzieht, sobald die Schüler:innen sie nicht mehr brauchen.</p>
+
+  <p class="finding"><b class="lead-in">Mathematik:</b> Eine Schüler:in versteht nicht, warum man beim Bruchrechnen nicht einfach Zähler und Nenner addiert. Die KI rechnet nichts vor, sondern fragt: „Du hast ½ Pizza und isst noch ⅓ dazu — kann das Ergebnis kleiner sein als ½?" Sie merkt selbst, dass ⅖ nicht stimmen kann, und arbeitet sich zum gemeinsamen Nenner vor.</p>
+  <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Eine Schüler:in soll den Kategorischen Imperativ verstehen. Die KI erklärt ihn nicht fertig, sondern lässt sie eine eigene Regel testen: „Würde das funktionieren, wenn es alle täten?" — und führt so an Kants Gedanken heran, statt ihn zu diktieren.</p>
+
+  <div class="sec"><span class="sec-num">04</span><span class="sec-text">Rolle 2 — Mentor</span><span class="sec-rule"></span></div>
+
+  <p class="body"><strong class="lead-in">Feedback auf den Prozess:</strong> Der Mentor bewertet nicht das fertige Ergebnis, sondern spiegelt den Weg dorthin: Wo war die Argumentation stark, wo dünn? Welcher Gedanke trägt, welcher ist nur behauptet? Das ist formatives Feedback (Wiliam 2011) — verfügbar in dem Moment, in dem die Lehrkraft es nicht 28 Mal parallel geben kann.</p>
+
+  <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Eine Schüler:in hat eine Stellungnahme zur Sterbehilfe geschrieben. Die KI als Mentor markiert: „Dein zweites Argument ist eigentlich dasselbe wie dein erstes, nur umformuliert — hier fehlt ein neuer Gedanke." Sie bewertet nicht die Haltung, sondern die Qualität der Begründung.</p>
+  <p class="finding"><b class="lead-in">Mathematik:</b> Nach einer Beweisaufgabe spiegelt die KI: „Deine Schritte stimmen, aber du springst von Zeile 3 zu 4 ohne Begründung. Was rechtfertigt diesen Schritt?" — Feedback auf die Beweisführung, nicht nur aufs Ergebnis.</p>
 
   <div class="gate-note">
-    <b>Der gemeinsame Sperrriegel</b>
-    Tutor wie Mentor funktionieren nur mit einem festen Verbot im Prompt: keine fertige Lösung, keine Note, kein Ersetzen des eigenen Denkens. Ohne diesen Riegel kippt der Tutor zum Lösungslieferanten und der Mentor zum Korrekturautomaten — und der 2-Sigma-Effekt ist dahin.
+    <span class="gn-lab">Der gemeinsame Sperrriegel</span>
+    <p>Tutor wie Mentor funktionieren nur mit einem festen Verbot im Prompt: keine fertige Lösung, keine Note, kein Ersetzen des eigenen Denkens. Ohne diesen Riegel kippt der Tutor zum Lösungslieferanten und der Mentor zum Korrekturautomaten — und der 2-Sigma-Effekt ist dahin.</p>
   </div>
 
   <div class="foot">
@@ -320,8 +450,8 @@ tr:last-child td { border-bottom: 0; }
   </div>
 </section>
 
-<!-- ============ SEITE 3 — Co-Pilot + Student ============ -->
-<section class="sheet">
+<!-- ============ SEITE 3 — Co-Pilot + Lehrling ============ -->
+<section class="sheet" data-screen-label="Seite 3 — Co-Pilot + Lehrling">
   <div class="mast">
     <div class="brand">
       <div class="brand-mark">MS</div>
@@ -330,62 +460,40 @@ tr:last-child td { border-bottom: 0; }
         <div class="brand-sub">Mathematik, Werte &amp; Normen · KI im Unterricht</div>
       </div>
     </div>
-    <div class="mast-meta">Übersicht · Rollen 3 + 4<br>Co-Pilot · Student</div>
+    <div class="mast-meta">Übersicht · Rollen 3 + 4<br>Co-Pilot · Lehrling</div>
   </div>
 
-  <div class="seclabel">
-    <span class="seclabel-num">03</span>
-    <span class="seclabel-text">Die KI als Werkzeug — und als Schüler</span>
-    <span class="seclabel-rule"></span>
-  </div>
+  <div class="sec"><span class="sec-num">05</span><span class="sec-text">Die KI als Werkzeug — und als Lernende</span><span class="sec-rule"></span></div>
 
-  <p class="body">Die letzten beiden Rollen drehen die Richtung um. Der <strong>Co-Pilot</strong> hilft der Lehrkraft beim Bauen von Strukturen — Lernpläne, Aufgaben, Differenzierung. Und in der vielleicht klügsten Rolle wird die KI selbst zum <strong>Student</strong>: Die Schüler:innen erklären ihr etwas und müssen ihre Fehler finden. Lernen durch Lehren — mit einem Gegenüber, das nie müde wird.</p>
+  <p class="body">Die letzten beiden Rollen kehren die Richtung um. Der <strong>Co-Pilot</strong> hilft der Lehrkraft beim Bauen von Strukturen: Lernpläne, Aufgaben, Differenzierung. In der vielleicht klügsten Rolle aber wird die KI selbst zum <strong>Lehrling</strong> — die Schüler:innen erklären ihr etwas und müssen ihre Fehler finden. Lernen durch Lehren, mit einem Gegenüber, das nie müde wird.</p>
 
-  <div class="rolle">
-    <div class="rolle-head">
-      <span class="rolle-num">Rolle 3</span>
-      <span class="rolle-name">Co-Pilot <span>— baut Strukturen mit</span></span>
-      <span class="rolle-tag">für die Lehrkraft</span>
-    </div>
-    <div class="rolle-body">
-      <p class="def">Der Co-Pilot entwirft mit, statt zu ersetzen: Er liefert einen <b>ersten Entwurf</b> für Lernpläne, differenzierte Aufgaben, Stundenstrukturen — den die Lehrkraft prüft, schärft und verantwortet. Mollick betont, dass KI die „Einsamkeit" der Vorbereitung aufhebt: ständiges Gegenüber statt leeres Blatt.</p>
-      <div class="praxis">
-        <span class="pl">Beispiel aus der Praxis</span>
-        <p><span class="fach">Mathematik ·</span> Für ein Thema braucht es dieselbe Aufgabe auf drei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Aus 40 Minuten Tippen werden 10 Minuten Prüfen.</p>
-        <p><span class="fach">Werte &amp; Normen ·</span> Für eine Einheit zu „Gerechtigkeit" entwirft die KI eine Dilemma-Geschichte als Einstieg. Die Lehrkraft passt sie an die Lebenswelt der Klasse an — der Co-Pilot liefert das Gerüst, nicht das fertige Material.</p>
-      </div>
-    </div>
-  </div>
+  <div class="sec"><span class="sec-num">06</span><span class="sec-text">Rolle 3 — Co-Pilot</span><span class="sec-rule"></span></div>
 
-  <div class="rolle">
-    <div class="rolle-head">
-      <span class="rolle-num">Rolle 4</span>
-      <span class="rolle-name">Student <span>— die Schüler:innen lehren die KI</span></span>
-      <span class="rolle-tag">für Schüler:innen</span>
-    </div>
-    <div class="rolle-body">
-      <p class="def">Hier kehrt sich alles um: Die KI gibt absichtlich eine <b>fehlerhafte oder unvollständige</b> Antwort, und die Schüler:innen müssen sie korrigieren. Wer einen Fehler in einer KI-Antwort findet, hat den Stoff durchdrungen — das ist „Lernen durch Lehren" in Reinform und zugleich ein Training im kritischen Prüfen von KI-Output.</p>
-      <div class="praxis">
-        <span class="pl">Beispiel aus der Praxis</span>
-        <p><span class="fach">Mathematik ·</span> Die KI „löst" eine Gleichung mit einem eingebauten Vorzeichenfehler und behauptet, sie sei richtig. Auftrag: „Ich habe einen Fehler gemacht — finde ihn und erklär mir, warum mein Schritt falsch war." Die Schüler:innen werden zu Prüfer:innen.</p>
-        <p><span class="fach">Werte &amp; Normen ·</span> Die KI vertritt eine bewusst schwache Begründung („Stehlen ist okay, wenn man es braucht"). Die Schüler:innen müssen ihr erklären, warum das Argument nicht trägt — und schärfen dabei ihr eigenes Urteilen.</p>
-      </div>
-    </div>
-  </div>
+  <p class="body"><strong class="lead-in">Baut Strukturen mit:</strong> Der Co-Pilot entwirft mit, statt zu ersetzen: Er liefert einen ersten Entwurf für Lernpläne, differenzierte Aufgaben, Stundenstrukturen — den die Lehrkraft prüft, schärft und verantwortet. Mollick betont, dass KI die „Einsamkeit" der Vorbereitung aufhebt: ständiges Gegenüber statt leeres Blatt.</p>
 
-  <div class="quote">
-    <p>„Always invite AI to the table." — Nicht draußen halten, nicht blind übernehmen, sondern bewusst eine Rolle zuweisen und am Ergebnis mitarbeiten.
-    <span class="src">Ethan Mollick · Co-Intelligence</span></p>
-  </div>
+  <p class="finding"><b class="lead-in">Mathematik:</b> Für ein Thema braucht es dieselbe Aufgabe auf drei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Aus 40 Minuten Tippen werden 10 Minuten Prüfen.</p>
+  <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Für eine Einheit zu „Gerechtigkeit" entwirft die KI eine Dilemma-Geschichte als Einstieg. Die Lehrkraft passt sie an die Lebenswelt der Klasse an — der Co-Pilot liefert das Gerüst, nicht das fertige Material.</p>
+
+  <div class="sec"><span class="sec-num">07</span><span class="sec-text">Rolle 4 — Lehrling</span><span class="sec-rule"></span></div>
+
+  <p class="body"><strong class="lead-in">Die Schüler:innen lehren die KI:</strong> Hier kehrt sich alles um: Die KI gibt absichtlich eine fehlerhafte oder unvollständige Antwort, und die Schüler:innen müssen sie korrigieren. Wer einen Fehler in einer KI-Antwort findet, hat den Stoff durchdrungen — das ist „Lernen durch Lehren" in Reinform und zugleich ein Training im kritischen Prüfen von KI-Output.</p>
+
+  <p class="finding"><b class="lead-in">Mathematik:</b> Die KI „löst" eine Gleichung mit einem eingebauten Vorzeichenfehler und behauptet, sie sei richtig. Auftrag: „Ich habe einen Fehler gemacht — finde ihn und erklär mir, warum mein Schritt falsch war." Die Schüler:innen werden zu Prüfer:innen.</p>
+  <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Die KI vertritt eine bewusst schwache Begründung („Stehlen ist okay, wenn man es braucht"). Die Schüler:innen müssen ihr erklären, warum das Argument nicht trägt — und schärfen dabei ihr eigenes Urteilen.</p>
+
+  <blockquote class="quote">
+    <p>„Always invite AI to the table." — Nicht draußen halten, nicht blind übernehmen, sondern bewusst eine Rolle zuweisen und am Ergebnis mitarbeiten.</p>
+    <cite>Ethan Mollick · Co-Intelligence</cite>
+  </blockquote>
 
   <div class="foot">
     <span>vier-ki-rollen · Seite 3/4</span>
-    <span>Co-Pilot: baut mit · Student: die Schüler:innen lehren</span>
+    <span>Co-Pilot: baut mit · Lehrling: die Schüler:innen lehren</span>
   </div>
 </section>
 
 <!-- ============ SEITE 4 — Überblick, Grenzen, Urteil ============ -->
-<section class="sheet">
+<section class="sheet" data-screen-label="Seite 4 — Überblick, Grenzen, Urteil">
   <div class="mast">
     <div class="brand">
       <div class="brand-mark">MS</div>
@@ -397,86 +505,58 @@ tr:last-child td { border-bottom: 0; }
     <div class="mast-meta">Übersicht · Überblick<br>Grenzen &amp; Urteil</div>
   </div>
 
-  <div class="seclabel">
-    <span class="seclabel-num">04</span>
-    <span class="seclabel-text">Die vier Rollen auf einen Blick</span>
-    <span class="seclabel-rule"></span>
-  </div>
+  <div class="sec"><span class="sec-num">08</span><span class="sec-text">Die vier Rollen auf einen Blick</span><span class="sec-rule"></span></div>
 
   <table>
-    <tr>
-      <th>Rolle</th><th>Wer profitiert</th><th>Was die KI tut</th><th>Wozu</th>
-    </tr>
-    <tr>
-      <td class="lab">Tutor</td>
-      <td>Schüler:in</td>
-      <td>Erklärt im sokratischen Dialog, gibt gestufte Hinweise</td>
-      <td>Verstehen schwieriger Konzepte</td>
-    </tr>
-    <tr>
-      <td class="lab">Mentor</td>
-      <td>Schüler:in</td>
-      <td>Spiegelt den Lern- und Denkprozess, formatives Feedback</td>
-      <td>Besser werden, nicht nur bewertet werden</td>
-    </tr>
-    <tr>
-      <td class="lab">Co-Pilot</td>
-      <td>Lehrkraft</td>
-      <td>Entwirft Strukturen, Aufgaben, Lernpläne mit</td>
-      <td>Vorbereitung entlasten</td>
-    </tr>
-    <tr>
-      <td class="lab">Student</td>
-      <td>Schüler:in</td>
-      <td>Macht absichtlich Fehler, lässt sich korrigieren</td>
-      <td>Lernen durch Lehren, KI prüfen lernen</td>
-    </tr>
+    <thead>
+      <tr><th style="width:14%">Rolle</th><th style="width:16%">Wer profitiert</th><th>Was die KI tut</th><th style="width:24%">Wozu</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="math">Tutor</td><td>Schüler:in</td><td>Erklärt im sokratischen Dialog</td><td>Verstehen schwieriger Konzepte</td></tr>
+      <tr><td class="math">Mentor</td><td>Schüler:in</td><td>Spiegelt den Lern- und Denkprozess</td><td>Besser werden, nicht nur bewertet werden</td></tr>
+      <tr><td class="math">Co-Pilot</td><td>Lehrkraft</td><td>Entwirft Strukturen und Aufgaben mit</td><td>Vorbereitung entlasten</td></tr>
+      <tr><td class="math">Lehrling</td><td>Schüler:in</td><td>Macht absichtlich Fehler</td><td>Lernen durch Lehren, KI prüfen lernen</td></tr>
+    </tbody>
   </table>
 
-  <div class="seclabel">
-    <span class="seclabel-num">05</span>
-    <span class="seclabel-text">Wo es nicht trägt</span>
-    <span class="seclabel-rule"></span>
-  </div>
+  <div class="sec"><span class="sec-num">09</span><span class="sec-text">Wo es nicht trägt</span><span class="sec-rule"></span></div>
 
-  <p class="body">Das Rollenmodell ist kein Selbstläufer. Vier Stolperstellen sind real — und gehören offen benannt, sonst verkauft man eine Idee, die im Klassenraum bricht.</p>
+  <p class="body">Vier Stolperstellen sind real und gehören offen benannt, sonst bricht die Idee im Klassenraum.</p>
 
   <table>
-    <tr>
-      <td class="lab">Rollen-Verwischung</td>
-      <td>Wird die Rolle nicht klar gesetzt, kippt jede zur Antwortmaschine: Der Tutor verrät die Lösung, der Co-Pilot liefert ungeprüftes Fertigmaterial. Die Rolle muss im Prompt stehen und durchgehalten werden.</td>
-    </tr>
-    <tr>
-      <td class="lab">Halluzination</td>
-      <td>Die KI kann selbstbewusst Falsches behaupten — gefährlich besonders in der Tutor- und Co-Pilot-Rolle. „Human in the loop" ist hier keine Floskel: Jeder KI-Output, der Schüler:innen erreicht, wird vorher geprüft.</td>
-    </tr>
-    <tr>
-      <td class="lab">Datenschutz</td>
-      <td>Keine Klarnamen, keine personenbezogenen Schülerdaten an externe Dienste. Pseudonymisieren nach Schema <span style="font-family:var(--font-ui);font-weight:600">&lt;klasse&gt;-S&lt;nr&gt;</span>. Die Rollen arbeiten an Stoff und Denkwegen — die brauchen keine echten Namen.</td>
-    </tr>
-    <tr>
-      <td class="lab">Falsche Phase</td>
-      <td>Beim ersten Kontakt mit einem Stoff braucht es Instruktion und klare Modelle (Rosenshine), nicht sokratisches Bohren. Tutor, Mentor und Student gehören in Übung und Vertiefung — wenn schon etwas da ist, an dem man arbeiten kann.</td>
-    </tr>
+    <tbody>
+      <tr><td class="math" style="width:20%">Rollen-Verwischung</td><td>Wird die Rolle nicht klar gesetzt, kippt jede zur Antwortmaschine: Der Tutor verrät die Lösung, der Co-Pilot liefert ungeprüftes Material.</td></tr>
+      <tr><td class="math">Halluzination</td><td>Die KI kann selbstbewusst Falsches behaupten — gefährlich besonders als Tutor und Co-Pilot. „Human in the loop": Jeder Output, der Schüler:innen erreicht, wird vorher geprüft.</td></tr>
+      <tr><td class="math">Datenschutz</td><td>Keine Klarnamen, keine Schülerdaten an externe Dienste. Pseudonymisieren nach Schema <span style="font-family:var(--mono)">&lt;klasse&gt;-S&lt;nr&gt;</span> — die Rollen arbeiten an Stoff, nicht an echten Namen.</td></tr>
+      <tr><td class="math">Falsche Phase</td><td>Beim ersten Kontakt braucht es Instruktion und klare Modelle (Rosenshine 2012), nicht sokratisches Bohren. Tutor, Mentor und Lehrling gehören in Übung und Vertiefung.</td></tr>
+    </tbody>
   </table>
 
-  <div class="seclabel">
-    <span class="seclabel-num">06</span>
-    <span class="seclabel-text">Was bleibt</span>
-    <span class="seclabel-rule"></span>
-  </div>
+  <div class="sec"><span class="sec-num">10</span><span class="sec-text">Was bleibt</span><span class="sec-rule"></span></div>
 
   <div class="verdict">
-    <p class="v-lab">Was Mollicks Rollenmodell für den Unterricht wirklich bedeutet</p>
-    <p>Der Gewinn liegt nicht in der KI, sondern in der <strong>Trennung der Rollen</strong>. Wer „die KI nutzt", nutzt meist die schwächste Variante — eine Maschine, die Antworten ausspuckt. Wer dagegen vorab entscheidet, ob er gerade einen Tutor, einen Mentor, einen Co-Piloten oder einen Lernpartner braucht, bekommt vier verschiedene, jeweils didaktisch sinnvolle Werkzeuge aus demselben Modell.</p>
-    <p>Mollicks 2-Sigma-Versprechen — individuelles Begleiten für alle — wird damit greifbar, aber nicht geschenkt. Es trägt nur, solange die Lehrkraft <strong>im Loop bleibt</strong>: die Rolle setzt, den Output prüft, die Verantwortung behält. Die KI ist der „Alien Manager"-Fall: extrem fähig, grundlegend andersartig, und nur so gut wie die Führung, die man ihr gibt.</p>
+    <p class="v-lab">Was das Rollenmodell für den Unterricht wirklich bedeutet</p>
+    <p>Der Gewinn liegt weniger in der KI selbst als in der <strong>Trennung der Rollen</strong>: Pauschale Nutzung liefert die schwächste Variante — eine Antwortmaschine. Wer vorab die passende Rolle wählt, gewinnt vier didaktisch sinnvolle Werkzeuge aus demselben Modell.</p>
+    <p>Das 2-Sigma-Versprechen wird damit greifbar, aber nicht geschenkt — es trägt nur, solange die Lehrkraft <strong>im Loop bleibt</strong>.</p>
+    <p class="em">Die KI bleibt wesensfremd — Mollicks „alien intelligence": extrem fähig, grundlegend andersartig, und nur so gut wie die Führung, die man ihr gibt.</p>
   </div>
 
+  <p style="font-family:var(--sans);font-size:9.5px;line-height:1.6;color:var(--gray);margin:8px 0 0;padding-top:6px;border-top:1px solid var(--hair);">
+    <strong style="color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:9px;font-family:var(--sans);">Quellen</strong><br>
+    Bloom, B. S. (1984): The 2 Sigma Problem. <em>Educational Researcher</em> 13(6), 4–16. ·
+    Mollick, E. &amp; Mollick, L. (2023): Assigning AI: Seven Approaches for Students, with Prompts. SSRN/arXiv:2306.10052. ·
+    Mollick, E. (2024): Co-Intelligence: Living and Working with AI. Portfolio/Penguin. ·
+    Wiliam, D. (2011): Embedded Formative Assessment. Solution Tree. ·
+    Rosenshine, B. (2012): Principles of Instruction. <em>American Educator</em> 36(1), 12–19.
+  </p>
+
   <div class="foot">
-    <span>vier-ki-rollen · Seite 4/4</span>
+    <span>vier-ki-rollen · Seite 4/4 · teacher <em>on</em> the loop</span>
     <span>Michael Schippers · nach Ethan Mollick, Co-Intelligence</span>
   </div>
 </section>
+
+<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>

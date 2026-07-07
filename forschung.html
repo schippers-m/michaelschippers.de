@@ -6,9 +6,9 @@
 <title>Forschung — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Formale Erkenntnistheorie: probabilistische Kohärenzmaße, Monografien bei De Gruyter, das interaktive Coherence Lab und ausgewählte Publikationen.">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
-<body>
+<body class="mono">
 
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -16,7 +16,7 @@
       <span class="brand-mark">MS</span>
       <span>
         <span class="brand-name">Michael Schippers</span><br>
-        <span class="brand-sub">KI-Werkzeuge / Klassenzimmer</span>
+        <span class="brand-sub">KI-Werkzeuge aus dem Klassenzimmer</span>
       </span>
     </a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
@@ -32,6 +32,7 @@
 
 <main>
 <header class="page-header on-deep-head">
+  <img class="page-motif" src="assets/kreismuster-n189-k53-hell.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="eyebrow">Forschung &amp; Schriften</p>
     <h1>Forschung zur Kohärenz.</h1>
@@ -50,7 +51,16 @@
         <span class="f-badge">In Arbeit · Monografie</span>
         <h3>Beyond Static Coherence</h3>
         <p>Mein aktuelles Buchprojekt denkt probabilistische Kohärenz konsequent dynamisch: nicht als feste Kennzahl, sondern als etwas, das sich unter neuer Information, im Modellwechsel und unter Unsicherheit bewährt — oder zerbricht. Maßstruktur, Dynamik, Robustheit.</p>
-        <span class="f-note">Erscheint, sobald die eigene Korrekturlesung abgeschlossen ist.</span>
+        
+      </div>
+    </div>
+
+    <div class="f-feature no-img is-quiet">
+      <div class="f-feature-body">
+        <span class="f-badge">Under Review · Working Paper</span>
+        <h3>Neues Manuskript zur Kohärenztheorie</h3>
+        <p>Ein aktuell eingereichter Aufsatz — gemeinsam mit Kolleg:innen der Universität Oldenburg — geht der Frage nach, ob sich probabilistische Kohärenz treffender über Distanz- und Ähnlichkeitsmaße fassen lässt.</p>
+        <span class="f-note">Eingereicht, aktuell im Begutachtungsverfahren. Titel und Volltext folgen hier nach Abschluss des Verfahrens.</span>
       </div>
     </div>
 
@@ -72,17 +82,23 @@
       <div class="cell f-card">
         <div class="f-card-inner">
           <div class="f-lab-viz">
-            <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <polygon points="60,18 105,106 15,106" fill="none" stroke="rgba(160,214,190,.40)" stroke-width="1"/>
-              <line x1="60" y1="18" x2="60" y2="106" stroke="rgba(255,255,255,.12)" stroke-width=".6" stroke-dasharray="2 3"/>
-              <line x1="60" y1="62" x2="15" y2="106" stroke="rgba(255,255,255,.12)" stroke-width=".6" stroke-dasharray="2 3"/>
-              <line x1="60" y1="62" x2="105" y2="106" stroke="rgba(255,255,255,.12)" stroke-width=".6" stroke-dasharray="2 3"/>
-              <circle cx="57" cy="66" r="2.2" fill="#7FCFB0"/>
-              <circle cx="66" cy="71" r="2.2" fill="#A9E3CC"/>
-              <circle cx="53" cy="73" r="2.2" fill="#7FCFB0"/>
-              <circle cx="63" cy="79" r="2.2" fill="#A9E3CC"/>
-              <circle cx="60" cy="71" r="7.5" fill="none" stroke="#FAF7F1" stroke-width="1.2"/>
-              <circle cx="60" cy="71" r="2" fill="#FAF7F1"/>
+            <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="cohGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#E4E1D6" stop-opacity=".6"/>
+                  <stop offset="70%" stop-color="#E4E1D6" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="55" r="30" fill="url(#cohGlow)"/>
+              <g fill="#21201C" fill-opacity=".07" stroke="#8f8b7e" stroke-opacity=".6" stroke-width="1">
+                <circle cx="50" cy="42" r="23"/>
+                <circle cx="38" cy="63" r="23"/>
+                <circle cx="62" cy="63" r="23"/>
+              </g>
+              <circle cx="50" cy="42" r="1.5" fill="#5c574d"/>
+              <circle cx="38" cy="63" r="1.5" fill="#5c574d"/>
+              <circle cx="62" cy="63" r="1.5" fill="#5c574d"/>
+              <circle cx="50" cy="55" r="3.2" fill="#FAF7F1"/>
             </svg>
           </div>
           <div class="f-card-text">
@@ -117,11 +133,11 @@
   <div class="wrap">
     <div class="kontakt-karte">
       <div class="kk-text">
-        <span class="kicker">// Kontakt</span>
+        <span class="kicker">Kontakt</span>
         <h2>Fragen oder fachlicher Austausch</h2>
         <p>Eine Frage, ein Gedanke zu KI im Unterricht oder ein fachlicher Austausch — eine kurze Nachricht genügt. Sensible Daten gehören nicht in die erste Nachricht.</p>
       </div>
-      <a class="mail-link" href="mailto:m_schippers@web.de">m_schippers@web.de <span class="arr">→</span></a>
+      <a class="mail-link" href="mailto:mail@michaelschippers.de">mail@michaelschippers.de <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -129,8 +145,9 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <span>© 2026 michael schippers · ki-werkzeuge fürs klassenzimmer</span>
+    <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
     <span class="footer-links">
+      <a href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">newsletter</a>
       <a href="werke.html">werkzeuge</a>
       <a href="perspektiven.html">perspektiven</a>
       <a href="forschung.html">forschung</a>

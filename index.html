@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Schippers — KI-Werkzeuge aus dem Klassenzimmer</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Lehrer für Mathematik und Philosophie/Werte und Normen — und Forscher in der formalen Erkenntnistheorie. KI-Werkzeuge für den Schulalltag — sachlich entwickelt, datensparsam, viele frei verfügbar.">
-<link rel="stylesheet" href="styles.css?v=3">
+<meta name="description" content="Lehrer für Mathematik und Werte und Normen — und Forscher in der formalen Erkenntnistheorie. KI-Werkzeuge für den Schulalltag: erprobt, datensparsam, fachlich präzise.">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
-<body>
+<body class="mono">
 
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -16,7 +16,7 @@
       <span class="brand-mark">MS</span>
       <span>
         <span class="brand-name">Michael Schippers</span><br>
-        <span class="brand-sub">KI-Werkzeuge / Klassenzimmer</span>
+        <span class="brand-sub">KI-Werkzeuge aus dem Klassenzimmer</span>
       </span>
     </a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
@@ -34,52 +34,48 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-box">
+      <img class="hero-motif" src="assets/kreismuster-n127-k12-ink.svg" alt="" aria-hidden="true">
       <div class="hero-main">
         <p class="eyebrow">Lehrer · Forscher · Entwickler</p>
-        <h1>KI-Werkzeuge aus dem <span class="accent">Klassenzimmer.</span></h1>
-        <p class="lead">Lehrer für Mathematik und Philosophie/Werte und Normen an einer niedersächsischen Gesamtschule — und Forscher an der Schnittstelle beider Fächer. Diese Seite versammelt KI-Werkzeuge für den Schulalltag — entwickelt und im Unterricht erprobt, viele davon frei verfügbar.</p>
-        <div class="profile-chips">
-          <span class="chip">Mathematik &amp; Werte/Normen</span>
-          <span class="chip">Kohärenz &amp; Wahrscheinlichkeit</span>
-          <span class="chip">Peer-Review &amp; Monografie</span>
-          <span class="chip">Datenschutz zuerst</span>
-        </div>
+        <h1>KI-Werkzeuge, die im <em>Unterricht</em> entstehen.</h1>
+        <p class="lead">Ich unterrichte Mathematik und Werte&nbsp;&amp;&nbsp;Normen an einer niedersächsischen Gesamtschule — und forsche in der formalen Erkenntnistheorie. Hier entstehen KI-Werkzeuge für den Schulalltag: aus der Praxis erprobt, datensparsam und mit dem geschärften Blick dafür, wo ein Modell plausibel klingt und doch falsch liegt.</p>
+        <p class="hero-fakten">Aus dem Unterricht entwickelt&nbsp;·&nbsp;wissenschaftlich fundiert&nbsp;·&nbsp;Datenschutz ohne Kompromisse</p>
         <div class="hero-actions">
           <a class="btn primary" href="werke.html">Zu den Werkzeugen <span class="arr">→</span></a>
+          <a class="btn secondary" href="perspektiven.html">Perspektiven</a>
         </div>
       </div>
 
+      <div class="hero-side">
       <aside class="werkstatt-panel" aria-label="Neueste Arbeiten">
         <div class="wp-head">
-          <strong>// Neueste Arbeiten</strong>
-          <span class="wp-live">Aktuell</span>
+          <strong>Neueste Arbeiten</strong>
+          <span class="wp-live">Stand 06/2026</span>
         </div>
-        <div class="wp-item">
-          <span class="wp-date">18.06</span>
+        <a class="wp-item" href="operatoren.html">
+          <span class="wp-date">21.06</span>
           <div class="wp-body">
-            <strong>LZK-Generator v1</strong>
-            <span>Zweistufige Lernzielkontrollen, druckfertig.</span>
-            <span class="wp-tag">Neu · Download</span>
+            <strong>KI-Operatoren</strong>
+            <span>Aufgaben, die KI-Nutzung verlangen statt verbieten.</span>
           </div>
-        </div>
-        <div class="wp-item">
+        </a>
+        <a class="wp-item" href="prompts.html">
+          <span class="wp-date">19.06</span>
+          <div class="wp-body">
+            <strong>Prompt-Pakete</strong>
+            <span>Erprobte Prompts, nach Anlass gebündelt.</span>
+          </div>
+        </a>
+        <a class="wp-item" href="coherence-lab.html">
           <span class="wp-date">12.06</span>
           <div class="wp-body">
             <strong>Coherence Lab</strong>
             <span>Interaktives Tool zur Kohärenztheorie.</span>
-            <span class="wp-tag">Web · offline</span>
           </div>
-        </div>
-        <div class="wp-item">
-          <span class="wp-date">06.06</span>
-          <div class="wp-body">
-            <strong>Bruchwerkstatt</strong>
-            <span>Adaptive Übung für Jahrgang 6.</span>
-            <span class="wp-tag">Web-Demo</span>
-          </div>
-        </div>
+        </a>
         <p class="wp-foot">→ fortlaufend ergänzt</p>
       </aside>
+      </div>
     </div>
   </div>
 </header>
@@ -88,37 +84,29 @@
   <div class="wrap">
     <div class="section-head">
       <div class="left">
-        <span class="kicker">// Zwei Zugänge</span>
-        <h2>Werkzeuge und Perspektiven.</h2>
+        <span class="kicker">Drei Wege hinein</span>
+        <h2>Werkzeuge, Perspektiven,<br>Forschung.</h2>
       </div>
     </div>
 
-    <div class="grid-net cols-2 pillars">
-      <a class="cell pillar" href="werke.html">
-        <span class="pillar-num">01</span>
-        <span class="pillar-kicker">Zum Anwenden</span>
+    <div class="entry-row">
+      <a class="cell" href="werke.html">
+        <span class="ke-kicker">Zum Anwenden</span>
         <h3>Werkzeuge</h3>
-        <p>Direkt nutzbare KI-Helfer für den Schulalltag — Generatoren, Web-Demos, Prompt-Sammlungen. Erprobt, datensparsam, viele frei verfügbar.</p>
-        <ul class="pillar-list">
-          <li>LZK-Generator</li>
-          <li>LEB-Generator</li>
-          <li>Bruchwerkstatt</li>
-          <li>Prompt-Paket für Lehrkräfte</li>
-        </ul>
+        <p>Generatoren, Web-Demos und Prompt-Pakete für konkrete Aufgaben im Schulalltag — erprobt, datensparsam, viele frei verfügbar.</p>
         <span class="t-link">Alle Werkzeuge <span class="arr">→</span></span>
       </a>
-      <a class="cell pillar" href="perspektiven.html">
-        <span class="pillar-num">02</span>
-        <span class="pillar-kicker">Zum Nachdenken</span>
+      <a class="cell" href="perspektiven.html">
+        <span class="ke-kicker">Zum Nachdenken</span>
         <h3>Perspektiven</h3>
-        <p>Einordnungen dazu, wie KI Unterricht und Didaktik verändert — forschungsnah und aus der Praxis. Beiträge, keine Werkzeuge.</p>
-        <ul class="pillar-list">
-          <li>Interessengeleitete Differenzierung</li>
-          <li>KI im Werte-und-Normen-Unterricht</li>
-          <li>Fünf Stufen, KI als Lehrkraft zu nutzen</li>
-          <li>Lernen im KI-Zeitalter</li>
-        </ul>
-        <span class="t-link">Alle Perspektiven <span class="arr">→</span></span>
+        <p>Kurze Beiträge dazu, wie KI Unterricht, Lernen und didaktische Entscheidungen verändert — forschungsnah und aus der Praxis.</p>
+        <span class="t-link">Beiträge lesen <span class="arr">→</span></span>
+      </a>
+      <a class="cell" href="forschung.html">
+        <span class="ke-kicker">Zum Hintergrund</span>
+        <h3>Forschung</h3>
+        <p>Kohärenz, Wahrscheinlichkeit und formale Erkenntnistheorie — der fachliche Unterbau, aus dem der Blick für Präzision kommt.</p>
+        <span class="t-link">Forschung ansehen <span class="arr">→</span></span>
       </a>
     </div>
   </div>
@@ -128,17 +116,33 @@
   <div class="wrap">
     <div class="next-box">
       <div class="next-main">
-        <span class="kicker muted">// Ausblick</span>
+        <span class="kicker muted">Ausblick</span>
         <h2>Die Seite wird fortlaufend erweitert.</h2>
-        <p>Statt eines großen Launches werden die Werkzeuge schrittweise ergänzt, sobald sie im Unterricht erprobt sind. Für die Ferien sind erste kurze Videos geplant, die die Entstehung der Werkzeuge dokumentieren.</p>
+        <p>Statt eines großen Launches werden die Werkzeuge schrittweise ergänzt, sobald sie im Unterricht erprobt sind. Dazu entstehen kurze Videos zur konkreten Nutzung von KI-Werkzeugen im Schulalltag.</p>
         <a class="btn secondary" href="#kontakt">Zum Kontakt</a>
       </div>
       <div class="next-media">
-        <div class="yt-thumb"><span class="yt-play" aria-hidden="true"></span></div>
+        <!-- YouTube-Link: href auf Kanal-URL setzen, sobald verfügbar -->
+        <a class="yt-thumb" href="https://www.youtube.com/@michaelschippers" target="_blank" rel="noopener"><span class="yt-play" aria-hidden="true"></span></a>
         <div class="yt-meta">
           <span>Erstes Video · in Vorbereitung</span>
-          <span class="soon">Ferien 2026</span>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="newsletter">
+  <div class="wrap">
+    <!-- SUBSTACK-URL: href unten auf die echte Substack-Adresse setzen -->
+    <div class="nl-band">
+      <div class="nl-text">
+        <span class="kicker">Newsletter</span>
+        <p>Neueste Beiträge erscheinen zuerst im Newsletter „teacher<span class="tol-on">on</span> the loop“.</p>
+      </div>
+      <div class="nl-action">
+        <a class="nl-cta" href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">Newsletter abonnieren <span class="arr">→</span></a>
+        <span class="nl-note">Mit Klick auf „Newsletter abonnieren" willigst du in den Versand via Substack (USA) und die Analyse gemäß unserer <a href="datenschutz.html">Datenschutzerklärung</a> ein. Abmeldung jederzeit möglich.</span>
       </div>
     </div>
   </div>
@@ -148,11 +152,11 @@
   <div class="wrap">
     <div class="kontakt-karte">
       <div class="kk-text">
-        <span class="kicker">// Kontakt</span>
+        <span class="kicker">Kontakt</span>
         <h2>Fragen oder fachlicher Austausch</h2>
         <p>Eine Frage, ein Gedanke zu KI im Unterricht oder ein fachlicher Austausch — eine kurze Nachricht genügt. Sensible Daten gehören nicht in die erste Nachricht.</p>
       </div>
-      <a class="mail-link" href="mailto:m_schippers@web.de">m_schippers@web.de <span class="arr">→</span></a>
+      <a class="mail-link" href="mailto:mail@michaelschippers.de">mail@michaelschippers.de <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -160,8 +164,9 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <span>© 2026 michael schippers · ki-werkzeuge fürs klassenzimmer</span>
+    <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
     <span class="footer-links">
+      <a href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">newsletter</a>
       <a href="werke.html">werkzeuge</a>
       <a href="perspektiven.html">perspektiven</a>
       <a href="forschung.html">forschung</a>

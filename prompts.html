@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt-Pakete — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Erprobte Prompts für den Schulalltag, nach Anlass gebündelt: differenzieren, üben, Material erstellen, Rückmeldung geben. Kostenlos, mit Aufbau zum Nachbauen.">
-<link rel="stylesheet" href="styles.css?v=3">
+<meta name="description" content="Erprobte Prompts für den Schulalltag, nach Anlass gebündelt: differenzieren, üben, Material erstellen, Rückmeldung geben. Frei verfügbar, mit Aufbau zum Nachbauen.">
+<link rel="stylesheet" href="styles.css?v=12">
 <style>
 /* ---- Prompt-Seite: lokale Ergänzungen, bauen auf den globalen Tokens auf ---- */
-.intro-note{font-family:var(--font-ui);font-size:.92rem;line-height:1.6;color:var(--muted);max-width:60ch;margin:18px 0 0;}
+.intro-note{font-family:var(--font-ui);font-size:.92rem;line-height:1.6;color:var(--muted);max-width:60ch;margin:18px 0 0;text-align:justify;}
 .intro-note strong{color:var(--ink);font-weight:600;}
 
 .paket{border-top:1px solid var(--ink);padding:46px 0 8px;}
@@ -38,6 +38,13 @@
 .anatomie-toggle[aria-expanded="true"] .chev{transform:rotate(90deg);}
 .anatomie{display:none;margin:16px 0 2px;border-left:2px solid var(--leit-tint);padding-left:16px;}
 .anatomie.open{display:block;}
+.beispiel-toggle{margin-top:6px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.02em;color:var(--muted);background:transparent;border:none;padding:6px 0 0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-align:left;}
+.beispiel-toggle .chev{transition:transform .2s;display:inline-block;}
+.beispiel-toggle[aria-expanded="true"] .chev{transform:rotate(90deg);}
+.beispiel{display:none;margin:10px 0 2px;}
+.beispiel.open{display:block;}
+.beispiel-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-light);margin:0 0 8px;}
+.beispiel-code{font-family:var(--font-mono);font-size:.76rem;line-height:1.7;color:var(--lead);background:rgba(0,0,0,.03);border-left:2px solid var(--muted-light);padding:14px 16px;margin:0;white-space:pre-wrap;word-break:break-word;display:block;}
 .anatomie-row{margin:0 0 12px;}
 .anatomie-row:last-child{margin-bottom:0;}
 .anatomie-typ{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--leit);margin:0 0 3px;}
@@ -52,7 +59,7 @@
 }
 </style>
 </head>
-<body>
+<body class="mono">
 
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -60,7 +67,7 @@
       <span class="brand-mark">MS</span>
       <span>
         <span class="brand-name">Michael Schippers</span><br>
-        <span class="brand-sub">KI-Werkzeuge / Klassenzimmer</span>
+        <span class="brand-sub">KI-Werkzeuge aus dem Klassenzimmer</span>
       </span>
     </a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
@@ -76,11 +83,12 @@
 
 <main>
 <header class="page-header">
+  <img class="page-motif" src="assets/kreismuster-n151-k33-ink.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="eyebrow">Prompt-Pakete</p>
     <h1>Prompts für den Schulalltag.</h1>
-    <p class="lead">Erprobte Prompts, nach Anlass gebündelt — nicht „hier ist ein Tool, da noch eins", sondern sortiert nach der Frage, die wirklich zählt: Welche Arbeit liegt gerade vor dir?</p>
-    <p class="intro-note">Jeder Prompt ist im Unterricht entstanden, nicht am Reißbrett. Aufklappbar siehst du seinen <strong>Aufbau</strong> — die Bausteine, aus denen er besteht. So lässt sich jeder Prompt verstehen und für die eigene Lerngruppe umbauen. Alles kostenlos, nichts zu installieren.</p>
+    <p class="lead">Erprobte Prompts, nach Anlass gebündelt — sortiert nach der Frage, die wirklich zählt: Welche Arbeit liegt gerade vor dir?</p>
+    <p class="intro-note">Jeder Prompt ist im Unterricht entstanden, nicht am Reißbrett. Aufklappbar siehst du den <strong>Prompt-Aufbau</strong>: die Bausteine, aus denen er besteht — verstehen, umbauen, anpassen. Alles kostenlos, kein Account nötig. <strong>Fachliche Inhalte vor dem Einsatz selbst prüfen</strong> — KI macht Fehler. Die Prompts gibst du in ein KI-Chat-Tool ein. Dort brauchst du einen eigenen Account; diese Seite nicht. Die Beispiele stammen aus dem Sek.-I-Alltag — das Prinzip gilt für alle Schulformen.</p>
   </div>
 </header>
 
@@ -112,13 +120,33 @@
           <h3>Aufgabe differenzieren</h3>
           <p class="zweck">Eine fertige Aufgabe in zwei tragfähige Niveaustufen aufteilen — über die kognitive Anforderung, nicht über die Menge.</p>
           <p class="wann"><b>Wann</b>Du hast eine Aufgabe und brauchst grundlegendes und erweitertes Niveau nebeneinander — nicht „leichter" und „schwerer" geraten.</p>
-          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Aufbau ansehen</button>
+          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Prompt-Aufbau ansehen</button>
           <div class="anatomie">
             <div class="anatomie-row"><p class="anatomie-typ">Rolle</p><p class="anatomie-text">Fachdidaktiker, der die Anforderung gezielt absenkt und anhebt — über die kognitive Hürde, nicht über die Zahl der Aufgaben.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Kontext</p><p class="anatomie-text">Beide Niveaus prüfen dieselbe Kompetenz; variiert wird die Hürde: Struktur vorgeben vs. selbst aufbauen, Transferweite, Hilfsmittel.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Aufgabe</p><p class="anatomie-text">Die Aufgabe in Niveau [*] (grundlegend) und [**] (erweitert) splitten, je mit einer Zeile zur Differenzierungslogik.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Feedback-Schleife</p><p class="anatomie-text">Selbstprüfung: identischer Kompetenzkern? Beide selbst durchlösen. Markieren, falls [**] nur „mehr vom Gleichen" ist — dann nachbessern.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Output</p><p class="anatomie-text">Zwei druckfertige Aufgabenfassungen. Keine Lösungen, außer gefragt. Keine Schülernamen.</p></div>
+          </div>
+          <button class="beispiel-toggle" aria-expanded="false"><span class="chev">›</span> Beispiel ansehen</button>
+          <div class="beispiel">
+            <p class="beispiel-label">Beispiel · Mathe Jg. 7</p>
+            <pre class="beispiel-code">Du bist Fachdidaktiker für Mathematik, Jg. 7.
+
+Aufgabe: „Berechne den Flächeninhalt des Rechtecks
+mit a = 4,5 cm und b = 6,2 cm."
+
+Erstelle Niveau [*] (grundlegend) und [**] (erweitert).
+Variiere die kognitive Hürde — nicht die Aufgabenmenge:
+· [*] gibt Formel vor, Zahlen einsetzen
+· [**] verlangt Transfer (Umkehraufgabe, Kontext wechselt)
+
+Beide Niveaus prüfen dieselbe Kompetenz: Flächenberechnung.
+Je eine Zeile Differenzierungslogik.
+
+Selbstprüfung: Ist [**] wirklich anspruchsvoller —
+oder nur mehr vom Gleichen? Falls Letzteres: überarbeiten.
+Keine Lösungen mitliefern.</pre>
           </div>
         </article>
 
@@ -127,13 +155,32 @@
           <h3>LZK bauen</h3>
           <p class="zweck">Aus einer Aufgabenliste eine zweistufige, druckfertige Lernzielkontrolle setzen — beide Niveaus Seite an Seite, sauberes Layout.</p>
           <p class="wann"><b>Wann</b>Eine LZK steht an und du willst nicht bei null im Editor anfangen.</p>
-          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Aufbau ansehen</button>
+          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Prompt-Aufbau ansehen</button>
           <div class="anatomie">
             <div class="anatomie-row"><p class="anatomie-typ">Rolle</p><p class="anatomie-text">Prüfungsersteller und Fachdidaktiker: setzt die LZK formal sauber und sorgt dafür, dass beide Niveaus dasselbe Lernziel treffen.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Kontext</p><p class="anatomie-text">Zweistufige LZK; Aufgaben kommen als Liste oder Stichworte und sollen druckfertig herauskommen — Kopf, Punkte, Lösungsraum.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Aufgabe</p><p class="anatomie-text">Vollständige LZK: pro Aufgabe beide Niveaus, sinnvolle Punkte, ansteigende Schwierigkeit, klarer Erwartungshorizont.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Feedback-Schleife</p><p class="anatomie-text">Alle Aufgaben selbst durchlösen, Punktesumme und Zeit gegen die Stundenlänge prüfen, [*] und [**] auf gleiches Lernziel kontrollieren.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Output</p><p class="anatomie-text">Druckfertige LZK mit leeren Kopf-Feldern; Erwartungshorizont als getrenntes Lösungsblatt. Keine echten Schülerdaten.</p></div>
+          </div>
+          <button class="beispiel-toggle" aria-expanded="false"><span class="chev">›</span> Beispiel ansehen</button>
+          <div class="beispiel">
+            <p class="beispiel-label">Beispiel · Mathe Jg. 6</p>
+            <pre class="beispiel-code">Du bist Prüfungsersteller und Fachdidaktiker, Mathe Jg. 6.
+
+Thema: Brüche addieren und subtrahieren (gleichnamige Nenner).
+Aufgaben-Stichworte:
+· Stammbrüche addieren (z. B. 1/4 + 2/4)
+· Ergebnis als gemischte Zahl schreiben
+· Textaufgabe mit Brüchen im Alltag
+
+Zweistufige LZK: [*] und [**] nebeneinander.
+Punkte sinnvoll vergeben, Schwierigkeit ansteigend.
+Zeit: 20 Minuten.
+Output: LZK druckfertig + Erwartungshorizont als getrenntes Blatt.
+
+Selbstcheck: Alle Aufgaben selbst lösen.
+Punktesumme gegen Stundenlänge prüfen. Keine echten Schülerdaten.</pre>
           </div>
         </article>
 
@@ -146,7 +193,7 @@
         <div class="left">
           <span class="paket-num">Paket 02</span>
           <h2>Üben &amp; Festigen</h2>
-          <p>Die Übungsphase tragen lassen, ohne danebenzustehen — ein KI-Tutor, der fragt statt vorzusagen, und ein Spiel, das genau auf die nächste Arbeit zugeschnitten ist.</p>
+          <p>Schüler üben selbstständig: ein KI-Tutor, der fragt statt vorzusagt, und ein Übungsspiel, das exakt auf die nächste Arbeit zugeschnitten ist.</p>
         </div>
         <span class="paket-count">2 Prompts</span>
       </div>
@@ -155,15 +202,38 @@
         <article class="prompt">
           <div class="prompt-top"><span class="prompt-slash">/ki-tutoren</span><span class="prompt-badge">kostenlos</span></div>
           <h3>KI-Tutoren einrichten</h3>
-          <p class="zweck">Richtet in einem Durchlauf einen fachgebundenen Tutor ein, der sokratisch arbeitet: Interview, Didaktik-Recherche, Systemprompt, Testdialoge.</p>
-          <p class="wann"><b>Wann</b>Für ein neues Thema soll ein KI-Tutor für die Übungsphase entstehen, der nie die Lösung verrät.</p>
-          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Aufbau ansehen</button>
+          <p class="zweck">Richtet in einem Durchlauf einen fachgebundenen Tutor ein, der mit Rückfragen statt Antworten arbeitet: Bedarfsgespräch, Didaktik-Recherche, Arbeitsanweisung für die KI, Testdialoge.</p>
+          <p class="wann"><b>Wann</b>Neues Thema, Übungsphase steht an — und du willst, dass Schüler selbst nachdenken statt die Lösung zu erfragen. Plane ~20–30 Minuten fürs Einrichten.</p>
+          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Prompt-Aufbau ansehen</button>
           <div class="anatomie">
             <div class="anatomie-row"><p class="anatomie-typ">Rolle</p><p class="anatomie-text">Fachdidaktiker + Tutor-Architekt. Baut den Tutor, der selbst fragt statt vorzusagen.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Kontext</p><p class="anatomie-text">Heterogene Klassen, Tutor läuft über ein Schultool ohne Schülerkonten; hochgeladenes Material ist der Themen-Anker.</p></div>
-            <div class="anatomie-row"><p class="anatomie-typ">Aufgabe</p><p class="anatomie-text">Interview → Didaktik-Recherche mit Haltepunkt → fertiges Paket: Systemprompt, Titel, Materialliste, Schüler-Hinweiskarte.</p></div>
+            <div class="anatomie-row"><p class="anatomie-typ">Aufgabe</p><p class="anatomie-text">Interview → Didaktik-Recherche → fertiges Paket: Systemprompt (die Instruktion, die der KI vorgibt, wie sie agiert), Materialliste, Schüler-Hinweiskarte.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Feedback-Schleife</p><p class="anatomie-text">Drei Testdialoge gegen den Systemprompt — typischer Fehler, „sag mir die Antwort", starker Schüler — bis alle Kriterien halten.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Output</p><p class="anatomie-text">Copy-paste-fertiges Tutor-Paket. Gibt nie Lösungen, jede Hilfe endet mit einer Frage, fragt keine Namen ab.</p></div>
+          </div>
+          <button class="beispiel-toggle" aria-expanded="false"><span class="chev">›</span> Beispiel ansehen</button>
+          <div class="beispiel">
+            <p class="beispiel-label">Beispiel · Mathe Jg. 8</p>
+            <pre class="beispiel-code">Du bist Fachdidaktiker und Tutor-Architekt, Mathe Jg. 8.
+
+Thema: Lineare Gleichungen (einfache Umformungen).
+Klasse: heterogen, Niveaus [*] und [**].
+Tutor läuft über Schultool ohne Schülerkonten.
+
+Frage mich zuerst: Was sind typische Fehler meiner Klasse?
+[Haltepunkt — ich antworte, dann geht es weiter.]
+
+Danach erstelle das fertige Paket:
+· Systemprompt (Instruktion für die KI): nennt nie die Lösung,
+  jede Hilfe endet mit einer Gegenfrage
+· Schüler-Hinweiskarte (Wie starte ich den Tutor?)
+· Kurze Materialliste
+
+Testdialoge (3 Pflichtszenarien vor Abgabe):
+1. Schüler macht Vorzeichenfehler
+2. „Sag mir einfach die Antwort"
+3. Starker Schüler will mehr</pre>
           </div>
         </article>
 
@@ -171,14 +241,33 @@
           <div class="prompt-top"><span class="prompt-slash">/escape-room-uebung</span><span class="prompt-badge">kostenlos</span></div>
           <h3>Escape-Room-Übung</h3>
           <p class="zweck">Aus einer bevorstehenden Arbeit ein immersives Escape-Room-Übungsspiel als eine HTML-Datei — Aufgaben parallel zur Arbeit, aber nicht identisch.</p>
-          <p class="wann"><b>Wann</b>Letzte Übungsstunde vor einer Arbeit, besonders Randstunden. Für jedes Fach mit prüfbaren Aufgaben.</p>
-          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Aufbau ansehen</button>
+          <p class="wann"><b>Wann</b>Letzte Übungsstunde vor einer Arbeit, besonders Randstunden. Für jedes Fach mit prüfbaren Aufgaben. Das Ergebnis ist eine fertige HTML-Datei — im Browser öffnen, keine Installation nötig.</p>
+          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Prompt-Aufbau ansehen</button>
           <div class="anatomie">
             <div class="anatomie-row"><p class="anatomie-typ">Rolle</p><p class="anatomie-text">Spieleentwickler + Fachdidaktiker: ein Browser-Adventure, dessen Rätsel exakt die Kompetenzen der Arbeit üben.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Kontext</p><p class="anatomie-text">Die Arbeit ist die Blaupause: gleiche Aufgabentypen, gleiche Niveaustruktur, andere Zahlen — geübt, ohne die Arbeit vorwegzunehmen.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Aufgabe</p><p class="anatomie-text">Point-and-Click-Escape-Room als eine offline lauffähige HTML: pro Aufgabe ein Raum, Niveauwahl, gestufte Hinweise, Abschluss-Urkunde.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Feedback-Schleife</p><p class="anatomie-text">Drei Pflicht-Checks vor Auslieferung: alle Lösungen nachrechnen, simulierter Komplett-Durchlauf, Szenen als Bild rendern und ansehen.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Output</p><p class="anatomie-text">Eine HTML ohne externe Abhängigkeiten, Autosave, Lehrkraft-Parameter, Lösungsübersicht im Dateikopf.</p></div>
+          </div>
+          <button class="beispiel-toggle" aria-expanded="false"><span class="chev">›</span> Beispiel ansehen</button>
+          <div class="beispiel">
+            <p class="beispiel-label">Beispiel · Mathe Jg. 7</p>
+            <pre class="beispiel-code">Du bist Spieleentwickler und Fachdidaktiker, Mathe Jg. 7.
+
+Thema der Arbeit in 10 Tagen: Proportionale Zuordnungen
+(Dreisatz, Tabellen, Graphen).
+
+Erstelle ein Escape-Room-Spiel als eine HTML-Datei (offline):
+· 3 Räume, je ein Aufgabentyp (andere Zahlen als in der Arbeit)
+· Niveauwahl: [*] Tabelle vorgegeben / [**] selbst aufbauen
+· 3 gestufte Hinweise pro Aufgabe
+· Lehrkraft-Parameter im Dateikopf (Klasse, Datum, Thema)
+· Abschluss-Urkunde
+
+Pflicht-Checks vor Übergabe:
+1. Alle Lösungen selbst nachrechnen
+2. Komplett-Durchlauf simulieren (beide Niveaus)</pre>
           </div>
         </article>
 
@@ -202,13 +291,34 @@
           <h3>Erklärtext &amp; Tafelbild</h3>
           <p class="zweck">Zu einem Begriff einen schülergerechten Erklärtext oder ein Tafelbild, das eine konkrete Fehlvorstellung gezielt ausräumt.</p>
           <p class="wann"><b>Wann</b>Du brauchst eine kurze, klare Erklärung fürs Heft oder die Projektion, die genau dort ansetzt, wo deine Klasse strauchelt.</p>
-          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Aufbau ansehen</button>
+          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Prompt-Aufbau ansehen</button>
           <div class="anatomie">
             <div class="anatomie-row"><p class="anatomie-typ">Rolle</p><p class="anatomie-text">Fachdidaktiker, der vom typischen Denkfehler her erklärt — von der Hürde aus, nicht von der sauberen Definition.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Kontext</p><p class="anatomie-text">Der Text steht im Heft oder an der Tafel und muss ohne Lehrervortrag tragen. Kurz, konkret, ein widerlegendes Beispiel.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Aufgabe</p><p class="anatomie-text">Grundvorstellung in altersgerechter Sprache, ein tragendes Beispiel, ein Gegenbeispiel gegen die häufigste Fehlvorstellung, ein Merksatz.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Feedback-Schleife</p><p class="anatomie-text">Gegenlesen aus zwei Perspektiven — schwacher Leser (kommt der Sinn an?) und starker (fachlich korrekt, nicht verkürzt-falsch?).</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Output</p><p class="anatomie-text">Kurzer Erklärtext oder Tafelbild, optional ein Merkkasten. Sachlich, ohne Schmuck. Keine erfundenen Quellen.</p></div>
+          </div>
+          <button class="beispiel-toggle" aria-expanded="false"><span class="chev">›</span> Beispiel ansehen</button>
+          <div class="beispiel">
+            <p class="beispiel-label">Beispiel · Mathe Jg. 9</p>
+            <pre class="beispiel-code">Du bist Fachdidaktiker für Mathematik, Jg. 9.
+
+Begriff: Negativer Exponent (z. B. 2 hoch −3).
+Typische Fehlvorstellung: Schüler denken, das Ergebnis sei −8
+statt 1/8 — ein Vorzeichen-Fehler, kein Rechenweg.
+
+Erkläre von dieser Fehlvorstellung her — nicht von der Definition.
+Erstelle:
+· Erklärtext (max. 80 Wörter, altersgerecht)
+· Ein tragendes Beispiel
+· Ein Gegenbeispiel, das die Fehlvorstellung direkt widerlegt
+· Einen Merksatz
+
+Gegenlese-Check:
+· Schwacher Leser: Sinn ohne Lehrervortrag verständlich?
+· Starker Leser: Fachlich korrekt, nicht verkürzt-falsch?
+Keine erfundenen Quellen.</pre>
           </div>
         </article>
 
@@ -217,13 +327,32 @@
           <h3>Unterrichtsbroschüre</h3>
           <p class="zweck">Komplettes, schülergerechtes Unterrichtsmaterial zu einem Thema — mit eingebauten Didaktik- und Design-Feedbackschleifen.</p>
           <p class="wann"><b>Wann</b>Zu einem Thema soll ein ganzes Heft entstehen. Beispiel für gestufte Rollenzuweisung und iterative Qualitätssicherung.</p>
-          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Aufbau ansehen</button>
+          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Prompt-Aufbau ansehen</button>
           <div class="anatomie">
             <div class="anatomie-row"><p class="anatomie-typ">Rolle</p><p class="anatomie-text">Autor, Fachdidaktiker und Gestalter in gestufter Folge — jede Rolle prüft die Arbeit der vorigen.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Kontext</p><p class="anatomie-text">Ein Thema soll als zusammenhängendes Heft fürs Klassenzimmer entstehen, fachlich tragfähig und gestalterisch ruhig.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Aufgabe</p><p class="anatomie-text">Mehrseitige Broschüre im Hausstil: Aufbau, Texte, Aufgaben, Layout — als druckbares Dokument.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Feedback-Schleife</p><p class="anatomie-text">Didaktik- und Design-Durchgänge als eingebaute Schleifen: Entwurf wird gegen Lernziel und Lesbarkeit geprüft und überarbeitet.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Output</p><p class="anatomie-text">Fertiges Unterrichtsmaterial, druckbar, im einheitlichen Stil. Inhaltlich vor dem Einsatz fachlich gegenzuprüfen.</p></div>
+          </div>
+          <button class="beispiel-toggle" aria-expanded="false"><span class="chev">›</span> Beispiel ansehen</button>
+          <div class="beispiel">
+            <p class="beispiel-label">Beispiel · Mathe Jg. 6</p>
+            <pre class="beispiel-code">Du bist Autor, Fachdidaktiker und Gestalter — in dieser Reihenfolge;
+jede Rolle prüft die Arbeit der vorigen.
+
+Thema: Brüche verstehen, Jg. 6 (heterogene IGS-Klasse).
+
+Mehrseitige Broschüre, A4-druckbar:
+· Einstieg mit Alltagsbezug (Pizzastücke, Zeitangaben)
+· Erklärtext: Grundvorstellung vor dem Rechnen
+· Aufgaben [*] und [**] nebeneinander, aufsteigend schwerer
+· Merkkästen, Beispiele, Tafelbild
+
+Didaktik-Check: Verstehen vor Rechnen sichergestellt?
+Design-Check: Lesbar schwarz-weiß auf A4?
+
+Inhalt fachlich vor dem Einsatz prüfen.</pre>
           </div>
         </article>
 
@@ -236,7 +365,7 @@
         <div class="left">
           <span class="paket-num">Paket 04</span>
           <h2>Rückmeldung geben</h2>
-          <p>Mehr als eine Note unter die Arbeit: eine kurze, konkrete Rückmeldung, mit der weitergearbeitet werden kann. Die Bewertung bleibt vollständig beim Menschen.</p>
+          <p>Mehr als eine Note unter die Arbeit: eine kurze Rückmeldung, mit der die Schülerin weiterarbeiten kann. Die Note setzt du — der Prompt gibt dir Sprache für das, was darunter steht.</p>
         </div>
         <span class="paket-count">1 Prompt</span>
       </div>
@@ -247,7 +376,7 @@
           <h3>Rückmeldung statt Note</h3>
           <p class="zweck">Aus einer Schülerlösung eine lernförderliche Rückmeldung formulieren: was trägt, wo der Knackpunkt liegt, ein konkreter nächster Schritt — ohne zu bewerten.</p>
           <p class="wann"><b>Wann</b>Du gibst eine Arbeit zurück und willst mehr als eine Note darunter: einen Hinweis, mit dem die Schülerin weiterkommt.</p>
-          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Aufbau ansehen</button>
+          <button class="anatomie-toggle" aria-expanded="false"><span class="chev">›</span> Prompt-Aufbau ansehen</button>
           <div class="anatomie">
             <div class="anatomie-row"><p class="anatomie-typ">Rolle</p><p class="anatomie-text">Lerncoach, der Stärken benennt und genau einen nächsten Schritt zeigt — kein Korrektor, der nur Fehler markiert.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Kontext</p><p class="anatomie-text">Die Rückmeldung geht an die Schülerin selbst, in Du-Anrede, knapp. Die Note bleibt getrennt und ausschließlich bei der Lehrkraft.</p></div>
@@ -255,12 +384,29 @@
             <div class="anatomie-row"><p class="anatomie-typ">Feedback-Schleife</p><p class="anatomie-text">Selbstcheck: kann die Schülerin ohne Nachfrage weiterarbeiten? Steckt versteckt ein Urteil drin? Wertende Wörter raus.</p></div>
             <div class="anatomie-row"><p class="anatomie-typ">Output</p><p class="anatomie-text">Kurze Du-Rückmeldung ohne Lob-Inflation und ohne Note. Lösungen werden anonymisiert eingespeist (Pseudonym statt Klarname).</p></div>
           </div>
+          <button class="beispiel-toggle" aria-expanded="false"><span class="chev">›</span> Beispiel ansehen</button>
+          <div class="beispiel">
+            <p class="beispiel-label">Beispiel · Mathe Jg. 7</p>
+            <pre class="beispiel-code">Du bist Lerncoach, kein Korrektor.
+
+Aufgabe: „6 Hefte kosten je 1,49 €. Wie viel zahlt Jana insgesamt?"
+Pseudonym: 7c-S12
+Schülerlösung: „6 × 1,49 = 8,94 €. Jana zahlt 8,94 €."
+
+Schreibe eine lernförderliche Rückmeldung in Du-Anrede:
+1. Was trägt (konkret — kein leeres Lob)
+2. Wo liegt der Knackpunkt (oder: hier stimmt alles)
+3. Ein konkreter nächster Schritt
+
+Max. vier Sätze. Keine Note, kein Urteil, keine Lob-Inflation.
+Selbstcheck: Kann 7c-S12 danach ohne Nachfrage weiterarbeiten?</pre>
+          </div>
         </article>
 
       </div>
     </div>
 
-    <p class="legende">Jeder Prompt zeigt aufgeklappt seinen Aufbau — die Bausteine, aus denen er besteht. Datenschutz ist in jedem Prompt fest verankert: keine Klarnamen, keine personenbezogenen Daten an externe Dienste.</p>
+    <p class="legende">Datenschutz: keine Klarnamen, keine personenbezogenen Daten an externe Dienste eingeben. Welches KI-Tool an deiner Schule zugelassen ist, kläre mit Schulleitung oder Datenschutzbeauftragtem.</p>
 
   </div>
 </section>
@@ -268,9 +414,9 @@
 <section class="cta">
   <div class="wrap">
     <div>
-      <span class="kicker">// Kontakt</span>
+      <span class="kicker">Kontakt</span>
       <h2>Ein Prompt für einen konkreten Anlass?</h2>
-      <p>Fehlt ein Paket für deinen Fall, oder soll ein Prompt auf deine Lerngruppe zugeschnitten werden? Ein fachlicher Austausch ist willkommen.</p>
+      <p>Fehlt ein Paket für deinen Fall? Schreib mir — ich schaue, ob ein passender Prompt machbar ist.</p>
     </div>
     <a class="btn on-deep" href="index.html#kontakt">Kontakt aufnehmen <span class="arr">→</span></a>
   </div>
@@ -279,8 +425,9 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <span>© 2026 michael schippers · ki-werkzeuge fürs klassenzimmer</span>
+    <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
     <span class="footer-links">
+      <a href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">newsletter</a>
       <a href="werke.html">werkzeuge</a>
       <a href="perspektiven.html">perspektiven</a>
       <a href="forschung.html">forschung</a>
@@ -305,7 +452,14 @@ document.querySelectorAll('.anatomie-toggle').forEach(btn => {
   btn.addEventListener('click', () => {
     const open = btn.nextElementSibling.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.childNodes[btn.childNodes.length - 1].textContent = open ? ' Aufbau schließen' : ' Aufbau ansehen';
+    btn.childNodes[btn.childNodes.length - 1].textContent = open ? ' Prompt-Aufbau schließen' : ' Prompt-Aufbau ansehen';
+  });
+});
+document.querySelectorAll('.beispiel-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const open = btn.nextElementSibling.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.childNodes[btn.childNodes.length - 1].textContent = open ? ' Beispiel schließen' : ' Beispiel ansehen';
   });
 });
 </script>
