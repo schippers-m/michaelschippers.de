@@ -147,7 +147,7 @@ h1.title { font-family: var(--font-display); font-size: 34px; font-weight: 600; 
 
   <p class="kicker">Wo steckt der Fehler?</p>
   <h1 class="title">Zwei Wege, <em>einer</em> stimmt nicht</h1>
-  <p class="intro">Zu jeder Aufgabe siehst du zwei Lösungswege, A und B. Beide sehen ordentlich aus — aber in genau einem steckt ein Fehler. Deine Aufgabe: Schau dir beide Wege genau an und <strong>prüfe</strong>, welcher Weg falsch ist, in welchem Schritt der Fehler steckt — und warum.</p>
+  <p class="intro">Zu jeder Aufgabe siehst du zwei Lösungswege, A und B. Beide sehen ordentlich aus. Aber in genau einem steckt ein Fehler. Deine Aufgabe: Schau dir beide Wege genau an und <strong>prüfe</strong>, welcher Weg falsch ist, in welchem Schritt der Fehler steckt — und warum.</p>
 
   <div class="task-banner">
     <p class="tb-lab">Dein Auftrag bei jeder Aufgabe</p>
@@ -260,7 +260,7 @@ h1.title { font-family: var(--font-display); font-size: 34px; font-weight: 600; 
     <div class="sol-body">
       <p class="sol-line"><span class="tag err">Falsch</span> <b>Weg A</b> ist falsch, Ergebnis x = &minus;7.</p>
       <p class="sol-line"><span class="tag">Richtig</span> <b>Weg B</b> ist korrekt, Ergebnis x = 17.</p>
-      <p class="sol-line"><b>Der Fehler:</b> Beim Sortieren wird die &minus;12 auf die rechte Seite gebracht. Dabei muss sich ihr Vorzeichen umkehren: aus <span class="hl">&minus;12</span> wird <span class="hl">+12</span>. Weg A rechnet <span class="hl">5 &minus; 12</span> statt richtig <span class="hl">5 + 12</span> — ein klassischer Vorzeichenfehler beim „Rüberbringen“.</p>
+      <p class="sol-line"><b>Der Fehler:</b> Beim Sortieren wird die &minus;12 auf die rechte Seite gebracht. Dabei muss sich ihr Vorzeichen umkehren: aus <span class="hl">&minus;12</span> wird <span class="hl">+12</span>. Weg A rechnet <span class="hl">5 &minus; 12</span> statt richtig <span class="hl">5 + 12</span>: ein klassischer Vorzeichenfehler beim „Rüberbringen“.</p>
       <p class="sol-line"><b>Probe (so wird der Fehler sichtbar):</b> Für x = &minus;7: links 3·(&minus;7&minus;4) = 3·(&minus;11) = &minus;33, rechts 2·(&minus;7)+5 = &minus;9. &minus;33 &ne; &minus;9 → Weg A stimmt nicht. Für x = 17: links 3·(17&minus;4) = 39, rechts 2·17+5 = 39. 39 = 39 → Weg B stimmt.</p>
       <div class="where"><b>Worauf achten:</b> Wer den Fehler nicht findet, hat meist die Probe nicht gemacht. Genau das ist das Lernziel — ein Ergebnis nicht glauben, sondern einsetzen und prüfen.</div>
     </div>
@@ -272,9 +272,9 @@ h1.title { font-family: var(--font-display); font-size: 34px; font-weight: 600; 
     <div class="sol-body">
       <p class="sol-line"><span class="tag err">Falsch</span> <b>Weg A</b> ist falsch, Ergebnis 57,60 €.</p>
       <p class="sol-line"><span class="tag">Richtig</span> <b>Weg B</b> ist korrekt, Ergebnis 60,00 €.</p>
-      <p class="sol-line"><b>Der Fehler:</b> Weg A nimmt die 20 % <span class="hl">vom falschen Wert</span>. Der Rabatt von 20 % bezieht sich auf den <b>ursprünglichen Preis</b> (den Grundwert, 100 %) — nicht auf den schon reduzierten Preis von 48 €. 48 € entsprechen nur noch 80 %. Wer „20 % von 48 €“ rechnet, prozentuiert vom Endpreis statt vom Grundwert. Das ist kein Rechenfehler, sondern ein <b>Denkfehler über den Bezug</b>.</p>
-      <p class="sol-line"><b>Probe (so wird der Fehler sichtbar):</b> Test mit 57,60 €: 20 % davon sind 11,52 €, also 57,60 € &minus; 11,52 € = 46,08 € — nicht 48 €. Stimmt nicht. Test mit 60 €: 20 % sind 12 €, also 60 € &minus; 12 € = 48 €. Stimmt → Weg B ist richtig.</p>
-      <div class="where"><b>Worauf achten:</b> Der Fehler ist verführerisch, weil das Rechnen in Weg A korrekt ist — nur der <b>Bezugswert</b> ist falsch gewählt. Wer die Probe vom Endergebnis zurück denkt (reduzierter Preis muss wieder 48 € ergeben), entlarvt ihn. Genau diese Rückprobe ist die Kompetenz, die hier geübt wird.</div>
+      <p class="sol-line"><b>Der Fehler:</b> Weg A nimmt die 20 % <span class="hl">vom falschen Wert</span>. Der Rabatt von 20 % bezieht sich auf den <b>ursprünglichen Preis</b> (den Grundwert, 100 %), nicht auf den schon reduzierten Preis von 48 €. 48 € entsprechen nur noch 80 %. Wer „20 % von 48 €“ rechnet, prozentuiert vom Endpreis statt vom Grundwert. Das ist kein Rechenfehler, sondern ein <b>Denkfehler über den Bezug</b>.</p>
+      <p class="sol-line"><b>Probe (so wird der Fehler sichtbar):</b> Test mit 57,60 €: 20 % davon sind 11,52 €, also 57,60 € &minus; 11,52 € = 46,08 €, nicht 48 €. Stimmt nicht. Test mit 60 €: 20 % sind 12 €, also 60 € &minus; 12 € = 48 €. Stimmt → Weg B ist richtig.</p>
+      <div class="where"><b>Worauf achten:</b> Der Fehler ist verführerisch, weil das Rechnen in Weg A korrekt ist: nur der <b>Bezugswert</b> ist falsch gewählt. Wer die Probe vom Endergebnis zurück denkt (reduzierter Preis muss wieder 48 € ergeben), entlarvt ihn. Diese Rückprobe wird hier trainiert.</div>
     </div>
   </div>
 
