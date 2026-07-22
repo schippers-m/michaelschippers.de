@@ -10,3 +10,16 @@ _alt/
 
 # Substack-Entwürfe & Redaktionsplan (interne Strategie) — nicht ins öffentliche Repo
 substack/
+
+# Noch nicht freigegebene Beiträge (Pipeline, Stand 23.07.2026) — zum Freischalten
+# die jeweilige Zeile entfernen UND den GEPLANT-Block in perspektiven.html einkommentieren
+beitraege/kruecke-oder-geruest.html
+beitraege/ki-stufen-lehrkraefte.html
+beitraege/lernen-ki-zeitalter.html
+beitraege/weglassen-was-ki-ersetzt.html
+beitraege/macht-ki-uns-duemmer.html
+
+# Unverlinkte Experimente/Nebenprodukte — bewusst nicht im öffentlichen Repo (Entscheidung 23.07.2026)
+fortschritts-widget-mockup.html
+fortschritt-fakten.json
+beitraege/vier-ki-rollen-sw-minimal.pdf

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt-Pakete — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Erprobte Prompts für den Schulalltag, nach Anlass gebündelt: differenzieren, üben, Material erstellen, Rückmeldung geben. Frei verfügbar, mit Aufbau zum Nachbauen.">
-<link rel="stylesheet" href="styles.css?v=12">
+<meta name="description" content="Erprobte Prompts für den Schulalltag, nach Anlass gebündelt: differenzieren, üben, Material erstellen, Rückmeldung geben. Mit Aufbau zum Nachbauen.">
+<link rel="stylesheet" href="styles.css?v=21">
 <style>
 /* ---- Prompt-Seite: lokale Ergänzungen, bauen auf den globalen Tokens auf ---- */
 .intro-note{font-family:var(--font-ui);font-size:.92rem;line-height:1.6;color:var(--muted);max-width:60ch;margin:18px 0 0;text-align:justify;}
 .intro-note strong{color:var(--ink);font-weight:600;}
 
-.paket{border-top:1px solid var(--ink);padding:46px 0 8px;}
+.paket{border-top:1px solid var(--line);padding:46px 0 8px;}
 .paket:first-of-type{border-top:none;}
 .paket-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 28px;}
 .paket-head .left{max-width:56ch;}
@@ -21,8 +21,8 @@
 .paket-head p{font-family:var(--font-ui);font-size:.92rem;line-height:1.55;color:var(--muted);margin:10px 0 0;}
 .paket-count{font-family:var(--font-mono);font-size:.72rem;color:var(--muted-light);white-space:nowrap;padding-bottom:5px;}
 
-.prompt-grid{border-top:1px solid var(--ink);border-left:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,1fr);}
-.prompt-grid > *{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);}
+.prompt-grid{border-top:1px solid var(--line);border-left:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);}
+.prompt-grid > *{border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
 
 .prompt{display:flex;flex-direction:column;padding:24px 26px;background:transparent;}
 .prompt-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;}
@@ -44,7 +44,7 @@
 .beispiel{display:none;margin:10px 0 2px;}
 .beispiel.open{display:block;}
 .beispiel-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-light);margin:0 0 8px;}
-.beispiel-code{font-family:var(--font-mono);font-size:.76rem;line-height:1.7;color:var(--lead);background:rgba(0,0,0,.03);border-left:2px solid var(--muted-light);padding:14px 16px;margin:0;white-space:pre-wrap;word-break:break-word;display:block;}
+.beispiel-code{font-family:var(--font-mono);font-size:.76rem;line-height:1.7;color:var(--lead);background:rgba(255,255,255,.04);border-left:2px solid var(--muted-light);padding:14px 16px;margin:0;white-space:pre-wrap;word-break:break-word;display:block;}
 .anatomie-row{margin:0 0 12px;}
 .anatomie-row:last-child{margin-bottom:0;}
 .anatomie-typ{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--leit);margin:0 0 3px;}
@@ -59,36 +59,36 @@
 }
 </style>
 </head>
-<body class="mono">
+<body>
 
 <nav class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark">MS</span>
-      <span>
-        <span class="brand-name">Michael Schippers</span><br>
-        <span class="brand-sub">KI-Werkzeuge aus dem Klassenzimmer</span>
-      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M 18.18 8.6 A 7.5 7.5 0 1 0 18.18 15.4" fill="none" stroke="#d9d7d2" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="19" cy="12" r="2.4" fill="#ffffff"/>
+      </svg>
+      <span class="brand-wordmark">teacher <em>on</em> the loop</span>
     </a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
     <div class="nav-links">
       <a href="index.html">Start</a>
-      <a href="werke.html" class="is-current">Werkzeuge</a>
       <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html" class="is-current">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
-      <a class="nav-cta" href="index.html#kontakt">Kontakt →</a>
+      <a class="nav-cta" href="index.html#kontakt">Kontakt</a>
     </div>
   </div>
 </nav>
 
 <main>
 <header class="page-header">
-  <img class="page-motif" src="assets/kreismuster-n151-k33-ink.svg" alt="" aria-hidden="true">
+  <img class="page-motif" src="assets/kreismuster-dark-n151-k33.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="eyebrow">Prompt-Pakete</p>
     <h1>Prompts für den Schulalltag.</h1>
     <p class="lead">Erprobte Prompts, nach Anlass gebündelt — sortiert nach der Frage, die wirklich zählt: Welche Arbeit liegt gerade vor dir?</p>
-    <p class="intro-note">Jeder Prompt ist im Unterricht entstanden, nicht am Reißbrett. Aufklappbar siehst du den <strong>Prompt-Aufbau</strong>: die Bausteine, aus denen er besteht — wer sie einmal verstanden hat, kann sie umbauen und auf die eigene Klasse anpassen. Alles kostenlos, kein Account nötig. <strong>Fachliche Inhalte vor dem Einsatz selbst prüfen</strong> — KI macht Fehler. Die Prompts gibst du in ein KI-Chat-Tool ein. Dort brauchst du einen eigenen Account; diese Seite nicht. Die Beispiele stammen aus dem Sek.-I-Alltag — das Prinzip gilt für alle Schulformen.</p>
+    <p class="intro-note">Jeder Prompt ist im Unterricht entstanden, nicht am Reißbrett. Aufklappbar siehst du den <strong>Prompt-Aufbau</strong>: die Bausteine, aus denen er besteht — wer sie einmal verstanden hat, kann sie umbauen und auf die eigene Klasse anpassen. Kein Account nötig. <strong>Fachliche Inhalte vor dem Einsatz selbst prüfen</strong> — KI macht Fehler. Die Prompts gibst du in ein KI-Chat-Tool ein. Dort brauchst du einen eigenen Account; diese Seite nicht. Die Beispiele stammen aus dem Sek.-I-Alltag — das Prinzip gilt für alle Schulformen.</p>
   </div>
 </header>
 
@@ -116,7 +116,7 @@
       <div class="prompt-grid">
 
         <article class="prompt">
-          <div class="prompt-top"><span class="prompt-slash">/aufgabe-differenzieren</span><span class="prompt-badge">kostenlos</span></div>
+          <div class="prompt-top"><span class="prompt-slash">/aufgabe-differenzieren</span></div>
           <h3>Aufgabe differenzieren</h3>
           <p class="zweck">Eine fertige Aufgabe in zwei tragfähige Niveaustufen aufteilen — über die kognitive Anforderung, nicht über die Menge.</p>
           <p class="wann"><b>Wann</b>Du hast eine Aufgabe und brauchst grundlegendes und erweitertes Niveau nebeneinander — nicht „leichter" und „schwerer" geraten.</p>
@@ -151,7 +151,7 @@ Keine Lösungen mitliefern.</pre>
         </article>
 
         <article class="prompt">
-          <div class="prompt-top"><span class="prompt-slash">/lzk-bauen</span><span class="prompt-badge">kostenlos</span></div>
+          <div class="prompt-top"><span class="prompt-slash">/lzk-bauen</span></div>
           <h3>LZK bauen</h3>
           <p class="zweck">Aus einer Aufgabenliste eine zweistufige, druckfertige Lernzielkontrolle setzen — beide Niveaus Seite an Seite, sauberes Layout.</p>
           <p class="wann"><b>Wann</b>Eine LZK steht an und du willst nicht bei null im Editor anfangen.</p>
@@ -200,7 +200,7 @@ Punktesumme gegen Stundenlänge prüfen. Keine echten Schülerdaten.</pre>
       <div class="prompt-grid">
 
         <article class="prompt">
-          <div class="prompt-top"><span class="prompt-slash">/ki-tutoren</span><span class="prompt-badge">kostenlos</span></div>
+          <div class="prompt-top"><span class="prompt-slash">/ki-tutoren</span></div>
           <h3>KI-Tutoren einrichten</h3>
           <p class="zweck">Richtet in einem Durchlauf einen fachgebundenen Tutor ein, der mit Rückfragen statt Antworten arbeitet: Bedarfsgespräch, Didaktik-Recherche, Arbeitsanweisung für die KI, Testdialoge.</p>
           <p class="wann"><b>Wann</b>Neues Thema, Übungsphase steht an — und du willst, dass Schüler selbst nachdenken statt die Lösung zu erfragen. Plane ~20–30 Minuten fürs Einrichten.</p>
@@ -238,7 +238,7 @@ Testdialoge (3 Pflichtszenarien vor Abgabe):
         </article>
 
         <article class="prompt">
-          <div class="prompt-top"><span class="prompt-slash">/escape-room-uebung</span><span class="prompt-badge">kostenlos</span></div>
+          <div class="prompt-top"><span class="prompt-slash">/escape-room-uebung</span></div>
           <h3>Escape-Room-Übung</h3>
           <p class="zweck">Aus einer bevorstehenden Arbeit ein immersives Escape-Room-Übungsspiel als eine HTML-Datei — Aufgaben parallel zur Arbeit, aber nicht identisch.</p>
           <p class="wann"><b>Wann</b>Letzte Übungsstunde vor einer Arbeit, besonders Randstunden. Für jedes Fach mit prüfbaren Aufgaben. Das Ergebnis ist eine fertige HTML-Datei — im Browser öffnen, keine Installation nötig.</p>
@@ -287,7 +287,7 @@ Pflicht-Checks vor Übergabe:
       <div class="prompt-grid">
 
         <article class="prompt">
-          <div class="prompt-top"><span class="prompt-slash">/erklaertext-bauen</span><span class="prompt-badge">kostenlos</span></div>
+          <div class="prompt-top"><span class="prompt-slash">/erklaertext-bauen</span></div>
           <h3>Erklärtext &amp; Tafelbild</h3>
           <p class="zweck">Zu einem Begriff einen schülergerechten Erklärtext oder ein Tafelbild, das eine konkrete Fehlvorstellung gezielt ausräumt.</p>
           <p class="wann"><b>Wann</b>Du brauchst eine kurze, klare Erklärung fürs Heft oder die Projektion, die genau dort ansetzt, wo deine Klasse strauchelt.</p>
@@ -323,7 +323,7 @@ Keine erfundenen Quellen.</pre>
         </article>
 
         <article class="prompt">
-          <div class="prompt-top"><span class="prompt-slash">/broschüre</span><span class="prompt-badge">kostenlos</span></div>
+          <div class="prompt-top"><span class="prompt-slash">/broschüre</span></div>
           <h3>Unterrichtsbroschüre</h3>
           <p class="zweck">Komplettes, schülergerechtes Unterrichtsmaterial zu einem Thema — mit eingebauten Didaktik- und Design-Feedbackschleifen.</p>
           <p class="wann"><b>Wann</b>Zu einem Thema soll ein ganzes Heft entstehen. Beispiel für gestufte Rollenzuweisung und iterative Qualitätssicherung.</p>
@@ -372,7 +372,7 @@ Inhalt fachlich vor dem Einsatz prüfen.</pre>
       <div class="prompt-grid">
 
         <article class="prompt">
-          <div class="prompt-top"><span class="prompt-slash">/rueckmeldung-statt-note</span><span class="prompt-badge">kostenlos</span></div>
+          <div class="prompt-top"><span class="prompt-slash">/rueckmeldung-statt-note</span></div>
           <h3>Rückmeldung statt Note</h3>
           <p class="zweck">Aus einer Schülerlösung eine lernförderliche Rückmeldung formulieren: was trägt, wo der Knackpunkt liegt, ein konkreter nächster Schritt — ohne zu bewerten.</p>
           <p class="wann"><b>Wann</b>Du gibst eine Arbeit zurück und willst mehr als eine Note darunter: einen Hinweis, mit dem die Schülerin weiterkommt.</p>
@@ -408,17 +408,8 @@ Selbstcheck: Kann 7c-S12 danach ohne Nachfrage weiterarbeiten?</pre>
 
     <p class="legende">Datenschutz: keine Klarnamen, keine personenbezogenen Daten an externe Dienste eingeben. Welches KI-Tool an deiner Schule zugelassen ist, kläre mit Schulleitung oder Datenschutzbeauftragtem.</p>
 
-  </div>
-</section>
+    <p style="margin-top:26px;font-size:15px;line-height:1.6;color:var(--muted-light);">Fehlt ein Paket für deinen Fall? Ein passender Prompt ist oft machbar. <a class="t-link" style="margin-top:0;" href="index.html#kontakt">kurz melden über die Startseite <span class="arr">→</span></a></p>
 
-<section class="cta">
-  <div class="wrap">
-    <div>
-      <span class="kicker">Kontakt</span>
-      <h2>Ein Prompt für einen konkreten Anlass?</h2>
-      <p>Fehlt ein Paket für deinen Fall? Schreib mir — ich schaue, ob ein passender Prompt machbar ist.</p>
-    </div>
-    <a class="btn on-deep" href="index.html#kontakt">Kontakt aufnehmen <span class="arr">→</span></a>
   </div>
 </section>
 </main>
@@ -427,9 +418,8 @@ Selbstcheck: Kann 7c-S12 danach ohne Nachfrage weiterarbeiten?</pre>
   <div class="wrap footer-inner">
     <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
     <span class="footer-links">
-      <a href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">newsletter</a>
-      <a href="werke.html">werkzeuge</a>
       <a href="perspektiven.html">perspektiven</a>
+      <a href="werke.html">werkzeuge</a>
       <a href="forschung.html">forschung</a>
       <a href="impressum.html">impressum</a>
       <a href="datenschutz.html">datenschutz</a>

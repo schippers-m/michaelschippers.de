@@ -6,13 +6,13 @@
 <title>KI-Operatoren — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen — fachgebunden für Mathematik und Werte & Normen. Mit Beispielaufgabe, Datenschutz-Klausel und Bewertungshinweis.">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=21">
 <style>
 /* ---- Operatoren-Seite: lokale Ergänzungen auf den globalen Tokens ---- */
 .intro-note{font-family:var(--font-ui);font-size:.92rem;line-height:1.6;color:var(--muted);max-width:62ch;margin:18px 0 0;}
 .intro-note strong{color:var(--ink);font-weight:600;}
 
-.paket{border-top:1px solid var(--ink);padding:46px 0 8px;}
+.paket{border-top:1px solid var(--line);padding:46px 0 8px;}
 .paket:first-of-type{border-top:none;}
 .paket-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 28px;}
 .paket-head .left{max-width:56ch;}
@@ -21,8 +21,8 @@
 .paket-head p{font-family:var(--font-ui);font-size:.92rem;line-height:1.55;color:var(--muted);margin:10px 0 0;}
 .paket-count{font-family:var(--font-mono);font-size:.72rem;color:var(--muted-light);white-space:nowrap;padding-bottom:5px;}
 
-.op-grid{border-top:1px solid var(--ink);border-left:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,1fr);}
-.op-grid > *{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);}
+.op-grid{border-top:1px solid var(--line);border-left:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);}
+.op-grid > *{border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
 
 .op{display:flex;flex-direction:column;padding:24px 26px;background:transparent;}
 .op-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;}
@@ -31,7 +31,7 @@
 .op h3{margin:0 0 8px;font-size:1.1rem;letter-spacing:-.01em;}
 .op .zweck{font-size:.9rem;color:var(--muted);line-height:1.55;margin:0 0 14px;}
 
-.op-beispiel{background:var(--surface,#f7f7f5);border-left:3px solid var(--leit);padding:10px 14px;margin:0 0 14px;border-radius:0 3px 3px 0;}
+.op-beispiel{background:var(--panel);border-left:3px solid var(--leit);padding:10px 14px;margin:0 0 14px;border-radius:0 3px 3px 0;}
 .op-beispiel .lab{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--leit);margin:0 0 5px;}
 .op-beispiel p{font-size:.86rem;color:var(--lead);line-height:1.55;margin:0;font-style:italic;}
 
@@ -54,31 +54,31 @@
 }
 </style>
 </head>
-<body class="mono">
+<body>
 
 <nav class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark">MS</span>
-      <span>
-        <span class="brand-name">Michael Schippers</span><br>
-        <span class="brand-sub">KI-Werkzeuge aus dem Klassenzimmer</span>
-      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M 18.18 8.6 A 7.5 7.5 0 1 0 18.18 15.4" fill="none" stroke="#d9d7d2" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="19" cy="12" r="2.4" fill="#ffffff"/>
+      </svg>
+      <span class="brand-wordmark">teacher <em>on</em> the loop</span>
     </a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
     <div class="nav-links">
       <a href="index.html">Start</a>
-      <a href="werke.html" class="is-current">Werkzeuge</a>
       <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html" class="is-current">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
-      <a class="nav-cta" href="index.html#kontakt">Kontakt →</a>
+      <a class="nav-cta" href="index.html#kontakt">Kontakt</a>
     </div>
   </div>
 </nav>
 
 <main>
 <header class="page-header">
-  <img class="page-motif" src="assets/kreismuster-n73-k10-ink.svg" alt="" aria-hidden="true">
+  <img class="page-motif" src="assets/kreismuster-dark-n73-k10.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="eyebrow">KI-Operatoren</p>
     <h1>Aufgaben, die KI-Nutzung verlangen.</h1>
@@ -225,17 +225,8 @@
 
     <p class="legende">Jeder Operator setzt KI-Nutzung voraus und bewertet den Umgang mit ihr — nicht ihr Produkt. Datenschutz ist fest eingebaut: nur Fachstoff in die KI, keine Schülerdaten, keine Klarnamen an externe Dienste. Empfohlene Tools für den Unterrichtseinsatz: <strong>AIS.chat</strong> (Niedersachsen, datenschutzkonform) und <strong>fobizz</strong> (Schullizenz, DSGVO-konform). Die Operatoren ergänzen die Prompt-Pakete: dort steht, wie man die KI einrichtet, hier, wie man die Aufgabe stellt.</p>
 
-  </div>
-</section>
+    <p style="margin-top:26px;font-size:15px;line-height:1.6;color:var(--muted-light);">Die Operatoren decken Mathematik und Werte&nbsp;&amp;&nbsp;Normen ab — für ein anderes Fach oder eine bestimmte Jahrgangsstufe entwickle ich sie fachbezogen weiter. <a class="t-link" style="margin-top:0;" href="index.html#kontakt">Anregungen dazu über die Startseite <span class="arr">→</span></a></p>
 
-<section class="cta">
-  <div class="wrap">
-    <div>
-      <span class="kicker">Kontakt</span>
-      <h2>Anderes Fach, konkrete Lerngruppe?</h2>
-      <p>Die Operatoren hier decken Mathematik und Werte &amp; Normen ab. Wer einen Ansatz für ein anderes Fach oder eine bestimmte Jahrgangsstufe sucht — meld dich. Ich entwickle Operatoren auch fachbezogen weiter.</p>
-    </div>
-    <a class="btn on-deep" href="index.html#kontakt">Fachgespräch anfragen <span class="arr">→</span></a>
   </div>
 </section>
 </main>
@@ -244,9 +235,8 @@
   <div class="wrap footer-inner">
     <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
     <span class="footer-links">
-      <a href="https://teacherontheloop.substack.com" target="_blank" rel="noopener">newsletter</a>
-      <a href="werke.html">werkzeuge</a>
       <a href="perspektiven.html">perspektiven</a>
+      <a href="werke.html">werkzeuge</a>
       <a href="forschung.html">forschung</a>
       <a href="impressum.html">impressum</a>
       <a href="datenschutz.html">datenschutz</a>
