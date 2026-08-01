@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interessengeleitete Personalisierung — ein Use-Case mit offenen Enden</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aufgaben, die am Interesse jedes Kindes ansetzen: ein Werkstattbericht zur Bruchdivision in Klasse 6 — mit der Forschungslage und der Stelle, an der die Idee bricht.">
+<title>Interessengeleitete Differenzierung — ein Use-Case mit offenen Enden</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
 /* ================================================
@@ -333,19 +334,19 @@ blockquote.quote cite {
 @page { size: A4; margin: 0; }
 
 @media print {
-  html, body { margin: 0; padding: 0; background: #fff; }
+  html, body, body.sw-screen, body.sw-doc-screen { margin: 0; padding: 0; background: #fff; }
   .screen-only { display: none !important; }
 
   .sheet {
-    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
-    break-after: page; padding: 0.62in 0.66in; display: block;
+    width: auto; min-height: 0; height: 100vh; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: flex; flex-direction: column;
   }
   .sheet:last-child { break-after: auto; }
   .card, .ws, .faustregel, .gate-note, .method,
   blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
   .sec { break-after: avoid; }
   p.body { orphans: 3; widows: 3; }
-  .foot { margin-top: 28px; }
+  .foot { margin-top: auto; }
 }
 </style>
 </head>
@@ -408,7 +409,7 @@ blockquote.quote cite {
   <p class="body">Daraus folgt: Der Markt hat Generatoren genug (Khanmigo, MagicSchool, <em>„word problem generators“</em> für Textaufgaben), die schülergesteuert im Einzeldialog personalisieren. Was fehlt, ist die <strong>lehrkraftgesteuerte Kontrolle über die Tiefenstruktur als Klassensatz</strong> — ein Generator, der den Kern fixiert, Interesse funktional einbaut, dosiert und den Transfer schützt.</p>
 
   <div class="foot">
-    <span>personalisierte-aufgaben-usecase · Seite 1/4</span>
+    <span>interessengeleitete-differenzierung · Seite 1/4</span>
     <span>Quellen: Walkington/Bernacki · Lin et&nbsp;al. 2024 · Harp&nbsp;&amp;&nbsp;Mayer · Kaminski&nbsp;&amp;&nbsp;Sloutsky · Sweller</span>
   </div>
 </section>
@@ -467,7 +468,7 @@ blockquote.quote cite {
   </div>
 
   <div class="foot">
-    <span>personalisierte-aufgaben-usecase · Seite 2/4</span>
+    <span>interessengeleitete-differenzierung · Seite 2/4</span>
     <span>Architektur: geführter Renderer mit drei Checks</span>
   </div>
 </section>
@@ -509,9 +510,9 @@ blockquote.quote cite {
   <div class="grid">
     <div class="ws">
       <div class="ws-head"><span class="ws-name">6a-S01 · Backen</span><span class="ws-tag">Voll · trägt natürlich</span></div>
-      <p class="ws-task"><span class="lab">A</span><span class="q">3 Bleche Teig, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Blech je Plätzchen. <span class="frage">Wie viele Plätzchen?</span></span><span class="ws-sol">12</span></p>
-      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Glasur, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Blech je Keks. <span class="frage">Wie viele Kekse?</span></span><span class="ws-sol">6</span></p>
-      <p class="ws-task"><span class="lab">E</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Streusel auf 6 Kuchen. <span class="frage">Wie viel je Kuchen?</span></span><span class="ws-sol"><span class="frac"><span class="n">1</span><span class="d">8</span></span></span></p>
+      <p class="ws-task"><span class="lab">A</span><span class="q">3 Bleche Teig, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Blech je Kuchen. <span class="frage">Wie viele Kuchen?</span></span><span class="ws-sol">12</span></p>
+      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Teig übrig, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Blech je Törtchen. <span class="frage">Wie viele Törtchen?</span></span><span class="ws-sol">6</span></p>
+      <p class="ws-task"><span class="lab">E</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Teig auf 6 Törtchen verteilt. <span class="frage">Wie viel je Törtchen?</span></span><span class="ws-sol"><span class="frac"><span class="n">1</span><span class="d">8</span></span></span></p>
     </div>
     <div class="ws">
       <div class="ws-head"><span class="ws-name">6a-S03 · Pferde</span><span class="ws-tag">Voll · trägt natürlich</span></div>
@@ -534,7 +535,7 @@ blockquote.quote cite {
   </div>
 
   <div class="foot">
-    <span>personalisierte-aufgaben-usecase · Seite 3/4</span>
+    <span>interessengeleitete-differenzierung · Seite 3/4</span>
     <span>Mathematik unabhängig nachgerechnet · alle Lösungen exakt</span>
   </div>
 </section>
@@ -587,7 +588,7 @@ blockquote.quote cite {
 
   <p style="font-family:var(--sans);font-size:9px;line-height:1.5;color:var(--gray);margin:10px 0 0;padding-top:7px;border-top:1px solid var(--hair);">
     <strong style="color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:8.5px;font-family:var(--sans);">Quellen</strong><br>
-    Lin, Y. et al. (2024): The Personalized Learning by Interest Effect on Interest, Cognitive Load, Retention, and Transfer: A Meta-Analysis. <em>Educational Psychology Review</em> 36, Art. 119. DOI 10.1007/s10648-024-09933-7 ·
+    Lin, L., Lin, X., Zhang, X. &amp; Ginns, P. (2024): The Personalized Learning by Interest Effect on Interest, Cognitive Load, Retention, and Transfer: A Meta-Analysis. <em>Educational Psychology Review</em> 36, Art. 88. DOI 10.1007/s10648-024-09933-7 ·
     Walkington, C. (2013): Using learning technologies to personalize instruction to student interests. <em>Journal of Educational Psychology</em> 105(4), 932–945 ·
     Walkington, C. &amp; Bernacki, M. L. (2019): Personalizing Algebra to Students' Individual Interests in an ITS. <em>Int. Journal of AI in Education</em> 29, 58–88 ·
     Harp, S. F. &amp; Mayer, R. E. (1998): How Seductive Details Do Their Damage. <em>Journal of Educational Psychology</em> 90(3), 414–434 ·
@@ -596,12 +597,11 @@ blockquote.quote cite {
   </p>
 
   <div class="foot">
-    <span>personalisierte-aufgaben-usecase · Seite 4/4 · teacher <em>on</em> the loop</span>
+    <span>interessengeleitete-differenzierung · Seite 4/4 · teacher <em>on</em> the loop</span>
     <span>Mathematik nachgerechnet · forschungsbasiert eingeordnet</span>
   </div>
 </section>
 
-<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>

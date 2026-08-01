@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutor, Mentor, Co-Pilot, Lehrling: vier Rollen, die dasselbe Sprachmodell im Unterricht einnehmen kann — didaktisch übersetzt für Mathematik und Werte &amp; Normen, je mit Praxisbeispiel und Grenze.">
 <title>Vier Rollen der KI im Unterricht — nach Ethan Mollick</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
@@ -339,19 +340,19 @@ figure.fig.tight { margin: 0 0 6px; }
 @page { size: A4; margin: 0; }
 
 @media print {
-  html, body { margin: 0; padding: 0; background: #fff; }
+  html, body, body.sw-screen, body.sw-doc-screen { margin: 0; padding: 0; background: #fff; }
   .screen-only { display: none !important; }
 
   .sheet {
-    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
-    break-after: page; padding: 0.62in 0.66in; display: block;
+    width: auto; min-height: 0; height: 100vh; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: flex; flex-direction: column;
   }
   .sheet:last-child { break-after: auto; }
   .card, .faustregel, .loop-step, .gate-note,
   blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
   .sec { break-after: avoid; }
   p.body { orphans: 3; widows: 3; }
-  .foot { margin-top: 28px; }
+  .foot { margin-top: auto; }
 }
 </style>
 </head>
@@ -375,16 +376,16 @@ figure.fig.tight { margin: 0 0 6px; }
   <p class="kicker">Ein Sprachmodell, vier Rollen</p>
   <h1 class="title">Vier Rollen der <em>KI im Unterricht</em></h1>
   <p class="subtitle">Tutor, Mentor, Co-Pilot, Lehrling: Dasselbe Sprachmodell kann vier grundverschiedene Dinge tun — je nachdem, welche Rolle man ihm zuweist.</p>
-  <p class="lead">Ethan Mollicks „Co-Intelligence" (2024) beschreibt KI als Vielzahl von Gegenübern. Diese Übersicht spitzt den Gedanken für Mathematik und Werte &amp; Normen auf vier Rollen zu (bei Mollick <em>Student</em> statt Lehrling) — eine eigene didaktische Adaption, lose an Mollick angelehnt. Über allem steht seine Grundregel <strong>„Be the human in the loop"</strong>: Die KI liefert Entwürfe. Das letzte Wort behält die Lehrkraft, die prüft und verantwortet, was daraus wird.</p>
+  <p class="lead">Ethan Mollicks „Co-Intelligence" (2024) beschreibt KI als eine Vielzahl von Gegenübern. Diese Übersicht spitzt den Gedanken für den Unterricht in Mathematik und Werte &amp; Normen auf vier Rollen zu — eine didaktische Adaption, lose an Mollick angelehnt. Über allem steht seine Grundregel <strong>„Be the human in the loop"</strong>: Die KI liefert Entwürfe, aber das letzte Wort behält die Lehrkraft, die prüft und verantwortet, was daraus wird.</p>
 
   <div class="sec"><span class="sec-num">01</span><span class="sec-text">Warum das Rollenmodell zählt</span><span class="sec-rule"></span></div>
 
-  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit Einzelunterricht schnitten rund zwei Standardabweichungen besser ab als im Klassenverband — eine Größenordnung, die heute als optimistisch gilt, deren Richtung aber als robust. Das eigentliche Problem ist praktisch: Ein Tutor pro Kind ist nicht bezahlbar. Mollick sieht in der KI die erste Technologie, die individuelle Begleitung wirtschaftlich in Reichweite bringt. Ein Tutor, der die Lösung verrät, untergräbt den Effekt, statt ihn zu reproduzieren.</p>
+  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit Einzelunterricht schnitten rund zwei Standardabweichungen besser ab als im Klassenverband — eine Größenordnung, die heute als optimistisch gilt, deren Richtung aber als robust. Das eigentliche Problem ist praktisch: Ein Tutor pro Kind ist nicht bezahlbar. Mollick sieht in der KI die erste Technologie, die individuelle Begleitung wirtschaftlich in Reichweite bringt.</p>
 
   <div class="grid" style="margin-top:8px;">
     <div class="card key">
       <div class="card-head"><span class="card-num">1</span><h3 class="card-title">Das 2-Sigma-Versprechen</h3></div>
-      <p class="card-body">In Blooms Studien (1984) hob Einzelbetreuung die Leistung um rund zwei Standardabweichungen — ein Effekt, den sich keine Schule leisten konnte. Mollick sieht in KI die erste Technologie, die das breiter erreichbar macht. Bedingung: Die Rolle muss stimmen.</p>
+      <p class="card-body">Der Effekt hängt nicht am Medium, sondern daran, was der Tutor tut: fragen statt vorsagen, den nächsten Schritt einfordern statt ihn zu liefern. Eine KI, die die Lösung verrät, reproduziert Blooms Befund nicht — sie umgeht ihn. Die Bedingung ist darum immer die Rolle.</p>
     </div>
     <div class="card key">
       <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Die KI als fremdartige Intelligenz</h3></div>
@@ -471,7 +472,7 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <p class="body"><strong class="lead-in">Baut Strukturen mit:</strong> Der Co-Pilot entwirft mit, statt zu ersetzen: Er liefert einen ersten Entwurf für Lernpläne oder differenzierte Aufgaben, manchmal für eine ganze Stundenstruktur. Die Lehrkraft prüft diesen Entwurf und schärft ihn nach; die Verantwortung für das Ergebnis bleibt bei ihr. Mollick betont, dass KI die „Einsamkeit" der Vorbereitung aufhebt: ständiges Gegenüber statt leeres Blatt.</p>
 
-  <p class="finding"><b class="lead-in">Mathematik:</b> Für ein Thema braucht es dieselbe Aufgabe auf drei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Aus 40 Minuten Tippen werden 10 Minuten Prüfen.</p>
+  <p class="finding"><b class="lead-in">Mathematik:</b> Für ein Thema braucht es dieselbe Aufgabe auf drei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Der Zeitgewinn liegt im Tippen, nicht im Denken: Aus Schreibarbeit wird Prüfarbeit.</p>
   <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Für eine Einheit zu „Gerechtigkeit" entwirft die KI eine Dilemma-Geschichte als Einstieg. Die Lehrkraft passt sie an die Lebenswelt der Klasse an — der Co-Pilot liefert das Gerüst, nicht das fertige Material.</p>
 
   <div class="sec"><span class="sec-num">07</span><span class="sec-text">Rolle 4 — Lehrling</span><span class="sec-rule"></span></div>
@@ -556,7 +557,6 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 </section>
 
-<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>

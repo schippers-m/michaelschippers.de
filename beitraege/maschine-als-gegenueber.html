@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fünf Verfahren, KI dialogisch im Werte-und-Normen-Unterricht einzusetzen — mit kopierfertigen Prompts, Ablauf, Bewertungsrahmen und einer Faustregel zu den Grenzen.">
 <title>Die Maschine als Gegenüber — KI im Werte-und-Normen-Unterricht</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
@@ -383,19 +384,19 @@ figure.fig.tight { margin: 0 0 6px; }
 @page { size: A4; margin: 0; }
 
 @media print {
-  html, body { margin: 0; padding: 0; background: #fff; }
+  html, body, body.sw-screen, body.sw-doc-screen { margin: 0; padding: 0; background: #fff; }
   .screen-only { display: none !important; }
 
   .sheet {
-    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
-    break-after: page; padding: 0.62in 0.66in; display: block;
+    width: auto; min-height: 0; height: 100vh; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: flex; flex-direction: column;
   }
   .sheet:last-child { break-after: auto; }
   .card, .faustregel, .loop-step, .gate-note, .dialog-box, .step-box,
   blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
   .sec { break-after: avoid; }
   p.body { orphans: 3; widows: 3; }
-  .foot { margin-top: 28px; }
+  .foot { margin-top: auto; }
 }
 </style>
 </head>
@@ -482,7 +483,7 @@ figure.fig.tight { margin: 0 0 6px; }
   <div style="display:flex;flex-direction:column;gap:4px;margin-top:5px;">
     <div class="card compact">
       <div class="card-head"><span class="card-num dia">1</span><h3 class="card-title">Eine Position verteidigen</h3><span class="card-title-role">kritischer Gegner</span></div>
-      <p class="card-body">Die Schüler:innen verteidigen eine philosophische Position gegen die Einwände der KI. Ziel ihres Angriffs sind die stärksten erreichbaren Gegenargumente — nicht der Sieg.</p>
+      <p class="card-body">Die Schüler:innen verteidigen eine philosophische Position gegen die Einwände der KI. Die KI soll dabei die stärksten erreichbaren Gegenargumente vorbringen — nicht gewinnen.</p>
       <div class="prompt-box">
         <p class="prompt-lab">Prompt zum Kopieren</p>
         <p class="prompt-text">Du bist ein kritischer Philosoph. Ich verteidige folgende Position: [Position]. Stelle mir Nachfragen, formuliere Einwände und prüfe meine Argumentation. Gib keine Bewertungen ab und übernimm nicht meine Arbeit — mach die Schwachstellen meiner Argumente sichtbar.</p>
@@ -582,7 +583,7 @@ figure.fig.tight { margin: 0 0 6px; }
     </div>
     <div class="gate-note" style="margin-top:0;padding:9px 14px;">
       <span class="gn-lab">Bewertet wird der Prozess</span>
-      <p>Nicht das KI-Ergebnis zählt, sondern der <strong>Chatverlauf</strong>: wie eine Position vertreten wurde, wie auf Einwände reagiert wurde — und ob sich das Argument dabei weiterentwickelt hat. Die schriftliche Reflexion ohne KI sichert ab, dass die Auseinandersetzung wirklich stattfand. Weil jeder Verlauf anders aussieht, lässt sich nichts abschreiben.</p>
+      <p>Nicht das KI-Ergebnis zählt, sondern der <strong>Chatverlauf</strong>: wie eine Position vertreten wurde, wie auf Einwände reagiert wurde — und ob sich das Argument dabei weiterentwickelt hat. Die schriftliche Reflexion ohne KI sichert ab, dass die Auseinandersetzung wirklich stattfand. Weil jedes Gespräch anders verläuft, trägt ein übernommener Chatverlauf durch die Reflexion nicht hindurch.</p>
     </div>
   </div>
 
@@ -611,7 +612,6 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 </section>
 
-<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>

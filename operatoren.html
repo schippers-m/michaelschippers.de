@@ -6,7 +6,7 @@
 <title>KI-Operatoren — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen — fachgebunden für Mathematik und Werte & Normen. Mit Beispielaufgabe, Datenschutz-Klausel und Bewertungshinweis.">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=27">
 <style>
 /* ---- Operatoren-Seite: lokale Ergänzungen auf den globalen Tokens ---- */
 .intro-note{font-family:var(--font-ui);font-size:.92rem;line-height:1.6;color:var(--muted);max-width:62ch;margin:18px 0 0;}
@@ -21,21 +21,35 @@
 .paket-head p{font-family:var(--font-ui);font-size:.92rem;line-height:1.55;color:var(--muted);margin:10px 0 0;}
 .paket-count{font-family:var(--font-mono);font-size:.72rem;color:var(--muted-light);white-space:nowrap;padding-bottom:5px;}
 
-.op-grid{border-top:1px solid var(--line);border-left:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);}
-.op-grid > *{border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+/* Der Seiteninhalt sitzt auf derselben Kante wie die Kopfzeile: .section und
+   .wrap addierten bisher ihr Padding und rückten alles um 32px weiter ein.
+   Die gewonnene Breite trägt gleichzeitig die dritte Spalte. */
+.section > .wrap{max-width:none;padding-left:0;padding-right:0;}
 
-.op{display:flex;flex-direction:column;padding:24px 26px;background:transparent;}
-.op-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;}
-.op-verb{font-family:var(--font-mono);font-size:.72rem;color:var(--leit);letter-spacing:.04em;text-transform:uppercase;}
-.op-badge{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-light);}
-.op h3{margin:0 0 8px;font-size:1.1rem;letter-spacing:-.01em;}
-.op .zweck{font-size:.9rem;color:var(--muted);line-height:1.55;margin:0 0 14px;}
+/* Drei Spalten = drei Operatoren je Fach. Im 2er-Raster blieb immer eine
+   Zelle leer; das Raster folgt jetzt der Zahl. */
+.op-grid{border-top:1px solid var(--line);border-left:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);}
+.op-grid > *{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;}
 
-.op-beispiel{background:var(--panel);border-left:3px solid var(--leit);padding:10px 14px;margin:0 0 14px;border-radius:0 3px 3px 0;}
-.op-beispiel .lab{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--leit);margin:0 0 5px;}
-.op-beispiel p{font-size:.86rem;color:var(--lead);line-height:1.55;margin:0;font-style:italic;}
+.op{display:flex;flex-direction:column;padding:24px 22px;background:transparent;}
+/* Ruhe entsteht über eine feste Kopfzone: Kennung zwei Zeilen, Titel zwei
+   Zeilen — dadurch beginnt der Fließtext in allen Karten auf derselben Linie,
+   egal wie lang Operator und Überschrift sind. */
+.op-top{display:block;margin:0 0 12px;}
+.op-verb{display:block;font-family:var(--font-mono);font-size:.72rem;color:var(--leit);letter-spacing:.04em;text-transform:uppercase;line-height:1.35;min-height:2.7em;}
+.op-badge{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-light);margin-top:4px;}
+.op h3{margin:0 0 8px;font-size:1.05rem;line-height:1.25;letter-spacing:-.01em;min-height:2.5em;text-wrap:balance;}
+.op .zweck{font-size:.875rem;color:var(--muted);line-height:1.55;margin:0 0 14px;-webkit-hyphens:auto;hyphens:auto;}
 
+/* Der Aufklapper steht wieder am Kartenende — jetzt richtig, weil der lange
+   Beispielkasten dahinter liegt und die sichtbaren Textlängen nur noch um
+   wenige Zeilen auseinandergehen. So bilden die drei Links eine Linie. */
 .op-detail{margin-top:auto;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.02em;color:var(--leit);background:transparent;border:none;padding:8px 0 0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-align:left;}
+/* Sobald in der Reihe eine Karte offen ist, lösen sich ALLE Aufklapper vom
+   Kartenende und schließen an ihren Text an. Sonst wächst die Reihe mit dem
+   geöffneten Inhalt und zieht die Links der geschlossenen Karten mit nach
+   unten — die Lücke wäre schlimmer als die verlorene gemeinsame Linie. */
+.op-grid:has(.op-body.open) .op-detail{margin-top:2px;}
 .op-detail .chev{transition:transform .2s;display:inline-block;}
 .op-detail[aria-expanded="true"] .chev{transform:rotate(90deg);}
 .op-body{display:none;margin:16px 0 2px;border-left:2px solid var(--leit-tint);padding-left:16px;}
@@ -44,13 +58,24 @@
 .op-row:last-child{margin-bottom:0;}
 .op-typ{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--leit);margin:0 0 3px;}
 .op-text{font-size:.84rem;color:var(--lead);line-height:1.5;margin:0;}
+/* Die Beispielaufgabe steckt jetzt im Aufklapper. Ohne eigenen Kasten: die
+   Randlinie des Aufklappers fasst sie schon, ein zweiter Rahmen darin wäre
+   genau die Unruhe, die weg soll. Kursiv genügt als Zitat-Kennzeichnung. */
+.op-zitat{font-size:.84rem;color:var(--lead);line-height:1.55;margin:0;font-style:italic;-webkit-hyphens:auto;hyphens:auto;}
 
 .filter-row.wrap-filter{margin-bottom:36px;}
 
 .legende{font-family:var(--font-mono);font-size:.7rem;color:var(--muted-light);line-height:1.7;margin:30px 0 0;letter-spacing:.01em;}
 
+@media(max-width:960px){
+  .op-grid{grid-template-columns:repeat(2,1fr);}
+}
 @media(max-width:680px){
   .op-grid{grid-template-columns:1fr;}
+  /* Gestapelt stehen die Karten untereinander — reservierte Höhen und der
+     ans Ende geheftete Aufklapper erzeugen dort nur Leerraum. */
+  .op-verb,.op h3{min-height:0;}
+  .op-detail{margin-top:2px;}
 }
 </style>
 </head>
@@ -78,8 +103,14 @@
 
 <main>
 <header class="page-header">
-  <img class="page-motif" src="assets/kreismuster-dark-n73-k10.svg" alt="" aria-hidden="true">
   <div class="wrap">
+    <!-- Kopf-Motiv = das Motiv der Karte auf der Werkzeuge-Seite, die hierher
+         führt (Karte 01). Gleicher Bausatz, nur beschnitten und vergrößert. -->
+    <svg class="page-motif-iso" xmlns="http://www.w3.org/2000/svg" viewBox="46 70 148 108" width="270" aria-hidden="true"><defs>
+      <linearGradient id="gTop_ophd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22262c"/><stop offset="1" stop-color="#14171b"/></linearGradient>
+      <linearGradient id="gLeft_ophd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1114"/><stop offset="1" stop-color="#090b0d"/></linearGradient>
+      <linearGradient id="gRight_ophd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0e11"/><stop offset="1" stop-color="#070809"/></linearGradient>
+    </defs><polygon points="57.65,116 57.65,132 120,168 120,152" fill="url(#gLeft_ophd)"/><polygon points="182.35,116 182.35,132 120,168 120,152" fill="url(#gRight_ophd)"/><polygon points="120,80 182.35,116 120,152 57.65,116" fill="url(#gTop_ophd)"/><polygon points="182.35,116 182.35,132 120,168 120,152" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.1" stroke-linejoin="round"/><polygon points="57.65,116 57.65,132 120,168 120,152" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.1" stroke-linejoin="round"/><polygon points="120,80 182.35,116 120,152 57.65,116" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.3" stroke-linejoin="round"/><line x1="120" y1="97.28" x2="152.42" y2="116" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="120" y1="97.28" x2="87.58" y2="116" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="109.19" y1="103.52" x2="141.62" y2="122.24" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="130.81" y1="103.52" x2="98.38" y2="122.24" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="98.38" y1="109.76" x2="130.81" y2="128.48" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="141.62" y1="109.76" x2="109.19" y2="128.48" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="87.58" y1="116" x2="120" y2="134.72" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="152.42" y1="116" x2="120" y2="134.72" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/></svg>
     <p class="eyebrow">KI-Operatoren</p>
     <h1>Aufgaben, die KI-Nutzung verlangen.</h1>
     <p class="lead">Ein KI-Operator ist ein Aufgabentyp, der KI-Einsatz nicht erlaubt, sondern <em>einfordert</em> — und dabei eigenes Denken bewertet, nicht das Produkt der Maschine.</p>
@@ -112,16 +143,13 @@
           <div class="op-top"><span class="op-verb">vermuten &amp; bestätigen lassen</span><span class="op-badge">Mathe ab Kl. 7</span></div>
           <h3>Erst urteilen, dann die KI fragen</h3>
           <p class="zweck">Die KI präsentiert eine Schritt-für-Schritt-Lösung einer Gleichung mit einem von drei benannten Fehlertypen. Bewertet wird nicht das Finden allein, sondern die Reihenfolge: erst schriftlich urteilen, dann die KI um Bestätigung bitten. Wer zuerst fragt, bewertet eine leere Seite.</p>
-          <div class="op-beispiel">
-            <p class="lab">Beispielaufgabe</p>
-            <p>„Bitte eine KI, eine lineare Gleichung Schritt für Schritt zu lösen — und dabei genau einen Fehler einzubauen: entweder einen Vorzeichenfehler, einen Fehler bei der Äquivalenzumformung oder einen Vereinfachungsfehler. Die KI soll den Fehlertyp erst ganz am Ende verraten. Halte vorher schriftlich fest: Welcher Schritt? Was stimmt nicht? Rechne ihn korrekt nach. Erst dann: Lass dir den Fehler bestätigen."</p>
-          </div>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Mechanik &amp; Bewertung</button>
+          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
           <div class="op-body">
-            <div class="op-row"><p class="op-typ">Ablauf</p><p class="op-text">Erst Vermutung schriftlich festhalten, dann KI fragen. Die KI benennt den Fehlertyp erst am Ende — kein Auflösen vorher, keine Abkürzung.</p></div>
+            <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Bitte eine KI, eine lineare Gleichung Schritt für Schritt zu lösen — und dabei genau einen Fehler einzubauen: entweder einen Vorzeichenfehler, einen Fehler bei der Äquivalenzumformung oder einen Vereinfachungsfehler. Die KI soll den Fehlertyp erst ganz am Ende verraten. Halte vorher schriftlich fest: Welcher Schritt? Was stimmt nicht? Rechne ihn korrekt nach. Erst dann: Lass dir den Fehler bestätigen."</p></div>
+            <div class="op-row"><p class="op-typ">Ablauf</p><p class="op-text">Erst Vermutung schriftlich festhalten, dann KI fragen. Die KI benennt den Fehlertyp erst am Ende; vorher wird nichts aufgelöst und nichts abgekürzt.</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Der Fehler ist im Prompt dokumentiert — die KI kann ihn nicht still wegrechnen. Lokalisieren und erklären setzt voraus, den Lösungsweg selbst zu beherrschen; wer rät, schreibt eine leere Erklärung.</p></div>
             <div class="op-row"><p class="op-typ">Abgabe &amp; Bewertung</p><p class="op-text">Schriftliches Ergebnis in drei Punkten: (1) Schritt benennen, (2) Fehlertyp erklären — nicht nur „falsch", sondern warum —, (3) korrekter Schritt ausgerechnet. Das ist gleichzeitig das Bewertungsraster.</p></div>
-            <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Nur Fachinhalt in die KI, keine Schülerdaten. Funktioniert mit jedem datenschutzkonformen Chatbot (etwa AIS.chat oder fobizz).</p></div>
+            <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">In die KI gehört nur Fachinhalt, keine Schülerdaten. Der Operator funktioniert mit jedem datenschutzkonformen Chatbot (etwa AIS.chat oder fobizz).</p></div>
           </div>
         </article>
 
@@ -129,12 +157,9 @@
           <div class="op-top"><span class="op-verb">Fehlvorstellung diagnostizieren</span><span class="op-badge">Mathe · Brüche</span></div>
           <h3>Die Fehlvorstellung dahinter benennen</h3>
           <p class="zweck">Die KI löst eine Bruchaufgabe absichtlich mit dem häufigsten Anfängerfehler. Bewertet wird nicht der Fehlerort allein, sondern ob die Lernenden die dahinterliegende Fehlvorstellung erklären können — die eigentliche diagnostische Leistung.</p>
-          <div class="op-beispiel">
-            <p class="lab">Beispielaufgabe</p>
-            <p>„Bitte eine KI, diese Bruchaufgabe absichtlich mit dem häufigsten Anfängerfehler zu lösen. Finde den Fehler, erkläre die dahinterliegende Fehlvorstellung und rechne richtig vor."</p>
-          </div>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Mechanik &amp; Bewertung</button>
+          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
           <div class="op-body">
+            <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Bitte eine KI, diese Bruchaufgabe absichtlich mit dem häufigsten Anfängerfehler zu lösen. Finde den Fehler, erkläre die dahinterliegende Fehlvorstellung und rechne richtig vor."</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Den Fehler benennen und die Fehlvorstellung erklären kann nur, wer das Verfahren beherrscht — die KI nimmt diese Arbeit nicht ab.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Korrekte Lokalisierung und eine saubere eigene Rechnung — vor allem aber die Erklärung der Fehlvorstellung (nicht nur „falsch").</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Reiner Fachstoff. Falls die KI keinen plausiblen Fehler erzeugt, geben die Lernenden den typischen Fehler selbst vor — auch das ist Stoff.</p></div>
@@ -145,12 +170,9 @@
           <div class="op-top"><span class="op-verb">dokumentieren</span><span class="op-badge">Mathe</span></div>
           <h3>Den Lösungsweg protokollieren</h3>
           <p class="zweck">Die KI darf beim Lösen helfen; abgegeben wird ein Protokoll, das jeden KI-Beitrag und jede eigene Entscheidung offenlegt.</p>
-          <div class="op-beispiel">
-            <p class="lab">Beispielaufgabe</p>
-            <p>„Löse die Modellierungsaufgabe mit KI-Unterstützung. Dokumentiere: Was hast du gefragt? Wo hat die KI dich missverstanden? An welcher Stelle hast du ihr widersprochen — und warum?"</p>
-          </div>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Mechanik &amp; Bewertung</button>
+          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
           <div class="op-body">
+            <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Löse die Modellierungsaufgabe mit KI-Unterstützung. Dokumentiere: Was hast du gefragt? Wo hat die KI dich missverstanden? An welcher Stelle hast du ihr widersprochen — und warum?"</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Das Protokoll verlangt Reflexion über den eigenen Denkweg — etwas, das die KI nicht für die Lernende erledigen kann, weil es ihre Entscheidungen betrifft.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Nachvollziehbarkeit des Wegs und Qualität der Rückfragen an die KI. Am wichtigsten aber: ein begründeter Widerspruch statt des bloßen Endergebnisses.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Im Protokoll keine personenbezogenen Daten. Der KI-Chat enthält nur die Aufgabe.</p></div>
@@ -176,12 +198,9 @@
           <div class="op-top"><span class="op-verb">widersprechen</span><span class="op-badge">W&amp;N</span></div>
           <h3>Die KI-Position angreifen</h3>
           <p class="zweck">Die KI vertritt eine ethische Position; die Lernenden müssen sie mit dem stärksten erreichbaren Gegenargument prüfen — nicht mit dem bequemsten.</p>
-          <div class="op-beispiel">
-            <p class="lab">Beispielaufgabe</p>
-            <p>„Lass die KI begründen, warum Lügen in keinem Fall erlaubt ist. Formuliere den stärksten Einwand, den du finden kannst, und prüfe, ob die KI ihn entkräften kann oder ausweicht."</p>
-          </div>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Mechanik &amp; Bewertung</button>
+          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
           <div class="op-body">
+            <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Lass die KI begründen, warum Lügen in keinem Fall erlaubt ist. Formuliere den stärksten Einwand, den du finden kannst, und prüfe, ob die KI ihn entkräften kann oder ausweicht."</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Den stärksten Einwand zu finden und das Ausweichen der KI zu erkennen verlangt eigenes argumentatives Urteil. Kopierbar ist das nicht.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Stärke und Treffsicherheit des Einwands, dazu die Genauigkeit beim Erkennen von Ausweichen oder Glättung. Am Ende zählt die Eigenständigkeit des Urteils.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Nur die ethische Frage in die KI — keine Beispiele aus dem echten Umfeld, keine Namen Dritter.</p></div>
@@ -192,13 +211,10 @@
           <div class="op-top"><span class="op-verb">Quellen prüfen</span><span class="op-badge">W&amp;N</span></div>
           <h3>Das KI-Zitat am Original prüfen</h3>
           <p class="zweck">Die KI nennt Belege oder Zitate für eine Position; die Lernenden prüfen, ob diese real existieren und korrekt wiedergegeben sind.</p>
-          <div class="op-beispiel">
-            <p class="lab">Beispielaufgabe</p>
-            <p>„Frag die KI nach drei Argumenten Kants gegen die Lüge, jeweils mit Belegstelle. Prüfe jede Belegstelle: Existiert sie? Steht dort wirklich, was die KI behauptet? Halte fest, was du nicht verifizieren konntest."</p>
-          </div>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Mechanik &amp; Bewertung</button>
+          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
           <div class="op-body">
-            <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Die KI erfindet Belege im selben sicheren Ton wie echte. Das Prüfen am Original ist die bewertete Leistung — und unmittelbar Quellenkritik.</p></div>
+            <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Frag die KI nach drei Argumenten Kants gegen die Lüge, jeweils mit Belegstelle. Prüfe jede Belegstelle: Existiert sie? Steht dort wirklich, was die KI behauptet? Halte fest, was du nicht verifizieren konntest."</p></div>
+            <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Die KI erfindet Belege im selben sicheren Ton wie echte. Das Prüfen am Original ist die bewertete Leistung und zugleich unmittelbare Quellenkritik.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Gründlichkeit der Verifikation, ehrlicher Umgang mit nicht Prüfbarem, Schlussfolgerung über die Verlässlichkeit der Maschine.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Reine Sach- und Quellenarbeit. Verifikation am gedruckten oder gesicherten Originaltext, nicht über die KI selbst.</p></div>
           </div>
@@ -208,12 +224,9 @@
           <div class="op-top"><span class="op-verb">Perspektiven vergleichen</span><span class="op-badge">W&amp;N</span></div>
           <h3>Drei KI-Urteile gegeneinanderstellen</h3>
           <p class="zweck">Die KI beurteilt denselben Fall aus drei ethischen Theorien getrennt; die Lernenden vergleichen die Urteile und beziehen begründet Stellung.</p>
-          <div class="op-beispiel">
-            <p class="lab">Beispielaufgabe</p>
-            <p>„Lass die KI einen Fall einmal utilitaristisch, einmal pflichtethisch, einmal tugendethisch beurteilen — jeweils zugespitzt. Vergleiche die drei Urteile und begründe, welchem du folgst und warum."</p>
-          </div>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Mechanik &amp; Bewertung</button>
+          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
           <div class="op-body">
+            <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Lass die KI einen Fall einmal utilitaristisch, einmal pflichtethisch, einmal tugendethisch beurteilen — jeweils zugespitzt. Vergleiche die drei Urteile und begründe, welchem du folgst und warum."</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Die KI liefert die drei Perspektiven; das eigene, begründete Stellungbeziehen zwischen ihnen kann sie nicht ersetzen — es ist das Lernziel.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Genauigkeit des Vergleichs, Eigenständigkeit der Stellungnahme, Begründungstiefe. Der Prompt muss Zuspitzung verlangen, sonst glättet die KI.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Konstruierter oder allgemeiner Fall, keine realen Personen aus dem Umfeld der Lernenden.</p></div>
@@ -259,7 +272,7 @@ document.querySelectorAll('.op-detail').forEach(btn => {
   btn.addEventListener('click', () => {
     const open = btn.nextElementSibling.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.childNodes[btn.childNodes.length - 1].textContent = open ? ' Mechanik schließen' : ' Mechanik & Bewertung';
+    btn.childNodes[btn.childNodes.length - 1].textContent = open ? ' Wieder schließen' : ' Beispiel & Bewertung';
   });
 });
 </script>

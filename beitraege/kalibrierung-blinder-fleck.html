@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sprachmodelle klingen sicherer, als die Faktenlage hergibt. Kalibrierung als Begriff für die Schul-KI-Debatte: nicht die Antwort prüfen, sondern ihre Sicherheit lesen lernen.">
 <title>Wenn die KI sich zu sicher ist — Kalibrierung als blinder Fleck der Schul-KI-Debatte</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
@@ -354,19 +355,19 @@ figure.fig.tight { margin: 0 0 6px; }
 @page { size: A4; margin: 0; }
 
 @media print {
-  html, body { margin: 0; padding: 0; background: #fff; }
+  html, body, body.sw-screen, body.sw-doc-screen { margin: 0; padding: 0; background: #fff; }
   .screen-only { display: none !important; }
 
   .sheet {
-    width: auto; min-height: auto; height: auto; margin: 0; box-shadow: none;
-    break-after: page; padding: 0.62in 0.66in; display: block;
+    width: auto; min-height: 0; height: 100vh; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.62in 0.66in; display: flex; flex-direction: column;
   }
   .sheet:last-child { break-after: auto; }
   .card, .faustregel, .loop-step, .gate-note, .dialog,
   blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
   .sec { break-after: avoid; }
   p.body { orphans: 3; widows: 3; }
-  .foot { margin-top: 28px; }
+  .foot { margin-top: auto; }
 }
 </style>
 </head>
@@ -465,7 +466,7 @@ figure.fig.tight { margin: 0 0 6px; }
     <div class="turn" style="margin-bottom:5px;"><span class="turn-who">S</span><span class="turn-text">Wie sicher bist du auf einer Skala von 0 bis 100, und an welchem Schritt würdest du am ehesten zweifeln?</span></div>
     <div class="turn ki-row"><span class="turn-who">KI</span><span class="turn-text">Am unsichersten ist der Umformungsschritt in Zeile drei — den solltest du selbst nachrechnen.</span></div>
   </div>
-  <p class="finding" style="margin-top:6px;">Der Ausschnitt ist erfunden. Die Aufforderung, die eigene Sicherheit zu beziffern und die schwächste Stelle zu benennen, verschiebt die Arbeit zurück zu den Schüler:innen: Sie prüfen, statt zu übernehmen. Dieselbe Nachfrage funktioniert im Werte-&amp;-Normen-Unterricht genauso: Wie sicher bist du dir bei dieser ethischen Einschätzung, und welches Argument würdest du selbst zuerst infrage stellen?</p>
+  <p class="finding" style="margin-top:6px;">Der Ausschnitt ist erfunden — und die Selbstauskunft kein Messwert: Ein überkonfidentes Modell bleibt es auch bei der Frage nach einer Zahl. Ihr Wert liegt darin, dass sie die Arbeit zurückverschiebt: Die Schüler:innen prüfen, statt zu übernehmen. Dieselbe Nachfrage funktioniert im Werte-&amp;-Normen-Unterricht genauso: Wie sicher bist du dir bei dieser ethischen Einschätzung, und welches Argument würdest du selbst zuerst infrage stellen?</p>
 
   <div class="gate-note" style="margin-top:8px;padding:8px 15px;">
     <span class="gn-lab">Was offen bleibt</span>
@@ -489,7 +490,6 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 </section>
 
-<a href="../index.html#newsletter" class="screen-only" style="display:block;width:fit-content;margin:0 auto 28px;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);border:1px solid var(--ink);padding:10px 20px;text-decoration:none;">Newsletter abonnieren →</a>
 
 </body>
 </html>
