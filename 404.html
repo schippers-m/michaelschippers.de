@@ -4,47 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seite nicht gefunden — Michael Schippers</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="/index.html">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M 18.18 8.6 A 7.5 7.5 0 1 0 18.18 15.4" fill="none" stroke="#d9d7d2" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="19" cy="12" r="2.4" fill="#ffffff"/>
-      </svg>
-      <span class="brand-wordmark">teacher <em>on</em> the loop</span>
-    </a>
-  </div>
-</nav>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
-<main>
-<header class="page-header">
-  <div class="wrap">
-    <p class="eyebrow">Fehler 404</p>
-    <h1>Diese Seite gibt es nicht.</h1>
-    <p class="lead">Vielleicht wurde sie verschoben, oder die Adresse enthält einen Tippfehler.</p>
-    <p style="margin-top:26px;"><a class="btn primary" href="/index.html">Zur Startseite <span class="arr">→</span></a></p>
+<header class="masthead">
+  <div class="u-shell masthead-inner">
+    <a class="signature" href="index.html">
+      <span class="signature-name">Michael Schippers</span>
+      <span class="signature-mark">Oldenburg</span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
+    <div class="menu" id="menu">
+      <a href="index.html">Start</a>
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
+    </div>
   </div>
 </header>
+
+<main id="inhalt">
+
+<section class="u-shell pagehead" style="border-bottom:0;">
+  <span class="mono">Fehler 404</span>
+  <h1>Diese Seite gibt es <em>nicht</em>.</h1>
+  <p class="lead">Der Link führt ins Leere — vermutlich ist die Adresse veraltet oder es hat sich ein Tippfehler eingeschlichen. Die vier Wege unten führen zurück in die Sammlung.</p>
+</section>
+
+<section class="u-shell section" style="padding-top:0;">
+  <div class="felder" style="border-top:1px solid var(--rule);">
+    <a class="feld" href="index.html">
+      <span class="feld-idx">01</span>
+      <div>
+        <h3>Startseite</h3>
+        <p>Der Überblick: Unterricht, Werkzeuge, Forschung — und wie das zusammenhängt.</p>
+      </div>
+      <div class="feld-fig"></div>
+    </a>
+    <a class="feld" href="perspektiven.html">
+      <span class="feld-idx">02</span>
+      <div>
+        <h3>Perspektiven</h3>
+        <p>Einordnungen dazu, wie KI Unterricht und Didaktik verändert.</p>
+      </div>
+      <div class="feld-fig"></div>
+    </a>
+    <a class="feld" href="werke.html">
+      <span class="feld-idx">03</span>
+      <div>
+        <h3>Werkzeuge</h3>
+        <p>Aufgabenformate, Prompt-Pakete und interaktive Werkzeuge aus der Schulpraxis.</p>
+      </div>
+      <div class="feld-fig"></div>
+    </a>
+    <a class="feld" href="forschung.html">
+      <span class="feld-idx">04</span>
+      <div>
+        <h3>Forschung</h3>
+        <p>Formale Erkenntnistheorie: Monografien, Aufsätze, laufende Arbeiten.</p>
+      </div>
+      <div class="feld-fig"></div>
+    </a>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="wrap footer-inner">
-    <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
-    <span class="footer-links">
-      <a href="/perspektiven.html">perspektiven</a>
-      <a href="/werke.html">werkzeuge</a>
-      <a href="/forschung.html">forschung</a>
-      <a href="/impressum.html">impressum</a>
-      <a href="/datenschutz.html">datenschutz</a>
-    </span>
+<footer class="foot">
+  <div class="u-shell foot-inner">
+    <div>
+      <div class="foot-claim">teacher <em>on</em> the loop</div>
+      <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
+    </div>
+    <div class="foot-links">
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
   </div>
 </footer>
 
+<script src="app.js"></script>
 </body>
 </html>

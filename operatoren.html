@@ -5,123 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI-Operatoren — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen — fachgebunden für Mathematik und Werte & Normen. Mit Beispielaufgabe, Datenschutz-Klausel und Bewertungshinweis.">
-<link rel="stylesheet" href="styles.css?v=27">
-<style>
-/* ---- Operatoren-Seite: lokale Ergänzungen auf den globalen Tokens ---- */
-.intro-note{font-family:var(--font-ui);font-size:.92rem;line-height:1.6;color:var(--muted);max-width:62ch;margin:18px 0 0;}
-.intro-note strong{color:var(--ink);font-weight:600;}
-
-.paket{border-top:1px solid var(--line);padding:46px 0 8px;}
-.paket:first-of-type{border-top:none;}
-.paket-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 28px;}
-.paket-head .left{max-width:56ch;}
-.paket-num{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;color:var(--leit);text-transform:uppercase;display:block;margin:0 0 10px;}
-.paket-head h2{margin:0;font-size:clamp(1.4rem,2.6vw,1.85rem);letter-spacing:-.02em;}
-.paket-head p{font-family:var(--font-ui);font-size:.92rem;line-height:1.55;color:var(--muted);margin:10px 0 0;}
-.paket-count{font-family:var(--font-mono);font-size:.72rem;color:var(--muted-light);white-space:nowrap;padding-bottom:5px;}
-
-/* Der Seiteninhalt sitzt auf derselben Kante wie die Kopfzeile: .section und
-   .wrap addierten bisher ihr Padding und rückten alles um 32px weiter ein.
-   Die gewonnene Breite trägt gleichzeitig die dritte Spalte. */
-.section > .wrap{max-width:none;padding-left:0;padding-right:0;}
-
-/* Drei Spalten = drei Operatoren je Fach. Im 2er-Raster blieb immer eine
-   Zelle leer; das Raster folgt jetzt der Zahl. */
-.op-grid{border-top:1px solid var(--line);border-left:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);}
-.op-grid > *{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;}
-
-.op{display:flex;flex-direction:column;padding:24px 22px;background:transparent;}
-/* Ruhe entsteht über eine feste Kopfzone: Kennung zwei Zeilen, Titel zwei
-   Zeilen — dadurch beginnt der Fließtext in allen Karten auf derselben Linie,
-   egal wie lang Operator und Überschrift sind. */
-.op-top{display:block;margin:0 0 12px;}
-.op-verb{display:block;font-family:var(--font-mono);font-size:.72rem;color:var(--leit);letter-spacing:.04em;text-transform:uppercase;line-height:1.35;min-height:2.7em;}
-.op-badge{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-light);margin-top:4px;}
-.op h3{margin:0 0 8px;font-size:1.05rem;line-height:1.25;letter-spacing:-.01em;min-height:2.5em;text-wrap:balance;}
-.op .zweck{font-size:.875rem;color:var(--muted);line-height:1.55;margin:0 0 14px;-webkit-hyphens:auto;hyphens:auto;}
-
-/* Der Aufklapper steht wieder am Kartenende — jetzt richtig, weil der lange
-   Beispielkasten dahinter liegt und die sichtbaren Textlängen nur noch um
-   wenige Zeilen auseinandergehen. So bilden die drei Links eine Linie. */
-.op-detail{margin-top:auto;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.02em;color:var(--leit);background:transparent;border:none;padding:8px 0 0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-align:left;}
-/* Sobald in der Reihe eine Karte offen ist, lösen sich ALLE Aufklapper vom
-   Kartenende und schließen an ihren Text an. Sonst wächst die Reihe mit dem
-   geöffneten Inhalt und zieht die Links der geschlossenen Karten mit nach
-   unten — die Lücke wäre schlimmer als die verlorene gemeinsame Linie. */
-.op-grid:has(.op-body.open) .op-detail{margin-top:2px;}
-.op-detail .chev{transition:transform .2s;display:inline-block;}
-.op-detail[aria-expanded="true"] .chev{transform:rotate(90deg);}
-.op-body{display:none;margin:16px 0 2px;border-left:2px solid var(--leit-tint);padding-left:16px;}
-.op-body.open{display:block;}
-.op-row{margin:0 0 12px;}
-.op-row:last-child{margin-bottom:0;}
-.op-typ{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--leit);margin:0 0 3px;}
-.op-text{font-size:.84rem;color:var(--lead);line-height:1.5;margin:0;}
-/* Die Beispielaufgabe steckt jetzt im Aufklapper. Ohne eigenen Kasten: die
-   Randlinie des Aufklappers fasst sie schon, ein zweiter Rahmen darin wäre
-   genau die Unruhe, die weg soll. Kursiv genügt als Zitat-Kennzeichnung. */
-.op-zitat{font-size:.84rem;color:var(--lead);line-height:1.55;margin:0;font-style:italic;-webkit-hyphens:auto;hyphens:auto;}
-
-.filter-row.wrap-filter{margin-bottom:36px;}
-
-.legende{font-family:var(--font-mono);font-size:.7rem;color:var(--muted-light);line-height:1.7;margin:30px 0 0;letter-spacing:.01em;}
-
-@media(max-width:960px){
-  .op-grid{grid-template-columns:repeat(2,1fr);}
-}
-@media(max-width:680px){
-  .op-grid{grid-template-columns:1fr;}
-  /* Gestapelt stehen die Karten untereinander — reservierte Höhen und der
-     ans Ende geheftete Aufklapper erzeugen dort nur Leerraum. */
-  .op-verb,.op h3{min-height:0;}
-  .op-detail{margin-top:2px;}
-}
-</style>
+<meta name="description" content="Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen — fachgebunden für Mathematik und Werte &amp; Normen. Mit Beispielaufgabe, Datenschutz-Klausel und Bewertungshinweis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KI-Operatoren: Aufgaben, die KI-Nutzung verlangen — Michael Schippers">
+<meta property="og:description" content="Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen — fachgebunden für Mathematik und Werte &amp; Normen. Mit Beispielaufgabe, Datenschutz-Klausel und Bewertungshinweis.">
+<meta property="og:url" content="https://michaelschippers.de/operatoren.html">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="index.html">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M 18.18 8.6 A 7.5 7.5 0 1 0 18.18 15.4" fill="none" stroke="#d9d7d2" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="19" cy="12" r="2.4" fill="#ffffff"/>
-      </svg>
-      <span class="brand-wordmark">teacher <em>on</em> the loop</span>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="masthead">
+  <div class="u-shell masthead-inner">
+    <a class="signature" href="index.html">
+      <span class="signature-name">Michael Schippers</span>
+      <span class="signature-mark">Oldenburg</span>
     </a>
-    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span></button>
-    <div class="nav-links">
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
+    <div class="menu" id="menu">
       <a href="index.html">Start</a>
       <a href="perspektiven.html">Perspektiven</a>
-      <a href="werke.html" class="is-current">Werkzeuge</a>
+      <a href="werke.html" class="is-here">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
-      <a class="nav-cta" href="index.html#kontakt">Kontakt</a>
+      <a href="index.html#person">Kontakt</a>
     </div>
-  </div>
-</nav>
-
-<main>
-<header class="page-header">
-  <div class="wrap">
-    <!-- Kopf-Motiv = das Motiv der Karte auf der Werkzeuge-Seite, die hierher
-         führt (Karte 01). Gleicher Bausatz, nur beschnitten und vergrößert. -->
-    <svg class="page-motif-iso" xmlns="http://www.w3.org/2000/svg" viewBox="46 70 148 108" width="270" aria-hidden="true"><defs>
-      <linearGradient id="gTop_ophd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22262c"/><stop offset="1" stop-color="#14171b"/></linearGradient>
-      <linearGradient id="gLeft_ophd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1114"/><stop offset="1" stop-color="#090b0d"/></linearGradient>
-      <linearGradient id="gRight_ophd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0e11"/><stop offset="1" stop-color="#070809"/></linearGradient>
-    </defs><polygon points="57.65,116 57.65,132 120,168 120,152" fill="url(#gLeft_ophd)"/><polygon points="182.35,116 182.35,132 120,168 120,152" fill="url(#gRight_ophd)"/><polygon points="120,80 182.35,116 120,152 57.65,116" fill="url(#gTop_ophd)"/><polygon points="182.35,116 182.35,132 120,168 120,152" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.1" stroke-linejoin="round"/><polygon points="57.65,116 57.65,132 120,168 120,152" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="1.1" stroke-linejoin="round"/><polygon points="120,80 182.35,116 120,152 57.65,116" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.3" stroke-linejoin="round"/><line x1="120" y1="97.28" x2="152.42" y2="116" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="120" y1="97.28" x2="87.58" y2="116" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="109.19" y1="103.52" x2="141.62" y2="122.24" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="130.81" y1="103.52" x2="98.38" y2="122.24" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="98.38" y1="109.76" x2="130.81" y2="128.48" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="141.62" y1="109.76" x2="109.19" y2="128.48" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="87.58" y1="116" x2="120" y2="134.72" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/><line x1="152.42" y1="116" x2="120" y2="134.72" stroke="rgba(255,255,255,.72)" stroke-width="1" stroke-linecap="round"/></svg>
-    <p class="eyebrow">KI-Operatoren</p>
-    <h1>Aufgaben, die KI-Nutzung verlangen.</h1>
-    <p class="lead">Ein KI-Operator ist ein Aufgabentyp, der KI-Einsatz nicht erlaubt, sondern <em>einfordert</em> — und dabei eigenes Denken bewertet, nicht das Produkt der Maschine.</p>
-    <p class="intro-note"><strong>KI-feste Aufgaben</strong> setzen die Nutzung voraus und sind so gestaltet, dass wer nicht denkt, nicht bestehen kann. Die Operatoren hier sind fachgebunden für Mathematik und Werte &amp; Normen, mit Beispielaufgabe, Bewertungshinweis und eingebautem Datenschutz-Hinweis.</p>
   </div>
 </header>
 
-<section class="section">
-  <div class="wrap">
+<main id="inhalt">
 
-    <div class="filter-row wrap-filter" aria-label="Operatoren filtern">
+<section class="u-shell pagehead">
+  <span class="mono">Werkzeugkasten — KI-Operatoren</span>
+  <h1>Aufgaben, die KI-Nutzung <em>verlangen</em>.</h1>
+  <p class="lead">Ein KI-Operator ist ein Aufgabentyp, der KI-Einsatz nicht erlaubt, sondern <em>einfordert</em> — und dabei eigenes Denken bewertet, nicht das Produkt der Maschine.</p>
+</section>
+
+<section class="u-shell" style="padding-top:38px;">
+  <p class="intro-note" style="margin-top:0;"><strong>KI-feste Aufgaben</strong> setzen die Nutzung voraus und sind so gestaltet, dass wer nicht denkt, nicht bestehen kann. Die Operatoren hier sind fachgebunden für Mathematik und Werte &amp; Normen, mit Beispielaufgabe, Bewertungshinweis und eingebautem Datenschutz-Hinweis.</p>
+</section>
+
+<section class="u-shell section" style="padding-top:30px;">
+
+    <div class="filter-row" aria-label="Operatoren filtern">
       <button class="is-active" data-filter="all">Alle</button>
       <button data-filter="mathe">Mathematik</button>
       <button data-filter="wn">Werte &amp; Normen</button>
@@ -238,29 +166,31 @@
 
     <p class="legende">Jeder Operator setzt KI-Nutzung voraus und bewertet den Umgang mit ihr — nicht ihr Produkt. Datenschutz ist fest eingebaut: nur Fachstoff in die KI, keine Schülerdaten, keine Klarnamen an externe Dienste. Empfohlene Tools für den Unterrichtseinsatz: <strong>AIS.chat</strong> (Niedersachsen, datenschutzkonform) und <strong>fobizz</strong> (Schullizenz, DSGVO-konform). Die Operatoren ergänzen die Prompt-Pakete: dort steht, wie man die KI einrichtet, hier, wie man die Aufgabe stellt.</p>
 
-    <p style="margin-top:26px;font-size:15px;line-height:1.6;color:var(--muted-light);">Die Operatoren decken Mathematik und Werte&nbsp;&amp;&nbsp;Normen ab — für ein anderes Fach oder eine bestimmte Jahrgangsstufe entwickle ich sie fachbezogen weiter. <a class="t-link" style="margin-top:0;" href="index.html#kontakt">Anregungen dazu über die Startseite <span class="arr">→</span></a></p>
-
-  </div>
+    <p class="nachsatz">Die Operatoren decken Mathematik und Werte&nbsp;&amp;&nbsp;Normen ab — für ein anderes Fach oder eine bestimmte Jahrgangsstufe entwickle ich sie fachbezogen weiter. <a class="txtlink" href="index.html#person">Anregungen dazu über die Startseite <span class="arr">→</span></a></p>
 </section>
+
 </main>
 
-<footer>
-  <div class="wrap footer-inner">
-    <span>© 2026 michael schippers · teacher <span class="tol-on">on</span> the loop</span>
-    <span class="footer-links">
-      <a href="perspektiven.html">perspektiven</a>
-      <a href="werke.html">werkzeuge</a>
-      <a href="forschung.html">forschung</a>
-      <a href="impressum.html">impressum</a>
-      <a href="datenschutz.html">datenschutz</a>
-    </span>
+<footer class="foot">
+  <div class="u-shell foot-inner">
+    <div>
+      <div class="foot-claim">teacher <em>on</em> the loop</div>
+      <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
+    </div>
+    <div class="foot-links">
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
   </div>
 </footer>
 
 <script src="app.js"></script>
 <script>
 // Fach-Filter (nur auf dieser Seite)
-const ofBtns = document.querySelectorAll('.wrap-filter [data-filter]');
+const ofBtns = document.querySelectorAll('.filter-row [data-filter]');
 const faecher = document.querySelectorAll('[data-paket]');
 ofBtns.forEach(btn => btn.addEventListener('click', () => {
   const f = btn.dataset.filter;
