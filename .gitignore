@@ -11,13 +11,14 @@ _alt/
 # Substack-Entwürfe & Redaktionsplan (interne Strategie) — nicht ins öffentliche Repo
 substack/
 
-# Noch nicht freigegebene Beiträge (Pipeline, Stand 23.07.2026) — zum Freischalten
-# die jeweilige Zeile entfernen UND den GEPLANT-Block in perspektiven.html einkommentieren
+# Noch nicht freigegebene Beiträge (Pipeline, Stand 27.08.2026) — zum Freischalten
+# die jeweilige Zeile entfernen, in perspektiven.html eine Kachel nach dem Muster der
+# Live-Karten ergänzen (a.essay.rise, Instrument v2) und die URL in sitemap.xml eintragen.
+# Die alten GEPLANT-Kommentarblöcke sind mit dem v2-Umbau entfallen.
 beitraege/kruecke-oder-geruest.html
 beitraege/ki-stufen-lehrkraefte.html
 beitraege/lernen-ki-zeitalter.html
 beitraege/weglassen-was-ki-ersetzt.html
-beitraege/macht-ki-uns-duemmer.html
 
 # Unverlinkte Experimente/Nebenprodukte — bewusst nicht im öffentlichen Repo (Entscheidung 23.07.2026)
 fortschritts-widget-mockup.html

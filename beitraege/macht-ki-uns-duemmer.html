@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macht KI uns dümmer? — Was die Studienlage zeigt</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+
+/* ================================================
+   sw-minimal — Design-System CSS
+   Monochromes editorial Design für A4-Print-Dokumente
+   ================================================ */
+
+/* ---------- sw-minimal Fonts (lokale Dateien, PDF-sandbox-sicher) ---------- */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: block; src: url('../fonts/sw-minimal-newsreader-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: italic; font-weight: 300 800; font-display: block; src: url('../fonts/sw-minimal-hanken-grotesk-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 100 800; font-display: block; src: url('../fonts/sw-minimal-jetbrains-mono-italic.woff2') format('woff2'); }
+
+/* ---------- Angleich an die Website-Handschrift (Entwurf v2) ----------
+   Fraunces trägt Titel und Signatur, IBM Plex Mono die Auszeichnungen —
+   dieselben Schriften wie die Seiten. Der Fließtext bleibt Newsreader:
+   das Dokument bleibt ein Dokument. */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: block; src: url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: block; src: url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2-variations'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: block; src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: block; src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+
+/* ---------- Tokens ---------- */
+:root {
+  --ink:      #121211;
+  --ink-soft: #3c3c38;
+  --gray:     #8a8a85;
+  --gray-2:   #b3b3ad;
+  --hair:     #e4e4de;
+  --hair-2:   #d3d3cb;
+  --paper:    #fcfcfa;
+  --fill:     #f2f2ee;
+  --fill-2:   #ebebe6;
+  --box:      #8f8f8c;
+  --serif: "Newsreader", Georgia, serif;
+  --sans:  "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono:  "IBM Plex Mono", ui-monospace, monospace;
+  --display: "Fraunces", Georgia, serif;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { margin: 0; color: var(--ink); font-family: var(--serif); }
+em, i { font-style: italic; }
+strong { font-weight: 500; color: var(--ink); }
+a { color: inherit; }
+
+/* ================================================
+   MODUS A: SHEET (gestapelte A4-Blätter)
+   ================================================ */
+
+body.sw-screen {
+  padding: 30px 0;
+  background: #e6e4dd;
+}
+
+.sheet {
+  width: 794px;
+  min-height: 1123px;
+  margin: 0 auto 30px;
+  background: var(--paper);
+  padding: 60px 64px 50px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 26px 70px -38px rgba(0,0,0,.30);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Masthead ---- */
+.mast {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 11px; margin-bottom: 30px;
+  position: relative;
+}
+/* Oxford-Rule: kräftige Linie, feine Begleitlinie darunter */
+.mast::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+  height: .5px; background: var(--hair-2);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: .02em;
+}
+.brand-name {
+  font-family: var(--display); font-weight: 400; font-size: 14.5px;
+  font-variation-settings: 'opsz' 20, 'wght' 420;
+  letter-spacing: -.005em; text-transform: none; color: var(--ink-soft); line-height: 1.2;
+}
+.brand-sub {
+  font-family: var(--mono); font-style: normal; font-size: 8.5px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--gray); margin-top: 4px;
+}
+.mast-meta {
+  font-family: var(--mono); font-size: 8.5px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray); text-align: right; line-height: 1.6;
+}
+
+/* ---- Kicker / Titel / Untertitel / Lead (Seite 1) ---- */
+.kicker {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray); margin: 0 0 12px;
+}
+.title {
+  font-family: var(--display); font-size: 42px; font-weight: 340;
+  font-variation-settings: 'opsz' 96, 'wght' 340;
+  letter-spacing: -.028em; line-height: 1.06; color: var(--ink);
+  margin: 0 0 14px; text-wrap: balance;
+}
+.title em { font-style: italic; font-variation-settings: 'opsz' 96, 'wght' 320; color: var(--ink); }
+.subtitle {
+  font-family: var(--display); font-style: italic; font-size: 16.5px;
+  font-variation-settings: 'opsz' 36, 'wght' 330;
+  letter-spacing: -.01em; color: var(--ink-soft); margin: 0; line-height: 1.45;
+}
+.lead {
+  font-size: 14px; line-height: 1.6; color: var(--ink-soft);
+  margin: 18px 0 0; border-top: 1px solid var(--hair); padding-top: 14px;
+}
+
+/* ---- Abschnittstrenner ---- */
+.sec { display: flex; align-items: center; gap: 13px; margin: 25px 0 13px; }
+.sec-num {
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  color: var(--paper); background: var(--ink); padding: 3px 7px; line-height: 1;
+}
+.sec-text {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.sec-rule { flex: 1 1 auto; height: 0; border-top: 1px solid var(--hair); }
+
+/* ---- Fließtext ---- */
+p.body { font-size: 13.5px; line-height: 1.62; margin: 0 0 12px; color: var(--ink-soft); }
+p.body:last-child { margin-bottom: 0; }
+.body strong { color: var(--ink); font-weight: 500; }
+
+/* Blocksatz + Silbentrennung auf Text-Elementen */
+.lead, p.body, .card-body, .finding, .verdict p, .faustregel p,
+.loop-text, .gate-note p {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
+
+/* ---- Karten-Grids ---- */
+.grid   { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+/* ---- Karte ---- */
+.card {
+  background: #fff; border: 1px solid var(--hair-2); padding: 17px 18px 15px;
+  display: flex; flex-direction: column;
+}
+.card.key {
+  background: var(--fill); border: none; border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+.card-head { display: flex; align-items: baseline; gap: 11px; margin-bottom: 9px; }
+.card-num {
+  font-family: var(--serif); font-weight: 300; font-size: 28px;
+  color: var(--ink); line-height: .8;
+}
+.card-num.dia { font-size: 15px; color: var(--gray); }
+.card-title {
+  font-family: var(--sans); font-size: 14.5px; font-weight: 600;
+  color: var(--ink); margin: 0; line-height: 1.2;
+}
+.card-body { font-size: 12.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+.card-cite {
+  font-family: var(--serif); font-style: italic; font-size: 11.5px;
+  color: var(--gray); margin: 11px 0 0; padding-top: 9px;
+}
+
+/* ---- Fokusbox (Faustregel) ---- */
+.faustregel { background: var(--box); color: var(--paper); padding: 15px 24px; margin: 13px 0; }
+.faustregel .fr-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray-2); margin: 0 0 9px;
+}
+.faustregel p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 18px; line-height: 1.42; margin: 0; color: #f4f3ef;
+}
+.faustregel p.fr-foot {
+  font-family: var(--sans); font-style: normal; font-size: 11px; font-weight: 500;
+  color: var(--gray-2); margin-top: 8px; line-height: 1.5; text-align: left; hyphens: none;
+}
+
+/* ---- Timeline (Loop) ---- */
+.loop { margin: 6px 0 0; border-left: 1.5px solid var(--hair-2); padding-left: 0; }
+.loop-step {
+  display: flex; align-items: baseline; gap: 14px; position: relative;
+  padding: 9px 0 9px 18px;
+}
+.loop-step::before {
+  content: ""; position: absolute; left: -5px; top: 15px;
+  width: 8px; height: 8px; background: var(--gray); border-radius: 50%;
+}
+.loop-step.adapt::before {
+  width: 9px; height: 9px; left: -5.5px; background: var(--ink);
+  border-radius: 0; transform: rotate(45deg); top: 15px;
+}
+.loop-time {
+  font-family: var(--mono); font-weight: 500; font-size: 10px;
+  letter-spacing: .04em; color: var(--ink); white-space: nowrap;
+  min-width: 60px; padding-top: 1px;
+}
+.loop-text { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.loop-text b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
+
+/* ---- Gate-Notiz (gestrichelter Kasten) ---- */
+.gate-note { border: 1px dashed var(--gray); padding: 10px 16px; margin: 10px 0 0; }
+.gate-note .gn-lab {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  display: block; margin-bottom: 5px;
+}
+.gate-note p { font-size: 12px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+.gate-note p + p { margin-top: 7px; }
+.gate-note .ttip { font-family: var(--mono); font-size: 11px; color: var(--ink); }
+
+/* ---- Tabelle ---- */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+th {
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; text-align: left;
+  color: var(--gray); padding: 6px 10px; border-bottom: 1.5px solid var(--ink);
+}
+td {
+  padding: 7px 10px; border-bottom: 1px solid var(--hair);
+  vertical-align: middle; color: var(--ink-soft);
+}
+td.math { font-family: var(--sans); font-weight: 600; color: var(--ink); }
+tr:last-child td { border-bottom: 0; }
+
+.badge {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 7px; white-space: nowrap; display: inline-block;
+}
+.badge.voll { background: var(--ink); color: var(--paper); }
+.badge.basis { border: 1px solid var(--ink); color: var(--ink); }
+
+/* ---- Blockquote (Sheet-Stil mit linker Linie) ---- */
+blockquote.quote { margin: 22px 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink); }
+blockquote.quote p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: 21px; line-height: 1.38; color: var(--ink); margin: 0;
+}
+blockquote.quote cite {
+  display: block; font-family: var(--mono); font-style: normal;
+  font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gray); margin-top: 13px;
+}
+
+/* ---- Befunde / Findings (Quadrat-Marker) ---- */
+.finding {
+  font-size: 13px; line-height: 1.55; margin: 0 0 12px; padding-left: 18px;
+  position: relative; color: var(--ink-soft);
+}
+.finding::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 6px; height: 6px; background: var(--ink);
+}
+.finding b { color: var(--ink); font-weight: 500; font-family: var(--sans); font-size: 12.5px; }
+
+/* ---- Urteils-Box / Verdict ---- */
+.verdict {
+  background: var(--fill); border-top: 2px solid var(--ink);
+  padding: 15px 22px; margin: 13px 0 0;
+}
+.verdict .v-lab {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gray); margin: 0 0 10px;
+}
+.verdict p { font-size: 13.5px; line-height: 1.6; margin: 0 0 10px; color: var(--ink-soft); }
+.verdict p:last-child { margin-bottom: 0; }
+.verdict p.em { font-style: italic; color: var(--ink); }
+
+/* ---- Footer (Sheet) ---- */
+.foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair);
+  font-family: var(--mono); font-size: 8.5px; font-weight: 500; color: var(--gray);
+  display: flex; justify-content: space-between; letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.foot em {
+  font-family: var(--display); font-style: italic; font-size: 10px;
+  letter-spacing: 0; text-transform: none; color: var(--ink-soft);
+}
+.foot span:first-child { white-space: nowrap; flex-shrink: 0; }
+.foot span:last-child {
+  text-align: right; margin-left: 20px;
+  text-transform: none; letter-spacing: .03em; font-weight: 400;
+}
+
+/* ---- Kennzahl-Baustein (improvisiert: Mono-Zahl + Fließtext, wie .card key im Querformat) ---- */
+.stat-box {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 22px;
+  background: var(--fill); border-top: 2px solid var(--ink); padding: 18px 22px;
+}
+.stat-num {
+  font-family: var(--mono); font-weight: 500; font-size: 46px;
+  color: var(--ink); line-height: .9; letter-spacing: -.01em;
+}
+.stat-text { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.stat-text strong { color: var(--ink); font-weight: 500; }
+.footnote {
+  font-family: var(--sans); font-size: 10px; color: var(--gray); line-height: 1.48;
+  margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--hair);
+}
+
+/* ================================================
+   DIAGRAMME (beide Modi) — hier ungenutzt, Vollständigkeit halber drin
+   ================================================ */
+figure.fig { margin: 44px 0; }
+.fig-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-top: 1px solid var(--hair-2); padding-top: 12px; margin-bottom: 26px;
+}
+.fig-head .abb {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gray);
+}
+.fig-head .ti { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
+figcaption {
+  font-family: var(--sans); font-size: 12px; line-height: 1.5; color: var(--gray);
+  margin-top: 20px; max-width: 32rem;
+  border-left: 1px solid var(--hair-2); padding-left: 14px;
+}
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--mono); }
+.lbl-sans { font-family: var(--sans) !important; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 34px; }
+figure.fig.tight { margin: 0 0 6px; }
+
+/* ================================================
+   PRINT-BUTTON (screen-only)
+   ================================================ */
+.print-btn {
+  position: fixed; top: 22px; right: 22px; z-index: 50;
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  background: var(--ink); color: #fff;
+  border: 0; border-radius: 0; padding: 12px 18px; cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgba(0,0,0,.5);
+}
+.print-btn:hover { background: #000; }
+
+/* ================================================
+   MOBIL (schmale Bildschirme, nicht Druck)
+   ================================================ */
+@media screen and (max-width: 860px) {
+  body.sw-screen { padding: 0; background: var(--paper); }
+  .sheet {
+    width: 100%; min-height: auto; margin: 0; padding: 36px 22px 32px;
+    box-shadow: none;
+  }
+  .mast { flex-wrap: wrap; gap: 10px 16px; padding-right: 132px; }
+  .mast-meta { text-align: left; }
+  .sec-text { white-space: normal; min-width: 0; }
+  .title { font-size: clamp(26px, 8vw, 36px); }
+  .grid, .grid-3, .grid2 { grid-template-columns: 1fr; }
+  .foot { flex-wrap: wrap; gap: 6px 16px; }
+  .foot span:last-child { text-align: left; margin-left: 0; }
+  .print-btn { top: 14px; right: 14px; padding: 9px 16px; font-size: 11px; }
+}
+
+/* ================================================
+   PRINT (@media print)
+   ================================================ */
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body, body.sw-screen { margin: 0; padding: 0; background: #fff; }
+  .screen-only { display: none !important; }
+
+  .sheet {
+    width: auto; min-height: 0; height: 100vh; margin: 0; box-shadow: none;
+    break-after: page; padding: 0.5in 0.66in; display: flex; flex-direction: column;
+  }
+  .sheet:last-child { break-after: auto; }
+  .card, .faustregel, .loop-step, .gate-note,
+  blockquote.quote, .verdict, table, tr, .finding, .stat-box { break-inside: avoid; }
+  .loop-step { padding-top: 4px; padding-bottom: 4px; }
+  .loop-text { font-size: 12.5px; }
+  .verdict { padding-top: 12px; padding-bottom: 12px; }
+  .verdict p { margin-bottom: 7px; font-size: 13px; }
+  .faustregel { padding-top: 11px; padding-bottom: 11px; margin: 10px 0; }
+  .faustregel p { font-size: 17px; }
+  .sec { margin: 16px 0 10px; }
+  .gate-note { padding-top: 7px; padding-bottom: 7px; }
+  .mast { margin-bottom: 20px; }
+  p.body { margin-bottom: 9px; }
+  .footnote { line-height: 1.35; margin-top: 6px !important; }
+  .sec { break-after: avoid; }
+  p.body { orphans: 3; widows: 3; }
+  .foot { margin-top: auto; }
+}
+
+</style>
+</head>
+<body class="sw-screen">
+
+<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
+
+<!-- ============ SEITE 1 — Die Sorge und ihre Befunde ============ -->
+<section class="sheet" data-screen-label="Seite 1 — Die Sorge und ihre Befunde">
+  <div class="mast">
+    <div class="brand">
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Übersicht · Studienlage &amp; Schulpraxis</div>
+      </div>
+    </div>
+    <div class="mast-meta">Übersicht · Forschungsstand<br>KI und Denkfähigkeit</div>
+  </div>
+
+  <p class="kicker">Die Studienlage · geordnet statt zugespitzt</p>
+  <h1 class="title">Macht KI uns <em>dümmer?</em></h1>
+  <p class="subtitle">Was die Forschung zur Sorge vor dem Verlernen zeigt — und was sie offenlässt.</p>
+  <p class="lead">Kaum eine Sorge begleitet den Einzug der KI in die Schule so beharrlich wie diese: Wer denken lässt, verlernt das Denken. Die Sorge verdient mehr als ein Achselzucken — sie hat inzwischen Befunde auf ihrer Seite. Aber dieselbe Forschung, die vor dem Verlernen warnt, zeigt bemerkenswert genau, unter welchen Bedingungen das Gegenteil eintritt. Eine Übersicht in beide Richtungen, mit einer These am Ende.</p>
+
+  <div class="sec" style="margin-top:14px;"><span class="sec-num">01</span><span class="sec-text">Die Sorge hat Befunde</span><span class="sec-rule"></span></div>
+  <p class="body">Vier Arbeiten aus den Jahren 2025/26 werden am häufigsten angeführt, wenn vom Verlernen die Rede ist — aus vier verschiedenen Feldern, die zusammen ein ernstzunehmendes Bild zeichnen:</p>
+
+  <div class="grid" style="margin-top:6px;">
+    <div class="card">
+      <p class="card-cite" style="margin:0 0 6px;padding-top:0;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);">Befund · Kritisches Denken</p>
+      <p class="card-body">Eine Befragung von 666 Personen in Großbritannien fand eine <strong>signifikante negative Korrelation</strong> zwischen KI-Nutzung und kritischem Denken — vermittelt über kognitives Auslagern. Am stärksten betroffen: die Jüngsten (17–25), mit der höchsten KI-Abhängigkeit und den niedrigsten Werten.</p>
+      <p class="card-cite">Gerlich, M. (2025): AI Tools in Society. <em>Societies</em> 15(1), Art. 6.</p>
+    </div>
+    <div class="card">
+      <p class="card-cite" style="margin:0 0 6px;padding-top:0;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);">Befund · Hirnaktivität</p>
+      <p class="card-body">Eine EEG-Studie am MIT ließ Essays mit LLM, mit Suchmaschine oder ohne Hilfe schreiben. Die LLM-Gruppe zeigte die <strong>schwächste neuronale Konnektivität</strong>, das geringste Gefühl der Urheberschaft — und konnte die eigenen Sätze am schlechtesten wiedergeben.</p>
+      <p class="card-cite">Kosmyna, N. et&nbsp;al. (2025): Your Brain on ChatGPT. arXiv-Preprint 2506.08872.</p>
+    </div>
+    <div class="card">
+      <p class="card-cite" style="margin:0 0 6px;padding-top:0;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);">Befund · Arbeitswelt</p>
+      <p class="card-body">319 Wissensarbeiter:innen dokumentierten 936 reale KI-Anwendungsfälle. Ergebnis: Je größer das <strong>Vertrauen in die KI</strong>, desto seltener wurde ihr Ergebnis kritisch geprüft — je größer das Vertrauen in die eigene Kompetenz, desto häufiger.</p>
+      <p class="card-cite">Lee, H.-P. et&nbsp;al. (2025): The Impact of Generative AI on Critical Thinking. <em>CHI&nbsp;’25</em>.</p>
+    </div>
+    <div class="card">
+      <p class="card-cite" style="margin:0 0 6px;padding-top:0;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);">Befund · Deskilling</p>
+      <p class="card-body">Erfahrene Endoskopiker:innen erkannten nach einigen Monaten KI-gestützter Diagnostik <strong>ohne die KI weniger Auffälligkeiten als zuvor</strong>: Die Erkennungsrate fiel von 28,4 auf 22,4 Prozent — erste Real-World-Evidenz für Fertigkeitsabbau unter Assistenz.</p>
+      <p class="card-cite">Budzyń, K. et&nbsp;al. (2025): <em>Lancet Gastroenterology&nbsp;&amp;&nbsp;Hepatology</em>.</p>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:14px;">Dazu kommt der bekannteste Schulbefund: Im PNAS-Feldexperiment mit fast 1.000 Schüler:innen schnitt die Gruppe, die mit einem lösungsgebenden Chatbot geübt hatte, in der Prüfung ohne KI 17 Prozent schlechter ab (Bastani et&nbsp;al. 2025, <em>PNAS</em>). Wer die Sorge im Kollegium also für bloße Technikangst hält, unterschätzt sie. Die Frage ist nicht, ob an ihr etwas dran ist — sondern was genau.</p>
+
+  <div class="foot">
+    <span>macht-ki-uns-duemmer · Seite 1/4</span>
+    <span>„die Sorge ernst nehmen“</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 2 — Genauer gelesen ============ -->
+<section class="sheet" data-screen-label="Seite 2 — Genauer gelesen">
+  <div class="mast">
+    <div class="brand">
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Übersicht · Studienlage &amp; Schulpraxis</div>
+      </div>
+    </div>
+    <div class="mast-meta">Zweiter Blick<br>Was die Befunde tragen</div>
+  </div>
+
+  <div class="sec"><span class="sec-num">02</span><span class="sec-text">Was diese Befunde tragen — und was nicht</span><span class="sec-rule"></span></div>
+  <p class="body">Keiner der vier Befunde misst, was die Schlagzeile behauptet. „Dümmer werden“ wäre ein dauerhafter Verlust von Denkfähigkeit — gemessen wurde anderes: eine Momentaufnahme per Selbstauskunft, Hirnaktivität bei einer einzelnen Aufgabe, ein Fertigkeitsabfall in einem eng umrissenen Handgriff. Das macht sie nicht wertlos — aber die Grenzen gehören mitgelesen:</p>
+
+  <p class="finding"><b>Korrelation ist keine Richtung.</b> Die 666er-Studie ist eine Querschnittsbefragung. Sie kann nicht unterscheiden, ob KI-Nutzung das kritische Denken schwächt — oder ob Menschen, die ohnehin wenig prüfen, häufiger zur KI greifen. Der Autor benennt selbst die fehlenden Experimentaldaten; 2025 kam eine Tabellen-Korrektur hinzu.</p>
+  <p class="finding"><b>Ein Preprint mit 54 Personen.</b> Die MIT-Studie ist nicht begutachtet, die Stichprobe für EEG-Konnektivitätsanalysen klein. Ein kritischer Fachkommentar mahnt zu konservativer Lesart — die mediale Karriere („KI schädigt das Gehirn“) hat der Befund nie gedeckt.</p>
+  <p class="finding"><b>Selbstauskunft misst Wahrnehmung.</b> Die Microsoft-Studie steht dazu schon im Titel: <em>self-reported</em>. Sie zeigt, wie Wissensarbeiter:innen ihr Prüfverhalten einschätzen — ein Signal, kein objektives Maß.</p>
+  <p class="finding"><b>Der stärkste Befund ist der engste.</b> Die Endoskopie-Studie misst reales Verhalten mit Patientenrelevanz — aber eine perzeptuell-motorische Routine in einem Fachgebiet, ohne Randomisierung. Von dort zu „KI macht dümmer“ ist es ein weiter Sprung.</p>
+
+  <div class="gate-note" style="margin-top:4px;">
+    <span class="gn-lab">Die nüchterne Zwischenbilanz</span>
+    <p>Es gibt keinen Beleg, dass KI-Nutzung als solche die Denkfähigkeit dauerhaft mindert — dafür fehlen schlicht die Langzeitdaten. Es gibt aber konsistente, methodisch unterschiedliche Hinweise auf einen realen Mechanismus: <strong>Wer die eigentliche Denkarbeit unbegleitet an die Maschine abgibt, übt sie nicht — und was nicht geübt wird, verkümmert.</strong> Der Mechanismus ist alt und gut belegt; neu ist nur, wie mühelos KI das Abgeben macht.</p>
+  </div>
+
+  <div class="sec" style="margin-top:16px;"><span class="sec-num">03</span><span class="sec-text">Derselbe Autor, zwei Ergebnisse</span><span class="sec-rule"></span></div>
+  <p class="body">Wie sehr es auf die Nutzungsweise ankommt, zeigt ausgerechnet der Autor der bekanntesten Warn-Studie: Michael Gerlich hat 2025 zweimal publiziert — einmal korrelativ, einmal experimentell. Nebeneinander gelesen entsteht das eigentliche Bild:</p>
+
+  <div class="grid" style="margin-top:6px;">
+    <div class="card">
+      <div class="card-head"><span class="card-num dia">—</span><h3 class="card-title">Unbegleitete Nutzung</h3></div>
+      <p class="card-body">Die Befragungsstudie: je mehr alltägliche, ungeleitete KI-Nutzung, desto mehr kognitives Auslagern und desto niedrigere Werte im kritischen Denken. Das Auslagern geschieht beiläufig — niemand entscheidet sich bewusst dafür.</p>
+      <p class="card-cite">Gerlich (2025): <em>Societies</em> 15(1) — Querschnitt, n=666.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num dia">→</span><h3 class="card-title">Strukturierte Nutzung</h3></div>
+      <p class="card-body">Das Experiment: Wer mit strukturierten Prompts arbeitete — die Denkschritte explizit einfordern, statt Antworten abzurufen —, lagerte <strong>weniger</strong> aus und verbesserte kritisches Denken und Engagement messbar.</p>
+      <p class="card-cite">Gerlich (2025): From Offloading to Engagement. <em>Data</em> 10(11) — Experiment, n=150.</p>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:12px;">Die Trennlinie verläuft in beiden Arbeiten an derselben Stelle — nicht zwischen Nutzung und Verzicht, sondern zwischen zwei Arten der Nutzung. Aus „Macht KI dümmer?“ wird damit die bessere Frage: <strong>Welche Nutzung schadet, welche nützt?</strong></p>
+
+  <div class="foot">
+    <span>macht-ki-uns-duemmer · Seite 2/4</span>
+    <span>„Korrelation ist kein Urteil“</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 3 — Die andere Seite ============ -->
+<section class="sheet" data-screen-label="Seite 3 — Die andere Seite der Studienlage">
+  <div class="mast">
+    <div class="brand">
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Übersicht · Studienlage &amp; Schulpraxis</div>
+      </div>
+    </div>
+    <div class="mast-meta">Die Gegenevidenz<br>Wann KI Lernen fördert</div>
+  </div>
+
+  <div class="sec"><span class="sec-num">04</span><span class="sec-text">Wann KI das Lernen nachweislich fördert</span><span class="sec-rule"></span></div>
+  <p class="body">Die Gegenevidenz ist keine Sammlung von Werbeversprechen, sondern experimentelle Forschung — und sie hat eine auffällige Gemeinsamkeit: Der positive Effekt tritt nie durch das Werkzeug allein ein, sondern immer durch seine didaktische Rahmung.</p>
+
+  <div class="grid-3" style="margin-top:6px;">
+    <div class="card key">
+      <div class="card-head"><span class="card-num">1</span><h3 class="card-title">Der gebaute Tutor</h3></div>
+      <p class="card-body">Harvard-Physik, randomisiertes Cross-over, n=194: Der <strong>mittlere Lernzuwachs war mehr als doppelt so groß</strong> wie im aktiven Präsenzunterricht zum selben Stoff — bei kürzerer Bearbeitungszeit (Median 49 statt 60 Minuten). Der Tutor lief über einen didaktisch gebauten System-Prompt: schrittweise Erklärungen, begrenzte kognitive Last.</p>
+      <p class="card-cite">Kestin et&nbsp;al. (2025): <em>Sci&nbsp;Rep</em> 15:17458.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Die Meta-Analyse</h3></div>
+      <p class="card-body">Systematischer Review von <strong>69 experimentellen Studien</strong> (2022–2024): über die gepoolten Effektstärken hinweg ein deutlicher positiver Gesamteffekt auf die Lernleistung (g⁺&nbsp;≈&nbsp;0,71). Die Autoren mahnen selbst zur Vorsicht — fehlende Power-Analysen, Messung meist unmittelbar nach der Intervention.</p>
+      <p class="card-cite">Deng et&nbsp;al. (2025): <em>Computers&nbsp;&amp;&nbsp;Education</em> 227.</p>
+    </div>
+    <div class="card key">
+      <div class="card-head"><span class="card-num">3</span><h3 class="card-title">Der begleitete Einsatz</h3></div>
+      <p class="card-body">Weltbank-Experiment in Nigeria, rund 800 Schüler:innen: sechs Wochen Englisch-Förderung am Chatbot, zweimal wöchentlich, aber <strong>unter Anleitung von Lehrkräften</strong> — +0,31 Standardabweichungen im Gesamttest (Englisch allein +0,23); die Lerngewinne entsprechen nach Rechnung der Autoren 1,5 bis 2 Jahren regulärer Beschulung. Die Lehrkraft blieb Dirigentin, die KI Instrument.</p>
+      <p class="card-cite">De&nbsp;Simone et&nbsp;al. (2025): World Bank Policy Research WP 11125.</p>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:12px;">In dieselbe Richtung geht die Einordnung der OECD: Generative KI stütze das Lernen, wo klare didaktische Prinzipien den Einsatz führen; werde die Aufgabe dagegen ohne pädagogische Rahmung an die Maschine abgegeben, steige lediglich die Leistung im Produkt, ohne dass etwas gelernt werde (OECD, <em>Digital Education Outlook 2026</em>).</p>
+
+  <div class="gate-note">
+    <span class="gn-lab">Ehrlichkeit auch hier</span>
+    <p>Auch die Gegenevidenz hat Grenzen: Die Interventionen sind kurz, viele Studien stammen aus der Hochschule, und das Feld hat ein Publikationsbias-Problem — eine der meistzitierten Meta-Analysen (mit einem Gesamteffekt von g&nbsp;=&nbsp;0,87) wurde im April 2026 wegen Unstimmigkeiten in der Meta-Analyse <strong>zurückgezogen</strong>. Die Größenordnungen sind also mit Vorsicht zu lesen. Stabil über alle verbliebenen Studien hinweg ist etwas anderes: <strong>der Bedingungs-Befund.</strong> Wo KI Lernen fördert, ist die Denkarbeit strukturiert beim Lernenden geblieben.</p>
+  </div>
+
+  <p class="body" style="margin-top:12px;">Damit liegen beide Seiten der Studienlage überraschend nah beieinander. Die Warn-Studien zeigen: Unbegleitetes Abgeben der Denkarbeit schadet. Die Förder-Studien zeigen: Gerahmtes Delegieren bei gehaltener Denkarbeit nützt. Das ist kein Widerspruch — es ist zweimal derselbe Satz, einmal von jeder Seite gelesen.</p>
+
+  <div class="foot">
+    <span>macht-ki-uns-duemmer · Seite 3/4</span>
+    <span>„die Bedingungen entscheiden“</span>
+  </div>
+</section>
+
+<!-- ============ SEITE 4 — Die Parallele und die These ============ -->
+<section class="sheet" data-screen-label="Seite 4 — Die Parallele und die These">
+  <div class="mast">
+    <div class="brand">
+      <div>
+        <div class="brand-name">Michael Schippers</div>
+        <div class="brand-sub">Übersicht · Studienlage &amp; Schulpraxis</div>
+      </div>
+    </div>
+    <div class="mast-meta">Das Déjà-vu<br>und die These</div>
+  </div>
+
+  <div class="sec"><span class="sec-num">05</span><span class="sec-text">Ein Déjà-vu: der Taschenrechner</span><span class="sec-rule"></span></div>
+  <p class="body">Die Debatte wirkt neu, ihr Muster ist es nicht: Als der Taschenrechner in die Schulen kam, protestierten 1986 Lehrkräfte vor der NCTM-Jahrestagung — Schild-Aufschrift: <em>„The Button’s Nothin’ ’Til the Brain’s Trained.“</em> Die Bilanz vier Jahrzehnte später:</p>
+
+  <div class="loop" style="margin-top:2px;">
+    <div class="loop-step"><span class="loop-time">1980</span><span class="loop-text"><b>NCTM empfiehlt</b> Taschenrechner auf allen Klassenstufen.</span></div>
+    <div class="loop-step"><span class="loop-time">1986</span><span class="loop-text"><b>Protest &amp; erste Bilanz.</b> Die erste Meta-Analyse wertet 79 Studien aus: Grundfertigkeiten und Problemlösen verbessern sich — mit einer Ausnahme.</span></div>
+    <div class="loop-step adapt"><span class="loop-time">Kl. 4</span><span class="loop-text"><b>Die berechtigte Sorge.</b> In Klasse 4, mitten im Fertigkeitserwerb, hemmte Dauereinsatz das Rechnenlernen — die Sorge war nicht falsch, sie war unspezifisch: berechtigt für die Erwerbsphase.</span></div>
+    <div class="loop-step"><span class="loop-time">2003–06</span><span class="loop-text"><b>Zwei weitere Meta-Analysen</b> (54 bzw. 42 Studien): Bei integriertem Einsatz verbessern sich prozedurale wie konzeptuelle Leistungen — moderat, konsistent positiv.</span></div>
+    <div class="loop-step"><span class="loop-time">2004</span><span class="loop-text"><b>Niedersachsen macht den GTR zur Pflicht</b> — der einstige Verdächtige ist Standard bis ins Zentralabitur.</span></div>
+  </div>
+
+  <p class="body" style="margin-top:12px;">Entscheidend ist, <strong>was der Taschenrechner freigesetzt hat</strong>: Wo Rechenroutine delegiert werden durfte, wurde Unterricht frei für Aufgaben, die vorher am Aufwand scheiterten — Modellieren mit realistischen Daten, Funktionsscharen erkunden, Konzeptverständnis statt Kalkül-Drill. Das Werkzeug hat die Mathematik nicht verkleinert, sondern den Platz für ihren anspruchsvollen Teil vergrößert.</p>
+
+  <div class="sec" style="margin-top:12px;"><span class="sec-num">06</span><span class="sec-text">These</span><span class="sec-rule"></span></div>
+  <div class="verdict">
+    <p class="v-lab">Worauf es hinausläuft</p>
+    <p>Die Frage „Macht KI uns dümmer?“ ist falsch gestellt. Werkzeuge machen weder dumm noch klug — entscheidend ist, <strong>welche Denkarbeit sie ersetzen und welche sie freilegen</strong>. Beide Seiten der Studienlage zeichnen dieselbe Linie: Unbegleitetes Abgeben der Kern-Denkarbeit schwächt genau die Fähigkeit, die abgegeben wird; strukturiertes Delegieren von Routine bei gehaltener Denkarbeit stärkt das Lernen.</p>
+    <p>Daraus folgt das eigentliche Potenzial: Wie delegierte Rechenroutine komplexere Mathematik unterrichtbar machte, kann delegierte Routine — Formulieren, Recherchieren, Korrigieren — Unterricht freimachen für individuelles Feedback für alle, echte Überarbeitungsschleifen, authentisch komplexe Probleme.</p>
+    <p class="em">Mit einer Schärfung, die man der Parallele schuldet: Der Taschenrechner konnte nur rechnen, KI kann auch das Urteilen imitieren — und die Erwerbsphase einer Fähigkeit verträgt kein Auslagern (der Klasse-4-Befund). Was delegiert wird und was Übungssache bleibt, ist die didaktische Kernentscheidung des KI-Zeitalters — sie fällt nicht in der Maschine, sondern im Unterricht.</p>
+  </div>
+
+  <div class="faustregel">
+    <p class="fr-lab">Faustregel</p>
+    <p>Dümmer macht nicht das Werkzeug, sondern der unbemerkte Verzicht aufs Denken. Klüger macht es auch nicht von selbst — <em>es macht Platz.</em></p>
+  </div>
+
+  <p class="footnote" style="margin-top:10px;font-size:9px;">Quellen: Gerlich (2025), <em>Societies</em> 15(1):6 und <em>Data</em> 10(11):172 · Kosmyna et&nbsp;al. (2025), arXiv:2506.08872 (Preprint) · Lee et&nbsp;al. (2025), CHI ’25 · Budzyń et&nbsp;al. (2025), <em>Lancet Gastroenterol&nbsp;Hepatol</em> · Bastani et&nbsp;al. (2025), <em>PNAS</em> 122(26) · Kestin et&nbsp;al. (2025), <em>Sci&nbsp;Rep</em> 15:17458 · Deng et&nbsp;al. (2025), <em>Computers&nbsp;&amp;&nbsp;Education</em> 227:105224 · De&nbsp;Simone et&nbsp;al. (2025), World Bank Policy Research WP&nbsp;11125 · OECD (2026), <em>Digital Education Outlook 2026: Exploring Effective Uses of Generative AI in Education</em> · Hembree&nbsp;&amp;&nbsp;Dessart (1986), <em>JRME</em> 17(2) · Ellington (2003), <em>JRME</em> 34(5); (2006), <em>SSM</em> 106(1) · Nds. Kultusministerium: GTR-Erlass (ab 2003/04).</p>
+
+  <div class="foot">
+    <span>macht-ki-uns-duemmer · Seite 4/4 · teacher <em>on</em> the loop</span>
+    <span>„Routine delegieren, Denkarbeit behalten“</span>
+  </div>
+</section>
+
+
+</body>
+</html>
