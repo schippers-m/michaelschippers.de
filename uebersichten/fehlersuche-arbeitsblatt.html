@@ -3,298 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fehlersuche — Wo steckt der Fehler?</title>
+<title>Fehlersuche · Arbeitsblatt Jg. 8</title>
 <style>
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/fraunces-latin-opsz-normal.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 700;font-display:swap;src:url('fonts/fraunces-latin-opsz-italic.woff2') format('woff2');}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/inter-latin-wght-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url('fonts/source-serif-4-normal.woff2') format('woff2');}
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400 600;font-display:swap;src:url('fonts/source-serif-4-italic.woff2') format('woff2');}
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
-:root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-ui: 'Inter', "Helvetica Neue", Arial, sans-serif;
-  --leit: #1F4A3F;
-  --leit-dark: #15342C;
-  --paper: #FAF7F1;
-  --ink: #21201C;
-  --accent: #C2603E;
-  --accent-deep: #9A4A2F;
-  --accent-soft: #F6EAE3;
-  --muted: #7C766B;
-  --line: #D8D2C6;
-  --card: #ffffff;
-  --card-line: #E2DCD0;
-  --grau-box: #F1EEE6;
-  --radius: 4px;
-  --radius-sm: 3px;
+/* Graustufen, keine Akzentfarbe. Tokens nach Site-Rahmen „Instrument“ und ReMa-Gestaltungssystem (09/2026). */
+:root{
+  --grund:#09090A;
+  --papier:#FCFCFA;
+  --tinte:#111112;
+  --tinte-2:#55565B;
+  --tinte-3:#8A8B90;
+  --linie:#D6D6D2;
+  --linie-fein:#E6E6E2;
+  --dunst:#F1F1EE;
+  --sans:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --serif:'Source Serif 4',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 }
 
-body {
-  background: #E7E2D8;
-  font-family: var(--font-ui);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  padding: 28px 0;
-}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased}
+body{background:var(--grund);color:var(--tinte);font:400 13px/1.5 var(--sans);padding:32px 0;hyphens:auto}
+p{margin:0}
 
-.sheet {
-  width: 794px;
-  min-height: 1123px;
-  margin: 0 auto 28px;
-  background: var(--paper);
-  padding: 46px 52px 40px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
-  position: relative;
-}
-@media print {
-  @page { size: A4; margin: 0; }
-  html, body { background: #fff; padding: 0; margin: 0; }
-  .sheet {
-    width: 210mm; min-height: 297mm; height: 297mm;
-    padding: 13mm 14mm 11mm; box-shadow: none; margin: 0;
-    page-break-after: always; break-after: page; overflow: hidden;
-  }
-  .sheet:last-child { page-break-after: auto; break-after: auto; }
-  .level, .solution, .work, .answerbox { break-inside: avoid; page-break-inside: avoid; }
-}
-/* Bildschirm schmal: A4-Breite aufgeben, Fußzeile bekommt reservierten Platz
-   (Portierung des sw-minimal-Mobile-Fixes vom 05.07.2026; Druck unverändert) */
-@media screen and (max-width: 860px) {
-  body { padding: 14px 0; }
-  .sheet { width: auto; min-height: 0; margin: 0 10px 20px; padding: 26px 18px 92px; }
-  .head { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
-  .head-meta { text-align: left; }
-  .namrow { flex-direction: column; gap: 10px; }
-  h1.title { font-size: 26px; }
-  .ways { grid-template-columns: 1fr; }
-  .steps .row .note { white-space: normal; }
-  .foot { left: 18px; right: 18px; }
-}
+.blatt{width:794px;min-height:1123px;margin:0 auto 32px;background:var(--papier);padding:48px 56px 44px;position:relative;display:flex;flex-direction:column}
 
 /* Kopf */
-.head { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2px solid var(--leit); padding-bottom: 10px; margin-bottom: 8px; }
-.head-l { display: flex; align-items: center; gap: 11px; }
-.head-mark { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: var(--leit); color: var(--paper); font-weight: 600; font-size: 19px; border-radius: var(--radius-sm); font-family: var(--font-display); }
-.head-name { font-weight: 700; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leit-dark); }
-.head-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-style: italic; font-family: var(--font-display); }
-.head-meta { font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-align: right; line-height: 1.5; }
+.kopf{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-3);padding-bottom:10px;border-bottom:1px solid var(--tinte)}
+.namen{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin:10px 0 16px;font-size:10.5px;color:var(--tinte-3)}
+.namen span{border-bottom:1px solid var(--linie);padding-bottom:3px}
 
-.namrow { display: flex; gap: 28px; font-size: 10.5px; color: var(--muted); margin-bottom: 18px; }
-.namrow span { border-bottom: 1px solid var(--line); flex: 1; padding-bottom: 1px; }
+h1{font:650 30px/1.05 var(--sans);letter-spacing:-.03em;margin:0}
+.unterzeile{font-family:var(--serif);font-size:15px;color:var(--tinte-2);margin-top:6px}
 
-.kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-h1.title { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.06; color: var(--leit-dark); margin: 0 0 8px; }
-.title em { color: var(--accent); font-style: normal; }
-.intro { font-family: var(--font-display); font-size: 13px; line-height: 1.55; color: #36342e; margin: 0 0 4px; }
+.auftrag{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;margin:14px 0 18px;padding:10px 0;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.auftrag p{font-family:var(--serif);font-size:13.5px;line-height:1.5}
+.auftrag ol{margin:0;padding:0;list-style:none;counter-reset:a}
+.auftrag li{counter-increment:a;display:grid;grid-template-columns:22px 1fr;font-size:12.5px;line-height:1.5;margin-bottom:3px}
+.auftrag li:last-child{margin-bottom:0}
+.auftrag li::before{content:counter(a);font:500 11px/1.65 var(--mono);color:var(--tinte-3)}
 
-/* Aufgabenstellung-Box */
-.task-banner { background: var(--leit); color: var(--paper); border-radius: var(--radius); padding: 13px 18px; margin: 16px 0 22px; }
-.task-banner .tb-lab { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); margin: 0 0 5px; }
-.task-banner p { font-family: var(--font-display); font-size: 14px; line-height: 1.45; margin: 0; }
+/* Aufgabe */
+.aufgabe{margin-bottom:16px}
+.aufgabe-kopf{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.aufgabe-kopf h2{font:650 15px/1.2 var(--sans);letter-spacing:-.01em;margin:0}
+.niveau{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-3)}
+.tipp{margin-left:auto;font-size:11px;color:var(--tinte-2)}
+.stellung{font-family:var(--serif);font-size:14px;line-height:1.5;margin-bottom:10px}
+.stellung .formel{font-variant-numeric:lining-nums;white-space:nowrap}
 
-/* Niveau-Block */
-.level { border: 1px solid var(--card-line); border-radius: var(--radius); margin-bottom: 22px; overflow: hidden; }
-.level-head { display: flex; align-items: baseline; justify-content: space-between; background: var(--grau-box); border-bottom: 1px solid var(--line); padding: 9px 16px; }
-.level-name { font-weight: 700; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--leit-dark); }
-.level-star { color: var(--accent); }
-.level-hint { font-size: 10.5px; color: var(--muted); font-style: italic; font-family: var(--font-display); }
-.level-body { padding: 15px 16px 16px; background: var(--card); }
-.prompt { font-family: var(--font-display); font-size: 13px; line-height: 1.5; margin: 0 0 14px; color: var(--leit-dark); }
-.prompt b { color: var(--accent-deep); font-weight: 600; }
+.wege{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--tinte)}
+.weg{padding:9px 0 8px;display:flex;flex-direction:column}
+.weg+.weg{border-left:1px solid var(--linie);padding-left:20px}
+.weg:first-child{padding-right:20px}
+.weg-name{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-2);margin-bottom:10px}
+.zeile{display:grid;grid-template-columns:20px 1fr auto;align-items:baseline;gap:6px;padding:2px 0}
+.zeile .nr{font:400 10.5px/1 var(--mono);color:var(--tinte-3)}
+.zeile .rech{font-family:var(--serif);font-size:15.5px;font-variant-numeric:lining-nums;white-space:nowrap}
+.zeile .rand{font-size:10.5px;color:var(--tinte-3)}
+.zeile.ergebnis{border-top:1px solid var(--linie-fein);margin-top:4px;padding-top:6px}
+.zeile.ergebnis .rech{font-weight:600}
 
-/* Zwei Lösungswege */
-.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.way { border: 1px solid var(--card-line); border-radius: var(--radius-sm); background: #FCFBF8; padding: 12px 14px; }
-.way-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper); background: var(--muted); padding: 2px 8px; border-radius: 2px; margin-bottom: 9px; }
-.steps { font-family: 'Inter', monospace; font-size: 12.5px; line-height: 1.85; color: var(--ink); }
-.steps .row { display: flex; gap: 8px; align-items: baseline; }
-.steps .row .step-n { min-width: 18px; font-size: 10px; color: var(--muted); font-family: var(--font-ui); flex-shrink: 0; }
-.steps .row .eq { flex: 1; }
-.steps .row .note { color: var(--muted); font-size: 10.5px; font-style: italic; font-family: var(--font-display); white-space: nowrap; }
-.steps .res { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); font-weight: 700; color: var(--leit-dark); }
+.probefeld{margin-top:auto;padding-top:10px}
+.probefeld span{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-3)}
+.antwort{padding-top:12px;border-top:1px solid var(--linie)}
+.antwort .satz{font-size:12.5px;color:var(--tinte-2)}
+.luecke{display:inline-block;width:46px;border-bottom:1px solid var(--tinte-3);margin:0 4px}
+.linie{height:26px;border-bottom:1px solid var(--linie)}
 
-.answerbox { margin-top: 14px; background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: var(--radius-sm); padding: 11px 14px; }
-.answerbox .ab-lab { font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 7px; }
-.answerbox .ab-q { font-family: var(--font-display); font-size: 12px; line-height: 1.5; margin: 0 0 8px; color: var(--leit-dark); }
-.answerbox .ab-line { border-bottom: 1px solid var(--accent-deep); height: 16px; margin-bottom: 8px; opacity: 0.45; }
-.answerbox .ab-line:last-child { margin-bottom: 0; }
-
-.foot { position: absolute; bottom: 26px; left: 52px; right: 52px; border-top: 1px solid var(--line); padding-top: 9px; font-size: 9px; color: var(--muted); display: flex; justify-content: space-between; letter-spacing: 0.04em; }
-@media print { .foot { bottom: 9mm; left: 14mm; right: 14mm; } }
+.fuss{margin-top:auto;padding-top:10px;border-top:1px solid var(--linie);display:flex;justify-content:space-between;font:400 9.5px/1 var(--mono);letter-spacing:.04em;color:var(--tinte-3)}
+.fuss em{font-family:var(--serif);font-style:italic;font-size:11px;color:var(--tinte);letter-spacing:0}
 
 /* Lösungsblatt */
-.sol-banner { background: var(--accent); color: var(--paper); border-radius: var(--radius); padding: 11px 18px; margin: 14px 0 20px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-.solution { border: 1px solid var(--card-line); border-radius: var(--radius); margin-bottom: 20px; overflow: hidden; }
-.sol-head { background: var(--grau-box); border-bottom: 1px solid var(--line); padding: 9px 16px; font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--leit-dark); }
-.sol-head .star { color: var(--accent); }
-.sol-body { padding: 14px 16px; background: var(--card); }
-.sol-line { font-family: var(--font-display); font-size: 12.5px; line-height: 1.55; margin: 0 0 9px; }
-.sol-line:last-child { margin-bottom: 0; }
-.sol-line b { font-family: var(--font-ui); font-weight: 700; color: var(--accent-deep); }
-.sol-line .tag { display: inline-block; font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--paper); background: var(--leit); padding: 1px 6px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
-.sol-line .tag.err { background: var(--accent); }
-.hl { background: #FBE6CF; padding: 0 3px; border-radius: 2px; font-weight: 600; }
-.where { background: var(--grau-box); border-left: 4px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 11px 14px; margin: 12px 0 0; font-family: var(--font-display); font-size: 12px; line-height: 1.55; color: var(--ink); }
-.where b { font-family: var(--font-ui); color: var(--accent-deep); }
+.loesung{margin-bottom:30px}
+.urteil{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:0 28px;align-items:baseline;padding:10px 0;border-top:1px solid var(--tinte);border-bottom:1px solid var(--linie)}
+.urteil div{font-size:12px;color:var(--tinte-2)}
+.urteil b{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-3);margin-bottom:5px;font-weight:500}
+.urteil .wert{font-family:var(--serif);font-size:14.5px;color:var(--tinte);font-variant-numeric:lining-nums}
+
+/* Befund: Fehlermuster als Wenn-dann-Regel mit Beispiel (Motiv aus ReMa) */
+.befund{border-left:2px solid var(--tinte-3);background:var(--dunst);padding:12px 16px;margin:14px 0}
+.befund .etikett{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-3);margin-bottom:7px}
+.befund .regel{font-family:var(--serif);font-size:14px;line-height:1.5}
+.befund .regel b{font:650 10.5px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase}
+.befund .beispiel{margin-top:9px;padding-top:9px;border-top:1px solid var(--linie);font-family:var(--serif);font-size:14.5px;font-variant-numeric:lining-nums}
+.befund .statt{color:var(--tinte-3);font-size:.88em}
+
+table.probe{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0 14px}
+.probe caption{text-align:left;font:500 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-3);padding-bottom:7px}
+.probe th{text-align:left;font-weight:500;color:var(--tinte-3);font-size:10.5px;padding:0 10px 5px 0;border-bottom:1px solid var(--linie)}
+.probe td{font-family:var(--serif);font-size:13.5px;font-variant-numeric:lining-nums tabular-nums;padding:6px 10px 6px 0;border-bottom:1px solid var(--linie-fein);white-space:nowrap}
+.probe td.urteil-z{font-family:var(--sans);font-size:11.5px;color:var(--tinte-2)}
+
+.hinweis{font-family:var(--serif);font-size:13px;line-height:1.55;color:var(--tinte-2)}
+.hinweis b{font:500 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-3);margin-right:6px}
+
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff;padding:0}
+  .blatt{width:210mm;min-height:297mm;height:297mm;margin:0;padding:11mm 15mm 10mm;background:#fff;overflow:hidden;break-after:page}
+  .blatt:last-child{break-after:auto}
+  .aufgabe,.loesung{break-inside:avoid}
+}
+@media screen and (max-width:860px){
+  body{padding:12px 0}
+  .blatt{width:auto;min-height:0;margin:0 10px 16px;padding:24px 18px 20px}
+  .auftrag,.wege{grid-template-columns:1fr}
+  .weg+.weg{border-left:0;border-top:1px solid var(--linie);padding-left:0}
+  .weg:first-child{padding-right:0}
+  .namen{grid-template-columns:1fr 1fr}
+  .aufgabe-kopf{flex-wrap:wrap}
+  .tipp{margin-left:0;flex-basis:100%}
+  .urteil{grid-template-columns:1fr 1fr;gap:10px 20px}
+  .zeile .rech{white-space:normal}
+  .fuss{flex-wrap:wrap;gap:8px;margin-top:24px}
+  .kopf span:last-child{text-align:right}
+}
 </style>
 </head>
 <body>
 
-<!-- ============ SEITE 1 — Arbeitsblatt ============ -->
-<section class="sheet">
-  <div class="head">
-    <div class="head-l">
-      <div class="head-mark">MS</div>
-      <div>
-        <div class="head-name">Fehlersuche</div>
-        <div class="head-sub">Mathematik · prüfen statt rechnen</div>
-      </div>
-    </div>
-    <div class="head-meta">Arbeitsblatt<br>Jg. 8 · zwei Niveaus</div>
+<!-- Blatt 1: Arbeitsblatt -->
+<section class="blatt">
+  <div class="kopf"><span>Mathematik · Jahrgang 8</span><span>Arbeitsblatt</span></div>
+  <div class="namen"><span>Name</span><span>Klasse</span><span>Datum</span></div>
+
+  <h1>Fehlersuche</h1>
+  <p class="unterzeile">Gleichungen und Prozentrechnung</p>
+
+  <div class="auftrag">
+    <p>Zu jeder Aufgabe gibt es zwei Rechnungen. Genau eine davon enthält einen Fehler.</p>
+    <ol>
+      <li>Welche Rechnung ist falsch?</li>
+      <li>In welcher Zeile steckt der Fehler?</li>
+      <li>Warum ist diese Zeile falsch?</li>
+      <li>Probe: Setze beide Ergebnisse in die Aufgabe ein.</li>
+    </ol>
   </div>
 
-  <div class="namrow"><span>Name:</span><span>Klasse:</span><span>Datum:</span></div>
-
-  <p class="kicker">Wo steckt der Fehler?</p>
-  <h1 class="title">Zwei Wege, <em>einer</em> stimmt nicht</h1>
-  <p class="intro">Zu jeder Aufgabe siehst du zwei Lösungswege, A und B. Beide sehen ordentlich aus. Aber in genau einem steckt ein Fehler. Deine Aufgabe: Schau dir beide Wege genau an und <strong>prüfe</strong>, welcher Weg falsch ist, in welchem Schritt der Fehler steckt — und warum.</p>
-
-  <div class="task-banner">
-    <p class="tb-lab">Dein Auftrag bei jeder Aufgabe</p>
-    <p>(1) Welcher Weg ist falsch — A oder B? &nbsp;(2) In welchem Schritt steckt der Fehler? &nbsp;(3) Warum ist dieser Schritt falsch? &nbsp;— <em>Probe:</em> Setze dein Ergebnis in die Aufgabe ein und prüfe, ob es stimmt.</p>
-  </div>
-
-  <!-- NIVEAU * -->
-  <div class="level">
-    <div class="level-head">
-      <span class="level-name">Aufgabe 1 · Niveau <span class="level-star">[&#42;]</span></span>
-      <span class="level-hint">Hinweis: Der Fehler steckt beim Umstellen der Gleichung.</span>
+  <div class="aufgabe">
+    <div class="aufgabe-kopf">
+      <h2>Aufgabe 1</h2><span class="niveau">Niveau *</span>
+      <span class="tipp">Tipp: Achte auf das Umstellen.</span>
     </div>
-    <div class="level-body">
-      <p class="prompt">Gesucht ist die Lösung der Gleichung <b>3 · (x &minus; 4) = 2x + 5</b>. Zwei Schüler:innen rechnen — einer hat einen Fehler gemacht.</p>
-      <div class="ways">
-        <div class="way">
-          <span class="way-tag">Weg A</span>
-          <div class="steps">
-            <div class="row"><span class="step-n">①</span><span class="eq">3·(x&minus;4) = 2x + 5</span></div>
-            <div class="row"><span class="step-n">②</span><span class="eq">3x &minus; 12 = 2x + 5</span><span class="note">Klammer aufgelöst</span></div>
-            <div class="row"><span class="step-n">③</span><span class="eq">3x &minus; 2x = 5 &minus; 12</span><span class="note">sortiert</span></div>
-            <div class="row res"><span class="step-n">④</span><span class="eq">x = &minus;7</span></div>
-          </div>
-        </div>
-        <div class="way">
-          <span class="way-tag">Weg B</span>
-          <div class="steps">
-            <div class="row"><span class="step-n">①</span><span class="eq">3·(x&minus;4) = 2x + 5</span></div>
-            <div class="row"><span class="step-n">②</span><span class="eq">3x &minus; 12 = 2x + 5</span><span class="note">Klammer aufgelöst</span></div>
-            <div class="row"><span class="step-n">③</span><span class="eq">3x &minus; 2x = 5 + 12</span><span class="note">sortiert</span></div>
-            <div class="row res"><span class="step-n">④</span><span class="eq">x = 17</span></div>
-          </div>
-        </div>
+    <p class="stellung">Löse die Gleichung <span class="formel">3 · (x − 4) = 2x + 5</span>.</p>
+    <div class="wege">
+      <div class="weg">
+        <div class="weg-name">Rechnung A</div>
+        <div class="zeile"><span class="nr">1</span><span class="rech">3 · (x − 4) = 2x + 5</span><span class="rand"></span></div>
+        <div class="zeile"><span class="nr">2</span><span class="rech">3x − 12 = 2x + 5</span><span class="rand">Klammer aufgelöst</span></div>
+        <div class="zeile"><span class="nr">3</span><span class="rech">3x − 2x = 5 − 12</span><span class="rand">umgestellt</span></div>
+        <div class="zeile ergebnis"><span class="nr">4</span><span class="rech">x = −7</span><span class="rand"></span></div>
+        <div class="probefeld"><span>Probe</span><div class="linie"></div><div class="linie"></div></div>
       </div>
-      <div class="answerbox">
-        <p class="ab-lab">Deine Antwort</p>
-        <p class="ab-q">Falsch ist Weg ______. Der Fehler steckt in Schritt ______. Dieser Schritt ist falsch, weil:</p>
-        <div class="ab-line"></div>
-        <div class="ab-line"></div>
-        <div class="ab-line"></div>
-        <p class="ab-q" style="margin-top:6px;margin-bottom:3px;">Probe:</p>
-        <div class="ab-line"></div>
+      <div class="weg">
+        <div class="weg-name">Rechnung B</div>
+        <div class="zeile"><span class="nr">1</span><span class="rech">3 · (x − 4) = 2x + 5</span><span class="rand"></span></div>
+        <div class="zeile"><span class="nr">2</span><span class="rech">3x − 12 = 2x + 5</span><span class="rand">Klammer aufgelöst</span></div>
+        <div class="zeile"><span class="nr">3</span><span class="rech">3x − 2x = 5 + 12</span><span class="rand">umgestellt</span></div>
+        <div class="zeile ergebnis"><span class="nr">4</span><span class="rech">x = 17</span><span class="rand"></span></div>
+        <div class="probefeld"><span>Probe</span><div class="linie"></div><div class="linie"></div></div>
       </div>
+    </div>
+    <div class="antwort">
+      <p class="satz">Falsch ist Rechnung<span class="luecke"></span> in Zeile<span class="luecke"></span>, weil</p>
+      <div class="linie"></div><div class="linie"></div>
     </div>
   </div>
 
-  <!-- NIVEAU ** -->
-  <div class="level">
-    <div class="level-head">
-      <span class="level-name">Aufgabe 2 · Niveau <span class="level-star">[&#42;&#42;]</span></span>
-      <span class="level-hint">Kein Hinweis — du findest den Schritt selbst.</span>
+  <div class="aufgabe">
+    <div class="aufgabe-kopf">
+      <h2>Aufgabe 2</h2><span class="niveau">Niveau **</span>
     </div>
-    <div class="level-body">
-      <p class="prompt">Ein Pullover kostet nach <b>20 % Rabatt</b> noch <b>48 €</b>. Gesucht ist der <b>ursprüngliche Preis</b>. Zwei Wege, einer ist falsch.</p>
-      <div class="ways">
-        <div class="way">
-          <span class="way-tag">Weg A</span>
-          <div class="steps">
-            <div class="row"><span class="step-n">①</span><span class="eq">20 % von 48 € = 9,60 €</span></div>
-            <div class="row"><span class="step-n">②</span><span class="eq">48 € + 9,60 €</span><span class="note">Rabatt zurück</span></div>
-            <div class="row res"><span class="step-n">③</span><span class="eq">= 57,60 €</span></div>
-          </div>
-        </div>
-        <div class="way">
-          <span class="way-tag">Weg B</span>
-          <div class="steps">
-            <div class="row"><span class="step-n">①</span><span class="eq">48 € sind 80 % vom Preis</span></div>
-            <div class="row"><span class="step-n">②</span><span class="eq">1 % = 48 € : 80 = 0,60 €</span><span class="note">Grundwert</span></div>
-            <div class="row"><span class="step-n">③</span><span class="eq">100 % = 0,60 € · 100</span></div>
-            <div class="row res"><span class="step-n">④</span><span class="eq">= 60,00 €</span></div>
-          </div>
-        </div>
+    <p class="stellung">Ein Pullover kostet nach <span class="formel">20 %</span> Rabatt noch <span class="formel">48 €</span>. Wie teuer war er vorher?</p>
+    <div class="wege">
+      <div class="weg">
+        <div class="weg-name">Rechnung A</div>
+        <div class="zeile"><span class="nr">1</span><span class="rech">20 % von 48 € = 9,60 €</span><span class="rand"></span></div>
+        <div class="zeile"><span class="nr">2</span><span class="rech">48 € + 9,60 €</span><span class="rand">Rabatt addiert</span></div>
+        <div class="zeile ergebnis"><span class="nr">3</span><span class="rech">= 57,60 €</span><span class="rand"></span></div>
+        <div class="probefeld"><span>Probe</span><div class="linie"></div><div class="linie"></div></div>
       </div>
-      <div class="answerbox">
-        <p class="ab-lab">Deine Antwort</p>
-        <p class="ab-q">Falsch ist Weg ______. Der Fehler steckt in Schritt ______. Dieser Schritt ist falsch, weil:</p>
-        <div class="ab-line"></div>
-        <div class="ab-line"></div>
-        <div class="ab-line"></div>
-        <p class="ab-q" style="margin-top:6px;margin-bottom:3px;">Probe:</p>
-        <div class="ab-line"></div>
+      <div class="weg">
+        <div class="weg-name">Rechnung B</div>
+        <div class="zeile"><span class="nr">1</span><span class="rech">48 € ≙ 80 %</span><span class="rand"></span></div>
+        <div class="zeile"><span class="nr">2</span><span class="rech">1 % ≙ 48 € : 80 = 0,60 €</span><span class="rand"></span></div>
+        <div class="zeile ergebnis"><span class="nr">3</span><span class="rech">100 % ≙ 0,60 € · 100 = 60,00 €</span><span class="rand"></span></div>
+        <div class="probefeld"><span>Probe</span><div class="linie"></div><div class="linie"></div></div>
       </div>
+    </div>
+    <div class="antwort">
+      <p class="satz">Falsch ist Rechnung<span class="luecke"></span> in Zeile<span class="luecke"></span>, weil</p>
+      <div class="linie"></div><div class="linie"></div>
     </div>
   </div>
 
-  <div class="foot">
-    <span>Fehlersuche · Gleichungen &amp; Prozent · Jg. 8</span>
-    <span>Arbeitsblatt — Lösungen auf dem nächsten Blatt</span>
-  </div>
+  <div class="fuss"><span>Fehlersuche · Jg. 8</span><span>Lösungen auf Blatt 2</span><span>1 / 2</span></div>
 </section>
 
-<!-- ============ SEITE 2 — Lösungsblatt ============ -->
-<section class="sheet">
-  <div class="head">
-    <div class="head-l">
-      <div class="head-mark">MS</div>
-      <div>
-        <div class="head-name">Fehlersuche</div>
-        <div class="head-sub">Didaktische Analyse — Fehler, Probe &amp; Unterrichtshinweise</div>
-      </div>
+<!-- Blatt 2: Lösungen -->
+<section class="blatt">
+  <div class="kopf"><span>Mathematik · Jahrgang 8</span><span>Lösungen für die Lehrkraft</span></div>
+
+  <h1 style="margin-top:24px">Fehlersuche: Lösungen</h1>
+  <p class="unterzeile">Fehlerort, Fehlermuster und Probe</p>
+
+  <div class="loesung" style="margin-top:28px">
+    <div class="aufgabe-kopf"><h2>Aufgabe 1</h2><span class="niveau">Niveau *</span></div>
+    <div class="urteil">
+      <div><b>Falsch</b><span class="wert">A, x = −7</span></div>
+      <div><b>Richtig</b><span class="wert">B, x = 17</span></div>
+      <div><b>Fehlerort</b><span class="wert">Zeile 3</span></div>
+      <div><b>Fehlertyp</b><span class="wert">Verfahrensfehler</span></div>
     </div>
-    <div class="head-meta">Lösungen<br>Jg. 8</div>
-  </div>
-
-  <div class="sol-banner">Lösungsblatt · wo steckt der Fehler, warum, und wie geht es richtig</div>
-
-  <!-- Lösung Aufgabe 1 -->
-  <div class="solution">
-    <div class="sol-head">Aufgabe 1 · Niveau <span class="star">[&#42;]</span> — technischer Fehler (Vorzeichen)</div>
-    <div class="sol-body">
-      <p class="sol-line"><span class="tag err">Falsch</span> <b>Weg A</b> ist falsch, Ergebnis x = &minus;7.</p>
-      <p class="sol-line"><span class="tag">Richtig</span> <b>Weg B</b> ist korrekt, Ergebnis x = 17.</p>
-      <p class="sol-line"><b>Der Fehler:</b> Beim Sortieren wird die &minus;12 auf die rechte Seite gebracht. Dabei muss sich ihr Vorzeichen umkehren: aus <span class="hl">&minus;12</span> wird <span class="hl">+12</span>. Weg A rechnet <span class="hl">5 &minus; 12</span> statt richtig <span class="hl">5 + 12</span>: ein klassischer Vorzeichenfehler beim „Rüberbringen“.</p>
-      <p class="sol-line"><b>Probe (so wird der Fehler sichtbar):</b> Für x = &minus;7: links 3·(&minus;7&minus;4) = 3·(&minus;11) = &minus;33, rechts 2·(&minus;7)+5 = &minus;9. &minus;33 &ne; &minus;9 → Weg A stimmt nicht. Für x = 17: links 3·(17&minus;4) = 39, rechts 2·17+5 = 39. 39 = 39 → Weg B stimmt.</p>
-      <div class="where"><b>Worauf achten:</b> Wer den Fehler nicht findet, hat meist die Probe nicht gemacht. Genau das ist das Lernziel — ein Ergebnis nicht glauben, sondern einsetzen und prüfen.</div>
+    <div class="befund">
+      <span class="etikett">Fehlermuster</span>
+      <p class="regel"><b>Wenn</b> ein Summand beim Umstellen die Seite wechselt, <b>dann</b> behält er sein Vorzeichen, statt es umzukehren.</p>
+      <p class="beispiel">3x − 12 = 2x + 5 &nbsp;→&nbsp; 3x − 2x = 5 − 12 &nbsp;<span class="statt">statt 5 + 12</span></p>
     </div>
+    <table class="probe">
+      <caption>Probe</caption>
+      <tr><th>Ergebnis</th><th>linke Seite 3 · (x − 4)</th><th>rechte Seite 2x + 5</th><th></th></tr>
+      <tr><td>x = −7</td><td>3 · (−11) = −33</td><td>−14 + 5 = −9</td><td class="urteil-z">stimmt nicht</td></tr>
+      <tr><td>x = 17</td><td>3 · 13 = 39</td><td>34 + 5 = 39</td><td class="urteil-z">stimmt</td></tr>
+    </table>
+    <p class="hinweis"><b>Unterricht</b>Beide Rechnungen sehen gleich sauber aus. Ohne Probe bleibt die Wahl zwischen A und B geraten; mit Probe ist sie in einer Minute entschieden.</p>
   </div>
 
-  <!-- Lösung Aufgabe 2 -->
-  <div class="solution">
-    <div class="sol-head">Aufgabe 2 · Niveau <span class="star">[&#42;&#42;]</span> — konzeptueller Fehler (Grundwert verwechselt)</div>
-    <div class="sol-body">
-      <p class="sol-line"><span class="tag err">Falsch</span> <b>Weg A</b> ist falsch, Ergebnis 57,60 €.</p>
-      <p class="sol-line"><span class="tag">Richtig</span> <b>Weg B</b> ist korrekt, Ergebnis 60,00 €.</p>
-      <p class="sol-line"><b>Der Fehler:</b> Weg A nimmt die 20 % <span class="hl">vom falschen Wert</span>. Der Rabatt von 20 % bezieht sich auf den <b>ursprünglichen Preis</b> (den Grundwert, 100 %), nicht auf den schon reduzierten Preis von 48 €. 48 € entsprechen nur noch 80 %. Wer „20 % von 48 €“ rechnet, prozentuiert vom Endpreis statt vom Grundwert. Das ist kein Rechenfehler, sondern ein <b>Denkfehler über den Bezug</b>.</p>
-      <p class="sol-line"><b>Probe (so wird der Fehler sichtbar):</b> Test mit 57,60 €: 20 % davon sind 11,52 €, also 57,60 € &minus; 11,52 € = 46,08 €, nicht 48 €. Stimmt nicht. Test mit 60 €: 20 % sind 12 €, also 60 € &minus; 12 € = 48 €. Stimmt → Weg B ist richtig.</p>
-      <div class="where"><b>Worauf achten:</b> Der Fehler ist verführerisch, weil das Rechnen in Weg A korrekt ist: nur der <b>Bezugswert</b> ist falsch gewählt. Wer die Probe vom Endergebnis zurück denkt (reduzierter Preis muss wieder 48 € ergeben), entlarvt ihn. Diese Rückprobe wird hier trainiert.</div>
+  <div class="loesung">
+    <div class="aufgabe-kopf"><h2>Aufgabe 2</h2><span class="niveau">Niveau **</span></div>
+    <div class="urteil">
+      <div><b>Falsch</b><span class="wert">A, 57,60 €</span></div>
+      <div><b>Richtig</b><span class="wert">B, 60,00 €</span></div>
+      <div><b>Fehlerort</b><span class="wert">Zeile 1</span></div>
+      <div><b>Fehlertyp</b><span class="wert">Fehlvorstellung</span></div>
     </div>
+    <div class="befund">
+      <span class="etikett">Fehlermuster</span>
+      <p class="regel"><b>Wenn</b> nur der verminderte Wert gegeben ist, <b>dann</b> wird der Prozentsatz auf diesen Wert bezogen statt auf den Grundwert.</p>
+      <p class="beispiel">20 % von 48 € &nbsp;<span class="statt">statt 48 € ≙ 80 % des Grundwerts</span></p>
+    </div>
+    <table class="probe">
+      <caption>Probe vom Ausgangspreis aus</caption>
+      <tr><th>Ausgangspreis</th><th>20 % Rabatt</th><th>Preis danach</th><th></th></tr>
+      <tr><td>57,60 €</td><td>11,52 €</td><td>46,08 €</td><td class="urteil-z">stimmt nicht</td></tr>
+      <tr><td>60,00 €</td><td>12,00 €</td><td>48,00 €</td><td class="urteil-z">stimmt</td></tr>
+    </table>
+    <p class="hinweis"><b>Unterricht</b>Jede Rechenoperation in A ist für sich richtig; der Fehler liegt allein im Bezugswert. Deshalb hilft Nachrechnen nicht weiter, nur die Probe vom Ausgangspreis aus.</p>
   </div>
 
-  <div class="foot">
-    <span>Fehlersuche · Lösungsblatt · teacher <span style="color:var(--accent);font-style:italic">on</span> the loop</span>
-    <span>Michael Schippers · Mathematik</span>
-  </div>
+  <div class="fuss"><span>Michael Schippers · Mathematik</span><span>teacher <em>on</em> the loop</span><span>2 / 2</span></div>
 </section>
 
 </body>
