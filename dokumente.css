@@ -43,7 +43,7 @@
     color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; text-transform: inherit;
   }
   .doc-leiste a:hover { color: #FAFAF8; }
-  .doc-leiste .doc-ort { color: #8A8C90; font-weight: 400; letter-spacing: .1em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; text-align: center; }
+  .doc-leiste .doc-ort { color: #B0B1B4; font-weight: 400; letter-spacing: .1em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; text-align: center; }
   .doc-leiste button {
     background: #FAFAF8; color: #111112; border: 0; border-radius: 0; padding: 0 16px; cursor: pointer;
   }
@@ -105,6 +105,9 @@
 @media screen and (max-width: 860px) {
   .doc-leiste { padding-left: 16px; padding-right: 16px; }
   .doc-leiste .doc-ort { display: none; }
+  .doc-leiste { gap: 8px; font-size: 12px; letter-spacing: .06em; }
+  .doc-leiste a, .doc-leiste button { white-space: nowrap; flex-shrink: 0; }
+  .doc-leiste button { padding: 0 12px; }
   .doc-leiste { margin-bottom: 12px; }
   body.sw-screen .doc-leiste { margin-bottom: 0; }
   .mast { padding-right: 0 !important; }
@@ -121,7 +124,7 @@
   .verdict p { font-size: 15px; }
   .prompt-text { font-size: 12px; }
   table { font-size: 13.5px; }
-  .brand-sub, .mast-meta, .foot { font-size: 10px; }
+  .brand-sub, .mast-meta, .foot { font-size: 11px; }
   .foot span { white-space: normal !important; overflow-wrap: anywhere; }
   .foot span { flex-shrink: 1 !important; min-width: 0; }
   /* Zweispaltige Einschübe und breite Tabellen: untereinander bzw. in sich scrollbar */
@@ -145,4 +148,11 @@
    Seite) nach sich zieht, gilt hier :last-of-type statt :last-child. */
 @media print {
   section.sheet:last-of-type, section.blatt:last-of-type { break-after: auto !important; }
+}
+
+/* Quellen am Bildschirm als Links erkennbar, Marginalien mit kräftigerer Schrift. */
+@media screen {
+  .brand-sub,.mast-meta,.kicker,.card-cite,.foot { color:#565854; }
+  .card-cite { font-size:12.5px; line-height:1.5; }
+  .sheet a { color:inherit; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
 }

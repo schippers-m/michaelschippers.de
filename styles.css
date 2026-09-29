@@ -51,8 +51,8 @@
   --ink-raised:#101113;   /* leicht abgesetzte Fläche */
   --rule:#26272B;         /* sichtbare Haarlinie */
   --rule-soft:#18191C;    /* fast unsichtbare Trennung */
-  --dim:#8A8C90;          /* Mono-Marginalien — 5,9 : 1 auf --ink */
-  --mid:#9C9DA0;          /* Lauftext — 7,3 : 1 */
+  --dim:#A3A5A9;          /* Gut lesbare Nebenbeschriftungen auf --ink */
+  --mid:#B0B1B4;          /* Lauftext */
   --lead:#C6C5C2;         /* heller Lauftext */
   --white:#FAFAF8;        /* Überschriften, Fokus */
   --paper:#EFEEE9;        /* die eine umgekehrte Fläche */
@@ -1010,27 +1010,22 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
   .wege-zurueck .go{display:none;}
 }
 @media (max-width:520px){
-  /* Nebeneinander bleibt der Vergleich sichtbar — dafür rücken die Zeilen enger. */
+  /* Schmal: Rechnungen untereinander, damit die Rechenschritte lesbar bleiben. */
+  .blatt-wege{grid-template-columns:minmax(0,1fr);}
+  .blatt-weg + .blatt-weg{border-left:0;border-top:1px solid #DCDBD5;}
   .weg-name{flex-direction:column;gap:2px;font-size:0.6875rem;}
   .blatt-kopf{font-size:0.6875rem;}
-  .blatt-weg{padding-left:10px;}
-  .blatt-weg:first-child{padding-right:10px;}
+  .blatt-weg,.blatt-weg:first-child{padding-left:0;padding-right:0;}
   .zeilen{padding-left:7px;}
   .zeilen li{grid-template-columns:0.6875rem minmax(0,1fr);gap:4px;}
   .zeilen .nr{font-size:0.6875rem;}
-  .zeilen .rech{font-size:0.8438rem;letter-spacing:-.01em;}
+  .zeilen .rech{font-size:1.0625rem;letter-spacing:0;}
   .blatt-stellung{font-size:0.9688rem;}
   .blattprobe:has(.probe-auf[open]) [data-weg="a"] .fehler::after{left:-11px;width:6px;height:6px;margin-top:-3px;}
   .probe-auf summary{flex-wrap:wrap;}
   .probe-tab th:nth-child(1),.probe-tab td:nth-child(1){padding-right:6px;}
   .probe-tab{font-size:0.75rem;}
   .probe-tab td{font-size:0.875rem;}
-}
-@media (max-width:360px){
-  .blatt-wege{grid-template-columns:minmax(0,1fr);}
-  .blatt-weg + .blatt-weg{border-left:0;border-top:1px solid #DCDBD5;padding-left:0;}
-  .blatt-weg:first-child{padding-right:0;padding-left:0;}
-  .zeilen .rech{font-size:0.9375rem;}
 }
 @media (max-width:420px){
   /* Die gesetzten Zeilen bleiben erhalten; die Größe folgt der Breite,
@@ -1087,3 +1082,12 @@ body{font-size:1.1875rem;line-height:1.55;font-variant-numeric:oldstyle-nums pro
 .verwandt-liste .t,.verwandt-liste .ziel,.reg-auszug,.bayes-aeste p,.essay-dazu,.doku-hinweis,
 .werk-bilder figcaption,.inhalt-gruppe .n,.inhalt-gruppe .b,.werk-fuss,.hinweis-kasten p,.work-teil p,
 .paper-t .mit,.prompt .wann,.beispiel-hinweis,.nachsatz,.legal-toc a,.wege-zurueck .d{font-size:1rem;}
+
+/* Lesbare Beschriftungen und schneller Zugang zu den Angeboten. */
+@media screen {
+  .menu a,.menu-toggle,.mono,.rail-items a,.band-head .idx,.band-head .label,
+  .band-head .more,.reg-m,.status-liste .s,.btn,.link-ink,.txtlink,
+  .kontakt-adresse,.foot-note,.foot-links a,.signature-mark { font-size:.875rem; letter-spacing:.1em; }
+  .direktlink { display:block; width:fit-content; margin-top:18px; color:var(--white);
+    text-decoration:underline; text-underline-offset:4px; }
+}
