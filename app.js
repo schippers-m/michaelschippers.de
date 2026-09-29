@@ -1,8 +1,10 @@
 /* ==========================================================================
-   michaelschippers.de — Entwurf v2
-   Kein Framework, keine externen Requests. Drei Dinge:
-   1. Menü (mobil)   2. Randspalte (Fortschritt + aktiver Abschnitt)
-   3. Das Messgerät auf der Startseite
+   michaelschippers.de — v2 „Instrument", Fassung 09/2026
+   Kein Framework, keine externen Requests. Alles hier ist Zusatz: Ohne
+   Skript bleibt jede Seite lesbar und navigierbar (siehe styles.css, html.js).
+   1. Menü (mobil)          2. Randspalte (Fortschritt + aktiver Abschnitt)
+   3. Einblenden            4. Filter und Aufklapper der Werkzeug-Seiten
+   5. Beispiel kopieren     6. Die Klammer auf der Startseite
    ========================================================================== */
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,16 +14,24 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toggle = document.querySelector('.menu-toggle');
   const menu = document.querySelector('.menu');
   if (!toggle || !menu) return;
-  toggle.addEventListener('click', () => {
-    const open = menu.classList.toggle('is-open');
+  const label = toggle.textContent;
+
+  const setOpen = (open, focusToggle) => {
+    menu.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.textContent = open ? 'Schließen' : 'Menü';
+    toggle.textContent = open ? 'Schließen' : label;
+    if (!open && focusToggle) toggle.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) setOpen(false, true);
   });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    menu.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = 'Menü';
-  }));
+  // Klick außerhalb schließt; im breiten Fenster gibt es kein Klappmenü.
+  document.addEventListener('click', e => {
+    if (menu.classList.contains('is-open') && !menu.contains(e.target) && e.target !== toggle) setOpen(false);
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 })();
 
 /* ---------- 2. Randspalte: Lesefortschritt und aktiver Abschnitt ---------- */
@@ -34,54 +44,138 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targets = marks
     .map(a => ({ a, el: document.querySelector(a.getAttribute('href')) }))
     .filter(t => t.el);
+  const papers = [...document.querySelectorAll('.invert')];
 
-  const onScroll = () => {
+  let queued = false;
+  const update = () => {
+    queued = false;
     const h = document.documentElement.scrollHeight - window.innerHeight;
     const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
     line.style.setProperty('--progress', (p * 100).toFixed(2) + '%');
 
     let active = targets[0];
-    const probe = window.scrollY + window.innerHeight * 0.36;
-    targets.forEach(t => { if (t.el.offsetTop <= probe) active = t; });
+    const probe = window.innerHeight * 0.36;
+    targets.forEach(t => { if (t.el.getBoundingClientRect().top <= probe) active = t; });
+    // Am Seitenende gilt der letzte Abschnitt, auch wenn er kurz ist.
+    if (h > 0 && window.scrollY >= h - 4) active = targets[targets.length - 1];
     targets.forEach(t => t.a.classList.toggle('is-active', t === active));
 
     // Steht die Randspalte gerade vor der Papierfläche, dreht sie die Farben um.
     const mid = window.innerHeight / 2;
-    let onPaper = false;
-    document.querySelectorAll('.invert').forEach(sec => {
+    rail.classList.toggle('on-paper', papers.some(sec => {
       const r = sec.getBoundingClientRect();
-      if (r.top < mid && r.bottom > mid) onPaper = true;
-    });
-    rail.classList.toggle('on-paper', onPaper);
+      return r.top < mid && r.bottom > mid;
+    }));
   };
-  onScroll();
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  update();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 })();
 
-/* ---------- Einblenden ---------- */
+/* ---------- 3. Einblenden ---------- */
 (() => {
-  const items = document.querySelectorAll('.rise');
+  const items = [...document.querySelectorAll('.rise')];
   if (!items.length) return;
-  if (reduced || !('IntersectionObserver' in window)) {
-    items.forEach(i => i.classList.add('is-in'));
-    return;
-  }
+  const show = i => i.classList.add('is-in');
+  if (reduced || !('IntersectionObserver' in window)) { items.forEach(show); return; }
+  // Was beim Laden schon im Fenster steht, erscheint sofort — kein Flackern.
+  items.forEach(i => { if (i.getBoundingClientRect().top < window.innerHeight) show(i); });
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    entries.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+  items.forEach(i => { if (!i.classList.contains('is-in')) io.observe(i); });
+  // Sprungziele nicht verstecken: nach einem Ankersprung alles bis dorthin zeigen.
+  const showUpTo = () => {
+    items.forEach(i => { if (i.getBoundingClientRect().top < window.innerHeight) show(i); });
+  };
+  window.addEventListener('hashchange', () => requestAnimationFrame(showUpTo));
+  window.addEventListener('load', showUpTo);
+})();
+
+/* ---------- 4. Filter und Aufklapper (Operatoren, Prompt-Pakete) ----------
+   Filter: Knöpfe mit aria-pressed, Pakete werden per hidden ausgeblendet,
+   eine Statuszeile sagt, wie viel gerade zu sehen ist. Springt ein Anker auf
+   ein ausgeblendetes Paket, wird der Filter zurückgesetzt. */
+(() => {
+  const bar = document.querySelector('.filter-bar');
+  if (!bar) return;
+  const btns = [...bar.querySelectorAll('[data-filter]')];
+  const pakete = [...document.querySelectorAll('[data-paket]')];
+  const status = bar.querySelector('.filter-status');
+  const einheit = bar.dataset.einheit || 'Einträge';
+  const karte = bar.dataset.karte || 'article';
+  const total = pakete.reduce((n, p) => n + p.querySelectorAll(karte).length, 0);
+
+  const apply = f => {
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f ? 'true' : 'false'));
+    let n = 0;
+    pakete.forEach(p => {
+      const zeigen = f === 'all' || p.dataset.paket === f;
+      p.hidden = !zeigen;
+      if (zeigen) n += p.querySelectorAll(karte).length;
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-  items.forEach(i => io.observe(i));
+    // Das erste sichtbare Paket bekommt keine Trennlinie über dem Kopf.
+    pakete.forEach(p => p.classList.remove('erstes'));
+    const first = pakete.find(p => !p.hidden);
+    if (first) first.classList.add('erstes');
+    if (status) status.textContent = f === 'all' ? `${total} ${einheit}` : `${n} von ${total} ${einheit}`;
+  };
+  btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
+  apply('all');
+
+  window.addEventListener('hashchange', () => {
+    const id = location.hash && decodeURIComponent(location.hash.slice(1));
+    const t = id && document.getElementById(id);
+    const p = t && t.closest('[data-paket]');
+    if (p && p.hidden) { apply('all'); t.scrollIntoView(); }
+  });
+
+  // Alle Aufklapper auf einmal schließen: lange offene Seiten wieder ordnen.
+  const zu = bar.querySelector('.alle-zu');
+  const details = [...document.querySelectorAll('.aufklapp')];
+  if (zu) {
+    const sync = () => { zu.hidden = !details.some(d => d.open); };
+    details.forEach(d => d.addEventListener('toggle', sync));
+    zu.addEventListener('click', () => {
+      details.forEach(d => { d.open = false; });
+      bar.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    });
+    sync();
+  }
+})();
+
+/* ---------- 5. Beispiel kopieren ---------- */
+(() => {
+  document.querySelectorAll('.kopieren').forEach(btn => {
+    const code = btn.closest('.aufklapp-inhalt').querySelector('.beispiel-code');
+    if (!code) return;
+    const label = btn.textContent;
+    const live = btn.parentElement.querySelector('[aria-live]');
+    const melden = text => { btn.textContent = text; if (live) live.textContent = text; };
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        melden('Kopiert');
+      } catch (e) {
+        // Ohne Zugriff auf die Zwischenablage: Text markieren, Kopieren bleibt Handarbeit.
+        const r = document.createRange(); r.selectNodeContents(code);
+        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        melden('Markiert');
+      }
+      setTimeout(() => { btn.textContent = label; if (live) live.textContent = ''; }, 2200);
+    });
+  });
 })();
 
 /* ==========================================================================
-   4. Die Bayes-Klammer
+   6. Die Klammer
    --------------------------------------------------------------------------
-   Drei Zweige, eine Wurzel. Die Klammer wird nach dem Layout gezeichnet,
-   damit ihre Arme auf den Mitten der drei Einträge sitzen — bei jeder
+   Eine Wurzel, drei Zweige. Die Klammer wird nach dem Layout gezeichnet,
+   damit ihre Arme auf den Überschriften der drei Einträge sitzen — bei jeder
    Textlänge und jeder Fensterbreite. Beim Überfahren eines Eintrags zeichnet
-   sich sein Weg zur Wurzel nach: die Behauptung des Satzes daneben, sichtbar.
+   sich sein Weg zur Wurzel nach. Unter 900px ist die Klammer ausgeblendet
+   (CSS), dann zeichnet dieses Skript nichts.
    ========================================================================== */
 (() => {
   const fig = document.querySelector('.bayes');
@@ -101,7 +195,10 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return e;
   };
 
+  const hub = fig.querySelector('.bayes-hub');
+
   function zeichnen() {
+    if (hub) hub.style.transform = '';
     const b = box.getBoundingClientRect();
     if (!b.width || !b.height) return;
     svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
@@ -110,12 +207,20 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const x0 = 6, xs = Math.round(b.width * 0.44), x1 = b.width - 8;
     const ys = aeste.map(li => {
-      const r = li.getBoundingClientRect();
+      const r = (li.querySelector('h3') || li).getBoundingClientRect();
       return r.top - b.top + r.height / 2;
     });
-    const yW = (ys[0] + ys[ys.length - 1]) / 2;   // Höhe der Wurzel
+    // Die Wurzel sitzt auf dem mittleren Arm (bei gerader Zahl: zwischen den
+    // beiden mittleren). Der Begriff links wird auf diese Höhe geschoben, damit
+    // Wurzel, Knoten und Wort eine Linie bilden, egal wie lang die Zweige sind.
+    const m = ys.length >> 1;
+    const yW = ys.length % 2 ? ys[m] : (ys[m - 1] + ys[m]) / 2;
+    const text = fig.querySelector('.bayes-hub-text');
+    if (hub && text) {
+      const r = text.getBoundingClientRect();
+      hub.style.transform = `translateY(${Math.round(yW - (r.top - b.top + r.height / 2))}px)`;
+    }
 
-    // --- ruhende Klammer ---
     svg.appendChild(mk('path', { class: 'spine', d: `M ${xs} ${ys[0] + R} L ${xs} ${ys[ys.length - 1] - R}` }));
     svg.appendChild(mk('path', { class: 'spine', d: `M ${x0} ${yW} L ${xs} ${yW}` }));
     ys.forEach((y, i) => {
@@ -126,25 +231,26 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       svg.appendChild(mk('path', { class: 'arm', d }));
     });
 
-    // --- ein Weg je Zweig: von der Wurzel bis zum Eintrag, zunächst ungezeichnet ---
-    ys.forEach((y, i) => {
-      const oben = y < yW, unten = y > yW;
+    ys.forEach((y) => {
       let d = `M ${x0} ${yW} L ${xs} ${yW}`;
-      if (oben) d += ` L ${xs} ${y + R} Q ${xs} ${y} ${xs + R} ${y} L ${x1} ${y}`;
-      else if (unten) d += ` L ${xs} ${y - R} Q ${xs} ${y} ${xs + R} ${y} L ${x1} ${y}`;
-      else d = `M ${x0} ${yW} L ${x1} ${y}`;
+      if (y < yW - 1) d += ` L ${xs} ${y + R} Q ${xs} ${y} ${xs + R} ${y} L ${x1} ${y}`;
+      else if (y > yW + 1) d += ` L ${xs} ${y - R} Q ${xs} ${y} ${xs + R} ${y} L ${x1} ${y}`;
+      else d += ` L ${x1} ${y}`;
       const weg = mk('path', { class: 'weg', d });
+      // Ohne Übergang verstecken, sonst blitzt der Weg bei jedem Neuzeichnen auf.
+      weg.style.transition = 'none';
       svg.appendChild(weg);
       const len = weg.getTotalLength();
       weg.style.strokeDasharray = len;
       weg.style.strokeDashoffset = len;
+      weg.getBoundingClientRect();
+      weg.style.transition = '';
       wege.push(weg);
     });
 
     svg.appendChild(mk('circle', { class: 'knot', cx: x0, cy: yW, r: 3.6 }));
   }
 
-  // Überfahren: der Weg läuft von der Wurzel zum Zweig
   aeste.forEach((li, i) => {
     const an = () => { fig.classList.add('is-lit'); if (wege[i]) wege[i].style.strokeDashoffset = 0; };
     const aus = () => {
@@ -153,8 +259,6 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     };
     li.addEventListener('pointerenter', an);
     li.addEventListener('pointerleave', aus);
-    li.addEventListener('focusin', an);
-    li.addEventListener('focusout', aus);
   });
 
   zeichnen();

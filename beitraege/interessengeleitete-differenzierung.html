@@ -370,9 +370,12 @@ blockquote.quote cite {
 
   .sheet {
     width: auto; min-height: 0; height: 100vh; margin: 0; box-shadow: none;
-    break-after: page; padding: 0.62in 0.66in; display: flex; flex-direction: column;
+    break-after: page; padding: 0.5in 0.66in 0.46in; display: flex; flex-direction: column;
   }
   .sheet:last-child { break-after: auto; }
+  /* Druckabstände: vollständige Beispielkarten und Fußzeilen auf vier A4-Seiten. */
+  .sheet .mast { margin-bottom: 18px; }
+  .sheet .ws { margin-bottom: 0; }
   .card, .ws, .faustregel, .gate-note, .method,
   blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
   .sec { break-after: avoid; }
@@ -380,10 +383,15 @@ blockquote.quote cite {
   .foot { margin-top: auto; }
 }
 </style>
+<link rel="stylesheet" href="../dokumente.css?v=4">
 </head>
 <body class="sw-screen">
 
-<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
+<nav class="doc-leiste screen-only" aria-label="Dokument">
+  <a href="../perspektiven.html"><span aria-hidden="true">←</span> Perspektiven</a>
+  <span class="doc-ort">Michael Schippers · Perspektive</span>
+  <button type="button" onclick="window.print()">Als PDF speichern</button>
+</nav>
 
 <!-- ============ SEITE 1 — Aufhänger + Forschung ============ -->
 <section class="sheet">
@@ -398,10 +406,10 @@ blockquote.quote cite {
   </div>
 
   <p class="kicker">Interessengeleitete Differenzierung</p>
-  <h1 class="title">Ein Arbeitsblatt, <em>zehn</em> Welten und die Frage, wann das trägt</h1>
+  <h1 class="title">Ein Arbeitsblatt, zehn Welten und die Frage, wann das trägt</h1>
   <p class="subtitle">Die Grundidee ist einfach: Jede:r Schüler:in nennt vorab ein Interesse; dieselbe Mathematik wird dann für jede:n in den eigenen Kontext eingekleidet. Aber: Was nach einem netten Trick klingt, ist didaktisch heikler, als es zunächst scheint.</p>
 
-  <p class="lead">Dieser Bericht zeigt kein fertiges Werkzeug, sondern eine Idee, die gegen Forschung und simulierte Schülerrollen geprüft wurde und dabei gebrochen ist; eben dieser Bruch ist der eigentliche Befund.</p>
+  <p class="lead">Dieser Bericht prüft eine Idee anhand von Forschung, erzeugten Aufgaben und simulierten Schülerrollen. Dabei zeigen sich Grenzen des Funktionalitäts-Checks.</p>
 
   <div class="sec">
     <span class="sec-num">01</span>
@@ -432,11 +440,11 @@ blockquote.quote cite {
   <p class="body" style="margin-top:13px;">Zwei Gefahren sind gut belegt: der <strong><em>seductive-details</em>-Effekt</strong> (Harp &amp; Mayer 1998), nach dem unterhaltsame, aber sachfremde Details den Transfer verschlechtern, und das <strong>Binden an die Oberfläche</strong> (Kaminski, Sloutsky &amp; Heckler 2008): Wissen bindet sich an Oberflächenmerkmale und löst sich später schwerer davon. Der Kontext wird damit selbst zu <em>extraneous load</em> (Sweller 1988) — zusätzlichem Verarbeitungsaufwand, der nichts zum Lernen beiträgt. Wer Bruchdivision nur als Fußball gelernt hat, rechnet sie womöglich nur im Fußball.</p>
 
   <div class="faustregel" style="margin:11px 0;padding:12px 22px;">
-    <p class="fr-lab">Faustregel aus der Evidenz</p>
-    <p>Streiche das Hobby aus der Aufgabe. Bleibt sie lösbar und sinnvoll? Dann war der Kontext funktional. Fällt sie auseinander oder bleibt nur Deko übrig? Dann schadet er mehr, als er nützt.</p>
+    <p class="fr-lab">Heuristik für die Aufgabenprüfung</p>
+    <p>Erklären Größen, Einheiten und Frage die Operation? Hafer: Eimer und Portionen. Anime: Zeitspannen. Ein austauschbarer Hobbyname ist kein Qualitätsnachweis.</p>
   </div>
 
-  <p class="body">Daraus folgt: Der Markt hat Generatoren genug (Khanmigo, MagicSchool, <em>„word problem generators“</em> für Textaufgaben), die schülergesteuert im Einzeldialog personalisieren. Was fehlt, ist die <strong>lehrkraftgesteuerte Kontrolle über die Tiefenstruktur als Klassensatz</strong>: ein Generator, der den Kern fixiert, Interesse funktional einbaut, dosiert und den Transfer schützt.</p>
+  <p class="body">Daraus folgt: Der Markt hat Generatoren genug (Khanmigo, MagicSchool, „word problem generators“ für Textaufgaben), die schülergesteuert im Einzeldialog personalisieren. Was fehlt, ist die lehrkraftgesteuerte Kontrolle über die Tiefenstruktur als Klassensatz: ein Generator, der den Kern fixiert, Interesse funktional einbaut, dosiert und den Transfer schützt.</p>
 
   <div class="foot">
     <span>interessengeleitete-differenzierung · Seite 1/4</span>
@@ -471,15 +479,15 @@ blockquote.quote cite {
     </div>
     <div class="card key">
       <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Funktionalitäts-Check</h3></div>
-      <p class="card-body">Trägt der Kontext die Operation, oder schmückt er nur? Würde jemand in dieser Situation wirklich so rechnen? Jeder Satz muss eine Zahl oder Operation tragen, sonst wird er gestrichen. An diesem Check entscheidet sich, ob Personalisierung wirkt.</p>
+      <p class="card-body">Passen Größen, Einheiten und Operation zur Situation? Eimer je Mahlzeit begründen hier die Division. Beim Ollie ist die feste Strecke je Sprung fragwürdig. Der Check prüft die Plausibilität der Aufgabe, nicht ihre Lernwirkung.</p>
     </div>
     <div class="card">
       <div class="card-head"><span class="card-num">3</span><h3 class="card-title">Dosierungs-Check</h3></div>
-      <p class="card-body">Volle Einkleidung dort, wo der Zugang zur Mathematik noch wächst (Niveau&nbsp;1): Dort liegt laut Evidenz der Nutzen. Auf höheren Niveaus laufen die Aufgaben fast nackt, näher an der Abstraktion. Niemand sieht im Klassenraum, wer welche Fassung hat: gleiches Layout für alle.</p>
+      <p class="card-body">Volle Einkleidung dort, wo der Zugang zur Mathematik noch wächst (Niveau&nbsp;1): Dort liegt laut Evidenz der Nutzen. Auf höheren Niveaus laufen die Aufgaben fast nackt, näher an der Abstraktion. Das einheitliche Layout soll die Niveaustufen nicht schon durch die Gestaltung hervorheben. Unterschiede in Text und Anforderungen können dennoch auffallen.</p>
     </div>
   </div>
 
-  <p class="body" style="margin-top:15px;">Hinzu kommt der <strong>Transfer-Schutz</strong>: Zu jedem personalisierten Blatt gehört verpflichtend eine abstrakte Kontrollfassung: gleiche Tiefenstruktur, nüchterne Sprache, kein Kontext. Über die ganze Klasse entsteht zudem von selbst Oberflächen-Variation (zehn Geschichten, eine Struktur), was den Transfer begünstigen dürfte: Variierte Beispiele lösen ein Schema eher von seiner Oberfläche. Personalisierung ist hier das Mittel zum Einstieg; das Ziel bleibt das übertragbare Schema.</p>
+  <p class="body" style="margin-top:15px;">Zur <strong>Vorbereitung des Transfers</strong> gehört im Konzept zu jedem personalisierten Blatt eine abstrakte Kontrollfassung: gleiche Tiefenstruktur, nüchterne Sprache, kein Kontext. Verschiedene Blätter in der Klasse ergeben noch keinen Vergleich für das einzelne Kind. Als Ergänzung schlage ich vor, zwei Varianten und die abstrakte Fassung auf ihre gemeinsame Struktur hin vergleichen zu lassen. Dieser Unterrichtsschritt ist noch nicht erprobt.</p>
 
   <div class="sec">
     <span class="sec-num">03</span>
@@ -533,7 +541,7 @@ blockquote.quote cite {
     </tbody>
   </table>
 
-  <p class="body" style="margin-top:13px;">Vier der zehn Blätter im direkten Vergleich. Zwei Interessen lassen sich mühelos einkleiden, zwei nicht; an diesem Unterschied zeigt sich Check 2.</p>
+  <p class="body" style="margin-top:13px;">Vier der zehn Blätter im direkten Vergleich. Zwei Einkleidungen passen zur Operation, zwei werfen Fragen zur sachlichen Passung auf; an ihnen zeigt sich Check 2.</p>
 
   <div class="grid">
     <div class="ws">
@@ -552,13 +560,13 @@ blockquote.quote cite {
       <div class="ws-head"><span class="ws-name">6a-S05 · Skateboard</span><span class="ws-tag">Check 2 greift ein</span></div>
       <p class="ws-task"><span class="lab">A</span><span class="q">3 m Strecke, jeder Ollie braucht <span class="frac"><span class="n">1</span><span class="d">4</span></span> m. <span class="frage">Wie viele Ollies hintereinander?</span></span><span class="ws-sol">12</span></p>
       <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> m Grindstange, in Abschnitte zu je <span class="frac"><span class="n">1</span><span class="d">8</span></span> m geteilt. <span class="frage">Wie viele Abschnitte?</span></span><span class="ws-sol">6</span></p>
-      <div class="gate-note"><b>Eingriff von Check 2</b>Skateboard liefert keine natürlichen Portionen. Heruntergestuft auf „Strecke/Länge messen“. Formal korrekt, aber trägt der Kontext jetzt noch? Die erste Fassung fragte nach der Zahl der Markierungen; das wären 7, nicht 6. Auch dieser Zaunpfahlfehler zeigt, wie wenig die aufgesetzte Messhülle zur Rechnung passt.</div>
+      <div class="gate-note"><b>Eingriff von Check 2</b>Die gewählte Ollie-Aufgabe liefert keine plausiblen festen Portionen. Heruntergestuft auf „Strecke/Länge messen“. Formal korrekt, aber trägt der Kontext jetzt noch? Die erste Fassung fragte nach der Zahl der Markierungen; das wären 7, nicht 6. Auch dieser Zaunpfahlfehler zeigt, wie wenig die aufgesetzte Messhülle zur Rechnung passt.</div>
     </div>
     <div class="ws">
       <div class="ws-head"><span class="ws-name">6a-S09 · Anime/Manga</span><span class="ws-tag">Check 2 greift ein</span></div>
       <p class="ws-task"><span class="lab">A</span><span class="q">3 Std Marathon, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Std je Folge. <span class="frage">Wie viele Folgen?</span></span><span class="ws-sol">12</span></p>
       <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Std Lesezeit, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Std je Kapitel. <span class="frage">Wie viele Kapitel?</span></span><span class="ws-sol">6</span></p>
-      <div class="gate-note"><b>Eingriff von Check 2</b>Anime liefert keine teilbare Menge. Heruntergestuft auf „Zeit/Minuten“. Formal korrekt, aber vom Interesse bleibt nur das Wort.</div>
+      <div class="gate-note"><b>Eingriff von Check 2</b>Die gewählte Anime-Aufgabe verwendet Zeitspannen als Mengen. Heruntergestuft auf „Zeit/Minuten“. Formal korrekt, aber vom Interesse bleibt nur das Wort.</div>
     </div>
   </div>
 
@@ -582,7 +590,7 @@ blockquote.quote cite {
 
   <div class="sec" style="margin:0 0 13px;">
     <span class="sec-num">05</span>
-    <span class="sec-text">Wo es bricht und was daraus folgt</span>
+    <span class="sec-text">Grenzen der Aufgaben und des Checks</span>
     <span class="sec-rule"></span>
   </div>
 
@@ -591,7 +599,7 @@ blockquote.quote cite {
     <p>Die Erprobung erfolgte mit <strong>KI-Subagenten in Schülerrollen</strong>, nicht mit echten Kindern. Die Klasse 6a ist fiktiv, die folgenden Stimmen sind <strong>generiert, nicht erhoben</strong>. Eine solche Simulation macht Stolperstellen früh sichtbar, Wirksamkeit belegen kann sie nicht.</p>
   </div>
 
-  <p class="body">Bei den portionierbaren Interessen (Backen, Pferde) trug der Kontext: Die simulierte Schüler:in malte den Hafereimer als vier Viertel auf und kam so zur Division, wie von der Forschung erwartet. Bei Skateboard und Anime kippte es; die Simulation brachte den Einwand auf den Punkt, den die Theorie als <em>seductive-details</em>- und Oberflächen-Risiko beschreibt.</p>
+  <p class="body">In den Back- und Pferdeaufgaben passen Mengen und Portionen zur Division. Die generierte Pferde-Rolle zeichnete den Hafereimer als vier Viertel: eine Illustration des beabsichtigten Lösungswegs. Die Skateboard- und Anime-Rollen formulierten Einwände gegen die Einkleidung.</p>
 
   <blockquote class="quote">
     <span class="sim-tag">Simulierte Schülerstimme</span>
@@ -604,12 +612,12 @@ blockquote.quote cite {
     <cite>Rolle 6a-S09 · Anime · Niveau 1</cite>
   </blockquote>
 
-  <p class="body">Der zentrale Befund: Der Funktionalitäts-Check erkannte zwar, dass Skateboard und Anime keine teilbaren Mengen hergeben, aber seine „Lösung“, auf Strecke und Zeit herunterzustufen, <strong>rettete den Mechanismus und opferte den Wirkstoff</strong>. Eine aufgesetzte Messhülle ist schlechter als ein ehrlicher Neutralkontext. Bei nicht-portionierbaren Interessen muss der Check <strong>aussteigen statt herunterstufen</strong>. Beide Ausfälle lagen auf Niveau&nbsp;1, also bei der Gruppe, der Personalisierung am meisten nützen soll.</p>
+  <p class="body">Das Problem des Checks: Der Wechsel zu Strecke und Zeit erhält die Rechnung, begründet aber nicht die Passung zum Interesse. Beim Ollie bleibt die Portionierung fragwürdig; beim Anime ist die Zeitrechnung plausibel, der Bezug zum Interesse jedoch dünn. Mein Vorschlag: Wenn keine überzeugende Einkleidung gelingt, einen neutralen Kontext verwenden. Beide beanstandeten Varianten waren für Niveau&nbsp;1 vorgesehen.</p>
 
   <div class="verdict" style="padding:14px 20px;margin:12px 0 0;">
     <p class="v-lab">Gesamturteil</p>
-    <p>Der mathematische Kern trägt. Der Personalisierungs-Mechanismus trägt <strong>bei portionierbaren Interessen</strong>. Der Funktionalitäts-Check in seiner jetzigen Form trägt nicht, denn er bricht das Versprechen gerade bei den Interessen, die sich nicht einkleiden lassen.</p>
-    <p>Naheliegende Frage: <strong>Wozu ein Werkzeug, wenn jede gute Lehrkraft weiß, dass man Bruchdivision nicht auf Anime klebt?</strong> Die Antwort liegt in der <strong>Skalierung des unstrittigen Teils</strong>: 28 Kinder, 28 tragende Einkleidungen plus Kontrollfassung plus Niveau-Dosierung, in Minuten statt Stunden.</p>
+    <p>Der mathematische Kern ist nachgerechnet. Die Back- und Pferdeaufgaben liefern plausible Einkleidungen; <strong>ob sie das Lernen fördern, ist nicht erprobt</strong>. Der Funktionalitäts-Check trennt sachlich passende Mengenmodelle und bloße Interessenetiketten noch nicht zuverlässig.</p>
+    <p>Der beabsichtigte Nutzen liegt in der <strong>Vorbereitung eines Klassensatzes</strong>: passende Varianten, neutrale Alternativen, Kontrollfassung und Niveau-Dosierung. Ob das bei 28 Kindern gegenüber manueller Vorbereitung Zeit spart, müsste einschließlich der Prüfarbeit gemessen werden.</p>
     <p class="em">Offen bleibt die schärfste Frage: ob individueller Zuschnitt einem guten gemeinsamen Kontext tatsächlich überlegen ist. Klären ließe sich das nur in einer echten Klasse mit einem echten Vergleich.</p>
   </div>
 
@@ -629,6 +637,11 @@ blockquote.quote cite {
   </div>
 </section>
 
+
+<nav class="doc-ende screen-only" aria-label="Weiter">
+  <a href="../perspektiven.html">← Alle Perspektiven</a>
+  <a href="../index.html">Startseite</a>
+</nav>
 
 </body>
 </html>

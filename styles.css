@@ -1,749 +1,1089 @@
 /* ==========================================================================
-   michaelschippers.de — Entwurf v2 „Instrument"  (07/2026)
-   Parallelfassung. Ersetzt nichts; liegt neben der bestehenden Seite.
+   michaelschippers.de — v2 „Instrument", Fassung 09/2026
+   Gemeinsames Stylesheet der neun Kernseiten.
 
    Haltung
    -------
-   Schwarzweiß ohne Akzentfarbe. Der einzige „Farb"-Effekt der Seite ist die
+   Graustufen ohne Akzentfarbe. Der einzige „Farb"-Effekt der Seite ist die
    Umkehrung: genau EIN Abschnitt je Seite steht auf Papier statt auf Tinte.
-   Alles andere ist Haarlinie, Weißraum und Typografie.
+   Ausnahme mit Absicht: die Arbeitsprobe auf der Startseite ist ein
+   Ausschnitt eines echten Arbeitsblatts und liegt deshalb als Blatt auf dem
+   Grund, nicht als Abschnitt.
+
+   Zeichen-Grammatik der Diagramme
+   -------------------------------
+   durchgezogen = tragfähig · gestrichelt = plausible Alternative ·
+   gefüllter Punkt = Entscheidungsstelle. Gilt für SVG wie für die
+   Randlinien der Arbeitsprobe.
 
    Schriften (lokal, 0 externe Requests)
    ------------------------------------
-   Fraunces  — Display. Variabel über opsz/wght; große Grade laufen auf
-               opsz 120+ und niedrigem Gewicht: hoher Strichkontrast statt
-               fetter Headline.
-   Inter     — Lauftext.
-   IBM Plex Mono — Rand, Indizes, Messwerte. Alles Zählbare steht Mono.
+   Fraunces  — Display. Große Grade auf opsz 72 / wght 360: Bei opsz 144 und
+               leichtem Gewicht verschwindet der Querstrich des „e" (es las
+               sich als „c"). Mittlere Grade laufen auf opsz 36–60.
+   Inter     — Lauftext und UI.
+   IBM Plex Mono — Rand, Indizes, Status. Alles Zählbare steht Mono.
+
+   Ohne JavaScript
+   ---------------
+   Ein Inline-Skript im <head> setzt html.js. Alles, was nur mit Skript
+   sinnvoll ist (Einblenden, Menü-Knopf, Filter, Kopieren), hängt an .js.
+   Ohne Skript ist jede Seite vollständig sichtbar und navigierbar.
    ========================================================================== */
 
 /* ---------- Fonts ---------- */
+/* EB Garamond (Georg Duffner, SIL OFL) für Überschriften, Text und Etiketten.
+   Umgestellt am 29.09.2026; vorher Fraunces · Inter · IBM Plex Mono. */
 @font-face{
-  font-family:'Fraunces';
-  src:url('fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
-  font-weight:100 900;font-style:normal;font-display:swap;
+  font-family:'EB Garamond';
+  src:url('fonts/eb-garamond-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight:400 800;font-style:normal;font-display:swap;
 }
 @font-face{
-  font-family:'Fraunces';
-  src:url('fonts/fraunces-latin-opsz-italic.woff2') format('woff2-variations');
-  font-weight:100 900;font-style:italic;font-display:swap;
-}
-@font-face{
-  font-family:'Inter';
-  src:url('fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
-  font-weight:100 900;font-style:normal;font-display:swap;
-}
-@font-face{
-  font-family:'IBM Plex Mono';
-  src:url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
-  font-weight:400;font-style:normal;font-display:swap;
-}
-@font-face{
-  font-family:'IBM Plex Mono';
-  src:url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
-  font-weight:500;font-style:normal;font-display:swap;
+  font-family:'EB Garamond';
+  src:url('fonts/eb-garamond-latin-wght-italic.woff2') format('woff2-variations');
+  font-weight:400 800;font-style:italic;font-display:swap;
 }
 
 /* ---------- Tokens ---------- */
 :root{
   --ink:#09090A;          /* Grund */
-  --ink-raised:#0F1012;   /* leicht abgesetzte Fläche */
-  --rule:#212225;         /* sichtbare Haarlinie */
-  --rule-soft:#161719;    /* fast unsichtbare Trennung */
-  --dim:#6A6C70;          /* Mono-Marginalien */
-  --mid:#96979A;          /* Lauftext */
-  --lead:#C3C2BF;         /* heller Lauftext */
+  --ink-raised:#101113;   /* leicht abgesetzte Fläche */
+  --rule:#26272B;         /* sichtbare Haarlinie */
+  --rule-soft:#18191C;    /* fast unsichtbare Trennung */
+  --dim:#8A8C90;          /* Mono-Marginalien — 5,9 : 1 auf --ink */
+  --mid:#9C9DA0;          /* Lauftext — 7,3 : 1 */
+  --lead:#C6C5C2;         /* heller Lauftext */
   --white:#FAFAF8;        /* Überschriften, Fokus */
   --paper:#EFEEE9;        /* die eine umgekehrte Fläche */
   --paper-rule:#CFCEC7;
-  --paper-dim:#6E6D66;
+  --paper-dim:#5E5D57;    /* 5,7 : 1 auf --paper */
   --paper-ink:#111112;
+  --sheet:#F4F3EF;        /* Blatt der Arbeitsprobe */
 
-  /* Zeichen-Grammatik der Diagramme: durchgezogen = tragfähig,
-     gestrichelt = plausible Alternative, Punkt = Entscheidungsstelle */
   --dia:#D8D7D2;
   --dia-alt:#94969C;
   --dia-struct:#484B51;
 
-  --display:'Fraunces',Georgia,'Times New Roman',serif;
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --display:'EB Garamond',Garamond,Georgia,serif;
+  --sans:'EB Garamond',Garamond,Georgia,serif;
+  --mono:'EB Garamond',Garamond,Georgia,serif;   /* Etiketten: gesperrte Versalien der Buchschrift */
 
-  --col:1180px;      /* Satzspiegel */
-  --pad:40px;        /* Außenrand */
-  --rail:104px;      /* Randspalte links (Desktop) */
+  /* Größen stehen in rem. Die Wurzelgröße wächst ab rund 1500px Fensterbreite
+     fließend mit (siehe html unten), damit Schrift, Satzspiegel und feste
+     Spalten auf großen Bildschirmen nicht klein wirken. */
+  --col:73.75rem;   /* Satzspiegel */
+  --pad:40px;                      /* Außenrand */
+  --rail:9.375rem;   /* Randspalte links (Desktop) */
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 
 /* ---------- Basis ---------- */
 *,*::before,*::after{box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;
+  /* 1rem = Browsergrundgröße bis ~1500px, dann linear bis 1,34rem (~2300px) */
+  font-size:clamp(100%, calc(0.3651rem + 0.6772vw), 134%);
+}
 body{
   margin:0;background:var(--ink);color:var(--mid);
-  font-family:var(--sans);font-size:16.5px;line-height:1.68;
+  font-family:var(--sans);font-size:1.0312rem;line-height:1.68;
   font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
 }
 a{color:inherit;text-decoration:none;}
 img,svg{display:block;max-width:100%;}
 h1,h2,h3,h4{margin:0;color:var(--white);font-weight:400;}
 p{margin:0;}
 ::selection{background:var(--white);color:var(--ink);}
-:focus-visible{outline:1px solid var(--white);outline-offset:4px;}
+:focus-visible{outline:1.5px solid var(--white);outline-offset:4px;}
+.invert :focus-visible,.blattprobe :focus-visible{outline-color:var(--paper-ink);}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
 
 .u-shell{max-width:var(--col);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
+.visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
 /* Skip-Link */
 .skip{
   position:absolute;left:-9999px;top:8px;z-index:200;
   background:var(--white);color:var(--ink);padding:10px 16px;
-  font-family:var(--mono);font-size:12px;
+  font-family:var(--mono);font-size:0.75rem;
 }
 .skip:focus{left:16px;}
 
 /* ---------- Mikro-Typografie ---------- */
 .mono{
-  font-family:var(--mono);font-size:11px;font-weight:500;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--dim);
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;
+  letter-spacing:.10em;text-transform:uppercase;color:var(--dim);
 }
-.display{font-family:var(--display);font-weight:350;letter-spacing:-.022em;}
+/* Kursive im Lauftext (Zeitschriftentitel, Hervorhebungen): echte Kursive aus
+   Fraunces. Inter liegt nur aufrecht vor — der Browser würde sie sonst selbst
+   scheren, und genau das liest sich billig. */
+p em,li em,p i,li i,dd em,.work-meta em,.reg-t em{
+  font-family:var(--display);font-style:italic;
+  font-variation-settings:'opsz' 24,'wght' 400;
+  font-size:1.04em;color:var(--lead);
+}
+.invert p em,.invert p i,.invert li i,.blattprobe i{color:inherit;}
+/* Formeln: Fraunces aufrecht, Variablen kursiv. */
+.formel{
+  font-family:var(--display);font-variation-settings:'opsz' 24,'wght' 400;
+  font-variant-numeric:lining-nums;white-space:nowrap;letter-spacing:0;
+}
+.formel i{font-style:italic;font-size:1em;color:inherit;font-variation-settings:'opsz' 24,'wght' 400;}
 
 /* ---------- Randspalte: Inhaltsverzeichnis + Lesefortschritt ---------- */
 .rail{
   position:fixed;left:0;top:0;bottom:0;width:var(--rail);
   display:none;flex-direction:column;justify-content:center;
-  padding-left:34px;z-index:40;pointer-events:none;
+  padding-left:30px;z-index:40;pointer-events:none;
 }
 .rail-line{
-  position:absolute;left:34px;top:14vh;bottom:14vh;width:1px;background:var(--rule-soft);
+  position:absolute;left:30px;top:14vh;bottom:14vh;width:1px;background:var(--rule);
+  transition:background .25s;
 }
 .rail-line::after{
   content:"";position:absolute;left:0;top:0;width:1px;height:var(--progress,0%);
-  background:var(--dia);transition:height .1s linear;
+  background:var(--dia);transition:height .1s linear,background .25s;
 }
-.rail-items{list-style:none;margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:26px;pointer-events:auto;}
+.rail-items{list-style:none;margin:0;padding:0 0 0 16px;display:flex;flex-direction:column;gap:4px;pointer-events:auto;}
 .rail-items a{
-  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;
-  text-transform:uppercase;color:#4A4C50;transition:color .25s;
-  display:block;
+  display:block;font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;color:#77797D;transition:color .25s;line-height:1.35;padding:7px 0;
 }
+.rail-items a b{display:block;font-weight:500;color:inherit;opacity:.75;}
 .rail-items a:hover,.rail-items a.is-active{color:var(--white);}
-/* Läuft die Randspalte über die Papierfläche, dreht sie mit. */
-.rail-line{transition:background .25s;}
-.rail-line::after{transition:height .1s linear,background .25s;}
-.rail.on-paper .rail-items a{color:#9B998F;}
+.rail.on-paper .rail-items a{color:#76746C;}
 .rail.on-paper .rail-items a:hover,
 .rail.on-paper .rail-items a.is-active{color:var(--paper-ink);}
 .rail.on-paper .rail-line{background:#D9D7CF;}
 .rail.on-paper .rail-line::after{background:var(--paper-ink);}
+/* Die Randspalte ist Zusatz, nie einziger Weg: ohne Skript fehlt nur der
+   Fortschritt, die Links bleiben. */
 
 /* ---------- Kopfzeile ---------- */
 .masthead{
   position:sticky;top:0;z-index:60;
-  background:rgba(9,9,10,.78);
+  background:rgba(9,9,10,.86);
   backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);
   border-bottom:1px solid var(--rule-soft);
 }
 .masthead-inner{
   display:flex;align-items:center;justify-content:space-between;gap:24px;
-  height:66px;
+  min-height:66px;
 }
-.signature{display:flex;align-items:baseline;gap:12px;color:var(--white);}
+.signature{display:flex;align-items:baseline;gap:12px;color:var(--white);padding:8px 0;}
 .signature-name{
-  font-family:var(--display);font-size:19px;font-weight:400;
-  font-variation-settings:'opsz' 24,'wght' 400;letter-spacing:-.01em;
-  white-space:nowrap;  /* Der Name bricht nie um. */
+  font-family:var(--display);font-size:1.1875rem;font-weight:400;
+  font-variation-settings:'opsz' 24,'wght' 420;letter-spacing:-.01em;
+  white-space:nowrap;
 }
 .signature-mark{
-  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.16em;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.13em;
   text-transform:uppercase;color:var(--dim);
 }
-.menu{display:flex;align-items:center;gap:34px;}
+.menu{display:flex;align-items:center;gap:32px;}
 .menu a{
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--dim);position:relative;padding:6px 0;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;color:var(--dim);position:relative;padding:10px 0;
   transition:color .2s;
 }
 .menu a::after{
-  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
-  background:var(--white);transition:right .28s cubic-bezier(.2,.7,.2,1);
+  content:"";position:absolute;left:0;right:100%;bottom:4px;height:1px;
+  background:var(--white);transition:right .28s var(--ease);
 }
 .menu a:hover{color:var(--white);}
 .menu a:hover::after{right:0;}
-.menu a.is-here{color:var(--lead);}
-.menu a.is-here::after{right:0;background:var(--rule);}
+.menu a[aria-current="page"]{color:var(--white);}
+.menu a[aria-current="page"]::after{right:0;background:var(--dia-alt);}
 .menu-toggle{
   display:none;background:none;border:1px solid var(--rule);color:var(--lead);
-  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-  padding:8px 12px;cursor:pointer;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase;
+  min-height:40px;padding:0 14px;cursor:pointer;
 }
+.menu-toggle:hover{border-color:var(--lead);color:var(--white);}
 
 /* ---------- Sektions-Gerüst ---------- */
-.band{border-top:1px solid var(--rule-soft);}
 .band-head{
-  display:flex;align-items:baseline;gap:20px;
-  padding-top:26px;padding-bottom:0;
+  display:flex;align-items:baseline;gap:18px;margin-bottom:40px;
 }
-.band-head .idx{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;color:var(--dim);}
-.band-head .label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);}
-.band-head .fill{flex:1;height:1px;background:var(--rule-soft);}
+.band-head .idx,.band-head .label{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;color:var(--dim);}
+.band-head .label{text-transform:uppercase;}
+.band-head .fill{flex:1;height:1px;background:var(--rule);align-self:center;}
+.band-head .more{display:inline-flex;align-items:center;min-height:36px;font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--lead);white-space:nowrap;}
+.band-head .more:hover{color:var(--white);}
+
+.sektion{padding-top:176px;}
+.sektion-kopf{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;
+  align-items:end;margin-bottom:44px;
+}
+.h2{
+  font-family:var(--display);font-size:clamp(28px,3.3vw,2.625rem);
+  font-variation-settings:'opsz' 60,'wght' 360;letter-spacing:-.024em;line-height:1.1;
+  text-wrap:balance;
+}
+.h2 em{font-style:italic;font-variation-settings:'opsz' 60,'wght' 340;}
+.sektion-kopf p{font-size:0.9688rem;line-height:1.7;max-width:56ch;padding-bottom:4px;}
 
 /* ---------- Hero ---------- */
-.hero{padding-top:76px;padding-bottom:0;}
-.hero-eyebrow{margin-bottom:30px;display:block;}
+.hero{padding-top:64px;}
+/* Wer spricht: in normaler Schrift, nicht als Versalien-Etikett. */
+.hero-person{font-size:1rem;line-height:1.5;color:var(--lead);margin-bottom:22px;max-width:84ch;}
 .hero h1{
   font-family:var(--display);
-  /* Der Umbruch steht im Markup (drei feste Zeilen). Die Größe folgt der
-     Breite, damit die längste Zeile in jedem Fenster in eine Zeile passt. */
-  font-size:clamp(30px,7.4vw,94px);
-  line-height:.99;letter-spacing:-.032em;
-  font-variation-settings:'opsz' 144,'wght' 320;
-  color:var(--white);
+  font-size:clamp(40px,6.4vw,5.25rem);
+  line-height:1;letter-spacing:-.03em;
+  font-variation-settings:'opsz' 72,'wght' 360;
+  color:var(--white);text-wrap:balance;
 }
-.hero h1 em{
-  font-style:italic;font-variation-settings:'opsz' 144,'wght' 300;
-  letter-spacing:-.02em;
-}
+.hero h1 em{font-style:italic;font-variation-settings:'opsz' 72,'wght' 340;letter-spacing:-.02em;}
 .hero-body{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:56px;align-items:start;margin-top:44px;
+  gap:64px;align-items:start;margin-top:48px;
 }
 .hero-lead{
-  font-size:17px;line-height:1.72;color:var(--mid);max-width:52ch;
-  text-align:justify;text-justify:inter-word;
+  font-size:1.0938rem;line-height:1.7;color:var(--lead);max-width:48ch;
   hyphens:auto;-webkit-hyphens:auto;
 }
-.hero-aside{display:flex;flex-direction:column;gap:22px;padding-top:5px;}
-.hero-facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-soft);}
-.hero-facts li{
-  display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;
+.hero-actions{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:34px;}
+/* Angaben zur Person als ruhiges Register rechts neben dem Kurztext */
+.hero-fakten{margin:0;border-top:1px solid var(--rule);}
+.hero-fakten > div{
+  display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:18px;
   padding:13px 0;border-bottom:1px solid var(--rule-soft);
-  font-size:14.5px;color:var(--lead);line-height:1.5;
 }
-.hero-facts .k{
-  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.13em;
+.hero-fakten dt{
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
   text-transform:uppercase;color:var(--dim);padding-top:3px;
 }
-/* Kursive im Lauftext (Zeitschriftentitel, Hervorhebungen): echte Kursive aus
-   Fraunces. Inter liegt nur aufrecht vor — der Browser würde sie sonst selbst
-   scheren, und genau das liest sich billig. Display-Kursiven in Überschriften
-   haben ihre eigenen Regeln weiter unten. */
-p em,li em,.work-meta em{
-  font-family:var(--display);font-style:italic;
-  font-variation-settings:'opsz' 24,'wght' 400;
-  font-size:1.04em;color:var(--lead);
-}
-.hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:6px;}
+.hero-fakten dd{margin:0;font-size:0.9375rem;line-height:1.5;color:var(--lead);}
 
 /* ---------- Schaltflächen ---------- */
 .btn{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
-  text-transform:uppercase;padding:14px 22px;border:1px solid transparent;
+  display:inline-flex;align-items:center;gap:10px;min-height:46px;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;padding:0 22px;border:1px solid transparent;cursor:pointer;
   transition:background .2s,color .2s,border-color .2s;
 }
 .btn-solid{background:var(--white);color:var(--ink);}
 .btn-solid:hover{background:var(--dia);}
-.btn-line{border-color:var(--rule);color:var(--lead);}
+.btn-line{border-color:var(--rule);color:var(--lead);background:transparent;}
 .btn-line:hover{border-color:var(--lead);color:var(--white);}
-.btn .arr{transition:transform .2s;}
-.btn:hover .arr{transform:translateX(4px);}
+.btn .arr,.txtlink .arr{transition:transform .2s;display:inline-block;}
+.btn:hover .arr,.txtlink:hover .arr{transform:translateX(4px);}
 
 .txtlink{
-  display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
+  display:inline-flex;align-items:center;gap:9px;min-height:32px;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
   text-transform:uppercase;color:var(--lead);
 }
-.txtlink .arr{transition:transform .2s;}
 .txtlink:hover{color:var(--white);}
-.txtlink:hover .arr{transform:translateX(4px);}
 
-/* ---------- Index der drei Felder ---------- */
-.felder{border-top:1px solid var(--rule);margin-top:0;}
-.feld{
-  display:grid;grid-template-columns:64px minmax(0,1fr) 190px;
-  gap:40px;align-items:center;
-  padding:42px 0;border-bottom:1px solid var(--rule-soft);
-  position:relative;transition:background .3s;
+/* ==========================================================================
+   Arbeitsprobe (Startseite): ein Ausschnitt des Fehlersuche-Arbeitsblatts.
+   Die Probe ist ein natives <details> — sie funktioniert ohne Skript, mit
+   Tastatur und Screenreader. Geöffnet zeichnet sich die Grammatik ein:
+   Rechnung B durchgezogen (trägt), Rechnung A gestrichelt (trägt nicht).
+   Seit 09/2026 steht sie im Kopf der Startseite, rechts neben dem Kurztext.
+   ========================================================================== */
+.werk-probe{margin-top:34px;max-width:40rem;}
+.werk-probe .probe-legende .mono{margin-right:10px;}
+.probe-reihe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start;margin-top:64px;}
+.probe-reihe .probe-legende{margin:0;font-size:1rem;line-height:1.7;}
+.probe-reihe .probe-legende .mono{display:block;margin:0 0 12px;}
+.probe-legende{font-size:0.9375rem;line-height:1.6;color:var(--mid);margin-bottom:14px;max-width:64ch;}
+.probe-legende .mono{margin-right:10px;color:var(--lead);}
+.probe-legende a{color:var(--lead);border-bottom:1px solid var(--rule);white-space:nowrap;}
+.probe-legende a::after{content:" →";}
+.probe-legende a:hover{color:var(--white);border-color:var(--lead);}
+
+.blattprobe{
+  margin:0;background:var(--sheet);color:var(--paper-ink);
+  padding:26px 30px 24px;position:relative;
 }
-.feld::before{
-  content:"";position:absolute;left:-24px;right:-24px;top:0;bottom:0;
-  background:var(--ink-raised);opacity:0;transition:opacity .3s;z-index:-1;
+.blatt-kopf{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:#6B6C70;
+  padding-bottom:10px;border-bottom:1px solid var(--paper-ink);
 }
-.feld:hover::before{opacity:1;}
-.feld-idx{
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
-  color:var(--dim);transition:color .3s;align-self:start;padding-top:9px;
+.blatt-stellung{font-family:var(--display);font-variation-settings:'opsz' 24,'wght' 400;font-size:1.0625rem;line-height:1.5;margin:16px 0 14px;}
+.blatt-wege{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #C9C8C1;}
+.blatt-weg{padding:12px 0 6px 18px;position:relative;}
+.blatt-weg + .blatt-weg{border-left:1px solid #DCDBD5;margin-left:0;}
+.blatt-weg:first-child{padding-left:0;padding-right:18px;}
+.weg-name{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:#55565B;margin-bottom:8px;
 }
-.feld:hover .feld-idx{color:var(--white);}
-.feld h3{
-  font-family:var(--sans);font-size:clamp(21px,2.25vw,28px);
-  font-weight:530;letter-spacing:-.022em;
-  line-height:1.18;margin-bottom:12px;
+.weg-urteil{color:var(--paper-ink);opacity:0;transition:opacity .4s;}
+.weg-name > span{white-space:nowrap;}
+.zeilen{list-style:none;margin:0;padding:0 0 0 12px;border-left:1.5px solid #C9C8C1;transition:border-color .4s;}
+.zeilen li{
+  display:grid;grid-template-columns:1.125rem minmax(0,1fr);gap:6px;align-items:baseline;
+  padding:2px 0;position:relative;
 }
-/* Inter liegt nur aufrecht vor. Der frühere Zweiton (Gewicht 380 + hellerer Ton)
-   las sich als zwei Schriften statt als Betonung — die Zeile läuft einheitlich. */
-.feld h3 em{font-style:normal;font-weight:inherit;color:inherit;}
-.feld p{font-size:15px;line-height:1.66;color:var(--mid);max-width:56ch;}
-.feld .txtlink{margin-top:20px;}
-.feld-fig{display:flex;justify-content:flex-end;align-items:center;}
-.feld-fig svg{opacity:.92;transition:opacity .35s;}
-.feld:hover .feld-fig svg{opacity:1;}
-.feld-fig .draw{
-  stroke-dasharray:var(--len,260);stroke-dashoffset:0;
-  transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1);
+.zeilen .nr{font-family:var(--mono);font-size:0.75rem;color:#8A8B90;}
+.zeilen .rech{font-family:var(--display);font-variation-settings:'opsz' 24,'wght' 420;font-size:1.0625rem;font-variant-numeric:lining-nums;white-space:nowrap;}
+.zeilen .ergebnis{border-top:1px solid #E1E0DA;margin-top:4px;padding-top:6px;}
+.zeilen .ergebnis .rech{font-variation-settings:'opsz' 24,'wght' 560;}
+
+.probe-auf{margin-top:14px;border-top:1px solid #C9C8C1;}
+.probe-auf summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:48px;padding:10px 0 0;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;
+  color:var(--paper-ink);
 }
-.feld:hover .feld-fig .draw{stroke-dashoffset:0;}
+.probe-auf summary::-webkit-details-marker{display:none;}
+.probe-auf summary .frage{text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:0.875rem;font-weight:400;color:#55565B;}
+.probe-auf summary .knopf{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  border:1px solid var(--paper-ink);padding:9px 14px;transition:background .2s,color .2s;
+}
+.probe-auf summary:hover .knopf{background:var(--paper-ink);color:var(--sheet);}
+.probe-auf[open] summary .knopf{background:var(--paper-ink);color:var(--sheet);}
+.probe-auf summary .zu{display:none;}
+.probe-auf[open] summary .auf{display:none;}
+.probe-auf[open] summary .zu{display:inline;}
+.probe-inhalt{padding-top:14px;}
+.probe-tab{width:100%;border-collapse:collapse;font-size:0.875rem;}
+.probe-tab caption{text-align:left;font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#6B6C70;padding-bottom:6px;}
+.probe-tab th{text-align:left;font-weight:500;color:#6B6C70;font-size:0.7812rem;padding:0 10px 5px 0;border-bottom:1px solid #C9C8C1;}
+.probe-tab td{font-family:var(--display);font-variation-settings:'opsz' 24,'wght' 420;font-variant-numeric:lining-nums;font-size:0.9375rem;padding:6px 10px 6px 0;border-bottom:1px solid #E1E0DA;white-space:nowrap;}
+.probe-tab td.u{font-family:var(--sans);font-size:0.8125rem;color:#3A3A3E;}
+.probe-befund{
+  margin-top:14px;padding:11px 14px;border-left:2px solid #8A8B90;background:#E9E8E3;
+  font-family:var(--display);font-variation-settings:'opsz' 24,'wght' 400;font-size:0.9375rem;line-height:1.5;
+}
+.probe-befund b{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#55565B;display:block;margin-bottom:4px;}
+.probe-befund .wd{font-family:var(--sans);font-size:0.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;}
+.probe-hinweis{margin-top:12px;font-size:0.875rem;line-height:1.55;color:#4A4A4E;}
+
+/* Geöffnet: die Grammatik zeichnet sich ein. */
+.blattprobe:has(.probe-auf[open]) .weg-urteil{opacity:1;}
+.blattprobe:has(.probe-auf[open]) [data-weg="b"] .zeilen{border-left-color:var(--paper-ink);}
+.blattprobe:has(.probe-auf[open]) [data-weg="a"] .zeilen{border-left:1.5px dashed #8A8B90;}
+.blattprobe:has(.probe-auf[open]) [data-weg="a"] .fehler .rech{text-decoration:underline;text-decoration-style:wavy;text-decoration-color:#6B6C70;text-underline-offset:5px;text-decoration-thickness:1px;}
+.blattprobe:has(.probe-auf[open]) [data-weg="a"] .fehler::after{
+  content:"";position:absolute;left:-16.5px;top:50%;width:7px;height:7px;margin-top:-3.5px;
+  border-radius:50%;background:var(--paper-ink);
+}
+
+/* Verwandte Fragen: dieselbe Unterscheidung an anderer Stelle */
+.fragen-intro{font-size:1.0625rem;line-height:1.7;color:var(--lead);max-width:62ch;margin-bottom:34px;}
+.verwandt-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);}
+.verwandt-liste li{border-bottom:1px solid var(--rule-soft);}
+.verwandt-liste li + li{border-left:1px solid var(--rule-soft);}
+.verwandt-liste a{display:flex;flex-direction:column;height:100%;padding:24px 28px 26px 0;transition:background .3s;}
+.verwandt-liste li + li a{padding-left:28px;}
+.verwandt-liste .k{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);}
+.verwandt-liste strong{
+  display:block;margin:12px 0 10px;font-weight:400;color:var(--white);
+  font-family:var(--display);font-variation-settings:'opsz' 36,'wght' 380;font-size:1.3125rem;line-height:1.22;letter-spacing:-.012em;
+}
+.verwandt-liste .t{font-size:0.9062rem;line-height:1.62;}
+.verwandt-liste .ziel{margin-top:auto;padding-top:18px;font-size:0.875rem;color:var(--lead);}
+.verwandt-liste a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--dia-alt);}
+.verwandt-liste a:hover .ziel{color:var(--white);}
+
+/* ==========================================================================
+   Register: Zeilen statt Karten. Für Beiträge, Werkzeuge, Forschung.
+   ========================================================================== */
+.register{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.register > li{border-bottom:1px solid var(--rule-soft);position:relative;}
+.reg-zeile{
+  display:grid;grid-template-columns:9.375rem minmax(0,1fr) 13.75rem;gap:36px;
+  align-items:baseline;padding:26px 0;transition:padding-left .35s var(--ease);
+}
+a.reg-zeile:hover{padding-left:12px;}
+.reg-m{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);line-height:1.5;}
+/* Datumsangaben sind Angaben, keine Etiketten: normale Schrift */
+.reg-datum{font-family:var(--sans);font-size:0.875rem;letter-spacing:0;text-transform:none;font-weight:400;}
+.reg-t{
+  font-family:var(--display);font-variation-settings:'opsz' 40,'wght' 380;
+  font-size:clamp(20px,2vw,1.5625rem);line-height:1.2;letter-spacing:-.015em;color:var(--white);
+}
+.reg-t em{font-size:1em;color:inherit;font-variation-settings:'opsz' 40,'wght' 350;}
+.reg-d{display:block;margin-top:8px;font-size:0.9062rem;line-height:1.6;color:var(--mid);max-width:62ch;}
+.reg-r{font-size:0.875rem;color:var(--dim);text-align:right;line-height:1.5;}
+.reg-r .pfeil{display:inline-block;margin-left:6px;color:var(--lead);transition:transform .2s,color .2s;}
+a.reg-zeile:hover .reg-r .pfeil{transform:translateX(4px);color:var(--white);}
+a.reg-zeile:hover .reg-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--dia-alt);}
+
+/* Werkzeug-Register der Startseite: Typ links, Auszug statt Symbolbild */
+.reg-auszug{display:block;margin-top:10px;font-size:0.875rem;color:var(--dim);line-height:1.6;}
+/* Specimen neben dem Auszug: nur die Waage, ohne Chrome des Bildschirmfotos.
+   Der dunkle Grund ist der Seitengrund; ohne Rahmen sitzt sie wie ein
+   Diagramm in der Zeile, nicht als eigene Spalte. */
+.reg-eintrag{
+  display:grid;grid-template-columns:minmax(0,1fr) 15.5rem;
+  gap:28px;align-items:center;margin-top:8px;
+}
+.reg-eintrag .reg-d{margin-top:0;}
+.reg-bild{display:block;}
+.reg-bild img{width:100%;height:auto;border:0;}
+
+/* ---------- Forschung auf der Startseite ---------- */
+.forschung-kurz{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:64px;align-items:start;}
+/* Das Buch steht als Gegenstand da, nicht als Kachel: hochkant, mit Luft. */
+.forschung-buch{display:block;max-width:230px;justify-self:end;}
+.forschung-kurz img{width:100%;height:auto;border:1px solid var(--rule);box-shadow:0 1px 0 rgba(255,255,255,.04);}
+.forschung-lead{font-size:0.9688rem;line-height:1.7;max-width:58ch;margin:18px 0 30px;}
+.status-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.status-liste li{
+  display:grid;grid-template-columns:11.875rem minmax(0,1fr);gap:28px;align-items:baseline;
+  padding:14px 0;border-bottom:1px solid var(--rule-soft);font-size:0.9375rem;line-height:1.55;color:var(--lead);
+}
+.status-liste .s{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);}
+.status-liste .n{color:var(--mid);}
+.forschung-kurz .txtlink{margin-top:24px;}
 
 /* ---------- Umgekehrte Fläche: Person & Kontakt ---------- */
-.invert{background:var(--paper);color:var(--paper-ink);}
+.invert{background:var(--paper);color:var(--paper-ink);margin-top:176px;}
 .invert h2,.invert h3,.invert h4{color:var(--paper-ink);}
 .invert .mono{color:var(--paper-dim);}
-.invert-inner{padding-top:96px;padding-bottom:96px;}
+.invert-inner{padding-top:104px;padding-bottom:104px;}
 .invert-grid{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-  gap:64px;align-items:start;margin-top:34px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:72px;align-items:start;margin-top:34px;
 }
 .invert h2{
-  font-family:var(--display);font-size:clamp(28px,3.6vw,44px);
-  font-variation-settings:'opsz' 72,'wght' 340;letter-spacing:-.025em;
-  line-height:1.1;max-width:18ch;
+  font-family:var(--display);font-size:clamp(30px,3.6vw,2.875rem);
+  font-variation-settings:'opsz' 60,'wght' 360;letter-spacing:-.025em;
+  line-height:1.1;max-width:18ch;text-wrap:balance;
 }
-.invert h2 em{font-style:italic;font-variation-settings:'opsz' 72,'wght' 320;}
+.invert h2 em{font-style:italic;font-variation-settings:'opsz' 60,'wght' 340;}
 .invert-text p{
-  font-size:16px;line-height:1.72;color:#3A3A38;max-width:52ch;
-  text-align:justify;text-justify:inter-word;
-  hyphens:auto;-webkit-hyphens:auto;
+  font-size:1.0312rem;line-height:1.72;color:#34342F;max-width:58ch;
+  text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;
 }
+.invert-text p em{color:inherit;}
 .invert-text p + p{margin-top:18px;}
-.invert-actions{margin-top:32px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+.invert-actions{margin-top:34px;display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;}
 .btn-ink{background:var(--paper-ink);color:var(--paper);}
 .btn-ink:hover{background:#33332F;}
 .link-ink{
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
+  display:inline-flex;align-items:center;min-height:40px;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
   text-transform:uppercase;color:var(--paper-dim);
-  border-bottom:1px solid var(--paper-rule);padding-bottom:3px;
+  border-bottom:1px solid var(--paper-rule);
 }
 .link-ink:hover{color:var(--paper-ink);border-color:var(--paper-ink);}
+.kontakt-adresse{margin-top:18px;font-family:var(--mono);font-size:0.75rem;letter-spacing:.04em;color:var(--paper-dim);}
+.kontakt-adresse a{display:inline-block;padding:6px 0 2px;border-bottom:1px solid var(--paper-rule);}
+.kontakt-adresse a:hover{color:var(--paper-ink);border-color:var(--paper-ink);}
 
 /* ==========================================================================
-   Bayes-Klammer: eine Wurzel, drei Zweige
-   Die Klammer ist kein Ornament — sie behauptet, was der Satz daneben sagt.
-   Gezeichnet wird sie in app.js, weil sie den echten Zeilenhöhen folgen muss.
+   Klammer: eine Wurzel, drei Zweige
+   Die Wurzel ist die bedingte Wahrscheinlichkeit — das gemeinsame Werkzeug.
+   Die Zweige sind drei verschiedene Begriffe, keine Gleichsetzung.
+   Gezeichnet wird die Klammer in app.js, weil sie den echten Zeilenhöhen
+   folgen muss. Ohne Skript steht die schmale Fassung (Linie links).
    ========================================================================== */
-.bayes{
-  display:grid;grid-template-columns:auto 84px minmax(0,1fr);
-  align-items:center;margin:0;padding-top:4px;
+.bayes{margin:0;}
+.bayes-bau{
+  display:grid;grid-template-columns:auto 4.5rem minmax(0,1fr);
+  align-items:center;
 }
-.bayes-hub{display:flex;justify-content:flex-end;padding-right:4px;}
+.bayes-hub{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-right:4px;text-align:right;}
 .bayes-hub-text{
-  font-family:var(--display);font-style:italic;font-size:22px;
-  font-variation-settings:'opsz' 40,'wght' 380;
-  line-height:1.18;text-align:center;color:var(--paper-ink);letter-spacing:-.01em;
+  font-family:var(--display);font-style:italic;font-size:1.3125rem;
+  font-variation-settings:'opsz' 36,'wght' 380;
+  line-height:1.2;color:var(--paper-ink);letter-spacing:-.01em;
 }
+.bayes-hub .formel{font-size:1.125rem;color:var(--paper-dim);}
 .bayes-brace{position:relative;align-self:stretch;}
 .bayes-brace svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-.bayes-brace .arm,.bayes-brace .spine{
-  fill:none;stroke:#BCBAB1;stroke-width:1;
-  transition:stroke .25s,stroke-width .25s;
-}
+.bayes-brace .arm,.bayes-brace .spine{fill:none;stroke:#A9A79E;stroke-width:1;transition:stroke .25s;}
 .bayes-brace .knot{fill:var(--paper-ink);}
-/* Der Weg zur Wurzel: liegt bereit, wird beim Überfahren gezogen. */
 .bayes-brace .weg{
   fill:none;stroke:var(--paper-ink);stroke-width:1.2;
   stroke-linecap:round;stroke-linejoin:round;
   transition:stroke-dashoffset .55s cubic-bezier(.3,.7,.2,1);
 }
-
 .bayes-aeste{list-style:none;margin:0;padding:0;}
-.bayes-aeste li{
-  padding:19px 0 19px 4px;
-  transition:padding-left .3s cubic-bezier(.2,.7,.2,1);
+.bayes-aeste li{padding:16px 0 16px 4px;transition:padding-left .3s var(--ease);}
+.bayes-aeste h3{
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;margin-bottom:6px;color:var(--paper-ink);
 }
-.bayes-aeste li:hover{padding-left:12px;}
-.bayes-aeste h4{
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
-  text-transform:uppercase;margin-bottom:8px;color:var(--paper-ink);
+.bayes-aeste .formel{white-space:normal;display:block;font-size:1.0625rem;color:var(--paper-ink);margin-bottom:6px;}
+.bayes-aeste p{font-size:0.9062rem;line-height:1.6;color:#44443F;max-width:46ch;}
+.bayes.is-lit .arm,.bayes.is-lit .spine{stroke:#D6D4CB;}
+.bayes figcaption{
+  margin-top:22px;padding-top:16px;border-top:1px solid var(--paper-rule);
+  font-size:0.875rem;line-height:1.6;color:var(--paper-dim);max-width:60ch;
 }
-.bayes-aeste p{font-size:14.5px;line-height:1.6;color:#4A4A47;max-width:44ch;}
-/* Solange ein Weg gezogen wird, tritt die ruhende Klammer zurück. */
-.bayes.is-lit .arm,.bayes.is-lit .spine{stroke:#DAD8CF;}
+/* Ohne Skript und schmal: die Klammer wird zur Fassung. */
+html:not(.js) .bayes-bau{grid-template-columns:minmax(0,1fr);gap:18px;}
+html:not(.js) .bayes-hub{align-items:flex-start;text-align:left;}
+html:not(.js) .bayes-brace{display:none;}
+html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
 
 /* ---------- Unterseiten-Kopf ---------- */
 .pagehead{
-  padding-top:78px;padding-bottom:56px;border-bottom:1px solid var(--rule);
+  padding-top:80px;padding-bottom:56px;position:relative;
   display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   column-gap:64px;align-items:end;
 }
+/* Die Linie unter dem Kopf steht im Satzspiegel, nicht über den Rand hinaus. */
+.pagehead::after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:1px;background:var(--rule);}
+.pagehead.ohne-linie::after{display:none;}
+.pagehead-wrap{max-width:var(--col);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
 .pagehead .mono{display:block;margin-bottom:26px;grid-column:1 / -1;}
+.pagehead .mono a{color:var(--dim);border-bottom:1px solid var(--rule);}
+.pagehead .mono a:hover{color:var(--white);border-color:var(--lead);}
 .pagehead h1{grid-column:1;}
 .pagehead .lead{grid-column:2;margin-top:0;padding-bottom:6px;}
 .pagehead h1{
-  font-family:var(--display);font-size:clamp(36px,6vw,72px);
-  font-variation-settings:'opsz' 120,'wght' 330;letter-spacing:-.03em;
-  line-height:1.02;max-width:16ch;text-wrap:balance;
+  font-family:var(--display);font-size:clamp(38px,5.6vw,4.375rem);
+  font-variation-settings:'opsz' 72,'wght' 360;letter-spacing:-.028em;
+  line-height:1.03;max-width:16ch;text-wrap:balance;
 }
-.pagehead h1 em{font-style:italic;font-variation-settings:'opsz' 120,'wght' 310;}
+.pagehead h1 em{font-style:italic;font-variation-settings:'opsz' 72,'wght' 340;}
 .pagehead .lead{
-  margin-top:28px;font-size:16.5px;line-height:1.72;color:var(--mid);
-  max-width:62ch;hyphens:auto;-webkit-hyphens:auto;
+  font-size:1.0312rem;line-height:1.72;color:var(--mid);
+  max-width:60ch;hyphens:auto;-webkit-hyphens:auto;
 }
-.pagehead .lead em{font-family:var(--display);font-style:italic;font-variation-settings:'opsz' 24,'wght' 400;color:var(--lead);}
+.pagehead .lead em{color:var(--lead);}
+.section{padding-top:64px;padding-bottom:104px;}
 
-.section{padding-top:64px;padding-bottom:96px;}
-
-/* ---------- Beitrags-Liste (Perspektiven) ---------- */
-.essays{border-top:1px solid var(--rule);}
+/* ---------- Perspektiven-Seite ---------- */
+.essays{list-style:none;margin:-36px 0 0;padding:0;}
 .essay{
-  display:grid;grid-template-columns:120px minmax(0,1fr) 210px;
+  display:grid;grid-template-columns:8.25rem minmax(0,1fr) 13.125rem;
   gap:40px;align-items:baseline;
-  padding:34px 0;border-bottom:1px solid var(--rule-soft);
-  position:relative;transition:padding-left .35s cubic-bezier(.2,.7,.2,1);
+  padding:36px 0 34px;border-bottom:1px solid var(--rule-soft);position:relative;
 }
-.essay::before{
-  content:"";position:absolute;left:-24px;right:-24px;top:0;bottom:0;
-  background:var(--ink-raised);opacity:0;transition:opacity .3s;z-index:-1;
-}
-.essay:hover::before{opacity:1;}
-.essay:hover{padding-left:14px;}
-.essay-date{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--dim);}
-.essay h3{
-  font-family:var(--display);font-size:clamp(21px,2.2vw,27px);
+.essay-date{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.1em;color:var(--dim);}
+.essay h2{
+  font-family:var(--display);font-size:clamp(22px,2.3vw,1.75rem);
   font-variation-settings:'opsz' 40,'wght' 380;letter-spacing:-.02em;
   line-height:1.18;margin-bottom:10px;
 }
-.essay h3 em{font-style:italic;font-variation-settings:'opsz' 40,'wght' 340;}
-.essay p{font-size:14.5px;line-height:1.65;color:var(--mid);max-width:62ch;}
+.essay h2 em{font-style:italic;font-variation-settings:'opsz' 40,'wght' 340;color:inherit;font-size:1em;}
+/* Der Titel-Link spannt die ganze Zeile auf; der Querverweis liegt darüber. */
+.essay h2 a::after{content:"";position:absolute;inset:0;z-index:1;}
+.essay:hover h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--dia-alt);}
+.essay p{font-size:0.9375rem;line-height:1.66;color:var(--mid);max-width:62ch;}
+.essay-dazu{position:relative;z-index:2;margin-top:14px;font-size:0.875rem;color:var(--dim);}
+.essay-dazu a{color:var(--lead);border-bottom:1px solid var(--rule);}
+.essay-dazu a:hover{color:var(--white);border-color:var(--lead);}
 .essay-tag{
-  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--dim);text-align:right;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;color:var(--dim);text-align:right;line-height:1.6;
 }
-.essay-tag .go{display:block;margin-top:10px;color:#4E5054;transition:color .25s;}
-.essay:hover .essay-tag .go{color:var(--white);}
+.essay-tag .pfeil{display:inline-block;margin-left:6px;color:var(--lead);transition:transform .2s,color .2s;}
+.essay:hover .essay-tag .pfeil{transform:translateX(4px);color:var(--white);}
+.doku-hinweis{margin-top:40px;font-size:0.875rem;line-height:1.7;color:var(--dim);max-width:70ch;}
 
-/* ---------- Werkzeug-Tafeln ---------- */
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);}
-.tool{
-  background:var(--ink);padding:34px 32px 30px;display:flex;flex-direction:column;
-  transition:background .3s;
+/* ==========================================================================
+   Werkzeug-Übersicht (werke.html): vier Arten von Arbeit, nach Typ getrennt
+   ========================================================================== */
+.werk{
+  display:grid;grid-template-columns:13.125rem minmax(0,1fr);gap:48px;
+  padding:52px 0 56px;border-bottom:1px solid var(--rule-soft);
 }
-.tool:hover{background:var(--ink-raised);}
-.tool-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px;}
-.tool-num{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;color:var(--dim);}
-.tool-kind{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);text-align:right;}
-.tool-fig{height:132px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;}
-.tool-fig svg{opacity:.72;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1);}
-.tool:hover .tool-fig svg{opacity:1;transform:translateY(-3px);}
-.tool h3{
-  font-family:var(--display);font-size:25px;font-variation-settings:'opsz' 40,'wght' 380;
-  letter-spacing:-.02em;line-height:1.14;margin-bottom:12px;
+.werk-meta{display:flex;flex-direction:column;gap:10px;}
+.werk-num{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;color:var(--dim);}
+.werk-typ{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--lead);line-height:1.5;}
+.werk-fakt{font-family:var(--mono);font-size:0.75rem;letter-spacing:.06em;color:var(--dim);line-height:1.6;}
+.werk h2{
+  font-family:var(--display);font-size:clamp(26px,2.8vw,2.125rem);
+  font-variation-settings:'opsz' 60,'wght' 370;letter-spacing:-.022em;line-height:1.12;margin-bottom:14px;
 }
-.tool p{font-size:14.5px;line-height:1.66;color:var(--mid);}
-.tool .txtlink{margin-top:auto;padding-top:24px;}
-.tool-flag{
-  font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink);background:var(--white);padding:3px 8px;
+.werk-text{font-size:0.9688rem;line-height:1.7;max-width:64ch;}
+.werk-links{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:22px;}
+.werk-inhalt{margin-top:34px;}
+.werk-bilder{margin:34px 0 0;}
+.werk-bilder-reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.werk-bilder img{width:100%;height:auto;border:1px solid var(--rule);transition:border-color .2s;}
+.werk-bilder a:hover img{border-color:var(--dia-alt);}
+.werk-bilder figcaption{margin-top:12px;font-size:0.875rem;line-height:1.55;color:var(--dim);max-width:64ch;}
+.inhalt-gruppen{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.75rem,1fr));gap:30px 36px;}
+.inhalt-gruppe h3{
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;color:var(--dim);padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:4px;
 }
+.inhalt-gruppe ul{list-style:none;margin:0;padding:0;}
+.inhalt-gruppe li{border-bottom:1px solid var(--rule-soft);}
+.inhalt-gruppe a,.inhalt-gruppe .ohne-link{display:block;padding:9px 0 10px;}
+.inhalt-gruppe .n{display:block;font-size:0.9062rem;color:var(--lead);line-height:1.4;}
+.inhalt-gruppe .b{display:block;font-size:0.875rem;line-height:1.5;color:var(--dim);margin-top:2px;}
+.inhalt-gruppe .x{font-family:var(--mono);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:6px;white-space:nowrap;}
+.inhalt-gruppe a:hover .n{color:var(--white);}
+.werk-fuss{margin-top:26px;font-size:0.875rem;line-height:1.65;color:var(--dim);max-width:72ch;}
+.werk-fuss strong{color:var(--lead);font-weight:500;}
+.hinweis-kasten{
+  margin-top:48px;padding:22px 0 0;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:13.125rem minmax(0,1fr);gap:48px;
+}
+.hinweis-kasten p{font-size:0.9062rem;line-height:1.7;max-width:70ch;}
 
 /* ---------- Forschung ---------- */
 .work{
-  display:grid;grid-template-columns:158px minmax(0,1fr);gap:44px;
-  padding:40px 0;border-bottom:1px solid var(--rule-soft);align-items:start;
+  display:grid;grid-template-columns:9.875rem minmax(0,1fr);gap:48px;
+  padding:44px 0;border-bottom:1px solid var(--rule-soft);align-items:start;
 }
 .work:first-of-type{border-top:1px solid var(--rule);}
-.work.no-cover{grid-template-columns:158px minmax(0,1fr);}
-.work-cover img,.work-cover svg{width:100%;height:auto;border:1px solid var(--rule);}
-.work-state{display:block;margin-bottom:14px;}
+.work-cover img{width:100%;height:auto;border:1px solid var(--rule);}
+.forschung-werk{grid-template-columns:10.625rem minmax(0,1fr) 8.75rem;}
+.forschung-werk .work-cover{align-self:start;}
+.work-status{
+  display:flex;flex-direction:column;gap:6px;padding-top:4px;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);line-height:1.5;
+}
+.work-status .s{color:var(--lead);}
+.work-status .strich{display:block;width:44px;height:0;border-top:1.5px solid var(--dia);margin-bottom:6px;}
+.work-status .strich.offen{border-top-style:dashed;border-color:var(--dia-alt);}
 .work h3{
-  font-family:var(--display);font-size:clamp(23px,2.4vw,30px);
+  font-family:var(--display);font-size:clamp(24px,2.4vw,1.875rem);
   font-variation-settings:'opsz' 48,'wght' 380;letter-spacing:-.02em;
   line-height:1.14;margin-bottom:12px;
 }
-.work h3 em{font-style:italic;font-variation-settings:'opsz' 48,'wght' 340;}
-
-/* Forschungsseite: Überschriften stehen durchgehend aufrecht — der Titel liest
-   sich als eine Einheit, ohne kursiv abgesetzte zweite Hälfte. */
-.s-forschung .pagehead h1 em,
-.s-forschung .work h3 em{font-style:normal;}
-.s-forschung .pagehead h1 em{font-variation-settings:'opsz' 120,'wght' 310;}
-.s-forschung .work h3 em{font-variation-settings:'opsz' 48,'wght' 340;}
-.work p{font-size:15px;line-height:1.68;color:var(--mid);max-width:64ch;}
+.work h3 em{font-style:normal;font-variation-settings:'opsz' 48,'wght' 380;}
+.work p{font-size:0.9688rem;line-height:1.7;color:var(--mid);max-width:64ch;}
 .work-meta{
   display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule-soft);
-  font-size:13.5px;line-height:1.7;color:var(--dim);max-width:64ch;
+  font-size:0.875rem;line-height:1.7;color:var(--dim);max-width:64ch;
 }
 .work-meta a{color:var(--lead);border-bottom:1px solid var(--rule);}
 .work-meta a:hover{color:var(--white);border-color:var(--lead);}
-.work-meta em{font-style:italic;}
+.work-teil{margin-top:18px;padding:14px 0 0 18px;border-left:1px solid var(--rule);}
+.work-teil .mono{display:block;margin-bottom:6px;}
+.work-teil p{font-size:0.9062rem;}
+.themen{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;}
+.themen span{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--lead);}
 
-.papers{margin-top:72px;}
+.papers{margin-top:84px;}
 .papers-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px;}
 .papers-head h2{
-  font-family:var(--display);font-size:28px;font-variation-settings:'opsz' 48,'wght' 360;
+  font-family:var(--display);font-size:1.875rem;font-variation-settings:'opsz' 48,'wght' 370;
   letter-spacing:-.02em;
 }
 .paper-list{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--rule);}
 .paper-list li{border-bottom:1px solid var(--rule-soft);}
 .paper-list a{
-  display:grid;grid-template-columns:44px minmax(0,1fr) 220px;gap:28px;
-  padding:20px 0;align-items:baseline;transition:padding-left .3s cubic-bezier(.2,.7,.2,1);
+  display:grid;grid-template-columns:2.75rem minmax(0,1fr) 14.375rem;gap:28px;
+  padding:20px 0;align-items:baseline;transition:padding-left .3s var(--ease);
 }
 .paper-list a:hover{padding-left:12px;}
-.paper-n{font-family:var(--mono);font-size:11px;color:var(--dim);}
-.paper-t{font-size:15px;line-height:1.5;color:var(--lead);}
-.paper-t em{font-style:normal;color:var(--dim);font-size:13.5px;}
-/* Zeitschrift und Jahr gehören zusammen — sonst werden einzelne Zeilen höher. */
-.paper-m{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-align:right;white-space:nowrap;}
+.paper-n{font-family:var(--mono);font-size:0.75rem;color:var(--dim);}
+.paper-t{font-size:0.9688rem;line-height:1.5;color:var(--lead);}
+.paper-t .mit{color:var(--dim);font-size:0.875rem;}
+.paper-m{font-family:var(--mono);font-size:0.75rem;letter-spacing:.06em;color:var(--dim);text-align:right;}
+.paper-m .doi{display:block;margin-top:4px;letter-spacing:.02em;}
 .paper-list a:hover .paper-t{color:var(--white);}
 
 /* ==========================================================================
    Werkzeug-Seiten (Operatoren, Prompt-Pakete)
-   Gleiche Bauteile auf beiden Seiten: Paket-Kopf, Kartenraster, Aufklapper.
+   Aufklapper sind native <details>: ohne Skript bedienbar, Zustand für
+   Screenreader eingebaut. Filter und Kopieren kommen mit dem Skript dazu.
    ========================================================================== */
-.intro-note{
-  font-size:15.5px;line-height:1.7;color:var(--mid);max-width:62ch;margin-top:22px;
-}
+.intro-note{font-size:0.9688rem;line-height:1.7;color:var(--mid);max-width:64ch;}
 .intro-note strong{color:var(--lead);font-weight:500;}
+.intro-reihe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;padding-top:40px;}
+.intro-reihe .mono{display:block;margin-bottom:10px;}
+.intro-reihe p{font-size:0.9375rem;line-height:1.7;max-width:58ch;}
+.intro-reihe a{color:var(--lead);border-bottom:1px solid var(--rule);}
+.intro-reihe a:hover{color:var(--white);border-color:var(--lead);}
 
 /* Filterleiste */
-.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:42px;}
+.filter-bar{display:none;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:26px;}
+.js .filter-bar{display:flex;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;}
 .filter-row button{
-  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--dim);
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;color:var(--lead);min-height:40px;
   background:transparent;border:1px solid var(--rule);border-radius:0;
-  padding:9px 16px;cursor:pointer;transition:color .2s,border-color .2s,background .2s;
+  padding:0 16px;cursor:pointer;transition:color .2s,border-color .2s,background .2s;
 }
 .filter-row button:hover{color:var(--white);border-color:var(--lead);}
-.filter-row button.is-active{background:var(--white);color:var(--ink);border-color:var(--white);}
+.filter-row button[aria-pressed="true"]{background:var(--white);color:var(--ink);border-color:var(--white);}
+.filter-status{font-family:var(--mono);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);}
+.alle-zu{background:none;border:0;padding:0;min-height:40px;cursor:pointer;font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule);}
+.alle-zu:hover{color:var(--white);}
+.filter-rechts{display:flex;align-items:center;gap:22px;}
 
 /* Paket = ein Fach bzw. ein Anlass */
 .paket{padding:52px 0 0;}
+.paket[hidden]{display:none;}
 .paket-head{
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;
-  padding-top:22px;border-top:1px solid var(--rule);margin-bottom:34px;
+  padding-top:22px;border-top:1px solid var(--rule);margin-bottom:30px;
 }
-.paket:first-of-type .paket-head{border-top:0;padding-top:0;}
+.paket.erstes .paket-head{border-top:0;padding-top:0;}
 .paket-head .left{max-width:64ch;}
 .paket-num{
-  display:block;font-family:var(--mono);font-size:11px;font-weight:500;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:14px;
+  display:block;font-family:var(--mono);font-size:0.75rem;font-weight:500;
+  letter-spacing:.10em;text-transform:uppercase;color:var(--dim);margin-bottom:14px;
 }
 .paket-head h2{
-  font-family:var(--display);font-size:clamp(24px,2.8vw,34px);
+  font-family:var(--display);font-size:clamp(25px,2.8vw,2.125rem);
   font-variation-settings:'opsz' 60,'wght' 360;letter-spacing:-.025em;line-height:1.12;
 }
-.paket-head p{font-size:15px;line-height:1.68;color:var(--mid);margin-top:14px;}
+.paket-head p{font-size:0.9375rem;line-height:1.68;color:var(--mid);margin-top:14px;}
 .paket-count{
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
   text-transform:uppercase;color:var(--dim);white-space:nowrap;padding-top:2px;
 }
 
-/* Kartenraster */
-.op-grid,.prompt-grid{
-  display:grid;gap:1px;background:var(--rule-soft);
-  border:1px solid var(--rule-soft);
-}
-.op-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
-.prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+/* Zeilen statt Kartenraster: Jede Aufgabe und jeder Prompt steht auf einer
+   eigenen Zeile. Ein geöffneter Aufklapper verschiebt so keine Nachbarn, und
+   der aufgeklappte Inhalt hat die volle Zeilenbreite. */
+.op-grid,.prompt-grid{border-top:1px solid var(--rule);}
 .op,.prompt{
-  display:flex;flex-direction:column;background:var(--ink);
-  padding:28px 26px 26px;transition:background .3s;min-width:0;
+  display:grid;grid-template-columns:13.75rem minmax(0,1fr);column-gap:3rem;
+  padding:1.75rem 0 1.25rem;border-bottom:1px solid var(--rule-soft);min-width:0;
 }
-.op:hover,.prompt:hover{background:var(--ink-raised);}
+.prompt{grid-template-columns:13.75rem minmax(0,1fr) minmax(0,.72fr);}
+.op > *,.prompt > *{grid-column:2;min-width:0;}
+.op-top,.prompt-top{grid-column:1;grid-row:1 / span 3;align-self:start;margin:0;}
+.prompt .wann{grid-column:3;grid-row:1 / span 2;}
+.prompt .aufklapp{grid-column:2 / -1;}
+.op:target,.prompt:target{outline:1px solid var(--dia-alt);outline-offset:8px;}
 
-.op-top{display:block;margin-bottom:16px;}
+.op-top{display:block;}
 .op-verb{
-  display:block;font-family:var(--mono);font-size:11px;font-weight:500;
+  display:block;font-family:var(--mono);font-size:0.75rem;font-weight:500;
   letter-spacing:.1em;text-transform:uppercase;color:var(--lead);line-height:1.45;
-  min-height:2.9em;
 }
 .op-badge{
-  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  display:block;font-family:var(--mono);font-size:0.75rem;letter-spacing:.10em;
   text-transform:uppercase;color:var(--dim);margin-top:6px;
 }
-.prompt-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;}
-.prompt-slash{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--lead);}
-.prompt-badge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+.prompt-top{display:block;}
+.prompt-slash{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--lead);}
 
 .op h3,.prompt h3{
-  font-family:var(--display);font-size:20px;font-variation-settings:'opsz' 36,'wght' 380;
-  letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;
+  font-family:var(--display);font-size:1.3125rem;font-variation-settings:'opsz' 36,'wght' 390;
+  letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;text-wrap:balance;
 }
-.op h3{min-height:2.4em;text-wrap:balance;}
-.op .zweck,.prompt .zweck{font-size:14.5px;line-height:1.62;color:var(--mid);margin-bottom:14px;}
-.prompt .wann{font-size:13.5px;line-height:1.55;color:var(--lead);margin-bottom:18px;}
+.op .zweck,.prompt .zweck{font-size:0.9375rem;line-height:1.62;color:var(--mid);margin-bottom:14px;max-width:68ch;}
+.prompt .wann{font-size:0.875rem;line-height:1.55;color:var(--lead);margin-bottom:14px;}
 .prompt .wann b{
-  display:block;font-family:var(--mono);font-size:10px;font-weight:500;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:5px;
+  display:block;font-family:var(--mono);font-size:0.75rem;font-weight:500;
+  letter-spacing:.10em;text-transform:uppercase;color:var(--dim);margin-bottom:5px;
 }
 
 /* Aufklapper */
-.op-detail,.anatomie-toggle,.beispiel-toggle{
-  margin-top:auto;padding:16px 0 0;background:transparent;border:0;cursor:pointer;
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--lead);
-  display:inline-flex;align-items:center;gap:9px;text-align:left;
-  transition:color .2s;
+.aufklapp{border-top:1px solid var(--rule-soft);}
+.aufklapp summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
+  text-transform:uppercase;color:var(--lead);transition:color .2s;
 }
-.op-detail:hover,.anatomie-toggle:hover,.beispiel-toggle:hover{color:var(--white);}
-.beispiel-toggle{margin-top:0;padding-top:10px;color:var(--dim);}
-.op-grid:has(.op-body.open) .op-detail{margin-top:4px;}
-.chev{display:inline-block;transition:transform .2s;}
-[aria-expanded="true"] .chev{transform:rotate(90deg);}
+.aufklapp summary::-webkit-details-marker{display:none;}
+.aufklapp summary:hover{color:var(--white);}
+.aufklapp .chev{display:inline-block;width:10px;transition:transform .2s;}
+.aufklapp[open] > summary .chev{transform:rotate(90deg);}
+.aufklapp .zu{display:none;}
+.aufklapp[open] > summary .auf{display:none;}
+.aufklapp[open] > summary .zu{display:inline;}
+.aufklapp-inhalt{padding:4px 0 18px 18px;border-left:1px solid var(--rule);margin-left:4px;}
 
-.op-body,.anatomie{
-  display:none;margin-top:18px;padding-left:18px;border-left:1px solid var(--rule);
-}
-.op-body.open,.anatomie.open{display:block;}
 .op-row,.anatomie-row{margin-bottom:14px;}
 .op-row:last-child,.anatomie-row:last-child{margin-bottom:0;}
 .op-typ,.anatomie-typ{
-  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
   text-transform:uppercase;color:var(--dim);margin-bottom:5px;
 }
-.op-text,.anatomie-text{font-size:13.5px;line-height:1.6;color:var(--lead);}
-.op-zitat{font-size:13.5px;line-height:1.65;color:var(--lead);font-style:italic;hyphens:auto;-webkit-hyphens:auto;}
-
-.beispiel{display:none;margin-top:12px;}
-.beispiel.open{display:block;}
-.beispiel-label{
-  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--dim);margin-bottom:9px;
+.op-text,.anatomie-text{font-size:0.9375rem;line-height:1.6;color:var(--lead);}
+/* Breit: Typ und Text im Aufklapper nebeneinander, wie ein kleines Register */
+@media (min-width:1001px){
+  .op-row,.anatomie-row{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1.25rem;}
+  .op-typ,.anatomie-typ{margin:3px 0 0;}
 }
+.op-zitat{
+  font-family:var(--display);font-style:italic;font-variation-settings:'opsz' 24,'wght' 400;
+  font-size:0.9375rem;line-height:1.6;color:var(--lead);hyphens:auto;-webkit-hyphens:auto;
+}
+
+.beispiel-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;}
+.beispiel-label{font-family:var(--mono);font-size:0.75rem;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);}
+.kopieren{
+  display:none;background:none;border:1px solid var(--rule);color:var(--lead);cursor:pointer;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;
+  min-height:32px;padding:0 12px;
+}
+.js .kopieren{display:inline-block;}
+.kopieren:hover{border-color:var(--lead);color:var(--white);}
 .beispiel-code{
-  display:block;margin:0;font-family:var(--mono);font-size:12px;line-height:1.75;
-  color:var(--lead);background:rgba(250,250,248,.035);
-  border-left:1px solid var(--rule);padding:16px 18px;
+  display:block;margin:0;font-family:var(--mono);font-size:0.7812rem;line-height:1.75;
+  color:var(--lead);background:rgba(250,250,248,.04);padding:16px 18px;
   white-space:pre-wrap;word-break:break-word;
 }
+.beispiel-hinweis{margin-top:10px;font-size:0.875rem;line-height:1.55;color:var(--dim);}
 
 .legende{
-  font-size:13.5px;line-height:1.7;color:var(--dim);max-width:74ch;
-  margin-top:44px;padding-top:22px;border-top:1px solid var(--rule-soft);
+  font-size:0.875rem;line-height:1.7;color:var(--dim);max-width:74ch;
+  margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);
 }
 .legende strong{color:var(--lead);font-weight:500;}
-.nachsatz{font-size:14.5px;line-height:1.68;color:var(--mid);max-width:70ch;margin-top:22px;}
-.nachsatz .txtlink{margin-left:6px;}
-
-@media (max-width:1000px){
-  .op-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-}
-@media (max-width:760px){
-  .op-grid,.prompt-grid{grid-template-columns:minmax(0,1fr);}
-  .op-verb,.op h3{min-height:0;}
-  .op-detail{margin-top:4px;}
-  .paket-head{grid-template-columns:minmax(0,1fr);}
-  .paket-count{padding-bottom:0;}
-}
+.nachsatz{font-size:0.9062rem;line-height:1.68;color:var(--mid);max-width:70ch;margin-top:22px;}
+.nachsatz a{color:var(--lead);border-bottom:1px solid var(--rule);}
+.nachsatz a:hover{color:var(--white);border-color:var(--lead);}
+.querverweise{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);display:grid;grid-template-columns:13.125rem minmax(0,1fr);gap:48px;}
+.querverweise ul{list-style:none;margin:0;padding:0;}
+.querverweise li{border-bottom:1px solid var(--rule-soft);}
+.querverweise li:first-child{border-top:1px solid var(--rule-soft);}
+.querverweise a{display:flex;justify-content:space-between;gap:20px;padding:12px 0;font-size:0.9375rem;color:var(--lead);}
+.querverweise a span:last-child{font-family:var(--mono);font-size:0.75rem;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);white-space:nowrap;}
+.querverweise a:hover{color:var(--white);}
 
 /* ---------- Rechtstexte ---------- */
-.legal{max-width:70ch;padding-top:56px;padding-bottom:96px;}
+.legal-grid{display:grid;grid-template-columns:13.125rem minmax(0,1fr);gap:48px;padding-top:56px;padding-bottom:104px;}
+.legal-toc{position:sticky;top:96px;align-self:start;}
+.legal-toc .mono{display:block;margin-bottom:12px;}
+.legal-toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.legal-toc li{border-bottom:1px solid var(--rule-soft);}
+.legal-toc a{display:block;padding:8px 0;font-size:0.875rem;line-height:1.4;color:var(--dim);}
+.legal-toc a:hover{color:var(--white);}
+.legal{max-width:70ch;}
 .legal h2{
-  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--dim);
-  margin:52px 0 16px;padding-top:16px;border-top:1px solid var(--rule-soft);
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--lead);
+  margin:52px 0 16px;padding-top:16px;border-top:1px solid var(--rule);
 }
 .legal h2:first-child{margin-top:0;border-top:0;padding-top:0;}
-.legal p{font-size:15.5px;line-height:1.76;margin-bottom:14px;}
+.legal p{font-size:0.9688rem;line-height:1.76;margin-bottom:14px;}
 .legal ul{margin:0 0 14px;padding-left:20px;}
-.legal li{font-size:15.5px;line-height:1.76;}
+.legal li{font-size:0.9688rem;line-height:1.76;}
 .legal a{color:var(--lead);border-bottom:1px solid var(--rule);}
 .legal a:hover{color:var(--white);border-color:var(--lead);}
 .legal strong{color:var(--lead);font-weight:500;}
 .legal .addr{
   border-left:1px solid var(--rule);padding:4px 0 4px 20px;color:var(--lead);
-  font-family:var(--mono);font-size:13.5px;line-height:1.9;
+  font-family:var(--mono);font-size:0.8438rem;line-height:1.9;
 }
-.legal .stand{margin-top:44px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+.legal .stand{margin-top:44px;font-family:var(--mono);font-size:0.75rem;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);}
+
+/* ---------- 404 ---------- */
+.wege-zurueck{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.wege-zurueck li{border-bottom:1px solid var(--rule-soft);}
+.wege-zurueck a{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;gap:28px;align-items:baseline;padding:26px 0;transition:padding-left .3s var(--ease);}
+.wege-zurueck a:hover{padding-left:12px;}
+.wege-zurueck .i{font-family:var(--mono);font-size:0.75rem;color:var(--dim);}
+.wege-zurueck .t{font-family:var(--display);font-variation-settings:'opsz' 40,'wght' 380;font-size:1.5rem;color:var(--white);letter-spacing:-.015em;}
+.wege-zurueck .d{display:block;font-size:0.9062rem;color:var(--mid);margin-top:4px;}
+.wege-zurueck .go{font-family:var(--mono);font-size:0.75rem;color:var(--lead);}
 
 /* ---------- Fußzeile ---------- */
 .foot{border-top:1px solid var(--rule);}
 .foot-inner{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:end;
   padding-top:44px;padding-bottom:44px;
 }
 .foot-claim{
-  font-family:var(--display);font-size:19px;font-variation-settings:'opsz' 30,'wght' 380;
-  color:var(--lead);letter-spacing:-.01em;
+  font-family:var(--display);font-size:1.25rem;font-variation-settings:'opsz' 30,'wght' 380;
+  color:var(--lead);letter-spacing:-.01em;white-space:nowrap;
 }
-.foot-claim em{font-style:italic;color:var(--white);}
-.foot-note{margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
-.foot-links{display:flex;gap:26px;flex-wrap:wrap;}
+.foot-claim em{font-style:italic;color:var(--white);margin-right:.06em;}
+.foot-note{margin-top:10px;font-family:var(--mono);font-size:0.75rem;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);}
+.foot-links{display:flex;gap:4px 26px;flex-wrap:wrap;}
 .foot-links a{
-  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.13em;
+  display:inline-flex;align-items:center;min-height:36px;
+  font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
   text-transform:uppercase;color:var(--dim);
 }
 .foot-links a:hover{color:var(--white);}
 
-/* ---------- Einblenden beim Scrollen ---------- */
-.rise{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
-.rise.is-in{opacity:1;transform:none;}
+/* ---------- Einblenden beim Scrollen (nur mit Skript) ---------- */
+.js .rise{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.js .rise.is-in{opacity:1;transform:none;}
 
-/* ---------- Umbrüche ---------- */
-@media (min-width:1240px){
-  .rail{display:flex;}
+/* ==========================================================================
+   Umbrüche: 1240 (Randspalte) · 1000 · 900 (Menü) · 760 · 520 · 400
+   ========================================================================== */
+@media (min-width:1000px){
+  .js .rail{display:flex;}
+  /* Wo die Randspalte steht, hält der Satzspiegel links mindestens ihre
+     Breite frei: breit bleibt er zentriert, schmal (etwa beim Zoomen)
+     rückt er nach rechts. */
+  .js body:has(.rail) .u-shell{
+    margin-left:max(var(--rail), calc((100% - var(--col)) / 2));
+    margin-right:auto;
+  }
+}
+
+@media (max-width:1240px){
+  /* Person und Klammer untereinander, sobald die Randspalte Breite kostet:
+     nebeneinander würde die Klammerspalte zu schmal. */
+  .invert-grid{grid-template-columns:minmax(0,1fr);gap:56px;}
+  .bayes{max-width:51.25rem;}
+}
+@media (max-width:1100px){
+  .probe-reihe{grid-template-columns:minmax(0,1fr);gap:24px;}
+  .verwandt-liste{grid-template-columns:minmax(0,1fr);}
+  .verwandt-liste li + li{border-left:0;}
+  .verwandt-liste a,.verwandt-liste li + li a{padding:22px 0 24px;}
+  .verwandt-liste .ziel{padding-top:12px;}
+  .reg-eintrag{grid-template-columns:minmax(0,1fr);gap:14px;}
+  .reg-bild{max-width:16rem;}
 }
 @media (max-width:1000px){
   .pagehead{grid-template-columns:minmax(0,1fr);}
   .pagehead h1,.pagehead .lead{grid-column:1;}
   .pagehead .lead{margin-top:26px;}
-  .hero-body{grid-template-columns:minmax(0,1fr);gap:40px;}
-  .invert-grid{grid-template-columns:minmax(0,1fr);gap:44px;}
-  .feld{grid-template-columns:48px minmax(0,1fr);gap:26px;}
-  .feld-fig{display:none;}
-  .essay{grid-template-columns:100px minmax(0,1fr);gap:26px;}
-  .essay-tag{grid-column:2;text-align:left;margin-top:-4px;}
-  .tools{grid-template-columns:minmax(0,1fr);}
+  .hero-body,.sektion-kopf,.intro-reihe{grid-template-columns:minmax(0,1fr);gap:40px;}
+  .op,.prompt{grid-template-columns:11rem minmax(0,1fr);column-gap:2rem;}
+  .prompt .wann{grid-column:2;grid-row:auto;}
+  .forschung-kurz{grid-template-columns:9.375rem minmax(0,1fr);gap:40px;}
+  .forschung-buch{justify-self:start;}
+  .sektion-kopf{gap:18px;}
+  .invert-grid{grid-template-columns:minmax(0,1fr);gap:56px;}
+  .essay{grid-template-columns:6.875rem minmax(0,1fr);gap:26px;}
+  .essay-tag{grid-column:2;text-align:left;}
+  .reg-zeile{grid-template-columns:6.875rem minmax(0,1fr);gap:26px;}
+  .reg-r{grid-column:2;text-align:left;}
+  .werk,.hinweis-kasten,.querverweise,.legal-grid{grid-template-columns:minmax(0,1fr);gap:24px;}
+  .werk-meta{flex-direction:row;flex-wrap:wrap;gap:6px 18px;align-items:baseline;}
+  .werk-bilder-reihe{gap:12px;}
+  .forschung-werk{grid-template-columns:9.375rem minmax(0,1fr) 6.875rem;gap:32px;}
+  .legal-toc{position:static;}
 }
 @media (max-width:900px){
-  /* Die volle Navigation braucht neben der Wortmarke rund 900px. Darunter
-     bricht sonst „Michael Schippers" zweizeilig um — deshalb hier schon
-     das Burger-Menü, nicht erst bei 760. */
-  .menu{
-    display:none;position:absolute;top:66px;left:0;right:0;
-    flex-direction:column;align-items:flex-start;gap:0;
-    background:var(--ink);border-bottom:1px solid var(--rule);padding:8px var(--pad) 20px;
+  /* Die volle Navigation braucht neben der Wortmarke rund 900px. */
+  .js .menu-toggle{display:block;}
+  .js .menu{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--ink);border-bottom:1px solid var(--rule);padding:6px var(--pad) 18px;
+    max-height:calc(100vh - 66px);overflow-y:auto;
   }
-  .menu.is-open{display:flex;}
-  .menu a{width:100%;padding:14px 0;font-size:12px;border-bottom:1px solid var(--rule-soft);}
-  .menu a::after{display:none;}
-  .menu-toggle{display:block;}
+  .js .menu.is-open{display:flex;}
+  .js .menu a{padding:15px 0;font-size:0.75rem;border-bottom:1px solid var(--rule-soft);}
+  .js .menu a::after{display:none;}
+  .js .menu a[aria-current="page"]::before{content:"› ";}
+  /* Ohne Skript: die Navigation steht offen als zweite Zeile. */
+  html:not(.js) .masthead-inner{flex-wrap:wrap;gap:0 24px;padding-bottom:8px;}
+  html:not(.js) .menu{flex-wrap:wrap;gap:0 20px;width:100%;}
+  html:not(.js) .menu a{padding:8px 0;}
 }
 @media (max-width:900px){
   /* Schmal wird die Klammer zur Fassung: eine Linie links, kurze Arme je Zweig. */
-  .bayes{grid-template-columns:minmax(0,1fr);gap:20px;}
-  .bayes-hub{justify-content:flex-start;padding-left:2px;}
-  .bayes-hub-text{text-align:left;}
+  .bayes-bau{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .bayes-hub{align-items:flex-start;text-align:left;padding-left:2px;}
   .bayes-brace{display:none;}
-  .bayes-aeste{border-left:1px solid #BCBAB1;padding-left:24px;margin-left:3px;}
+  .bayes-aeste{border-left:1px solid #A9A79E;padding-left:24px;margin-left:3px;}
   .bayes-aeste li{position:relative;border-top:1px solid var(--paper-rule);}
   .bayes-aeste li:first-child{border-top:0;}
-  .bayes-aeste li::before{
-    content:"";position:absolute;left:-24px;top:50%;width:15px;height:1px;background:#BCBAB1;
-  }
-  .bayes-aeste li:hover{padding-left:4px;}
-}
-@media (max-width:400px){
-  /* Auf kleinen Telefonen konkurriert der Ortszusatz mit dem Menü-Knopf —
-     die Wortmarke hat Vorrang. */
-  .signature-mark{display:none;}
+  .bayes-aeste li::before{content:"";position:absolute;left:-24px;top:30px;width:15px;height:1px;background:#A9A79E;}
 }
 @media (max-width:760px){
   :root{--pad:22px;}
-  body{font-size:16px;}
-  /* Blocksatz reißt bei rund 34 Zeichen Zeilenlänge sichtbare Löcher —
-     schmal wird linksbündig gesetzt, die Silbentrennung bleibt. */
-  .hero-lead,.invert-text p{text-align:left;}
+  body{font-size:1rem;}
   .hero{padding-top:52px;}
-  .hero h1{max-width:none;}
-  .paper-list a{grid-template-columns:30px minmax(0,1fr);gap:18px;row-gap:6px;}
+  .hero-body{margin-top:34px;}
+  .hero-lead{font-size:1.0312rem;}
+  .sektion{padding-top:120px;}
+  .band-head{margin-bottom:28px;}
+  .blattprobe{padding:20px 18px 18px;margin:0 calc(var(--pad) * -1 + 8px);}
+  .paper-list a{grid-template-columns:1.875rem minmax(0,1fr);gap:18px;row-gap:6px;}
   .paper-m{grid-column:2;text-align:left;}
-  .work{grid-template-columns:minmax(0,1fr);gap:26px;}
-  .work-cover{max-width:132px;}
-  .invert-inner{padding-top:68px;padding-bottom:68px;}
-  .section{padding-bottom:72px;}
+  .work{grid-template-columns:minmax(0,1fr);gap:22px;}
+  .work-cover{max-width:120px;}
+  .forschung-werk{grid-template-columns:minmax(0,1fr);}
+  .forschung-werk .work-cover{order:-1;}
+  .work-status{flex-direction:row;flex-wrap:wrap;gap:4px 14px;align-items:center;}
+  .work-status .strich{margin:0;}
+  .forschung-kurz{grid-template-columns:minmax(0,1fr);gap:26px;}
+  .forschung-buch{justify-self:start;max-width:120px;}
+  .status-liste li{grid-template-columns:minmax(0,1fr);gap:4px;}
+  .invert{margin-top:120px;}
+  .invert-inner{padding-top:72px;padding-bottom:72px;}
+  .section{padding-bottom:80px;}
+  .essay,.reg-zeile{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .essay-tag,.reg-r{grid-column:1;}
+  .essay-date{order:-1;}
+  .op,.prompt{grid-template-columns:minmax(0,1fr);}
+  .op > *,.prompt > *{grid-column:1 !important;}
+  .op-top,.prompt-top{grid-row:auto !important;margin-bottom:12px;}
+  .prompt .wann{grid-row:auto !important;}
+  .hero-fakten > div{grid-template-columns:5.25rem minmax(0,1fr);gap:14px;}
+  .invert-text p{text-align:left;}  .paket-head{grid-template-columns:minmax(0,1fr);gap:10px;}
+  .foot-inner{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;}
+  .wege-zurueck a{grid-template-columns:2.25rem minmax(0,1fr);gap:16px;}
+  .wege-zurueck .go{display:none;}
+}
+@media (max-width:520px){
+  /* Nebeneinander bleibt der Vergleich sichtbar — dafür rücken die Zeilen enger. */
+  .weg-name{flex-direction:column;gap:2px;font-size:0.6875rem;}
+  .blatt-kopf{font-size:0.6875rem;}
+  .blatt-weg{padding-left:10px;}
+  .blatt-weg:first-child{padding-right:10px;}
+  .zeilen{padding-left:7px;}
+  .zeilen li{grid-template-columns:0.6875rem minmax(0,1fr);gap:4px;}
+  .zeilen .nr{font-size:0.6875rem;}
+  .zeilen .rech{font-size:0.8438rem;letter-spacing:-.01em;}
+  .blatt-stellung{font-size:0.9688rem;}
+  .blattprobe:has(.probe-auf[open]) [data-weg="a"] .fehler::after{left:-11px;width:6px;height:6px;margin-top:-3px;}
+  .probe-auf summary{flex-wrap:wrap;}
+  .probe-tab th:nth-child(1),.probe-tab td:nth-child(1){padding-right:6px;}
+  .probe-tab{font-size:0.75rem;}
+  .probe-tab td{font-size:0.875rem;}
+}
+@media (max-width:360px){
+  .blatt-wege{grid-template-columns:minmax(0,1fr);}
+  .blatt-weg + .blatt-weg{border-left:0;border-top:1px solid #DCDBD5;padding-left:0;}
+  .blatt-weg:first-child{padding-right:0;padding-left:0;}
+  .zeilen .rech{font-size:0.9375rem;}
+}
+@media (max-width:420px){
+  /* Die gesetzten Zeilen bleiben erhalten; die Größe folgt der Breite,
+     damit „Philosophie und KI" nicht vor „KI" umbricht. */
+  .hero h1{font-size:clamp(33px,10.2vw,2.75rem);}
+}
+@media (max-width:400px){
+  .signature-mark{display:none;}
+  .band-head{flex-wrap:wrap;row-gap:6px;}
+  .band-head .fill{flex-basis:40px;}
+  .probe-tab td{white-space:normal;}
 }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
-  .rise{opacity:1;transform:none;}
+  .js .rise{opacity:1;transform:none;}
 }
+
+/* ---------- Druck der Kernseiten: ruhig, schwarz auf weiß ---------- */
+@media print{
+  body{background:#fff;color:#222;}
+  .masthead,.rail,.skip,.filter-bar,.menu-toggle,.kopieren{display:none !important;}
+  h1,h2,h3,h4,.reg-t,.hero-lead,.verwandt-liste strong{color:#000 !important;}
+  .invert{background:#fff;}
+  .js .rise{opacity:1;transform:none;}
+  a{color:inherit;}
+}
+
+/* ---------- Typografie EB Garamond (29.09.2026) ----------
+   Liegt bewusst am Ende und stimmt die Größen und Gewichte auf Garamond ab. */
+/* Garamond hat eine kleine x-Höhe: Text auf die optische Größe von vorher bringen. */
+body{font-size:1.1875rem;line-height:1.55;font-variant-numeric:oldstyle-nums proportional-nums;
+  font-kerning:normal;font-feature-settings:'liga' 1,'kern' 1;}
+.sektion-kopf p{font-size:1.125rem;}
+.hero-body p,.hero-person{font-size:1.1875rem;}
+/* Überschriften: Garamond braucht keine Negativ-Sperrung, Gewicht 400/500 statt 340–380. */
+.hero h1{font-weight:400;letter-spacing:-.012em;line-height:1.02;font-size:clamp(44px,7vw,5.75rem);}
+.h2,.invert h2{font-weight:400;letter-spacing:-.006em;font-size:clamp(30px,3.6vw,2.875rem);}
+.reg-t{font-weight:500;letter-spacing:0;font-size:clamp(21px,2.1vw,1.6875rem);}
+.signature-name{font-weight:500;letter-spacing:0;font-size:1.3125rem;}
+.foot-claim,.bayes-hub-text,.verwandt-liste strong{letter-spacing:0;}
+/* Etiketten (früher Mono): etwas größer, Versalien gesperrt wie im Buchsatz. */
+.menu a,.menu-toggle,.mono,.rail-items a,.band-head .idx,.band-head .label,.band-head .more,
+.reg-m,.status-liste .s,.btn,.link-ink,.txtlink,.kontakt-adresse,.foot-note,.foot-links a,.signature-mark{font-size:0.8125rem;letter-spacing:.14em;font-weight:500;}
+.reg-datum,.reg-d{font-variant-numeric:oldstyle-nums;}
+
+/* Garamond hat nur die Gewichtsachse: Fraunces-Einstellungen (opsz/wght) neutralisieren, Gewicht über font-weight. */
+*,*::before,*::after{font-variation-settings:normal !important;}
+/* Nebentext: Garamond wirkt klein klein, eine Stufe größer. */
+.reg-d,.reg-r,.hero-fakten dd,.status-liste li,.forschung-lead{font-size:1.0625rem;}
+/* Lese- und Nebentext der Unterseiten: dieselbe Stufe größer wie auf der Startseite. */
+.werk-text,.work p,.paper-t,.intro-note,.intro-reihe p,.paket-head p,.essay p,
+.op .zweck,.prompt .zweck,.op-text,.anatomie-text,.querverweise a,.legal p,.legal li{font-size:1.0625rem;}
+.verwandt-liste .t,.verwandt-liste .ziel,.reg-auszug,.bayes-aeste p,.essay-dazu,.doku-hinweis,
+.werk-bilder figcaption,.inhalt-gruppe .n,.inhalt-gruppe .b,.werk-fuss,.hinweis-kasten p,.work-teil p,
+.paper-t .mit,.prompt .wann,.beispiel-hinweis,.nachsatz,.legal-toc a,.wege-zurueck .d{font-size:1rem;}

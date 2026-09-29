@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Perspektiven — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Einordnungen und Konzepte zum Einsatz von KI in der Schule — wie KI Unterricht und Didaktik verändert.">
@@ -12,7 +13,16 @@
 <meta property="og:url" content="https://michaelschippers.de/perspektiven.html">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
+<style>
+/* Die Druckfußzeile zusammenhalten; lange Navigation bekommt eine eigene Zeile. */
+@media print {
+  footer.foot { break-inside: avoid; }
+  .foot-inner { grid-template-columns: 1fr; gap: 12px; padding-block: 20px; }
+  .foot-links { gap: 4px 20px; }
+  .foot-links a { min-height: 20px; }
+}
+</style>
 </head>
 <body>
 
@@ -24,14 +34,14 @@
       <span class="signature-name">Michael Schippers</span>
       <span class="signature-mark">Oldenburg</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
-    <div class="menu" id="menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
-      <a href="perspektiven.html" class="is-here">Perspektiven</a>
+      <a href="perspektiven.html" aria-current="page">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
       <a href="index.html#person">Kontakt</a>
-    </div>
+    </nav>
   </div>
 </header>
 
@@ -39,59 +49,66 @@
 
 <section class="u-shell pagehead">
   <span class="mono">Perspektiven · Einordnungen</span>
-  <h1>Wie KI <em>Didaktik</em> verändert.</h1>
-  <p class="lead">Einordnungen dazu, wie KI Unterricht und Didaktik verändert, forschungsnah und aus der Schulpraxis. Die Beiträge sind auf Dauer angelegt, nicht auf Tagesaktualität.</p>
+  <h1>Wie KI Didaktik verändert.</h1>
+  <p class="lead">Studienlage, Unterrichtskonzepte und ein Werkstattbericht zum Einsatz von KI in Mathematik und Werte &amp; Normen.</p>
 </section>
 
 <section class="u-shell section">
-  <div class="essays">
+  <ol class="essays">
 
-    <a class="essay rise" href="beitraege/macht-ki-uns-duemmer.html" target="_blank" rel="noopener">
+    <li class="essay rise">
       <span class="essay-date">12. Juli 2026</span>
       <div>
-        <h3>Macht KI uns <em>dümmer</em>?</h3>
-        <p>Von der EEG-Studie des MIT bis zum Weltbank-Experiment in Nigeria: Was die Studienlage hergibt, wo die Warnbefunde tragen und wo nicht, und was die Debatte um den Taschenrechner dazu lehrt.</p>
+        <h2><a href="beitraege/macht-ki-uns-duemmer.html">Macht KI uns dümmer?</a></h2>
+        <p>EEG-Studie am MIT, Weltbank-Experiment in Nigeria: Was die Studienlage hergibt, wo die Warnbefunde tragen und wo nicht, und was die Debatte um den Taschenrechner dazu lehrt.</p>
+        <p class="essay-dazu">Dazu passend: <a href="operatoren.html">KI-Operatoren</a>, Aufgaben, die eigenes Denken voraussetzen.</p>
       </div>
-      <span class="essay-tag">Didaktik · Studienlage<span class="go">weiterlesen →</span></span>
-    </a>
+      <span class="essay-tag">Didaktik · Studienlage<br>4 Seiten A4 <span class="pfeil" aria-hidden="true">→</span></span>
+    </li>
 
-    <a class="essay rise" href="beitraege/maschine-als-gegenueber.html" target="_blank" rel="noopener">
+    <li class="essay rise">
       <span class="essay-date">25. Juni 2026</span>
       <div>
-        <h3>Die Maschine als <em>Gegenüber</em></h3>
-        <p>Fünf Verfahren, KI dialogisch im Werte-und-Normen-Unterricht einzusetzen, mit kopierfertigen Prompts, Ablauf, Bewertungsrahmen und einer Faustregel, wo die Maschine als Gesprächspartner taugt und wo nicht.</p>
+        <h2><a href="beitraege/maschine-als-gegenueber.html">Die Maschine als Gegenüber</a></h2>
+        <p>Fünf Verfahren, KI dialogisch im Werte-und-Normen-Unterricht einzusetzen, mit kopierfertigen Prompts, Ablauf und Bewertungsrahmen.</p>
+        <p class="essay-dazu">Dazu passend: die <a href="operatoren.html#werte-normen">Operatoren für Werte &amp; Normen</a>.</p>
       </div>
-      <span class="essay-tag">Werte &amp; Normen · Verfahren<span class="go">weiterlesen →</span></span>
-    </a>
+      <span class="essay-tag">Werte &amp; Normen · Verfahren<br>3 Seiten A4 <span class="pfeil" aria-hidden="true">→</span></span>
+    </li>
 
-    <a class="essay rise" href="beitraege/interessengeleitete-differenzierung.html" target="_blank" rel="noopener">
+    <li class="essay rise">
       <span class="essay-date">18. Juni 2026</span>
       <div>
-        <h3>Ein Arbeitsblatt, <em>zehn Welten</em></h3>
-        <p>Aufgaben, die am Interesse jedes Kindes ansetzen, und die Frage dahinter: Bringt der individuelle Zuschnitt überhaupt mehr als ein guter gemeinsamer Kontext für die ganze Klasse?</p>
+        <h2><a href="beitraege/interessengeleitete-differenzierung.html">Ein Arbeitsblatt, zehn Welten</a></h2>
+        <p>Aufgaben, die am Interesse jedes Kindes ansetzen, und die Frage dahinter: Bringt der individuelle Zuschnitt überhaupt mehr als ein guter gemeinsamer Kontext für die ganze Klasse? Geprüft gegen die Forschung und mit simulierten Schülerrollen, nicht mit einer echten Klasse.</p>
+        <p class="essay-dazu">Dazu passend: der Prompt <a href="prompts.html#prompt-1-1">Aufgabe differenzieren</a>.</p>
       </div>
-      <span class="essay-tag">Mathematik · Use-Case<span class="go">weiterlesen →</span></span>
-    </a>
+      <span class="essay-tag">Mathematik · Werkstattbericht<br>4 Seiten A4 <span class="pfeil" aria-hidden="true">→</span></span>
+    </li>
 
-    <a class="essay rise" href="beitraege/kalibrierung-blinder-fleck.html" target="_blank" rel="noopener">
+    <li class="essay rise">
       <span class="essay-date">11. Juni 2026</span>
       <div>
-        <h3>Wenn die KI sich zu <em>sicher</em> ist</h3>
+        <h2><a href="beitraege/kalibrierung-blinder-fleck.html">Wenn die KI sich zu sicher ist</a></h2>
         <p>Sprachmodelle klingen oft sicherer, als die Faktenlage hergibt. Ein Begriff aus der Wahrscheinlichkeitstheorie für die Schul-KI-Debatte: Kalibrierung, also das Verhältnis von geäußerter Sicherheit und tatsächlicher Trefferquote.</p>
+        <p class="essay-dazu">Dazu passend: der Operator <a href="operatoren.html#op-quellen">Das KI-Zitat am Original prüfen</a> und die <a href="forschung.html">Forschung zur Kohärenz</a>.</p>
       </div>
-      <span class="essay-tag">Didaktik · Kalibrierung<span class="go">weiterlesen →</span></span>
-    </a>
+      <span class="essay-tag">Didaktik · Kalibrierung<br>2 Seiten A4 <span class="pfeil" aria-hidden="true">→</span></span>
+    </li>
 
-    <a class="essay rise" href="beitraege/vier-ki-rollen.html" target="_blank" rel="noopener">
+    <li class="essay rise">
       <span class="essay-date">28. Mai 2026</span>
       <div>
-        <h3>Vier Rollen der <em>KI im Unterricht</em></h3>
+        <h2><a href="beitraege/vier-ki-rollen.html">Vier Rollen der KI im Unterricht</a></h2>
         <p>Tutor, Mentor, Co-Pilot, Lehrling: Dasselbe Sprachmodell kann vier verschiedene Aufgaben übernehmen. Ein Rollenmodell in Anlehnung an Ethan Mollick, übertragen auf Mathematik und Werte&nbsp;&amp;&nbsp;Normen, mit Praxisbeispielen und Grenzen.</p>
+        <p class="essay-dazu">Dazu passend: der Prompt <a href="prompts.html#prompt-2-1">KI-Tutoren einrichten</a>.</p>
       </div>
-      <span class="essay-tag">Didaktik · Rollenmodell<span class="go">weiterlesen →</span></span>
-    </a>
+      <span class="essay-tag">Didaktik · Rollenmodell<br>4 Seiten A4 <span class="pfeil" aria-hidden="true">→</span></span>
+    </li>
 
-  </div>
+  </ol>
+
+  <p class="doku-hinweis">Jeder Beitrag ist ein eigenständiges Dokument im A4-Format. Am Bildschirm liest es sich als Folge von Seiten; über „Als PDF speichern“ lässt es sich drucken oder ablegen.</p>
 </section>
 
 </main>
@@ -102,16 +119,17 @@
       <div class="foot-claim">teacher <em>on</em> the loop</div>
       <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
     </div>
-    <div class="foot-links">
-      <a href="perspektiven.html">Perspektiven</a>
+    <nav class="foot-links" aria-label="Fußzeile">
+      <a href="perspektiven.html" aria-current="page">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

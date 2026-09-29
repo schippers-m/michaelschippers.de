@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Werkzeuge — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="KI-Aufgabenformate, Prompt-Pakete, ein Arbeitsblatt und interaktive Mathe-Werkzeuge für den Fachunterricht.">
+<meta name="description" content="Interaktive Mathe-Werkzeuge, ein druckfertiges Arbeitsblatt, KI-Aufgabenformate und Prompt-Pakete für den Fachunterricht.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Werkzeuge für den Fachunterricht — Michael Schippers">
-<meta property="og:description" content="KI-Aufgabenformate, Prompt-Pakete, ein Arbeitsblatt und interaktive Mathe-Werkzeuge für den Fachunterricht.">
+<meta property="og:description" content="Interaktive Mathe-Werkzeuge, ein druckfertiges Arbeitsblatt, KI-Aufgabenformate und Prompt-Pakete für den Fachunterricht.">
 <meta property="og:url" content="https://michaelschippers.de/werke.html">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -24,121 +25,262 @@
       <span class="signature-name">Michael Schippers</span>
       <span class="signature-mark">Oldenburg</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
-    <div class="menu" id="menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="perspektiven.html">Perspektiven</a>
-      <a href="werke.html" class="is-here">Werkzeuge</a>
+      <a href="werke.html" aria-current="page">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
       <a href="index.html#person">Kontakt</a>
-    </div>
+    </nav>
   </div>
 </header>
 
 <main id="inhalt">
 
 <section class="u-shell pagehead">
-  <span class="mono">Werkzeugkasten</span>
-  <h1>Werkzeuge für den <em>Fachunterricht</em>.</h1>
-  <p class="lead">Werkzeuge und Aufgabenformate aus der Schulpraxis, überwiegend für Mathematik; die KI-Operatoren gibt es auch für Werte&nbsp;&amp;&nbsp;Normen.</p>
+  <span class="mono">Werkzeuge</span>
+  <h1>Werkzeuge für den Fachunterricht.</h1>
+  <p class="lead">Vier Arten von Arbeit aus der Schulpraxis: Software zum Ausprobieren, Material zum Ausdrucken, Aufgabenformate und Prompts. Das meiste ist für Mathematik; die KI-Operatoren gibt es auch für Werte&nbsp;&amp;&nbsp;Normen.</p>
 </section>
 
 <section class="u-shell section">
-  <div class="tools">
 
-    <article class="tool rise">
-      <div class="tool-top">
-        <span class="tool-num">01</span>
-        <span class="tool-kind">Didaktischer Leitfaden</span>
+  <!-- ============ 01 · Mathe-Werkzeuge (externe Reihe) ============
+       Titel und Kurzbeschreibungen nach der Übersicht auf
+       lern-werkzeuge.github.io (Stand 27.09.2026, alle 18 Links geprüft).
+       Die Reihe bleibt eigenständig; hier wird nichts eingebettet. -->
+  <article class="werk" id="mathe-werkzeuge" aria-labelledby="w1">
+    <div class="werk-meta">
+      <span class="werk-num">01</span>
+      <span class="werk-typ">Interaktive Software<br>ohne KI</span>
+      <span class="werk-fakt">18 Werkzeuge · Klasse 5 bis Oberstufe · 10 mit Begleitblatt</span>
+    </div>
+    <div>
+      <h2 id="w1">Mathe-Werkzeuge</h2>
+      <p class="werk-text">Achtzehn interaktive Werkzeuge, jedes um ein Modell gebaut: Waage, Bruchstreifen, Flächenmodell, Zahlengerade, Sehne und Tangente. Sie öffnen direkt im Browser, ohne Anmeldung. Zu zehn Werkzeugen gibt es ein Begleitblatt für Lehrkräfte. Die Reihe liegt auf einer eigenen Seite; die Links unten führen dorthin.</p>
+      <div class="werk-links">
+        <a class="txtlink" href="https://lern-werkzeuge.github.io/" target="_blank" rel="noopener">Zur Übersicht der Reihe <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="tool-fig" aria-hidden="true">
-        <!-- Aufgabe, die den Umweg über die KI verlangt: der Weg führt hindurch, nicht daran vorbei -->
-        <svg width="220" height="128" viewBox="0 0 220 128">
-          <path d="M 10 100 C 46 100, 62 64, 92 64" fill="none" stroke="#D8D7D2" stroke-width="1.3"/>
-          <rect x="92" y="44" width="40" height="40" fill="none" stroke="#D8D7D2" stroke-width="1.3"/>
-          <path d="M 132 64 C 162 64, 178 30, 210 30" fill="none" stroke="#D8D7D2" stroke-width="1.3"/>
-          <path d="M 10 100 C 80 100, 150 100, 210 100" fill="none" stroke="#94969C" stroke-width="1.2" stroke-dasharray="4 5"/>
-          <line x1="104" y1="56" x2="120" y2="72" stroke="#94969C" stroke-width="1.1"/>
-          <line x1="120" y1="56" x2="104" y2="72" stroke="#94969C" stroke-width="1.1"/>
-          <circle cx="210" cy="30" r="3" fill="#FAFAF8"/>
-          <circle cx="210" cy="100" r="3" fill="none" stroke="#94969C" stroke-width="1.2"/>
-        </svg>
-      </div>
-      <h3>KI-Operatoren</h3>
-      <p>Aufgaben, die KI-Nutzung nicht verbieten, sondern einfordern, für Mathematik und Werte&nbsp;&amp;&nbsp;Normen. Zu jedem Operator gibt es eine Beispielaufgabe, einen Bewertungshinweis und einen Datenschutzhinweis.</p>
-      <a class="txtlink" href="operatoren.html">Operatoren ansehen <span class="arr">→</span></a>
-    </article>
 
-    <article class="tool rise">
-      <div class="tool-top">
-        <span class="tool-num">02</span>
-        <span class="tool-kind">Didaktischer Leitfaden</span>
-      </div>
-      <div class="tool-fig" aria-hidden="true">
-        <!-- Ein Prompt, aufgeklappt: Bausteine, die einzeln austauschbar sind -->
-        <svg width="220" height="128" viewBox="0 0 220 128">
-          <rect x="26" y="20" width="168" height="18" fill="none" stroke="#D8D7D2" stroke-width="1.2"/>
-          <rect x="26" y="46" width="168" height="18" fill="none" stroke="#D8D7D2" stroke-width="1.2"/>
-          <rect x="26" y="72" width="168" height="18" fill="none" stroke="#94969C" stroke-width="1.2" stroke-dasharray="4 5"/>
-          <rect x="26" y="98" width="112" height="18" fill="none" stroke="#94969C" stroke-width="1.2" stroke-dasharray="4 5"/>
-          <line x1="38" y1="29" x2="96" y2="29" stroke="#D8D7D2" stroke-width="1.2"/>
-          <line x1="38" y1="55" x2="128" y2="55" stroke="#D8D7D2" stroke-width="1.2"/>
-          <line x1="38" y1="81" x2="76" y2="81" stroke="#94969C" stroke-width="1.2"/>
-          <circle cx="14" cy="55" r="3.6" fill="#FAFAF8"/>
-        </svg>
-      </div>
-      <h3>Prompt-Pakete</h3>
-      <p>Prompts für wiederkehrende Aufgaben: differenzieren, üben, Material erstellen, Rückmeldung geben. Aufgeklappt zeigt jeder Prompt seine Bausteine; so lässt er sich an die eigene Lerngruppe anpassen.</p>
-      <a class="txtlink" href="prompts.html">Pakete ansehen <span class="arr">→</span></a>
-    </article>
+      <figure class="werk-bilder">
+        <div class="werk-bilder-reihe">
+          <a href="https://lern-werkzeuge.github.io/gleichungs-waage.html" target="_blank" rel="noopener"><img src="assets/vorschau-gleichungs-waage.webp" width="756" height="776" loading="lazy" alt="Die Gleichungs-Waage: eine Waage mit 2x + 3 links und 11 rechts im Gleichgewicht, darunter die Schaltflächen „−3 beide Seiten“ und „−3 nur links, Falle“."></a>
+          <a href="https://lern-werkzeuge.github.io/bruch-labor.html" target="_blank" rel="noopener"><img src="assets/vorschau-bruch-labor.webp" width="756" height="792" loading="lazy" alt="Das Bruch-Labor: ein Rechteck als Flächenmodell für ½ · ½, der Überschneidungsbereich markiert, darunter vier Antwortmöglichkeiten."></a>
+        </div>
+        <figcaption>Zwei Werkzeuge der Reihe: die Gleichungs-Waage und das Bruch-Labor. Bildschirmfotos vom 27.09.2026, hier in Graustufen; im Original sind die Werkzeuge farbig.</figcaption>
+      </figure>
 
-    <article class="tool rise">
-      <div class="tool-top">
-        <span class="tool-num">03</span>
-        <span class="tool-kind">Arbeitsblatt · ohne KI</span>
+      <div class="werk-inhalt inhalt-gruppen">
+        <div class="inhalt-gruppe">
+          <h3>Gleichungen &amp; Terme</h3>
+          <ul>
+            <li><a href="https://lern-werkzeuge.github.io/waage.html" target="_blank" rel="noopener"><span class="n">Die Waage <span class="x">Begleitblatt</span></span><span class="b">Was bedeutet das Gleichheitszeichen?</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/gleichungs-waage.html" target="_blank" rel="noopener"><span class="n">Die Gleichungs-Waage <span class="x">Begleitblatt</span></span><span class="b">Auf beiden Seiten dasselbe tun, bis x allein steht.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/term-werkstatt.html" target="_blank" rel="noopener"><span class="n">Term-Werkstatt <span class="x">Begleitblatt</span></span><span class="b">Variablen einsetzen, Terme vergleichen und umformen.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/funktions-werkstatt.html" target="_blank" rel="noopener"><span class="n">Funktions-Werkstatt <span class="x">Begleitblatt</span></span><span class="b">Steigung und y-Achsenabschnitt in Tabelle, Graph und Term.</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Brüche</h3>
+          <ul>
+            <li><a href="https://lern-werkzeuge.github.io/bruch-labor.html" target="_blank" rel="noopener"><span class="n">Bruch-Labor <span class="x">Begleitblatt</span></span><span class="b">Multiplizieren und Dividieren am Flächenmodell und Bruchstreifen.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/bruch-plus-minus.html" target="_blank" rel="noopener"><span class="n">Bruch Plus/Minus <span class="x">Begleitblatt</span></span><span class="b">Addieren und Subtrahieren mit gemeinsamem Nenner.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/bruchstreifen-werkstatt.html" target="_blank" rel="noopener"><span class="n">Bruchstreifen-Werkstatt <span class="x">Begleitblatt</span></span><span class="b">Erweitern und Kürzen am Bruchstreifen.</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Zahlen &amp; Koordinaten</h3>
+          <ul>
+            <li><a href="https://lern-werkzeuge.github.io/zahlengerade.html" target="_blank" rel="noopener"><span class="n">Zahlengerade <span class="x">Begleitblatt</span></span><span class="b">Negative Zahlen: Addition, Subtraktion, Betrag.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/zahlenstrahl-labor.html" target="_blank" rel="noopener"><span class="n">Zahlenstrahl-Labor <span class="x">Begleitblatt</span></span><span class="b">Brüche und Dezimalzahlen ordnen.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/koordinaten-labor.html" target="_blank" rel="noopener"><span class="n">Koordinaten-Werkstatt <span class="x">GeoGebra</span></span><span class="b">Punkte ablesen, eintragen, spiegeln.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/dezimal-labor.html" target="_blank" rel="noopener"><span class="n">Dezimal-Labor</span><span class="b">Dezimalzahlen vergleichen, umwandeln, addieren.</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Geometrie</h3>
+          <ul>
+            <li><a href="https://lern-werkzeuge.github.io/symmetrie-labor.html" target="_blank" rel="noopener"><span class="n">Symmetrie-Werkstatt <span class="x">GeoGebra</span></span><span class="b">Achsen- und Punktsymmetrie erkennen und konstruieren.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/figuren-labor.html" target="_blank" rel="noopener"><span class="n">Figuren-Werkstatt <span class="x">GeoGebra</span></span><span class="b">Eigenschaften, Winkel, Klassifikation.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/pythagoras-labor.html" target="_blank" rel="noopener"><span class="n">Pythagoras-Labor <span class="x">GeoGebra</span></span><span class="b">Vom Sehen zum Beweisen am Flächenmodell.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/flaecheninhalt-labor.html" target="_blank" rel="noopener"><span class="n">Flächeninhalt-Labor</span><span class="b">Fläche und Umfang trennen, Höhe finden, Einheiten umrechnen.</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Stochastik &amp; Analysis</h3>
+          <ul>
+            <li><a href="https://lern-werkzeuge.github.io/zufalls-labor.html" target="_blank" rel="noopener"><span class="n">Zufalls-Labor <span class="x">Begleitblatt</span></span><span class="b">Wahrscheinlichkeit, Baumdiagramm, Simulation.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/hauptsatz-labor.html" target="_blank" rel="noopener"><span class="n">Hauptsatz-Labor <span class="x">GeoGebra</span></span><span class="b">Vom Flächenproblem zur Stammfunktion.</span></a></li>
+            <li><a href="https://lern-werkzeuge.github.io/ableitungs-werkstatt.html" target="_blank" rel="noopener"><span class="n">Ableitungs-Werkstatt</span><span class="b">Von der Sehne zur Tangente.</span></a></li>
+          </ul>
+        </div>
       </div>
-      <div class="tool-fig" aria-hidden="true">
-        <!-- Zwei Lösungswege, einer bricht ab: die Rückprobe entscheidet -->
-        <svg width="220" height="128" viewBox="0 0 220 128">
-          <path d="M 14 64 L 62 64" fill="none" stroke="#D8D7D2" stroke-width="1.3"/>
-          <path d="M 62 64 L 112 22 L 196 22" fill="none" stroke="#D8D7D2" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M 62 64 L 112 106 L 158 106" fill="none" stroke="#94969C" stroke-width="1.3" stroke-dasharray="4 5" stroke-linejoin="round"/>
-          <line x1="170" y1="98" x2="186" y2="114" stroke="#94969C" stroke-width="1.3"/>
-          <line x1="186" y1="98" x2="170" y2="114" stroke="#94969C" stroke-width="1.3"/>
-          <circle cx="196" cy="22" r="3.4" fill="#FAFAF8"/>
-          <circle cx="62" cy="64" r="4.6" fill="none" stroke="#D8D7D2" stroke-width="1.4"/>
-        </svg>
-      </div>
-      <h3>Fehlersuche</h3>
-      <p>Diagnose-Arbeitsblatt für Jahrgang 8: Zu jeder Aufgabe gibt es zwei Rechnungen, eine davon enthält einen Fehler. Zwei Niveaus, mit Tipp und ohne. Sicher entscheiden lässt sich nur mit der Probe. Druckfertig, mit Lösungsblatt für die Lehrkraft.</p>
-      <a class="txtlink" href="uebersichten/fehlersuche-arbeitsblatt.html" target="_blank" rel="noopener">Arbeitsblatt ansehen <span class="arr">→</span></a>
-    </article>
+      <p class="werk-fuss">Alle Links öffnen die externe Reihe auf <strong>lern-werkzeuge.github.io</strong> in einem neuen Tab. Die mit <strong>GeoGebra</strong> markierten Werkzeuge laden dort GeoGebra von geogebra.org und brauchen dafür eine Internetverbindung; die übrigen laufen ohne. Die Werkzeuge speichern und senden keine Eingaben.</p>
+    </div>
+  </article>
 
-    <article class="tool rise">
-      <div class="tool-top">
-        <span class="tool-num">04</span>
-        <span class="tool-kind">Interaktiv · Klasse 5 bis Oberstufe</span>
+  <!-- ============ 02 · Fehlersuche ============ -->
+  <article class="werk" id="fehlersuche" aria-labelledby="w2">
+    <div class="werk-meta">
+      <span class="werk-num">02</span>
+      <span class="werk-typ">Druckmaterial<br>ohne KI</span>
+      <span class="werk-fakt">Jahrgang 8 · 2 Blätter A4 · mit Lösungsblatt</span>
+    </div>
+    <div>
+      <h2 id="w2">Fehlersuche</h2>
+      <p class="werk-text">Diagnose-Arbeitsblatt: Zu jeder Aufgabe gibt es zwei Rechnungen, eine davon enthält einen Fehler. Zwei Niveaus, mit Tipp und ohne. Sicher entscheiden lässt sich nur mit der Probe. Das Lösungsblatt für die Lehrkraft nennt Fehlerort, Fehlertyp und das Fehlermuster als Wenn-dann-Regel.</p>
+      <div class="werk-links">
+        <a class="txtlink" href="uebersichten/fehlersuche-arbeitsblatt.html">Arbeitsblatt ansehen und drucken <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <div class="tool-fig" aria-hidden="true">
-        <!-- Die Waage: im Gleichgewicht (tragfähig), gekippt (Alternative), Drehpunkt als Fokus -->
-        <svg width="220" height="128" viewBox="0 0 220 128">
-          <line x1="110" y1="52" x2="110" y2="112" stroke="#484B51" stroke-width="1"/>
-          <line x1="84" y1="112" x2="136" y2="112" stroke="#484B51" stroke-width="1"/>
-          <line x1="40" y1="52" x2="180" y2="52" stroke="#D8D7D2" stroke-width="1.3"/>
-          <line x1="40" y1="52" x2="40" y2="78" stroke="#D8D7D2" stroke-width="1.1"/>
-          <line x1="180" y1="52" x2="180" y2="78" stroke="#D8D7D2" stroke-width="1.1"/>
-          <path d="M 22 78 Q 40 92 58 78 Z" fill="none" stroke="#D8D7D2" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M 162 78 Q 180 92 198 78 Z" fill="none" stroke="#D8D7D2" stroke-width="1.3" stroke-linejoin="round"/>
-          <line x1="40" y1="34" x2="180" y2="70" stroke="#94969C" stroke-width="1.2" stroke-dasharray="4 5"/>
-          <circle cx="110" cy="52" r="3.4" fill="#FAFAF8"/>
-        </svg>
+      <!-- Aufgabe 1 zum Ausprobieren: Rechnungen wörtlich aus dem Arbeitsblatt,
+           Randnotizen weggelassen; bei Änderungen am Blatt hier nachziehen. -->
+      <div class="probe werk-probe" id="probe">
+        <p class="probe-legende"><span class="mono">Zum Ausprobieren</span> Aufgabe&nbsp;1 des Blatts. Beide Rechnungen sehen gleich sauber aus, genau eine enthält einen Fehler.</p>
+        <figure class="blattprobe" aria-labelledby="blatt-aufgabe">
+      <figcaption class="blatt-kopf"><span>Mathematik · Jahrgang 8</span><span>Aufgabe 1 · Niveau *</span></figcaption>
+      <p class="blatt-stellung" id="blatt-aufgabe">Löse die Gleichung <span class="formel">3 · (<i>x</i> − 4) = 2<i>x</i> + 5</span>.</p>
+      <div class="blatt-wege">
+        <div class="blatt-weg" data-weg="a">
+          <p class="weg-name"><span>Rechnung A</span><span class="weg-urteil">trägt nicht</span></p>
+          <ol class="zeilen" aria-label="Rechnung A">
+            <li><span class="nr">1</span><span class="rech">3 · (x − 4) = 2x + 5</span></li>
+            <li><span class="nr">2</span><span class="rech">3x − 12 = 2x + 5</span></li>
+            <li class="fehler"><span class="nr">3</span><span class="rech">3x − 2x = 5 − 12</span></li>
+            <li class="ergebnis"><span class="nr">4</span><span class="rech">x = −7</span></li>
+          </ol>
+        </div>
+        <div class="blatt-weg" data-weg="b">
+          <p class="weg-name"><span>Rechnung B</span><span class="weg-urteil">trägt</span></p>
+          <ol class="zeilen" aria-label="Rechnung B">
+            <li><span class="nr">1</span><span class="rech">3 · (x − 4) = 2x + 5</span></li>
+            <li><span class="nr">2</span><span class="rech">3x − 12 = 2x + 5</span></li>
+            <li><span class="nr">3</span><span class="rech">3x − 2x = 5 + 12</span></li>
+            <li class="ergebnis"><span class="nr">4</span><span class="rech">x = 17</span></li>
+          </ol>
+        </div>
       </div>
-      <h3>Mathe-Werkzeuge</h3>
-      <p>Achtzehn interaktive Werkzeuge, jedes um ein bewährtes Modell gebaut: Waage, Bruchstreifen, Flächenmodell, Zahlengerade, Sehne und Tangente. Sie öffnen direkt im Browser, ohne Anmeldung; zu zehn Werkzeugen gibt es ein Begleitblatt für Lehrkräfte.</p>
-      <a class="txtlink" href="https://lern-werkzeuge.github.io/" target="_blank" rel="noopener">Werkzeuge öffnen <span class="arr">→</span></a>
-    </article>
 
+      <details class="probe-auf">
+        <summary><span class="frage">Welche ist falsch? Erst entscheiden, dann prüfen.</span><span class="knopf"><span class="auf">Probe machen</span><span class="zu">Probe schließen</span></span></summary>
+        <div class="probe-inhalt">
+          <table class="probe-tab">
+            <caption>Probe: beide Ergebnisse in die Gleichung einsetzen</caption>
+            <thead><tr><th scope="col">Ergebnis</th><th scope="col">links 3 · (x − 4)</th><th scope="col">rechts 2x + 5</th><th scope="col"><span class="visually-hidden">Urteil</span></th></tr></thead>
+            <tbody>
+              <tr><td>x = −7</td><td>3 · (−11) = −33</td><td>−14 + 5 = −9</td><td class="u">stimmt nicht</td></tr>
+              <tr><td>x = 17</td><td>3 · 13 = 39</td><td>34 + 5 = 39</td><td class="u">stimmt</td></tr>
+            </tbody>
+          </table>
+          <p class="probe-befund"><b>Fehlermuster in Zeile 3 von A</b><span class="wd">Wenn</span> ein Summand beim Umstellen die Seite wechselt, <span class="wd">dann</span> behält er sein Vorzeichen, statt es umzukehren.</p>
+          <p class="probe-hinweis">Ohne Probe bleibt die Wahl zwischen A und B geraten; mit Probe ist sie in einer Minute entschieden. Das Lösungsblatt führt die Fehlermuster beider Aufgaben so auf.</p>
+        </div>
+      </details>
+    </figure>
+      </div>
+      <div class="werk-inhalt inhalt-gruppen">
+        <div class="inhalt-gruppe">
+          <h3>Blatt 1 · Arbeitsblatt</h3>
+          <ul>
+            <li><span class="ohne-link"><span class="n">Aufgabe 1 · Gleichung <span class="x">Niveau *</span></span><span class="b">3 · (x − 4) = 2x + 5, mit Tipp zum Umstellen</span></span></li>
+            <li><span class="ohne-link"><span class="n">Aufgabe 2 · Prozente <span class="x">Niveau **</span></span><span class="b">Preis vor dem Rabatt, ohne Tipp</span></span></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Blatt 2 · Lösungen</h3>
+          <ul>
+            <li><span class="ohne-link"><span class="n">Verfahrensfehler</span><span class="b">Vorzeichen beim Umstellen behalten</span></span></li>
+            <li><span class="ohne-link"><span class="n">Fehlvorstellung</span><span class="b">Prozentsatz auf den falschen Grundwert bezogen</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 03 · KI-Operatoren ============ -->
+  <article class="werk" id="operatoren" aria-labelledby="w3">
+    <div class="werk-meta">
+      <span class="werk-num">03</span>
+      <span class="werk-typ">Aufgabenformate<br>mit KI</span>
+      <span class="werk-fakt">6 Operatoren · je 3 für Mathematik und Werte &amp; Normen</span>
+    </div>
+    <div>
+      <h2 id="w3">KI-Operatoren</h2>
+      <p class="werk-text">Aufgaben, die KI-Nutzung nicht verbieten, sondern einfordern. Bewertet wird das eigene Denken im Umgang mit der Maschine: einen eingebauten Fehler finden, einer Position widersprechen, ein Zitat am Original prüfen. Zu jedem Operator gibt es eine Beispielaufgabe, einen Bewertungshinweis und einen Datenschutzhinweis.</p>
+      <div class="werk-links">
+        <a class="txtlink" href="operatoren.html">Operatoren ansehen <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="werk-inhalt inhalt-gruppen">
+        <div class="inhalt-gruppe">
+          <h3>Mathematik</h3>
+          <ul>
+            <li><a href="operatoren.html#op-vermuten"><span class="n">Erst urteilen, dann die KI fragen</span><span class="b">vermuten &amp; bestätigen lassen</span></a></li>
+            <li><a href="operatoren.html#op-fehlvorstellung"><span class="n">Die Fehlvorstellung dahinter benennen</span><span class="b">Fehlvorstellung diagnostizieren</span></a></li>
+            <li><a href="operatoren.html#op-dokumentieren"><span class="n">Den Lösungsweg protokollieren</span><span class="b">dokumentieren</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Werte &amp; Normen</h3>
+          <ul>
+            <li><a href="operatoren.html#op-widersprechen"><span class="n">Die KI-Position angreifen</span><span class="b">widersprechen</span></a></li>
+            <li><a href="operatoren.html#op-quellen"><span class="n">Das KI-Zitat am Original prüfen</span><span class="b">Quellen prüfen</span></a></li>
+            <li><a href="operatoren.html#op-perspektiven"><span class="n">Drei KI-Urteile gegeneinanderstellen</span><span class="b">Perspektiven vergleichen</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 04 · Prompt-Pakete ============ -->
+  <article class="werk" id="prompt-pakete" aria-labelledby="w4">
+    <div class="werk-meta">
+      <span class="werk-num">04</span>
+      <span class="werk-typ">Prompt-Anleitungen<br>mit KI</span>
+      <span class="werk-fakt">7 Prompts in 4 Paketen · Beispiele Sek I</span>
+    </div>
+    <div>
+      <h2 id="w4">Prompt-Pakete</h2>
+      <p class="werk-text">Prompts für wiederkehrende Aufgaben: differenzieren, üben, Material erstellen, Rückmeldung geben. Aufgeklappt zeigt jeder Prompt seine Bausteine; so lässt er sich an die eigene Lerngruppe anpassen. Ein Prompt beschreibt, was ein KI-Chat erzeugen soll. Ob das Ergebnis fachlich trägt, prüft man danach selbst.</p>
+      <div class="werk-links">
+        <a class="txtlink" href="prompts.html">Pakete ansehen <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="werk-inhalt inhalt-gruppen">
+        <div class="inhalt-gruppe">
+          <h3>Differenzieren &amp; Prüfen</h3>
+          <ul>
+            <li><a href="prompts.html#prompt-1-1"><span class="n">Aufgabe differenzieren</span></a></li>
+            <li><a href="prompts.html#prompt-1-2"><span class="n">LZK bauen</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Üben &amp; Festigen</h3>
+          <ul>
+            <li><a href="prompts.html#prompt-2-1"><span class="n">KI-Tutoren einrichten</span></a></li>
+            <li><a href="prompts.html#prompt-2-2"><span class="n">Escape-Room-Übung</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Material erstellen</h3>
+          <ul>
+            <li><a href="prompts.html#prompt-3-1"><span class="n">Erklärtext &amp; Tafelbild</span></a></li>
+            <li><a href="prompts.html#prompt-3-2"><span class="n">Unterrichtsbroschüre</span></a></li>
+          </ul>
+        </div>
+        <div class="inhalt-gruppe">
+          <h3>Rückmeldung geben</h3>
+          <ul>
+            <li><a href="prompts.html#prompt-4-1"><span class="n">Rückmeldung statt Note</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="hinweis-kasten">
+    <p class="mono">Zur Einordnung</p>
+    <p>Die Mathe-Werkzeuge und das Arbeitsblatt funktionieren ohne KI. Operatoren und Prompt-Pakete sind Anleitungen: Sie beschreiben Aufgaben und Prompts für ein KI-Chat-Werkzeug, das die Schule bereitstellt, und sind selbst kein Programm. Ein Prompt, der einen Tutor oder ein Übungsspiel einrichtet, liefert deshalb erst im jeweiligen Chat-Werkzeug ein Ergebnis, und das gehört vor dem Einsatz fachlich geprüft.</p>
   </div>
+
 </section>
 
 </main>
@@ -149,16 +291,17 @@
       <div class="foot-claim">teacher <em>on</em> the loop</div>
       <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Fußzeile">
       <a href="perspektiven.html">Perspektiven</a>
-      <a href="werke.html">Werkzeuge</a>
+      <a href="werke.html" aria-current="page">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

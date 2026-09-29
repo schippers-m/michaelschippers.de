@@ -417,10 +417,15 @@ figure.fig.tight { margin: 0 0 6px; }
 }
 
 </style>
+<link rel="stylesheet" href="../dokumente.css?v=4">
 </head>
 <body class="sw-screen">
 
-<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
+<nav class="doc-leiste screen-only" aria-label="Dokument">
+  <a href="../perspektiven.html"><span aria-hidden="true">←</span> Perspektiven</a>
+  <span class="doc-ort">Michael Schippers · Perspektive</span>
+  <button type="button" onclick="window.print()">Als PDF speichern</button>
+</nav>
 
 <!-- ============ SEITE 1 — Die Sorge und ihre Befunde ============ -->
 <section class="sheet" data-screen-label="Seite 1 — Die Sorge und ihre Befunde">
@@ -435,12 +440,12 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 
   <p class="kicker">Die Studienlage · geordnet statt zugespitzt</p>
-  <h1 class="title">Macht KI uns <em>dümmer?</em></h1>
+  <h1 class="title">Macht KI uns dümmer?</h1>
   <p class="subtitle">Was die Forschung zur Sorge vor dem Verlernen zeigt und was sie offenlässt.</p>
-  <p class="lead">Kaum eine Sorge begleitet den Einzug der KI in die Schule so beharrlich wie diese: Wer denken lässt, verlernt das Denken. Die Sorge ist ernst zu nehmen; sie hat inzwischen Befunde auf ihrer Seite. Aber dieselbe Forschung, die vor dem Verlernen warnt, zeigt bemerkenswert genau, unter welchen Bedingungen das Gegenteil eintritt. Eine Übersicht in beide Richtungen, mit einer These am Ende.</p>
+  <p class="lead">Wer denken lässt, verlernt das Denken: Die Sorge hat inzwischen Befunde auf ihrer Seite. Andere Studien zeigen Lerngewinne unter bestimmten Nutzungsbedingungen. Eine Übersicht in beide Richtungen, mit einer These am Ende.</p>
 
   <div class="sec" style="margin-top:14px;"><span class="sec-num">01</span><span class="sec-text">Die Sorge hat Befunde</span><span class="sec-rule"></span></div>
-  <p class="body">Vier Arbeiten aus dem Jahr 2025 werden am häufigsten angeführt, wenn vom Verlernen die Rede ist. Sie stammen aus vier verschiedenen Feldern und ein ernstzunehmendes Bild zeichnen:</p>
+  <p class="body">Vier Arbeiten aus dem Jahr 2025 werden am häufigsten angeführt, wenn vom Verlernen die Rede ist. Sie stammen aus vier verschiedenen Feldern und zeichnen zusammen ein ernstzunehmendes Bild:</p>
 
   <div class="grid" style="margin-top:6px;">
     <div class="card">
@@ -494,27 +499,27 @@ figure.fig.tight { margin: 0 0 6px; }
   <p class="finding"><b>Der stärkste Befund ist der engste.</b> Die Endoskopie-Studie misst reales Verhalten mit Patientenrelevanz, allerdings für eine perzeptuell-motorische Routine in einem Fachgebiet, ohne Randomisierung. Von dort zu „KI macht dümmer“ ist es ein weiter Sprung.</p>
 
   <div class="gate-note" style="margin-top:4px;">
-    <span class="gn-lab">Die nüchterne Zwischenbilanz</span>
-    <p>Es gibt keinen Beleg, dass KI-Nutzung als solche die Denkfähigkeit dauerhaft mindert; dafür fehlen die Langzeitdaten. Es gibt aber konsistente, methodisch unterschiedliche Hinweise auf einen realen Mechanismus: <strong>Wer die eigentliche Denkarbeit unbegleitet an die Maschine abgibt, übt sie nicht, und was nicht geübt wird, verkümmert.</strong> Der Mechanismus ist alt und gut belegt; neu ist nur, wie mühelos KI das Abgeben macht.</p>
+    <span class="gn-lab">Zwischenbilanz</span>
+    <p>Die dargestellten Befunde belegen keinen allgemeinen, dauerhaften Verlust von Denkfähigkeit durch KI-Nutzung. Sie geben Anlass, Auslagern und eigenes Prüfen genauer zu unterscheiden. Meine didaktische Lesart: Wo die KI den geforderten Denkprozess übernimmt, fehlt eine Gelegenheit, ihn selbst zu üben. Ob daraus ein dauerhafter Fertigkeitsverlust entsteht, beantworten diese Studien nicht gemeinsam.</p>
   </div>
 
   <div class="sec" style="margin-top:16px;"><span class="sec-num">03</span><span class="sec-text">Derselbe Autor, zwei Ergebnisse</span><span class="sec-rule"></span></div>
-  <p class="body">Wie sehr es auf die Nutzungsweise ankommt, zeigt ausgerechnet der Autor der bekanntesten Warn-Studie: Michael Gerlich hat 2025 zweimal publiziert, einmal korrelativ, einmal experimentell. Nebeneinander gelesen entsteht das eigentliche Bild:</p>
+  <p class="body">Michael Gerlich hat 2025 zweimal publiziert, einmal korrelativ, einmal experimentell. Der Vergleich legt nahe, genauer auf die Nutzungsweise zu schauen:</p>
 
   <div class="grid" style="margin-top:6px;">
     <div class="card">
       <div class="card-head"><span class="card-num dia">—</span><h3 class="card-title">Unbegleitete Nutzung</h3></div>
-      <p class="card-body">Die Befragungsstudie: je mehr alltägliche, ungeleitete KI-Nutzung, desto mehr kognitives Auslagern und desto niedrigere Werte im kritischen Denken. Das Auslagern geschieht beiläufig; niemand entscheidet sich bewusst dafür.</p>
+      <p class="card-body">Die Befragungsstudie: je mehr alltägliche, ungeleitete KI-Nutzung, desto mehr kognitives Auslagern und desto niedrigere Werte im kritischen Denken. Die Befragung klärt nicht, wie bewusst das Auslagern erfolgt.</p>
       <p class="card-cite">Gerlich (2025): <em>Societies</em> 15(1), Querschnitt, n=666.</p>
     </div>
     <div class="card key">
       <div class="card-head"><span class="card-num dia">→</span><h3 class="card-title">Strukturierte Nutzung</h3></div>
-      <p class="card-body">Das Experiment: Wer mit strukturierten Prompts arbeitete, die Denkschritte explizit einfordern, statt Antworten abzurufen, lagerte <strong>weniger</strong> aus und verbesserte kritisches Denken und Engagement messbar.</p>
+      <p class="card-body">Das Experiment: Wer mit strukturierten Prompts arbeitete, die Denkschritte explizit einfordern, statt Antworten abzurufen, berichtete <strong>weniger</strong> Auslagern und mehr reflektiertes Engagement; die Antworten wurden in der Begründungsqualität besser bewertet. Ein dauerhafter Kompetenzzuwachs wurde nicht gemessen.</p>
       <p class="card-cite">Gerlich (2025): From Offloading to Engagement. <em>Data</em> 10(11), Experiment, n=150.</p>
     </div>
   </div>
 
-  <p class="body" style="margin-top:12px;">Die Trennlinie verläuft in beiden Arbeiten an derselben Stelle: nicht zwischen Nutzung und Verzicht, sondern zwischen zwei Arten der Nutzung. Aus „Macht KI dümmer?“ wird damit die bessere Frage: <strong>Welche Nutzung schadet, welche nützt?</strong></p>
+  <p class="body" style="margin-top:12px;">Die Arbeiten unterscheiden sich im Design: Die Befragung zeigt Zusammenhänge, das Experiment vergleicht Nutzungsbedingungen.</p>
 
   <div class="foot">
     <span>macht-ki-uns-duemmer · Seite 2/4</span>
@@ -535,7 +540,7 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 
   <div class="sec"><span class="sec-num">04</span><span class="sec-text">Wann KI das Lernen nachweislich fördert</span><span class="sec-rule"></span></div>
-  <p class="body">Die Gegenevidenz stammt aus experimenteller Forschung und hat eine auffällige Gemeinsamkeit: In keiner der Studien tritt der positive Effekt durch das Werkzeug allein ein; er hängt jeweils an der didaktischen Rahmung.</p>
+  <p class="body">Die Gegenevidenz stammt aus experimenteller Forschung. Der Harvard-Tutor und das Nigeria-Experiment verbinden KI mit didaktischer Gestaltung. Die Metaanalyse bündelt unterschiedliche Interventionen; sie isoliert keinen gemeinsamen Wirkmechanismus.</p>
 
   <div class="grid-3" style="margin-top:6px;">
     <div class="card key">
@@ -545,12 +550,12 @@ figure.fig.tight { margin: 0 0 6px; }
     </div>
     <div class="card key">
       <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Die Meta-Analyse</h3></div>
-      <p class="card-body">Systematischer Review von <strong>69 experimentellen Studien</strong> (2022–2024): über die gepoolten Effektstärken hinweg ein deutlicher positiver Gesamteffekt auf die Lernleistung (g⁺&nbsp;≈&nbsp;0,71). Die Autoren mahnen selbst zur Vorsicht: fehlende Power-Analysen, Messung meist unmittelbar nach der Intervention.</p>
+      <p class="card-body">Systematischer Review von 69 experimentellen Studien (2022–2024): über die gepoolten Effektstärken hinweg ein deutlicher positiver Gesamteffekt auf die Lernleistung (g⁺&nbsp;≈&nbsp;0,71). Die Autoren mahnen selbst zur Vorsicht: fehlende Power-Analysen, Messung meist unmittelbar nach der Intervention.</p>
       <p class="card-cite">Deng et&nbsp;al. (2025): <em>Computers&nbsp;&amp;&nbsp;Education</em> 227.</p>
     </div>
     <div class="card key">
       <div class="card-head"><span class="card-num">3</span><h3 class="card-title">Der begleitete Einsatz</h3></div>
-      <p class="card-body">Weltbank-Experiment in Nigeria, rund 800 Schüler:innen: sechs Wochen Englisch-Förderung am Chatbot, zweimal wöchentlich, aber <strong>unter Anleitung von Lehrkräften</strong>. Ergebnis: +0,31 Standardabweichungen im Gesamttest (Englisch allein +0,23); die Lerngewinne entsprechen nach Rechnung der Autoren 1,5 bis 2 Jahren regulärer Beschulung.</p>
+      <p class="card-body">Weltbank-Experiment in Nigeria, rund 800 Schüler:innen: sechs Wochen Englisch-Förderung am Chatbot, zweimal wöchentlich, unter Anleitung von Lehrkräften. Ergebnis: +0,31 Standardabweichungen im Gesamttest (Englisch allein +0,23); die Lerngewinne entsprechen nach Rechnung der Autoren 1,5 bis 2 Jahren regulärer Beschulung.</p>
       <p class="card-cite">De&nbsp;Simone et&nbsp;al. (2025): World Bank Policy Research WP 11125.</p>
     </div>
   </div>
@@ -558,11 +563,11 @@ figure.fig.tight { margin: 0 0 6px; }
   <p class="body" style="margin-top:12px;">In dieselbe Richtung geht die Einordnung der OECD: Generative KI stütze das Lernen, wo klare didaktische Prinzipien den Einsatz führen; werde die Aufgabe dagegen ohne pädagogische Rahmung an die Maschine abgegeben, steige lediglich die Leistung im Produkt, ohne dass etwas gelernt werde (OECD, <em>Digital Education Outlook 2026</em>).</p>
 
   <div class="gate-note">
-    <span class="gn-lab">Ehrlichkeit auch hier</span>
-    <p>Auch die Gegenevidenz hat Grenzen: Die Interventionen sind kurz, viele Studien stammen aus der Hochschule, und das Feld hat ein Publikationsbias-Problem: Eine der meistzitierten Meta-Analysen (mit einem Gesamteffekt von g&nbsp;=&nbsp;0,87) wurde im April 2026 wegen Unstimmigkeiten in der Meta-Analyse <strong>zurückgezogen</strong>. Die Größenordnungen sind also mit Vorsicht zu lesen. Stabil über alle verbliebenen Studien hinweg ist etwas anderes: <strong>der Bedingungs-Befund.</strong> Wo KI Lernen fördert, ist die Denkarbeit strukturiert beim Lernenden geblieben.</p>
+    <span class="gn-lab">Grenzen der Gegenevidenz</span>
+    <p>Auch die Gegenevidenz hat Grenzen: Die Interventionen sind kurz, viele Studien stammen aus der Hochschule, und das Feld hat ein Publikationsbias-Problem: Eine der meistzitierten Meta-Analysen (mit einem Gesamteffekt von g&nbsp;=&nbsp;0,87) wurde im April 2026 wegen Unstimmigkeiten in der Meta-Analyse <strong>zurückgezogen</strong>. Die Größenordnungen sind also mit Vorsicht zu lesen. Die positiven Einzelstudien sprechen für bewusst gestaltete Lernangebote. Daraus folgt weder, dass didaktische Rahmung allein den Effekt verursacht, noch, dass alle Studien dieselbe Bedingung nachweisen.</p>
   </div>
 
-  <p class="body" style="margin-top:12px;">Damit liegen beide Seiten der Studienlage überraschend nah beieinander. Die Warn-Studien zeigen: Unbegleitetes Abgeben der Denkarbeit schadet. Die Förder-Studien zeigen: Gerahmtes Delegieren bei gehaltener Denkarbeit nützt. Beide beschreiben denselben Zusammenhang, nur von verschiedenen Seiten.</p>
+  <p class="body" style="margin-top:12px;">Meine didaktische Deutung dieser unterschiedlichen Befunde: Die Nutzungsweise sollte im Mittelpunkt stehen.</p>
 
   <div class="foot">
     <span>macht-ki-uns-duemmer · Seite 3/4</span>
@@ -583,29 +588,23 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 
   <div class="sec"><span class="sec-num">05</span><span class="sec-text">Ein Déjà-vu: der Taschenrechner</span><span class="sec-rule"></span></div>
-  <p class="body">Die Debatte wirkt neu, ihr Muster ist es nicht: Als der Taschenrechner in die Schulen kam, protestierten 1986 Lehrkräfte vor der NCTM-Jahrestagung; auf einem Schild stand: <em>„The Button’s Nothin’ ’Til the Brain’s Trained.“</em> Die Bilanz vier Jahrzehnte später:</p>
+  <p class="body">Die Debatte wirkt neu, ihr Muster ist es nicht: Als der Taschenrechner in die Schulen kam, protestierten 1986 Lehrkräfte vor der NCTM-Jahrestagung; auf einem Schild stand: „The Button’s Nothin’ ’Til the Brain’s Trained.“ Die Bilanz vier Jahrzehnte später:</p>
 
   <div class="loop" style="margin-top:2px;">
     <div class="loop-step"><span class="loop-time">1980</span><span class="loop-text"><b>NCTM empfiehlt</b> Taschenrechner auf allen Klassenstufen.</span></div>
     <div class="loop-step"><span class="loop-time">1986</span><span class="loop-text"><b>Protest &amp; erste Bilanz.</b> Die erste Meta-Analyse wertet 79 Studien aus: Grundfertigkeiten und Problemlösen verbessern sich, mit einer Ausnahme.</span></div>
-    <div class="loop-step adapt"><span class="loop-time">Kl. 4</span><span class="loop-text"><b>Die berechtigte Sorge.</b> In Klasse 4, mitten im Fertigkeitserwerb, hemmte Dauereinsatz das Rechnenlernen. Die Sorge war also berechtigt, allerdings nur für die Erwerbsphase.</span></div>
+    <div class="loop-step adapt"><span class="loop-time">Kl. 4</span><span class="loop-text"><b>Die berechtigte Sorge.</b> Für Klasse 4 berichtet die Analyse Nachteile anhaltender Nutzung für Grundrechenfertigkeiten. Der Befund betrifft diese Altersstufe und den untersuchten Einsatz, nicht jede Erwerbsphase.</span></div>
     <div class="loop-step"><span class="loop-time">2003–06</span><span class="loop-text"><b>Zwei weitere Meta-Analysen</b> (54 bzw. 42 Studien): Bei integriertem Einsatz verbessern sich prozedurale wie konzeptuelle Leistungen, moderat, aber konsistent.</span></div>
     <div class="loop-step"><span class="loop-time">2004</span><span class="loop-text"><b>Niedersachsen macht den GTR zur Pflicht</b>; seitdem ist er Standard bis ins Zentralabitur.</span></div>
   </div>
 
-  <p class="body" style="margin-top:12px;">Entscheidend ist, <strong>was der Taschenrechner freigesetzt hat</strong>: Wo Rechenroutine delegiert werden durfte, wurde Unterricht frei für Aufgaben, die vorher am Aufwand scheiterten: Modellieren mit realistischen Daten, Funktionsscharen erkunden, Konzeptverständnis statt Kalkül-Drill.</p>
+  <p class="body" style="margin-top:12px;">Entscheidend ist, was der Taschenrechner freigesetzt hat: Wo Rechenroutine delegiert werden durfte, wurde Unterricht frei für Aufgaben, die vorher am Aufwand scheiterten: Modellieren mit realistischen Daten, Funktionsscharen, Konzeptverständnis.</p>
 
   <div class="sec" style="margin-top:12px;"><span class="sec-num">06</span><span class="sec-text">These</span><span class="sec-rule"></span></div>
   <div class="verdict">
-    <p class="v-lab">Worauf es hinausläuft</p>
-    <p>Die Frage „Macht KI uns dümmer?“ ist falsch gestellt. Werkzeuge machen weder dumm noch klug; entscheidend ist, <strong>welche Denkarbeit sie ersetzen und welche sie freilegen</strong>. Beide Seiten der Studienlage zeichnen dieselbe Linie: Unbegleitetes Abgeben der Kern-Denkarbeit schwächt genau die Fähigkeit, die abgegeben wird; strukturiertes Delegieren von Routine bei gehaltener Denkarbeit stärkt das Lernen.</p>
-    <p>Daraus folgt das eigentliche Potenzial: Wie delegierte Rechenroutine komplexere Mathematik unterrichtbar machte, kann delegierte Routine (Formulieren, Recherchieren, Korrigieren) Unterricht freimachen für individuelles Feedback für alle, echte Überarbeitungsschleifen, authentisch komplexe Probleme.</p>
-    <p class="em">Mit einer Schärfung, die man der Parallele schuldet: Der Taschenrechner konnte nur rechnen, KI kann auch das Urteilen imitieren, und die Erwerbsphase einer Fähigkeit verträgt kein Auslagern (der Klasse-4-Befund). Was delegiert wird und was Übungssache bleibt, ist die didaktische Kernentscheidung des KI-Zeitalters. Getroffen wird sie im Unterricht.</p>
-  </div>
-
-  <div class="faustregel">
-    <p class="fr-lab">Faustregel</p>
-    <p>Schaden entsteht, wo Denkarbeit unbemerkt abgegeben wird. Nutzen entsteht, wo delegierte Routine <em>Platz für Denkarbeit schafft.</em></p>
+    <p>Meine These für den Unterricht: KI-Einsatz sollte daran gemessen werden, welche Denkarbeit die Lernenden selbst leisten. Was Lernziel ist, braucht eigene Übung; was dafür nur Routine ist, lässt sich begründet delegieren. Die Studien geben dieser Unterscheidung Gewicht, belegen aber keine allgemeine Regel für jede Fähigkeit.</p>
+    <p>Wie delegierte Rechenroutine komplexere Mathematik unterrichtbar machte, kann delegierte Schreibroutine Unterricht freimachen für Überarbeitungsschleifen, die vorher am Aufwand scheiterten.</p>
+    <p class="em">Die Parallele ist eine Analogie mit einer Grenze: Der Taschenrechner konnte nur rechnen, KI kann auch das Urteilen imitieren. Der Klasse-4-Befund begründet kein pauschales Auslagerungsverbot. Was delegiert wird und was Übungssache bleibt, ist die didaktische Kernentscheidung.</p>
   </div>
 
   <p class="footnote" style="margin-top:10px;font-size:9px;">Quellen: Gerlich (2025), <em>Societies</em> 15(1):6 und <em>Data</em> 10(11):172 · Kosmyna et&nbsp;al. (2025), arXiv:2506.08872 (Preprint) · Lee et&nbsp;al. (2025), CHI ’25 · Budzyń et&nbsp;al. (2025), <em>Lancet Gastroenterol&nbsp;Hepatol</em> · Bastani et&nbsp;al. (2025), <em>PNAS</em> 122(26) · Kestin et&nbsp;al. (2025), <em>Sci&nbsp;Rep</em> 15:17458 · Deng et&nbsp;al. (2025), <em>Computers&nbsp;&amp;&nbsp;Education</em> 227:105224 · De&nbsp;Simone et&nbsp;al. (2025), World Bank Policy Research WP&nbsp;11125 · OECD (2026), <em>Digital Education Outlook 2026: Exploring Effective Uses of Generative AI in Education</em> · Hembree&nbsp;&amp;&nbsp;Dessart (1986), <em>JRME</em> 17(2) · Ellington (2003), <em>JRME</em> 34(5); (2006), <em>SSM</em> 106(1) · Nds. Kultusministerium: GTR-Erlass (ab 2003/04).</p>
@@ -616,6 +615,11 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 </section>
 
+
+<nav class="doc-ende screen-only" aria-label="Weiter">
+  <a href="../perspektiven.html">← Alle Perspektiven</a>
+  <a href="../index.html">Startseite</a>
+</nav>
 
 </body>
 </html>

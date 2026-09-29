@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Sprachmodelle klingen sicherer, als die Faktenlage hergibt. Kalibrierung als Begriff für die Schul-KI-Debatte: das Verhältnis von geäußerter Sicherheit und tatsächlicher Trefferquote.">
-<title>Wenn die KI sich zu sicher ist — Kalibrierung als blinder Fleck der Schul-KI-Debatte</title>
+<title>Wenn die KI sich zu sicher ist — Kalibrierung in der Schul-KI-Debatte</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
 /* ================================================
@@ -391,7 +391,7 @@ figure.fig.tight { margin: 0 0 6px; }
 
   .sheet {
     width: auto; min-height: 0; height: 100vh; margin: 0; box-shadow: none;
-    break-after: page; padding: 0.62in 0.66in; display: flex; flex-direction: column;
+    break-after: page; padding: 0.5in 0.66in 0.46in; display: flex; flex-direction: column; /* 09/2026: mit echter Newsreader etwas knapper, damit Blatt 2 samt Fußzeile passt */
   }
   .sheet:last-child { break-after: auto; }
   .card, .faustregel, .loop-step, .gate-note, .dialog,
@@ -401,10 +401,15 @@ figure.fig.tight { margin: 0 0 6px; }
   .foot { margin-top: auto; }
 }
 </style>
+<link rel="stylesheet" href="../dokumente.css?v=4">
 </head>
 <body class="sw-screen">
 
-<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
+<nav class="doc-leiste screen-only" aria-label="Dokument">
+  <a href="../perspektiven.html"><span aria-hidden="true">←</span> Perspektiven</a>
+  <span class="doc-ort">Michael Schippers · Perspektive</span>
+  <button type="button" onclick="window.print()">Als PDF speichern</button>
+</nav>
 
 <!-- ============ SEITE 1 — Problem + Begriff ============ -->
 <section class="sheet" data-screen-label="Seite 1 — Problem + Begriff">
@@ -418,14 +423,14 @@ figure.fig.tight { margin: 0 0 6px; }
     <div class="mast-meta">Perspektive · Sek I/II<br>KI-Kompetenz als epistemische Frage</div>
   </div>
 
-  <p class="kicker">Schul-KI-Debatte · der übersehene Begriff</p>
-  <h1 class="title">Wenn die KI sich zu <em>sicher</em> ist</h1>
-  <p class="subtitle">Kalibrierung: der blinde Fleck der Schul-KI-Debatte.</p>
-  <p class="lead" style="margin-top:12px;padding-top:9px;">Die Diskussion über KI in der Schule kreist um Werkzeuge, Datenschutz und Prüfungsbetrug; fast unberührt bleibt eine Frage, die diesen dreien vorausgeht: Wie verlässlich ist eine Maschine, die ihre eigene Verlässlichkeit nicht kennt? Sprachmodelle formulieren Falsches im selben ruhigen Ton wie Richtiges. Wer mit ihnen arbeitet, muss deshalb neben den Antworten auch deren Sicherheit einschätzen lernen. Dieser Beitrag schlägt dafür einen Begriff aus der Wahrscheinlichkeitstheorie vor: Kalibrierung.</p>
+  <p class="kicker">Schul-KI-Debatte · Sicherheit und Vertrauen</p>
+  <h1 class="title">Wenn die KI sich zu sicher ist</h1>
+  <p class="subtitle">Wie geäußerte Sicherheit und Trefferquote zusammenpassen.</p>
+  <p class="lead" style="margin-top:12px;padding-top:9px;">Sprachmodelle formulieren Falsches im selben ruhigen Ton wie Richtiges. Wer mit ihnen arbeitet, muss neben den Antworten auch deren Sicherheit einschätzen lernen. Dafür eignet sich ein Begriff aus der Wahrscheinlichkeitstheorie: Kalibrierung.</p>
 
   <div class="sec" style="margin:16px 0 9px;"><span class="sec-num">01</span><span class="sec-text">Was Kalibrierung meint</span><span class="sec-rule"></span></div>
 
-  <p class="body">Kalibrierung ist ein schlichter, prüfbarer Begriff. Wer in hundert Fällen jeweils „zu 80 Prozent sicher" ist, sollte in rund achtzig dieser Fälle recht behalten. Stimmt das Verhältnis von Selbstsicherheit und Trefferquote, ist eine Aussagequelle <strong>gut kalibriert</strong>. Klafft es auseinander, ist sie <strong>überkonfident</strong>: Sie klingt sicherer, als sie ist; bei den verbreiteten Chat-Modellen ist das messbar der Normalfall. Zugleich fehlt der Begriff in der schulischen Debatte, die lieber von „Halluzinationen" spricht, als ginge es um seltene Ausrutscher.</p>
+  <p class="body">Kalibrierung ist ein schlichter, prüfbarer Begriff. Wer in hundert Fällen jeweils „zu 80 Prozent sicher" ist, sollte in rund achtzig dieser Fälle recht behalten. Stimmt das Verhältnis von Selbstsicherheit und Trefferquote, ist eine Aussagequelle <strong>gut kalibriert</strong>. Liegt die angegebene Sicherheit über der Trefferquote, ist sie <strong>überkonfident</strong>; liegt sie darunter, ist sie unterkonfident. Kalibrierung ergänzt die Frage nach falschen Antworten um die Frage, ob die Quelle ihre Verlässlichkeit angemessen einschätzt.</p>
 
   <div class="grid" style="margin-top:9px;">
     <div class="card key" style="padding:11px 16px 10px;">
@@ -434,7 +439,7 @@ figure.fig.tight { margin: 0 0 6px; }
     </div>
     <div class="card key" style="padding:11px 16px 10px;">
       <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Der menschliche Reflex</h3></div>
-      <p class="card-body">Menschen lesen Selbstsicherheit als Kompetenzsignal: bei Personen meist zu Recht, bei Maschinen irreführend. Die Forschung nennt die Neigung, einem automatischen System mehr zu vertrauen, als es verdient, <strong>Automation Bias</strong> (Parasuraman &amp; Manzey 2010).</p>
+      <p class="card-body">Selbstsicherheit kann als Kompetenzsignal gelesen werden, ohne dass die Antwort geprüft wurde. Die Forschung nennt die Neigung, einem automatischen System mehr zu vertrauen, als es verdient, <strong>Automation Bias</strong> (Parasuraman &amp; Manzey 2010).</p>
     </div>
   </div>
 
@@ -442,11 +447,11 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="grid">
     <div class="card" style="padding:11px 16px 10px;">
-      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Aktuelle Sprachmodelle sind systematisch <strong>überkonfident und schlecht kalibriert</strong> (Chhikara 2025). Ein Preprint misst über fünf Modelle hinweg, dass sie die eigene Trefferwahrscheinlichkeit um <strong>20 bis 60 Prozentpunkte</strong> überschätzen (Sun et al. 2025). Die ausgedrückte Sicherheit sagt wenig über die tatsächliche Treffergenauigkeit.</p>
+      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Chhikara (2025) findet bei den untersuchten Modellen auf dem Faktenbenchmark SimpleQA <strong>Überkonfidenz</strong>; das Ausmaß hängt auch vom Antwortformat ab. Sun et al. (2025) messen bei fünf Modellen an erzeugten Schlussfolgerungsaufgaben eine mittlere Überschätzung um <strong>20 bis 60 Prozentpunkte</strong>. Diese Preprints belegen keine feste Größenordnung für beliebige Chat-Aufgaben.</p>
       <p class="card-cite" style="margin-top:6px;padding-top:5px;">Chhikara, P. (2025): Mind the Confidence Gap. arXiv:2502.11028 · Sun, F., Li, N., Wang, K. &amp; Goette, L. (2025): Large Language Models are overconfident and amplify human bias. arXiv:2505.02151 (Preprint)</p>
     </div>
     <div class="card" style="padding:11px 16px 10px;">
-      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Schüler:innen.</b> Eine systematische Übersichtsarbeit fasst zusammen: Bei übermäßiger Stützung auf KI-Dialogsysteme kann sich die Denkarbeit vom Prüfen zum bloßen <strong>Akzeptieren</strong> verlagern. Hohe Konfidenz des Systems wird mit Verlässlichkeit verwechselt, insbesondere wenn kaum eigenes Vorwissen gegenhält.</p>
+      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Schüler:innen.</b> Eine systematische Übersichtsarbeit fasst zusammen: Bei übermäßiger Stützung auf KI-Dialogsysteme kann sich die Denkarbeit vom Prüfen zum bloßen Akzeptieren verlagern. Hohe Konfidenz des Systems wird mit Verlässlichkeit verwechselt, insbesondere wenn kaum eigenes Vorwissen gegenhält.</p>
       <p class="card-cite" style="margin-top:6px;padding-top:5px;">Zhai, C., Wibowo, S. &amp; Li, L. D. (2024): The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. <em>Smart Learning Environments</em> 11(1), Art. 28. DOI 10.1186/s40561-024-00316-7</p>
     </div>
   </div>
@@ -477,7 +482,7 @@ figure.fig.tight { margin: 0 0 6px; }
   <div class="grid" style="margin-top:6px;">
     <div class="card" style="padding:9px 16px 8px;">
       <div class="card-head"><span class="card-num dia">◇</span><h3 class="card-title">Mathematik</h3></div>
-      <p class="card-body"><strong>Der Beweis prüft sich selbst.</strong> KI einen Rechen- oder Beweisschritt vorschlagen lassen, jeden Schritt am Kriterium prüfen: Folgt er wirklich aus dem vorigen? Der souveräne Ton ersetzt keine Begründung; die Mathematik liefert das Korrektiv.</p>
+      <p class="card-body"><strong>Beweisschritte lassen sich prüfen.</strong> KI einen Rechen- oder Beweisschritt vorschlagen lassen, jeden Schritt am Kriterium prüfen: Folgt er wirklich aus dem vorigen? Der souveräne Ton ersetzt keine Begründung; die Mathematik liefert das Korrektiv.</p>
     </div>
     <div class="card key" style="padding:9px 16px 8px;">
       <div class="card-head"><span class="card-num dia">◇</span><h3 class="card-title">Werte &amp; Normen</h3></div>
@@ -489,36 +494,35 @@ figure.fig.tight { margin: 0 0 6px; }
   <div class="sec" style="margin:11px 0 8px;"><span class="sec-num">04</span><span class="sec-text">Sicherheit sichtbar machen</span><span class="sec-rule"></span></div>
 
   <div class="dialog" style="padding:9px 15px;">
-    <span class="dialog-lab" style="margin-bottom:6px;">Konfidenz abfragen statt Antwort übernehmen: Beispiel Mathematik</span>
+    <span class="dialog-lab" style="margin-bottom:6px;">Unsicherheit als Anlass zum Prüfen: Beispiel Mathematik</span>
     <div class="turn" style="margin-bottom:5px;"><span class="turn-who">S</span><span class="turn-text">Stimmt deine Lösung des Gleichungssystems?</span></div>
     <div class="turn ki-row" style="margin-bottom:5px;"><span class="turn-who">KI</span><span class="turn-text">Ja, die Lösung ist korrekt. [klingt sicher — auch wenn ein Schritt fehlerhaft ist]</span></div>
     <div class="turn" style="margin-bottom:5px;"><span class="turn-who">S</span><span class="turn-text">Wie sicher bist du auf einer Skala von 0 bis 100, und an welchem Schritt würdest du am ehesten zweifeln?</span></div>
     <div class="turn ki-row"><span class="turn-who">KI</span><span class="turn-text">Am unsichersten ist der Umformungsschritt in Zeile drei — den solltest du selbst nachrechnen.</span></div>
   </div>
-  <p class="finding" style="margin-top:6px;">Der Ausschnitt ist erfunden, und die Selbstauskunft ist kein Messwert: Ein überkonfidentes Modell bleibt es auch bei der Frage nach einer Zahl. Ihr Wert liegt darin, dass sie die Arbeit zurückverschiebt: Die Schüler:innen prüfen, statt zu übernehmen. Dieselbe Nachfrage funktioniert im Werte-&amp;-Normen-Unterricht genauso: Wie sicher bist du dir bei dieser ethischen Einschätzung, und welches Argument würdest du selbst zuerst infrage stellen?</p>
+  <p class="finding" style="margin-top:6px;">Der Ausschnitt ist erfunden; die Zahl wäre eine Selbstauskunft, keine gemessene Kalibrierung. Didaktisch soll die Nachfrage den sicheren Ton unterbrechen und einen Prüfschritt anregen. Dafür genügt auch die direkte Frage: Welchen Schritt sollten wir nachrechnen? Ob die Zahlenabfrage zusätzlich hilft, bleibt offen. In Werte &amp; Normen bietet sich die Frage an: Welches Argument würdest du zuerst infrage stellen?</p>
 
   <div class="gate-note" style="margin-top:8px;padding:8px 15px;">
     <span class="gn-lab">Was offen bleibt</span>
-    <p>Dies ist <b>kein Argument gegen KI im Unterricht</b>. Vorgeschlagen wird ein Begriff aus der Wahrscheinlichkeitstheorie, der benennt, was „Halluzination" verfehlt: Problematisch ist weniger der einzelne Fehler als die gleichbleibende Sicherheit, mit der richtige und falsche Aussagen vorgetragen werden. Auch die Zahlen sind mit Vorsicht zu lesen: Der Abstand zwischen geäußerter Sicherheit und Trefferquote hängt von Modell, Aufgabe und Messverfahren ab; belastbar ist die Größenordnung, nicht der Einzelwert. Gemessen ist zudem die geäußerte Sicherheit; intern sind vortrainierte Modelle oft besser kalibriert, erst das Nachtraining verschlechtert das (OpenAI 2023, GPT-4 Technical Report).</p>
-  </div>
-
-  <div class="faustregel" style="padding:10px 20px;margin:8px 0;">
-    <p class="fr-lab">Faustregel</p>
-    <p>Zu prüfen ist die Antwort der KI <em>und</em> ihre Sicherheit. Wer Konfidenz einschätzen lernt, übernimmt sie nicht mehr blind.</p>
+    <p>Dies ist <b>kein Argument gegen KI im Unterricht</b>. Vorgeschlagen wird ein Begriff aus der Wahrscheinlichkeitstheorie, der benennt, was „Halluzination" verfehlt: Problematisch ist die gleichbleibende Sicherheit, mit der richtige und falsche Aussagen vorgetragen werden. Der Abstand zwischen geäußerter Sicherheit und Trefferquote hängt von Modell, Aufgabe und Messverfahren ab. Der GPT-4 Technical Report (OpenAI 2023) zeigt auf einem MMLU-Teilset schlechtere Kalibrierung nach dem Nachtraining. Er misst Wahrscheinlichkeiten der Antwortoptionen, nicht im Chat erfragte Sicherheit; die Messgrößen sind zu unterscheiden.</p>
   </div>
 
   <div class="verdict" style="padding:9px 18px;margin:7px 0 0;">
-    <p class="v-lab" style="margin-bottom:5px;">Worauf es hinausläuft</p>
-    <p style="margin-bottom:5px;">Die Schul-KI-Debatte fragt, <strong>welche</strong> Werkzeuge an die Schule dürfen. Die wichtigere Frage ist, <strong>wie</strong> man ihnen begegnet: Eine überkonfidente Quelle erzieht zur Übernahme, sofern niemand das Vertrauen kalibriert: in der Mathematik am überprüfbaren Rechenschritt, in Werte und Normen am Urteil, das nicht vom Ton lebt.</p>
-    <p class="em">KI-Kompetenz ist hier weniger eine Bedien- als eine erkenntnistheoretische Fähigkeit: Vertrauen dosieren.</p>
+    <p class="v-lab" style="margin-bottom:5px;">Im Unterricht</p>
+    <p style="margin-bottom:5px;">Eine überkonfidente Quelle birgt das Risiko ungeprüfter Übernahme. Vertrauen braucht sachliche Maßstäbe: in der Mathematik am überprüfbaren Rechenschritt, in Werte und Normen am Urteil, das nicht vom Ton lebt. Zu prüfen ist die Antwort und ihre Sicherheit.</p>
   </div>
 
   <div class="foot" style="padding-top:6px;margin-top:6px;">
     <span>kalibrierung-blinder-fleck · Seite 2/2 · teacher <em>on</em> the loop</span>
-    <span>„Vertrauen dosieren, nicht übernehmen"</span>
+    <span>„Antwort und Sicherheit prüfen"</span>
   </div>
 </section>
 
+
+<nav class="doc-ende screen-only" aria-label="Weiter">
+  <a href="../perspektiven.html">← Alle Perspektiven</a>
+  <a href="../index.html">Startseite</a>
+</nav>
 
 </body>
 </html>

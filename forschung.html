@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Forschung — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Formale Erkenntnistheorie: probabilistische Kohärenzmaße, eine Monografie bei De Gruyter, ein laufendes Buchprojekt und ausgewählte Publikationen.">
@@ -12,7 +13,7 @@
 <meta property="og:url" content="https://michaelschippers.de/forschung.html">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body class="s-forschung">
 
@@ -24,14 +25,14 @@
       <span class="signature-name">Michael Schippers</span>
       <span class="signature-mark">Oldenburg</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
-    <div class="menu" id="menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="perspektiven.html">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
-      <a href="forschung.html" class="is-here">Forschung</a>
+      <a href="forschung.html" aria-current="page">Forschung</a>
       <a href="index.html#person">Kontakt</a>
-    </div>
+    </nav>
   </div>
 </header>
 
@@ -39,77 +40,62 @@
 
 <section class="u-shell pagehead">
   <span class="mono">Forschung &amp; Schriften</span>
-  <h1>Forschung zur <em>Kohärenz</em>.</h1>
+  <h1>Forschung zur Kohärenz.</h1>
   <p class="lead">Neben dem Unterricht ein eigener Strang: die Forschung an der Schnittstelle von Philosophie und Mathematik, mit einem Schwerpunkt auf dem Begriff der <em>Kohärenz</em>. Wie lässt sich das Zusammenpassen von Annahmen mit den Mitteln der Wahrscheinlichkeitstheorie präzise fassen? Daraus sind eine Monografie bei De&nbsp;Gruyter, mehrere Fachaufsätze und ein laufendes Buchprojekt entstanden.</p>
 </section>
 
 <section class="u-shell section">
 
-  <article class="work rise">
-    <div class="work-cover">
-      <img src="assets/cover-kuw.jpg" alt="Buchcover: Kohärenz und Wahrscheinlichkeit (De Gruyter)">
-    </div>
+  <p class="mono" style="margin-bottom:18px;">Bücher und laufende Arbeiten</p>
+
+  <!-- Statusspalte in der Diagrammgrammatik: durchgezogen = erschienen,
+       gestrichelt = offen (in Arbeit, im Verfahren). -->
+  <article class="work forschung-werk rise">
+    <div class="work-status"><span class="strich"></span><span class="s">Erschienen 2020</span><span>Monografie</span></div>
     <div>
-      <span class="mono work-state">Erschienen · Monografie</span>
-      <h3>Kohärenz und <em>Wahrscheinlichkeit</em></h3>
+      <h3>Kohärenz und Wahrscheinlichkeit</h3>
       <p>Die systematische Bestandsaufnahme probabilistischer Kohärenzmodelle, gemeinsam mit Jakob Koscholke.</p>
-      <span class="work-meta">De&nbsp;Gruyter 2020 · Englische Übersetzung unter dem Titel <em>Coherence and Probability</em> derzeit in Arbeit · <a href="https://www.degruyter.com/document/doi/10.1515/9783110612653/html" target="_blank" rel="noopener">bei De&nbsp;Gruyter ansehen ↗</a></span>
+      <span class="work-meta">De&nbsp;Gruyter 2020 · <a href="https://www.degruyter.com/document/doi/10.1515/9783110612653/html" target="_blank" rel="noopener">bei De&nbsp;Gruyter ansehen&nbsp;↗</a></span>
+      <div class="work-teil">
+        <span class="mono">In Arbeit · Englische Übersetzung</span>
+        <p><em>Coherence and Probability</em>: die englische Fassung dieser Monografie.</p>
+      </div>
     </div>
-  </article>
-
-  <article class="work rise">
     <div class="work-cover">
-      <!-- Robustheits-Ringe: der gestrichelte Ring sitzt versetzt — die Störung, die das System aushält -->
-      <svg viewBox="0 0 130 190" aria-hidden="true">
-        <rect x="0" y="0" width="130" height="190" fill="#0F1012"/>
-        <rect x="9" y="9" width="112" height="172" fill="none" stroke="#212225" stroke-width="1"/>
-        <circle cx="65" cy="62" r="34" fill="none" stroke="#484B51" stroke-width="1"/>
-        <circle cx="65" cy="62" r="23" fill="none" stroke="#D8D7D2" stroke-width="1.1"/>
-        <circle cx="69" cy="58" r="13" fill="none" stroke="#94969C" stroke-width="1" stroke-dasharray="2.5 3"/>
-        <circle cx="65" cy="62" r="3.4" fill="#FAFAF8"/>
-        <text x="65" y="140" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15" fill="#FAFAF8">Beyond Static</text>
-        <text x="65" y="160" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill="#FAFAF8">Coherence</text>
-      </svg>
-    </div>
-    <div>
-      <span class="mono work-state">In Arbeit · Monografie</span>
-      <h3>Beyond <em>Static Coherence</em></h3>
-      <p>Das aktuelle Buchprojekt denkt probabilistische Kohärenz konsequent dynamisch: nicht als feste Kennzahl, sondern als etwas, das sich unter neuer Information, im Modellwechsel und unter Unsicherheit bewähren muss.</p>
-      <span class="work-meta">Begleitend in Vorbereitung: das <em>Coherence Lab</em>, das die dynamischen Kohärenzmaße als Software ausführbar und die Kernthese rechnerisch überprüfbar macht, sowie ein Kompendium, das den Buch-Bogen von Maß, Inhalt, Grenze, Dynamik und Robustheit als interaktive Erzählung führt.</span>
+      <img src="assets/cover-kuw.jpg" alt="Buchcover: Kohärenz und Wahrscheinlichkeit (De Gruyter)" width="158" height="232">
     </div>
   </article>
 
-  <article class="work no-cover rise">
-    <div class="work-cover" aria-hidden="true">
-      <!-- Under Review: eingereicht, Ausgang offen -->
-      <svg viewBox="0 0 130 100">
-        <rect x="0" y="0" width="130" height="100" fill="#0F1012"/>
-        <line x1="20" y1="50" x2="62" y2="50" stroke="#D8D7D2" stroke-width="1.2"/>
-        <path d="M 62 50 C 82 50, 90 30, 112 30" fill="none" stroke="#94969C" stroke-width="1.2" stroke-dasharray="4 5"/>
-        <path d="M 62 50 C 82 50, 90 70, 112 70" fill="none" stroke="#94969C" stroke-width="1.2" stroke-dasharray="4 5"/>
-        <circle cx="62" cy="50" r="3.6" fill="#FAFAF8"/>
-      </svg>
-    </div>
+  <article class="work forschung-werk rise">
+    <div class="work-status"><span class="strich offen"></span><span class="s">In Arbeit</span><span>Monografie</span></div>
     <div>
-      <span class="mono work-state">Under Review · Working Paper</span>
-      <h3>Neues Manuskript zur <em>Kohärenztheorie</em></h3>
-      <p>Ein aktuell eingereichter Aufsatz — gemeinsam mit Kolleg:innen der Universität Oldenburg — geht der Frage nach, ob sich probabilistische Kohärenz treffender über Distanz- und Ähnlichkeitsmaße fassen lässt.</p>
-      <span class="work-meta">Eingereicht, aktuell im Begutachtungsverfahren. Titel und Volltext folgen hier nach Abschluss des Verfahrens.</span>
+      <h3>Beyond Static Coherence</h3>
+      <p>Das aktuelle, von der Übersetzung unabhängige Buchprojekt denkt probabilistische Kohärenz konsequent dynamisch: nicht als feste Kennzahl, sondern als etwas, das sich unter neuer Information, im Modellwechsel und unter Unsicherheit bewähren muss.</p>
+      <span class="work-meta">Begleitend in Vorbereitung: das <em>Coherence Lab</em>, das die dynamischen Kohärenzmaße als Software ausführbar und die Kernthese rechnerisch überprüfbar machen soll, sowie ein Kompendium, das den Buch-Bogen von Maß, Inhalt, Grenze, Dynamik und Robustheit als interaktive Erzählung führt. Beides ist noch nicht veröffentlicht.</span>
+    </div>
+  </article>
+
+  <article class="work forschung-werk rise">
+    <div class="work-status"><span class="strich offen"></span><span class="s">Im Begutachtungsverfahren</span><span>Aufsatz</span></div>
+    <div>
+      <h3>Neues Manuskript zur Kohärenztheorie</h3>
+      <p>Ein aktuell eingereichter Aufsatz, gemeinsam mit Kolleg:innen der Universität Oldenburg, geht der Frage nach, ob sich probabilistische Kohärenz treffender über Distanz- und Ähnlichkeitsmaße fassen lässt.</p>
+      <span class="work-meta">Titel und Volltext folgen hier nach Abschluss des Verfahrens.</span>
     </div>
   </article>
 
   <div class="papers">
     <div class="papers-head">
       <h2>Ausgewählte Veröffentlichungen</h2>
-      <a class="txtlink" href="https://philpeople.org/profiles/michael-schippers" target="_blank" rel="noopener">Alle Publikationen ↗</a>
+      <a class="txtlink" href="https://philpeople.org/profiles/michael-schippers" target="_blank" rel="noopener">Alle Publikationen bei PhilPeople&nbsp;↗</a>
     </div>
     <ol class="paper-list">
-      <li><a href="https://doi.org/10.1093/mind/fzy037" target="_blank" rel="noopener"><span class="paper-n">01</span><span class="paper-t">New Hope for Relative Overlap Measures of Coherence <em>· mit J. Koscholke und A. Stegmann</em></span><span class="paper-m">Mind · 2019</span></a></li>
-      <li><a href="https://doi.org/10.1093/bjps/axy005" target="_blank" rel="noopener"><span class="paper-n">02</span><span class="paper-t">Genuine Confirmation and Tacking by Conjunction <em>· mit G. Schurz</em></span><span class="paper-m">Brit. J. Phil. Sci. · 2020</span></a></li>
-      <li><a href="https://doi.org/10.1093/bjps/axx003" target="_blank" rel="noopener"><span class="paper-n">03</span><span class="paper-t">Coherence and Common Causes: Against Relevance-Sensitive Measures of Coherence <em>· mit J. Koscholke</em></span><span class="paper-m">Brit. J. Phil. Sci. · 2019</span></a></li>
-      <li><a href="https://doi.org/10.1086/688936" target="_blank" rel="noopener"><span class="paper-n">04</span><span class="paper-t">A Representation Theorem for Absolute Confirmation</span><span class="paper-m">Philosophy of Science · 2017</span></a></li>
-      <li><a href="https://doi.org/10.1007/s10670-013-9566-9" target="_blank" rel="noopener"><span class="paper-n">05</span><span class="paper-t">Coherence, Probability and Explanation <em>· mit W. Roche</em></span><span class="paper-m">Erkenntnis · 2014</span></a></li>
-      <li><a href="https://doi.org/10.1007/s11229-014-0501-7" target="_blank" rel="noopener"><span class="paper-n">06</span><span class="paper-t">Probabilistic measures of coherence: from adequacy constraints towards pluralism</span><span class="paper-m">Synthese · 2014</span></a></li>
+      <li><a href="https://doi.org/10.1093/mind/fzy037" target="_blank" rel="noopener"><span class="paper-n">01</span><span class="paper-t">New Hope for Relative Overlap Measures of Coherence <span class="mit">· mit J. Koscholke und A. Stegmann</span></span><span class="paper-m">Mind · 2019<span class="doi">doi 10.1093/mind/fzy037 ↗</span></span></a></li>
+      <li><a href="https://doi.org/10.1093/bjps/axy005" target="_blank" rel="noopener"><span class="paper-n">02</span><span class="paper-t">Genuine Confirmation and Tacking by Conjunction <span class="mit">· mit G. Schurz</span></span><span class="paper-m">Brit. J. Phil. Sci. · 2020<span class="doi">doi 10.1093/bjps/axy005 ↗</span></span></a></li>
+      <li><a href="https://doi.org/10.1093/bjps/axx003" target="_blank" rel="noopener"><span class="paper-n">03</span><span class="paper-t">Coherence and Common Causes: Against Relevance-Sensitive Measures of Coherence <span class="mit">· mit J. Koscholke</span></span><span class="paper-m">Brit. J. Phil. Sci. · 2019<span class="doi">doi 10.1093/bjps/axx003 ↗</span></span></a></li>
+      <li><a href="https://doi.org/10.1086/688936" target="_blank" rel="noopener"><span class="paper-n">04</span><span class="paper-t">A Representation Theorem for Absolute Confirmation</span><span class="paper-m">Philosophy of Science · 2017<span class="doi">doi 10.1086/688936 ↗</span></span></a></li>
+      <li><a href="https://doi.org/10.1007/s10670-013-9566-9" target="_blank" rel="noopener"><span class="paper-n">05</span><span class="paper-t">Coherence, Probability and Explanation <span class="mit">· mit W. Roche</span></span><span class="paper-m">Erkenntnis · 2014<span class="doi">doi 10.1007/s10670-013-9566-9 ↗</span></span></a></li>
+      <li><a href="https://doi.org/10.1007/s11229-014-0501-7" target="_blank" rel="noopener"><span class="paper-n">06</span><span class="paper-t">Probabilistic measures of coherence: from adequacy constraints towards pluralism</span><span class="paper-m">Synthese · 2014<span class="doi">doi 10.1007/s11229-014-0501-7 ↗</span></span></a></li>
     </ol>
   </div>
 
@@ -123,16 +109,17 @@
       <div class="foot-claim">teacher <em>on</em> the loop</div>
       <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Fußzeile">
       <a href="perspektiven.html">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
-      <a href="forschung.html">Forschung</a>
+      <a href="forschung.html" aria-current="page">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

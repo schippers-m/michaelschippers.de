@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Datenschutzerklärung — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -18,14 +19,14 @@
       <span class="signature-name">Michael Schippers</span>
       <span class="signature-mark">Oldenburg</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
-    <div class="menu" id="menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="perspektiven.html">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
       <a href="index.html#person">Kontakt</a>
-    </div>
+    </nav>
   </div>
 </header>
 
@@ -37,10 +38,23 @@
   <p class="lead">Diese Website ist statisch, kommt ohne Cookies, ohne Tracking und ohne Analyse-Werkzeuge aus. Es werden keine Schriften, Karten oder Skripte von Drittanbietern nachgeladen. Ausgeliefert wird die Seite über GitHub&nbsp;Pages (siehe Abschnitt&nbsp;3).</p>
 </section>
 
-<section class="u-shell">
+<section class="u-shell legal-grid">
+  <nav class="legal-toc" aria-label="Abschnitte">
+    <span class="mono">Abschnitte</span>
+    <ol>
+        <li><a href="#1-verantwortlicher">1. Verantwortlicher</a></li>
+        <li><a href="#2-grundsatz-der-datensparsamkeit">2. Grundsatz der Datensparsamkeit</a></li>
+        <li><a href="#3-hosting-github-pages-usa">3. Hosting (GitHub Pages, USA)</a></li>
+        <li><a href="#4-ssl-bzw-tls-verschluesselung">4. SSL- bzw. TLS-Verschlüsselung</a></li>
+        <li><a href="#5-kontaktaufnahme-per-e-mail">5. Kontaktaufnahme per E-Mail</a></li>
+        <li><a href="#6-ihre-rechte">6. Ihre Rechte</a></li>
+        <li><a href="#7-beschwerderecht-bei-der-aufsichtsbehoe">7. Beschwerderecht bei der Aufsichtsbehörde</a></li>
+        <li><a href="#8-aktualitaet-dieser-erklaerung">8. Aktualität dieser Erklärung</a></li>
+    </ol>
+  </nav>
   <div class="legal">
 
-    <h2>1. Verantwortlicher</h2>
+    <h2 id="1-verantwortlicher">1. Verantwortlicher</h2>
     <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO):</p>
     <p class="addr">
       Michael Schippers<br>
@@ -49,10 +63,10 @@
       <a href="mailto:mail@michaelschippers.de">mail@michaelschippers.de</a>
     </p>
 
-    <h2>2. Grundsatz der Datensparsamkeit</h2>
+    <h2 id="2-grundsatz-der-datensparsamkeit">2. Grundsatz der Datensparsamkeit</h2>
     <p>Diese Website verzichtet bewusst auf Cookies, Analyse- und Tracking-Werkzeuge, eingebettete Social-Media-Inhalte, externe Schriftarten (z.&nbsp;B. Google Fonts) und sonstige Dienste Dritter. Alle Inhalte werden ausschließlich vom Server dieser Website ausgeliefert. Beim normalen Lesen der Seiten werden über die unten beschriebenen Server-Logfiles hinaus keine personenbezogenen Daten erhoben.</p>
 
-    <h2>3. Hosting (GitHub Pages, USA)</h2>
+    <h2 id="3-hosting-github-pages-usa">3. Hosting (GitHub Pages, USA)</h2>
     <p>Diese Website wird als statische Seite über GitHub&nbsp;Pages bereitgestellt, einen Dienst der GitHub,&nbsp;Inc., 88&nbsp;Colin&nbsp;P.&nbsp;Kelly&nbsp;Jr.&nbsp;Street, San&nbsp;Francisco, CA&nbsp;94107, USA.</p>
     <p>Beim Aufruf der Website werden durch den Hosting-Anbieter automatisch Informationen in sogenannten Server-Logfiles erfasst, die Ihr Browser übermittelt. Dies sind in der Regel:</p>
     <ul>
@@ -65,13 +79,13 @@
     <p>Die Verarbeitung erfolgt auf Grundlage von Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Das berechtigte Interesse liegt im technisch fehlerfreien und sicheren Betrieb der Website. Diese Daten werden nicht mit anderen Datenquellen zusammengeführt und nach kurzer Zeit gelöscht, soweit ihre weitere Aufbewahrung nicht aus Sicherheitsgründen erforderlich ist.</p>
     <p>Da GitHub seinen Sitz in den USA hat, werden diese Verbindungsdaten in die USA übertragen. GitHub (Teil von Microsoft) ist unter dem <strong>EU-US Data Privacy Framework</strong> zertifiziert; Grundlage der Übermittlung sind der Angemessenheitsbeschluss der EU-Kommission bzw. ergänzend Standardvertragsklauseln. Einzelheiten zur Datenverarbeitung durch GitHub finden Sie in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub-Datenschutzerklärung</a>.</p>
 
-    <h2>4. SSL- bzw. TLS-Verschlüsselung</h2>
+    <h2 id="4-ssl-bzw-tls-verschluesselung">4. SSL- bzw. TLS-Verschlüsselung</h2>
     <p>Diese Website nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ in der Adresszeile Ihres Browsers. Bei aktiver Verschlüsselung können die Daten, die Sie an diese Website übermitteln, nicht von Dritten mitgelesen werden.</p>
 
-    <h2>5. Kontaktaufnahme per E-Mail</h2>
+    <h2 id="5-kontaktaufnahme-per-e-mail">5. Kontaktaufnahme per E-Mail</h2>
     <p>Diese Website enthält kein Kontaktformular. Wenn Sie mir per E-Mail schreiben, werden die von Ihnen übermittelten Daten (Ihre E-Mail-Adresse, Ihr Name sowie der Inhalt Ihrer Nachricht) zum Zweck der Bearbeitung Ihrer Anfrage gespeichert und verarbeitet. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an der Beantwortung) bzw. Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, sofern Ihre Anfrage auf einen Vertrag abzielt. Diese Daten gebe ich nicht ohne Ihre Einwilligung weiter und lösche sie, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 
-    <h2>6. Ihre Rechte</h2>
+    <h2 id="6-ihre-rechte">6. Ihre Rechte</h2>
     <p>Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf:</p>
     <ul>
       <li>Auskunft über die zu Ihrer Person gespeicherten Daten (Art.&nbsp;15 DSGVO),</li>
@@ -83,10 +97,10 @@
     </ul>
     <p>Zur Ausübung dieser Rechte genügt eine formlose Nachricht an die oben genannte E-Mail-Adresse.</p>
 
-    <h2>7. Beschwerderecht bei der Aufsichtsbehörde</h2>
+    <h2 id="7-beschwerderecht-bei-der-aufsichtsbehoe">7. Beschwerderecht bei der Aufsichtsbehörde</h2>
     <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren. Zuständig ist die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover (<a href="https://lfd.niedersachsen.de" target="_blank" rel="noopener">lfd.niedersachsen.de</a>).</p>
 
-    <h2>8. Aktualität dieser Erklärung</h2>
+    <h2 id="8-aktualitaet-dieser-erklaerung">8. Aktualität dieser Erklärung</h2>
     <p>Diese Datenschutzerklärung wird angepasst, sobald sich die Datenverarbeitung ändert — etwa durch einen Wechsel des Hosting-Anbieters oder die Aufnahme neuer Funktionen.</p>
 
     <p class="stand">Stand: Juli 2026</p>
@@ -101,16 +115,17 @@
       <div class="foot-claim">teacher <em>on</em> the loop</div>
       <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Fußzeile">
       <a href="perspektiven.html">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
       <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-    </div>
+      <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+    </nav>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

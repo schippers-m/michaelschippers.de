@@ -3,30 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Michael Schippers — Mathematik · Philosophie · Künstliche Intelligenz</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Unterrichtskonzepte, Werkzeuge und fachdidaktische Einordnungen zu Mathematik, Werte &amp; Normen und KI — von einem Lehrer, der in formaler Erkenntnistheorie promoviert hat.">
+<meta name="description" content="Unterrichtskonzepte, Werkzeuge und fachdidaktische Einordnungen zu Mathematik, Werte &amp; Normen und KI — von einem Lehrer, der in formaler Erkenntnistheorie promoviert hat und weiter forscht.">
 <meta name="google-site-verification" content="dUq2qX3OgBVQsOViQlzojpK3jqAJU4JM2Cw8Y1cNSu0" />
 <meta property="og:type" content="website">
 <meta property="og:title" content="Michael Schippers — Mathematik · Philosophie · Künstliche Intelligenz">
-<meta property="og:description" content="Unterrichtskonzepte, Werkzeuge und fachdidaktische Einordnungen zu Mathematik, Werte &amp; Normen und KI — von einem Lehrer, der in formaler Erkenntnistheorie promoviert hat.">
+<meta property="og:description" content="Unterrichtskonzepte, Werkzeuge und fachdidaktische Einordnungen zu Mathematik, Werte &amp; Normen und KI — von einem Lehrer, der in formaler Erkenntnistheorie promoviert hat und weiter forscht.">
 <meta property="og:url" content="https://michaelschippers.de/">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=9">
+<style>
+/* Die Druckfußzeile zusammenhalten; lange Navigation bekommt eine eigene Zeile. */
+@media print {
+  footer.foot { break-inside: avoid; }
+  .sektion { padding-top: 64px; }
+  .invert { margin-top: 64px; }
+  .invert-inner { padding-top: 48px; padding-bottom: 20px; }
+  .foot-inner { grid-template-columns: 1fr; gap: 12px; padding-block: 20px; }
+  .foot-links { gap: 4px 20px; }
+  .foot-links a { min-height: 20px; }
+}
+</style>
 </head>
 <body>
 
-<a class="skip" href="#anfang">Zum Inhalt</a>
-
-<nav class="rail" aria-label="Abschnitte">
-  <div class="rail-line"></div>
-  <ul class="rail-items">
-    <li><a href="#anfang">01 — Anfang</a></li>
-    <li><a href="#felder">02 — Felder</a></li>
-    <li><a href="#person">03 — Person</a></li>
-  </ul>
-</nav>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <header class="masthead">
   <div class="u-shell masthead-inner">
@@ -34,162 +38,178 @@
       <span class="signature-name">Michael Schippers</span>
       <span class="signature-mark">Oldenburg</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
-    <div class="menu" id="menu">
-      <a href="index.html" class="is-here">Start</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
+      <a href="index.html" aria-current="page">Start</a>
       <a href="perspektiven.html">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
-      <a href="#person">Kontakt</a>
-    </div>
+      <a href="index.html#person">Kontakt</a>
+    </nav>
   </div>
 </header>
 
-<main id="anfang">
+<!-- Randspalte: nach der Hauptnavigation, damit sie in der Tab-Reihenfolge zweitrangig ist. -->
+<nav class="rail" aria-label="Abschnitte dieser Seite">
+  <div class="rail-line"></div>
+  <ul class="rail-items">
+    <li><a href="#anfang">Anfang</a></li>
+    <li><a href="#perspektiven">Perspektiven</a></li>
+    <li><a href="#werkzeuge">Werkzeuge</a></li>
+    <li><a href="#forschung">Forschung</a></li>
+    <li><a href="#person">Person</a></li>
+  </ul>
+</nav>
+
+<main id="inhalt">
 
 <!-- ====================== 01 · Anfang ====================== -->
-<section class="u-shell hero">
-  <span class="mono hero-eyebrow">Mathematik · Philosophie · Künstliche Intelligenz</span>
-  <!-- Umbruch bewusst gesetzt: drei Zeilen, in jeder Breite gleich. -->
-  <h1>Wo Mathematik,<br>Philosophie und KI<br><em>zusammenlaufen</em>.</h1>
+<section class="u-shell hero" id="anfang" aria-labelledby="titel">
+  <p class="hero-person">Lehrer für Mathematik und Werte&nbsp;&amp;&nbsp;Normen · promoviert in formaler Erkenntnistheorie</p>
+  <!-- Umbruch gesetzt; schmal bricht der Titel zusätzlich natürlich um. -->
+  <h1 id="titel">Wo Mathematik,<br> Philosophie und KI<br> zusammenlaufen.</h1>
 
   <div class="hero-body">
-    <div>
+    <div class="hero-text">
       <p class="hero-lead">Unterrichtskonzepte, Werkzeuge und fachdidaktische Einordnungen zum Zusammenspiel von künstlicher Intelligenz, Mathematik und Werte&nbsp;&amp;&nbsp;Normen, dazu philosophische Forschung zur formalen Erkenntnistheorie. Die gemeinsame Frage: wann ein Modell nur plausibel klingt und wann es trägt.</p>
-      <div class="hero-actions" style="margin-top:34px;">
-        <a class="btn btn-solid" href="perspektiven.html">Beiträge lesen <span class="arr">→</span></a>
-        <a class="txtlink" href="werke.html">Zu den Werkzeugen <span class="arr">→</span></a>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="perspektiven.html">Beiträge lesen <span class="arr" aria-hidden="true">→</span></a>
+        <a class="txtlink" href="werke.html">Zu den Werkzeugen <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="hero-aside">
-      <ul class="hero-facts">
-        <li><span class="k">Unterricht</span><span>Mathematik und Werte&nbsp;&amp;&nbsp;Normen an einer Gesamtschule</span></li>
-        <li><span class="k">Forschung</span><span>Formale Erkenntnistheorie: probabilistische Kohärenzmaße</span></li>
-        <li><span class="k">Schriften</span><span>Monografie bei De&nbsp;Gruyter, Aufsätze in <em>Mind</em>, <em>BJPS</em> und <em>Synthese</em></span></li>
-        <li><span class="k">Schwerpunkt</span><span>KI im Fachunterricht: datensparsam, ohne Hype</span></li>
+
+    <dl class="hero-fakten" aria-label="Kurz zur Person">
+      <div><dt>Forschung</dt><dd>Kohärenz, Bestätigung, Überzeugungsrevision</dd></div>
+      <div><dt>Schriften</dt><dd>Monografie bei De&nbsp;Gruyter, Aufsätze in <em>Mind</em>, <em>BJPS</em> und <em>Synthese</em></dd></div>
+      <div><dt>Werkzeuge</dt><dd>Interaktive Mathe-Werkzeuge, Unterrichtsmaterial, Aufgabenformate für den Umgang mit KI</dd></div>
+      <div><dt>Haltung</dt><dd>KI im Fachunterricht: datensparsam, ohne Hype</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================== 02 · Perspektiven ====================== -->
+<section class="u-shell sektion" id="perspektiven" aria-labelledby="perspektiven-titel">
+  <div class="band-head"><span class="idx">02</span><span class="label">Perspektiven</span><span class="fill"></span><a class="more" href="perspektiven.html">Alle fünf Beiträge →</a></div>
+  <div class="sektion-kopf">
+    <h2 class="h2" id="perspektiven-titel">Einordnungen zu KI im Fachunterricht.</h2>
+    <p>Studienlage, Unterrichtskonzepte und ein Werkstattbericht. Drei Beiträge hier, alle fünf auf der Übersicht.</p>
+  </div>
+  <ol class="register">
+    <li class="rise"><a class="reg-zeile" href="beitraege/macht-ki-uns-duemmer.html">
+      <span class="reg-m reg-datum">Juli 2026</span>
+      <span><span class="reg-t">Macht KI uns dümmer?</span><span class="reg-d">Was die Studienlage hergibt, wo die Warnbefunde tragen und wo nicht, und was die Debatte um den Taschenrechner dazu lehrt.</span></span>
+      <span class="reg-r">Studienlage · 4 Seiten <span class="pfeil" aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="rise"><a class="reg-zeile" href="beitraege/maschine-als-gegenueber.html">
+      <span class="reg-m reg-datum">Juni 2026</span>
+      <span><span class="reg-t">Die Maschine als Gegenüber</span><span class="reg-d">Fünf dialogische Verfahren für den Werte-und-Normen-Unterricht, mit Prompts, Ablauf und Bewertungsrahmen.</span></span>
+      <span class="reg-r">Werte &amp; Normen · 3 Seiten <span class="pfeil" aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="rise"><a class="reg-zeile" href="beitraege/kalibrierung-blinder-fleck.html">
+      <span class="reg-m reg-datum">Juni 2026</span>
+      <span><span class="reg-t">Wenn die KI sich zu sicher ist</span><span class="reg-d">Kalibrierung, das Verhältnis von geäußerter Sicherheit und tatsächlicher Trefferquote, als Begriff für die Schul-KI-Debatte.</span></span>
+      <span class="reg-r">Begriff · 2 Seiten <span class="pfeil" aria-hidden="true">→</span></span>
+    </a></li>
+  </ol>
+</section>
+
+<!-- ====================== 03 · Werkzeuge ====================== -->
+<section class="u-shell sektion" id="werkzeuge" aria-labelledby="werkzeuge-titel">
+  <div class="band-head"><span class="idx">03</span><span class="label">Werkzeuge</span><span class="fill"></span><a class="more" href="werke.html">Übersicht →</a></div>
+  <div class="sektion-kopf">
+    <h2 class="h2" id="werkzeuge-titel">Werkzeuge für den Fachunterricht.</h2>
+    <p>Vier Arten von Arbeit, entstanden aus dem eigenen Unterricht: Software zum Ausprobieren, Material zum Ausdrucken und zwei Anleitungen für den Umgang mit KI-Chat-Werkzeugen.</p>
+  </div>
+  <ol class="register">
+    <li class="rise"><a class="reg-zeile" href="werke.html#mathe-werkzeuge">
+      <span class="reg-m">Interaktiv<br>ohne KI</span>
+      <span><span class="reg-t">Mathe-Werkzeuge</span><span class="reg-eintrag"><span class="reg-d">Achtzehn Werkzeuge von Klasse&nbsp;5 bis zur Oberstufe, jedes um ein Modell gebaut. Eine eigene Reihe, die im Browser läuft; die Gleichungs-Waage etwa unterscheidet „beide Seiten“ von „nur links“.</span><span class="reg-bild"><img src="assets/vorschau-gleichungs-waage-ausschnitt.webp" width="574" height="244" loading="lazy" alt="Die Gleichungs-Waage: 2x + 3 links, 11 rechts, im Gleichgewicht."></span></span></span>
+      <span class="reg-r"><span class="pfeil" aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="rise"><a class="reg-zeile" href="uebersichten/fehlersuche-arbeitsblatt.html">
+      <span class="reg-m">Druckmaterial<br>ohne KI</span>
+      <span><span class="reg-t">Fehlersuche</span><span class="reg-d">Diagnose-Arbeitsblatt: zwei Aufgaben auf zwei Niveaus, Lösungsblatt mit Fehlermustern und Probe.</span></span>
+      <span class="reg-r"><span class="pfeil" aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="rise"><a class="reg-zeile" href="operatoren.html">
+      <span class="reg-m">Aufgabenformate<br>mit KI</span>
+      <span><span class="reg-t">KI-Operatoren</span><span class="reg-d">Aufgaben, die KI-Nutzung voraussetzen und das eigene Urteil bewerten, mit Beispielaufgabe, Bewertungshinweis und Datenschutz.</span></span>
+      <span class="reg-r"><span class="pfeil" aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="rise"><a class="reg-zeile" href="prompts.html">
+      <span class="reg-m">Prompt-Anleitungen<br>mit KI</span>
+      <span><span class="reg-t">Prompt-Pakete</span><span class="reg-d">Prompts für wiederkehrende Arbeit, mit offengelegtem Aufbau zum Anpassen. Sie beschreiben, was ein KI-Chat erzeugen soll; geprüft wird das Ergebnis danach von Hand.</span></span>
+      <span class="reg-r"><span class="pfeil" aria-hidden="true">→</span></span>
+    </a></li>
+  </ol>
+</section>
+
+<!-- ====================== 04 · Forschung ====================== -->
+<section class="u-shell sektion" id="forschung" aria-labelledby="forschung-titel">
+  <div class="band-head"><span class="idx">04</span><span class="label">Forschung</span><span class="fill"></span></div>
+  <div class="forschung-kurz rise">
+    <a class="forschung-buch" href="forschung.html" tabindex="-1" aria-hidden="true"><img src="assets/cover-kuw.jpg" alt="" width="190" height="279" loading="lazy"></a>
+    <div>
+      <h2 class="h2" id="forschung-titel">Forschung zur Kohärenz.</h2>
+      <p class="forschung-lead">Ein eigener Strang neben dem Unterricht: Wie lässt sich das Zusammenpassen von Annahmen mit den Mitteln der Wahrscheinlichkeitstheorie präzise fassen, und wann stützt ein Befund eine Hypothese?</p>
+      <ul class="status-liste">
+        <li><span class="s">Erschienen 2020</span><span><i>Kohärenz und Wahrscheinlichkeit</i>, Monografie mit Jakob Koscholke <span class="n">· De&nbsp;Gruyter</span></span></li>
+        <li><span class="s">In Arbeit</span><span><i>Coherence and Probability</i> <span class="n">· englische Übersetzung der Monografie</span></span></li>
+        <li><span class="s">In Arbeit</span><span><i>Beyond Static Coherence</i> <span class="n">· eigenständiges neues Buchprojekt</span></span></li>
+        <li><span class="s">Im Begutachtungsverfahren</span><span>Aufsatz zu Distanz- und Ähnlichkeitsmaßen der Kohärenz <span class="n">· mit Kolleg:innen der Universität Oldenburg</span></span></li>
+        <li><span class="s">Aufsätze</span><span><i>Mind</i>, <i>British Journal for the Philosophy of Science</i>, <i>Philosophy of Science</i>, <i>Erkenntnis</i>, <i>Synthese</i></span></li>
       </ul>
+      <a class="txtlink" href="forschung.html">Forschung und ausgewählte Publikationen <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
-
 </section>
 
-<!-- ====================== 02 · Felder ====================== -->
-<section class="u-shell" id="felder" style="padding-top:104px;">
-  <div class="band-head" style="padding-top:0;">
-    <span class="idx">02</span>
-    <span class="label">Drei Felder</span>
-    <span class="fill"></span>
-  </div>
-
-  <div class="felder">
-
-    <a class="feld rise" href="perspektiven.html">
-      <span class="feld-idx">A</span>
-      <div>
-        <h3>Künstliche Intelligenz <em>und Schule</em></h3>
-        <p>Lernen verändert sich, wenn Maschinen antworten können. Hier stehen fachdidaktische Einordnungen dazu, forschungsnah und mit Blick auf die Belege.</p>
-        <span class="txtlink">Beiträge lesen <span class="arr">→</span></span>
-      </div>
-      <div class="feld-fig" aria-hidden="true">
-        <!-- Ein Weg, der sich teilt: tragfähig (durchgezogen) und plausibel (gestrichelt) -->
-        <svg width="176" height="104" viewBox="0 0 176 104">
-          <path d="M 4 52 C 40 52, 56 52, 76 52" fill="none" stroke="#D8D7D2" stroke-width="1.6"/>
-          <path d="M 76 52 C 104 52, 122 24, 158 20" fill="none" stroke="#D8D7D2" stroke-width="1.6"/>
-          <path d="M 76 52 C 104 52, 122 82, 158 88" fill="none" stroke="#94969C" stroke-width="1.6" stroke-dasharray="4 5"/>
-          <circle cx="158" cy="20" r="2.8" fill="#D8D7D2"/>
-          <circle cx="158" cy="88" r="2.8" fill="none" stroke="#94969C" stroke-width="1.5"/>
-          <circle cx="76" cy="52" r="4.2" fill="#FAFAF8"/>
-          <circle cx="76" cy="52" r="9.5" fill="none" stroke="#484B51" stroke-width="1.3"/>
-        </svg>
-      </div>
-    </a>
-
-    <a class="feld rise" href="werke.html">
-      <span class="feld-idx">B</span>
-      <div>
-        <h3>Werkzeuge für den <em>Fachunterricht</em></h3>
-        <p>KI-Aufgabenformate, Prompt-Pakete, ein Arbeitsblatt und interaktive Mathe-Werkzeuge, entstanden aus dem eigenen Unterricht.</p>
-        <span class="txtlink">Zu den Werkzeugen <span class="arr">→</span></span>
-      </div>
-      <div class="feld-fig" aria-hidden="true">
-        <!-- Messschieber: etwas wird abgemessen, nicht behauptet -->
-        <svg width="176" height="104" viewBox="0 0 176 104">
-          <!-- Skala mit abgetragenem Maß: gemessen, nicht behauptet -->
-          <line x1="8" y1="34" x2="168" y2="34" stroke="#484B51" stroke-width="1.3"/>
-          <g stroke="#484B51" stroke-width="1.3">
-            <line x1="8" y1="34" x2="8" y2="24"/><line x1="28" y1="34" x2="28" y2="28"/>
-            <line x1="48" y1="34" x2="48" y2="24"/><line x1="68" y1="34" x2="68" y2="28"/>
-            <line x1="88" y1="34" x2="88" y2="24"/><line x1="108" y1="34" x2="108" y2="28"/>
-            <line x1="128" y1="34" x2="128" y2="24"/><line x1="148" y1="34" x2="148" y2="28"/>
-            <line x1="168" y1="34" x2="168" y2="24"/>
-          </g>
-          <path d="M 8 58 L 8 70 L 108 70 L 108 58" fill="none" stroke="#D8D7D2" stroke-width="1.6"/>
-          <path d="M 128 62 L 128 70 L 168 70 L 168 62" fill="none" stroke="#94969C" stroke-width="1.5" stroke-dasharray="4 5"/>
-          <line x1="8" y1="34" x2="8" y2="58" stroke="#484B51" stroke-width="1.3"/>
-          <line x1="108" y1="34" x2="108" y2="58" stroke="#484B51" stroke-width="1.3"/>
-          <circle cx="108" cy="70" r="4.2" fill="#FAFAF8"/>
-        </svg>
-      </div>
-    </a>
-
-    <a class="feld rise" href="forschung.html">
-      <span class="feld-idx">C</span>
-      <div>
-        <h3>Formale <em>Erkenntnistheorie</em></h3>
-        <p>Die Forschung dreht sich um Kohärenz, Bestätigung und Überzeugungsrevision. Sie fragt, wann Evidenz einen Gedanken wirklich trägt.</p>
-        <span class="txtlink">Publikationen <span class="arr">→</span></span>
-      </div>
-      <div class="feld-fig" aria-hidden="true">
-        <!-- Drei Annahmen, ein Schnitt: das Kohärenz-Motiv -->
-        <svg width="176" height="104" viewBox="0 0 176 104">
-          <circle cx="88" cy="36" r="30" fill="none" stroke="#D8D7D2" stroke-width="1.45"/>
-          <circle cx="70" cy="66" r="30" fill="none" stroke="#D8D7D2" stroke-width="1.45"/>
-          <circle cx="106" cy="66" r="30" fill="none" stroke="#94969C" stroke-width="1.45" stroke-dasharray="4 5"/>
-          <circle cx="88" cy="56" r="4.4" fill="#FAFAF8"/>
-          <circle cx="88" cy="56" r="11" fill="none" stroke="#484B51" stroke-width="1.3"/>
-        </svg>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ====================== 03 · Person (umgekehrte Fläche) ====================== -->
-<section class="invert" id="person">
+<!-- ====================== 05 · Person (umgekehrte Fläche) ====================== -->
+<section class="invert" id="person" aria-labelledby="person-titel">
   <div class="u-shell invert-inner">
-    <span class="mono">03 — Person &amp; Kontakt</span>
+    <p class="mono">05 · Person und Kontakt</p>
 
     <div class="invert-grid">
       <div class="invert-text">
-        <h2>Unterricht, KI und Forschung hängen an <em>derselben Stelle</em> zusammen.</h2>
-        <p style="margin-top:26px;">Ich unterrichte Mathematik und Werte&nbsp;&amp;&nbsp;Normen an einer Gesamtschule und forsche daneben in der formalen Erkenntnistheorie. Was in der Schule als bedingte Wahrscheinlichkeit auftaucht, ist in der Forschung das Werkzeug für Kohärenz und Bestätigung und in der KI-Debatte die Frage, wie sicher ein Modell zu Recht ist.</p>
+        <h2 id="person-titel">Unterricht, KI und Forschung hängen an derselben Stelle zusammen.</h2>
+        <p style="margin-top:26px;">Ich unter&shy;richte Mathe&shy;matik und Werte&nbsp;&amp;&nbsp;Normen an einer Gesamt&shy;schule und forsche daneben in der formalen Erkennt&shy;nis&shy;theorie. Was in der Schule als bedingte Wahr&shy;schein&shy;lich&shy;keit auftaucht, ist in der Forschung das Werk&shy;zeug für Kohärenz und Bestä&shy;tigung und in der KI-Debatte die Frage, wie sicher ein Modell zu Recht ist.</p>
+        <p>Für Rück&shy;fragen zu Material, Bei&shy;trägen oder Forschung genügt eine Mail.</p>
         <div class="invert-actions">
-          <a class="btn btn-ink" href="mailto:mail@michaelschippers.de">Mail schreiben <span class="arr">→</span></a>
-          <a class="link-ink" href="https://philpeople.org/profiles/michael-schippers" target="_blank" rel="noopener">Publikationsprofil ↗</a>
+          <a class="btn btn-ink" href="mailto:mail@michaelschippers.de">Mail schreiben <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-ink" href="https://philpeople.org/profiles/michael-schippers" target="_blank" rel="noopener">Publikationsprofil bei PhilPeople&nbsp;↗</a>
         </div>
+        <p class="kontakt-adresse"><a href="mailto:mail@michaelschippers.de">mail@michaelschippers.de</a></p>
       </div>
 
-      <!-- Eine Wurzel, drei Zweige: die Klammer wird gezeichnet (app.js),
-           damit sie den tatsächlichen Zeilenhöhen folgt. -->
-      <figure class="bayes" aria-label="Der Satz von Bayes als gemeinsame Wurzel dreier Felder">
-        <div class="bayes-hub">
-          <span class="bayes-hub-text">Satz&nbsp;von<br>Bayes</span>
+      <!-- Eine Wurzel, drei Zweige. Die Klammer wird gezeichnet (app.js),
+           damit sie den tatsächlichen Zeilenhöhen folgt. Die Wurzel ist das
+           gemeinsame Werkzeug; die Zweige bleiben verschiedene Begriffe. -->
+      <figure class="bayes" aria-labelledby="bayes-titel">
+        <div class="bayes-bau">
+          <div class="bayes-hub">
+            <span class="bayes-hub-text" id="bayes-titel">Bedingte<br>Wahrscheinlichkeit</span>
+            <span class="formel">P(<i>A</i> | <i>B</i>)</span>
+          </div>
+          <div class="bayes-brace" aria-hidden="true"><svg></svg></div>
+          <ul class="bayes-aeste">
+            <li>
+              <h3>Matheunterricht</h3>
+              <span class="formel">P(krank | positiv)</span>
+              <p>Umkehrung bedingter Wahrscheinlichkeiten mit Baumdiagramm und Vierfeldertafel, zugänglich über natürliche Häufigkeiten.</p>
+            </li>
+            <li>
+              <h3>Künstliche Intelligenz</h3>
+              <span class="formel">P(richtig | Sicherheit <i>p</i>) = <i>p</i></span>
+              <p>Kalibrierung: Von den Antworten, die ein Modell mit 80&nbsp;Prozent Sicherheit gibt, sollten rund 80&nbsp;Prozent stimmen.</p>
+            </li>
+            <li>
+              <h3>Forschung</h3>
+              <span class="formel">P(<i>H</i> | <i>E</i>) &gt; P(<i>H</i>)</span>
+              <p>Bestätigung: Ein Befund <i>E</i> stützt eine Hypothese <i>H</i>, wenn er sie wahrscheinlicher macht. Kohärenzmaße fragen dagegen, wie gut mehrere Annahmen zusammenpassen; viele von ihnen sind über bedingte Wahrscheinlichkeiten formuliert.</p>
+            </li>
+          </ul>
         </div>
-        <div class="bayes-brace" aria-hidden="true"><svg></svg></div>
-        <ul class="bayes-aeste">
-          <li>
-            <h4>Künstliche Intelligenz</h4>
-            <p>Grundlage der Kalibrierung von Sprachmodellen und der Aktualisierung Bayes'scher Netze.</p>
-          </li>
-          <li>
-            <h4>Matheunterricht</h4>
-            <p>Zentral für die bedingte Wahrscheinlichkeit; im Unterricht über Häufigkeiten und Baumdiagramme zugänglich.</p>
-          </li>
-          <li>
-            <h4>Kohärenztheorie</h4>
-            <p>Fundament der probabilistischen Kohärenzmaße, zu denen ich promoviert habe und weiter forsche.</p>
-          </li>
-        </ul>
+        <figcaption>Die drei Zweige teilen ein Werkzeug. Kalibrierung, Bestätigung und Kohärenz bleiben dabei verschiedene Begriffe mit eigenen Fragen.</figcaption>
       </figure>
     </div>
   </div>
@@ -203,16 +223,17 @@
       <div class="foot-claim">teacher <em>on</em> the loop</div>
       <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Fußzeile">
       <a href="perspektiven.html">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

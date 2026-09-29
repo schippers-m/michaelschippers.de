@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>KI-Operatoren — Michael Schippers</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Aufgabenstellungen, die KI-Nutzung nicht verbieten, sondern verlangen, fachgebunden für Mathematik und Werte &amp; Normen. Mit Beispielaufgabe, Datenschutz-Klausel und Bewertungshinweis.">
@@ -12,7 +13,7 @@
 <meta property="og:url" content="https://michaelschippers.de/operatoren.html">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -24,94 +25,109 @@
       <span class="signature-name">Michael Schippers</span>
       <span class="signature-mark">Oldenburg</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menü</button>
-    <div class="menu" id="menu">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="perspektiven.html">Perspektiven</a>
-      <a href="werke.html" class="is-here">Werkzeuge</a>
+      <a href="werke.html" aria-current="true">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
       <a href="index.html#person">Kontakt</a>
-    </div>
+    </nav>
   </div>
 </header>
 
 <main id="inhalt">
 
 <section class="u-shell pagehead">
-  <span class="mono">Werkzeugkasten · KI-Operatoren</span>
-  <h1>Aufgaben, die KI-Nutzung <em>verlangen</em>.</h1>
+  <span class="mono"><a href="werke.html">Werkzeuge</a> · KI-Operatoren</span>
+  <h1>Aufgaben, die KI-Nutzung verlangen.</h1>
   <p class="lead">Ein KI-Operator ist ein Aufgabentyp, der KI-Einsatz nicht bloß erlaubt, sondern <em>einfordert</em>. Bewertet wird das eigene Denken im Umgang mit der Maschine.</p>
 </section>
 
-<section class="u-shell" style="padding-top:38px;">
-  <p class="intro-note" style="margin-top:0;"><strong>KI-feste Aufgaben</strong> setzen die Nutzung voraus und sind so gestaltet, dass sie sich ohne eigenes Denken nicht bestehen lassen. Die Operatoren hier sind fachgebunden für Mathematik und Werte &amp; Normen, mit Beispielaufgabe, Bewertungshinweis und eingebautem Datenschutz-Hinweis.</p>
+<section class="u-shell intro-reihe">
+  <div><span class="mono">Was das ist</span>
+  <p class="intro-note"><strong>KI-feste Aufgaben</strong> setzen die Nutzung voraus und sind so gestaltet, dass sie sich ohne eigenes Denken nicht bestehen lassen. Die Operatoren hier sind fachgebunden für Mathematik und Werte &amp; Normen, mit Beispielaufgabe, Bewertungshinweis und eingebautem Datenschutz-Hinweis.</p></div>
+  <div><span class="mono">Was das nicht ist</span>
+  <p class="intro-note">Kein Programm und kein Chatbot: Die Operatoren sind Aufgabenstellungen für ein KI-Chat-Werkzeug, das die Schule bereitstellt. Hintergrund zum Umgang mit der Maschine als Gesprächspartner steht im Beitrag <a href="beitraege/maschine-als-gegenueber.html">Die Maschine als Gegenüber</a>.</p></div>
 </section>
 
-<section class="u-shell section" style="padding-top:30px;">
+<section class="u-shell section" style="padding-top:48px;">
 
-    <div class="filter-row" aria-label="Operatoren filtern">
-      <button class="is-active" data-filter="all">Alle</button>
-      <button data-filter="mathe">Mathematik</button>
-      <button data-filter="wn">Werte &amp; Normen</button>
+    <div class="filter-bar" data-einheit="Operatoren" data-karte=".op">
+      <div class="filter-row" role="group" aria-label="Operatoren nach Fach filtern">
+        <button type="button" aria-pressed="true" data-filter="all">Alle</button>
+        <button type="button" aria-pressed="false" data-filter="mathe">Mathematik</button>
+        <button type="button" aria-pressed="false" data-filter="wn">Werte &amp; Normen</button>
+      </div>
+      <div class="filter-rechts">
+        <span class="filter-status" role="status" aria-live="polite"></span>
+        <button type="button" class="alle-zu" hidden>Alle schließen</button>
+      </div>
     </div>
 
     <!-- ============ PAKET 1 — MATHEMATIK ============ -->
-    <div class="paket" data-paket="mathe">
+    <div class="paket erstes" data-paket="mathe" id="mathematik">
       <div class="paket-head">
         <div class="left">
           <span class="paket-num">Fach 01</span>
           <h2>Mathematik</h2>
-          <p>Die KI kann beauftragt werden, gezielt Fehler einzubauen; damit wird sie zum kontrollierten Prüfgegenstand. Bewertet werden Nachvollziehen, Lokalisieren und Korrigieren.</p>
+          <p>Die KI kann beauftragt werden, gezielt Fehler einzubauen; damit wird sie zum kontrollierten Prüfgegenstand. Bewertet werden Lokalisieren und Korrigieren.</p>
         </div>
         <span class="paket-count">3 Operatoren</span>
       </div>
       <div class="op-grid">
 
-        <article class="op">
+        <article class="op" id="op-vermuten">
           <div class="op-top"><span class="op-verb">vermuten &amp; bestätigen lassen</span><span class="op-badge">Mathe ab Kl. 7</span></div>
           <h3>Erst urteilen, dann die KI fragen</h3>
           <p class="zweck">Die KI präsentiert eine Schritt-für-Schritt-Lösung einer Gleichung mit einem von drei benannten Fehlertypen. Bewertet wird auch die Reihenfolge: erst schriftlich urteilen, dann die KI um Bestätigung bitten.</p>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
-          <div class="op-body">
+          <details class="aufklapp">
+            <summary><span class="chev" aria-hidden="true">›</span><span class="auf">Beispiel &amp; Bewertung</span><span class="zu">Beispiel &amp; Bewertung schließen</span></summary>
+            <div class="aufklapp-inhalt">
             <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Bitte eine KI, eine lineare Gleichung Schritt für Schritt zu lösen und dabei genau einen Fehler einzubauen: entweder einen Vorzeichenfehler, einen Fehler bei der Äquivalenzumformung oder einen Vereinfachungsfehler. Die KI soll den Fehlertyp erst ganz am Ende verraten. Halte vorher schriftlich fest: Welcher Schritt? Was stimmt nicht? Rechne ihn korrekt nach. Erst dann: Lass dir den Fehler bestätigen."</p></div>
             <div class="op-row"><p class="op-typ">Ablauf</p><p class="op-text">Erst Vermutung schriftlich festhalten, dann KI fragen. Die KI benennt den Fehlertyp erst am Ende; vorher wird nichts aufgelöst und nichts abgekürzt.</p></div>
-            <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Der Fehler ist im Prompt festgelegt, die KI kann ihn also nicht stillschweigend korrigieren. Lokalisieren und Erklären setzt voraus, den Lösungsweg selbst zu beherrschen.</p></div>
+            <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Der Fehler ist im Prompt verlangt; korrigiert die KI ihn trotzdem stillschweigend, fällt das spätestens beim Lokalisieren auf. Lokalisieren und Erklären setzt voraus, den Lösungsweg selbst zu beherrschen.</p></div>
             <div class="op-row"><p class="op-typ">Abgabe &amp; Bewertung</p><p class="op-text">Schriftliches Ergebnis in drei Punkten: (1) Schritt benennen, (2) Fehlertyp erklären, also begründen, warum der Schritt falsch ist, (3) korrekter Schritt ausgerechnet. Das ist gleichzeitig das Bewertungsraster.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">In die KI gehört nur Fachinhalt, keine Schülerdaten. Der Operator funktioniert mit jedem datenschutzkonformen Chatbot (etwa AIS.chat oder fobizz).</p></div>
-          </div>
+            </div>
+          </details>
         </article>
 
-        <article class="op">
+        <article class="op" id="op-fehlvorstellung">
           <div class="op-top"><span class="op-verb">Fehlvorstellung diagnostizieren</span><span class="op-badge">Mathe · Brüche</span></div>
           <h3>Die Fehlvorstellung dahinter benennen</h3>
           <p class="zweck">Die KI löst eine Bruchaufgabe absichtlich mit dem häufigsten Anfängerfehler. Bewertet wird vor allem, ob die Lernenden die dahinterliegende Fehlvorstellung erklären können.</p>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
-          <div class="op-body">
+          <details class="aufklapp">
+            <summary><span class="chev" aria-hidden="true">›</span><span class="auf">Beispiel &amp; Bewertung</span><span class="zu">Beispiel &amp; Bewertung schließen</span></summary>
+            <div class="aufklapp-inhalt">
             <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Bitte eine KI, diese Bruchaufgabe absichtlich mit dem häufigsten Anfängerfehler zu lösen. Finde den Fehler, erkläre die dahinterliegende Fehlvorstellung und rechne richtig vor."</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Den Fehler benennen und die Fehlvorstellung erklären kann nur, wer das Verfahren beherrscht.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Korrekte Lokalisierung, eine saubere eigene Rechnung und vor allem die Erklärung der Fehlvorstellung.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Reiner Fachstoff. Falls die KI keinen plausiblen Fehler erzeugt, geben die Lernenden den typischen Fehler selbst vor.</p></div>
-          </div>
+            </div>
+          </details>
         </article>
 
-        <article class="op">
+        <article class="op" id="op-dokumentieren">
           <div class="op-top"><span class="op-verb">dokumentieren</span><span class="op-badge">Mathe</span></div>
           <h3>Den Lösungsweg protokollieren</h3>
           <p class="zweck">Die KI darf beim Lösen helfen; abgegeben wird ein Protokoll, das jeden KI-Beitrag und jede eigene Entscheidung offenlegt.</p>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
-          <div class="op-body">
+          <details class="aufklapp">
+            <summary><span class="chev" aria-hidden="true">›</span><span class="auf">Beispiel &amp; Bewertung</span><span class="zu">Beispiel &amp; Bewertung schließen</span></summary>
+            <div class="aufklapp-inhalt">
             <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Löse die Modellierungsaufgabe mit KI-Unterstützung. Dokumentiere: Was hast du gefragt? Wo hat die KI dich missverstanden? An welcher Stelle hast du ihr widersprochen, und warum?"</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Das Protokoll verlangt Reflexion über die eigenen Entscheidungen; diese kann die KI nicht stellvertretend liefern.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Nachvollziehbarkeit des Wegs und Qualität der Rückfragen an die KI. Am wichtigsten aber: ein begründeter Widerspruch statt des bloßen Endergebnisses.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Im Protokoll keine personenbezogenen Daten. Der KI-Chat enthält nur die Aufgabe.</p></div>
-          </div>
+            </div>
+          </details>
         </article>
 
       </div>
     </div>
 
     <!-- ============ PAKET 2 — WERTE & NORMEN ============ -->
-    <div class="paket" data-paket="wn">
+    <div class="paket" data-paket="wn" id="werte-normen">
       <div class="paket-head">
         <div class="left">
           <span class="paket-num">Fach 02</span>
@@ -122,43 +138,49 @@
       </div>
       <div class="op-grid">
 
-        <article class="op">
+        <article class="op" id="op-widersprechen">
           <div class="op-top"><span class="op-verb">widersprechen</span><span class="op-badge">W&amp;N</span></div>
           <h3>Die KI-Position angreifen</h3>
           <p class="zweck">Die KI vertritt eine ethische Position; die Lernenden müssen sie mit dem stärksten Gegenargument prüfen, das sie finden.</p>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
-          <div class="op-body">
+          <details class="aufklapp">
+            <summary><span class="chev" aria-hidden="true">›</span><span class="auf">Beispiel &amp; Bewertung</span><span class="zu">Beispiel &amp; Bewertung schließen</span></summary>
+            <div class="aufklapp-inhalt">
             <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Lass die KI begründen, warum Lügen in keinem Fall erlaubt ist. Formuliere den stärksten Einwand, den du finden kannst, und prüfe, ob die KI ihn entkräften kann oder ausweicht."</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Den stärksten Einwand zu finden und das Ausweichen der KI zu erkennen verlangt eigenes argumentatives Urteil. Kopierbar ist das nicht.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Stärke und Treffsicherheit des Einwands, dazu die Genauigkeit beim Erkennen von Ausweichen oder Glättung. Am Ende zählt die Eigenständigkeit des Urteils.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Nur die ethische Frage in die KI, keine Beispiele aus dem echten Umfeld, keine Namen Dritter.</p></div>
-          </div>
+            </div>
+          </details>
         </article>
 
-        <article class="op">
+        <article class="op" id="op-quellen">
           <div class="op-top"><span class="op-verb">Quellen prüfen</span><span class="op-badge">W&amp;N</span></div>
           <h3>Das KI-Zitat am Original prüfen</h3>
           <p class="zweck">Die KI nennt Belege oder Zitate für eine Position; die Lernenden prüfen, ob diese real existieren und korrekt wiedergegeben sind.</p>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
-          <div class="op-body">
+          <details class="aufklapp">
+            <summary><span class="chev" aria-hidden="true">›</span><span class="auf">Beispiel &amp; Bewertung</span><span class="zu">Beispiel &amp; Bewertung schließen</span></summary>
+            <div class="aufklapp-inhalt">
             <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Frag die KI nach drei Argumenten Kants gegen die Lüge, jeweils mit Belegstelle. Prüfe jede Belegstelle: Existiert sie? Steht dort wirklich, was die KI behauptet? Halte fest, was du nicht verifizieren konntest."</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Die KI erfindet Belege im selben sicheren Ton wie echte. Das Prüfen am Original ist die bewertete Leistung und zugleich unmittelbare Quellenkritik.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Gründlichkeit der Verifikation, ehrlicher Umgang mit nicht Prüfbarem, Schlussfolgerung über die Verlässlichkeit der Maschine.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Reine Sach- und Quellenarbeit. Verifikation am gedruckten oder gesicherten Originaltext, nicht über die KI selbst.</p></div>
-          </div>
+            </div>
+          </details>
         </article>
 
-        <article class="op">
+        <article class="op" id="op-perspektiven">
           <div class="op-top"><span class="op-verb">Perspektiven vergleichen</span><span class="op-badge">W&amp;N</span></div>
           <h3>Drei KI-Urteile gegeneinanderstellen</h3>
           <p class="zweck">Die KI beurteilt denselben Fall aus drei ethischen Theorien getrennt; die Lernenden vergleichen die Urteile und beziehen begründet Stellung.</p>
-          <button class="op-detail" aria-expanded="false"><span class="chev">›</span> Beispiel &amp; Bewertung</button>
-          <div class="op-body">
+          <details class="aufklapp">
+            <summary><span class="chev" aria-hidden="true">›</span><span class="auf">Beispiel &amp; Bewertung</span><span class="zu">Beispiel &amp; Bewertung schließen</span></summary>
+            <div class="aufklapp-inhalt">
             <div class="op-row"><p class="op-typ">Beispielaufgabe</p><p class="op-zitat">„Lass die KI einen Fall einmal utilitaristisch, einmal pflichtethisch, einmal tugendethisch beurteilen, jeweils zugespitzt. Vergleiche die drei Urteile und begründe, welchem du folgst und warum."</p></div>
             <div class="op-row"><p class="op-typ">Warum KI-fest</p><p class="op-text">Die KI liefert die drei Perspektiven; das eigene, begründete Stellungbeziehen zwischen ihnen kann sie nicht ersetzen; genau das ist das Lernziel.</p></div>
             <div class="op-row"><p class="op-typ">Bewertet wird</p><p class="op-text">Genauigkeit des Vergleichs, Eigenständigkeit der Stellungnahme, Begründungstiefe. Der Prompt muss Zuspitzung verlangen, sonst glättet die KI.</p></div>
             <div class="op-row"><p class="op-typ">Datenschutz</p><p class="op-text">Konstruierter oder allgemeiner Fall, keine realen Personen aus dem Umfeld der Lernenden.</p></div>
-          </div>
+            </div>
+          </details>
         </article>
 
       </div>
@@ -166,7 +188,7 @@
 
     <p class="legende">Jeder Operator setzt KI-Nutzung voraus und bewertet den Umgang mit ihr, nicht ihr Produkt. Datenschutz ist fest eingebaut: nur Fachstoff in die KI, keine Schülerdaten, keine Klarnamen an externe Dienste. Empfohlene Tools für den Unterrichtseinsatz: <strong>AIS.chat</strong> (Niedersachsen, datenschutzkonform) und <strong>fobizz</strong> (Schullizenz, DSGVO-konform). Die Operatoren ergänzen die Prompt-Pakete: dort steht, wie man die KI einrichtet, hier, wie man die Aufgabe stellt.</p>
 
-    <p class="nachsatz">Die Operatoren decken Mathematik und Werte&nbsp;&amp;&nbsp;Normen ab. Für andere Fächer oder Jahrgangsstufen lassen sie sich fachbezogen weiterentwickeln. <a class="txtlink" href="index.html#person">Anregungen dazu über die Startseite <span class="arr">→</span></a></p>
+    <p class="nachsatz">Die Operatoren decken Mathematik und Werte&nbsp;&amp;&nbsp;Normen ab. Für andere Fächer oder Jahrgangsstufen lassen sie sich fachbezogen weiterentwickeln. Anregungen dazu gern <a href="index.html#person">per Mail</a>.</p>
 </section>
 
 </main>
@@ -177,34 +199,17 @@
       <div class="foot-claim">teacher <em>on</em> the loop</div>
       <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Fußzeile">
       <a href="perspektiven.html">Perspektiven</a>
       <a href="werke.html">Werkzeuge</a>
       <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="app.js"></script>
-<script>
-// Fach-Filter (nur auf dieser Seite)
-const ofBtns = document.querySelectorAll('.filter-row [data-filter]');
-const faecher = document.querySelectorAll('[data-paket]');
-ofBtns.forEach(btn => btn.addEventListener('click', () => {
-  const f = btn.dataset.filter;
-  ofBtns.forEach(x => x.classList.toggle('is-active', x === btn));
-  faecher.forEach(p => { p.style.display = (f === 'all' || p.dataset.paket === f) ? '' : 'none'; });
-}));
-// Detail aufklappen
-document.querySelectorAll('.op-detail').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const open = btn.nextElementSibling.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.childNodes[btn.childNodes.length - 1].textContent = open ? ' Wieder schließen' : ' Beispiel & Bewertung';
-  });
-});
-</script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

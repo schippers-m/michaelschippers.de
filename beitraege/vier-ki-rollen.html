@@ -386,10 +386,15 @@ figure.fig.tight { margin: 0 0 6px; }
   .foot { margin-top: auto; }
 }
 </style>
+<link rel="stylesheet" href="../dokumente.css?v=4">
 </head>
 <body class="sw-screen">
 
-<button class="print-btn screen-only" onclick="window.print()">Als PDF speichern</button>
+<nav class="doc-leiste screen-only" aria-label="Dokument">
+  <a href="../perspektiven.html"><span aria-hidden="true">←</span> Perspektiven</a>
+  <span class="doc-ort">Michael Schippers · Perspektive</span>
+  <button type="button" onclick="window.print()">Als PDF speichern</button>
+</nav>
 
 <!-- ============ SEITE 1 — Leitidee ============ -->
 <section class="sheet" data-screen-label="Seite 1 — Leitidee">
@@ -404,13 +409,13 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 
   <p class="kicker">Ein Sprachmodell, vier Rollen</p>
-  <h1 class="title">Vier Rollen der <em>KI im Unterricht</em></h1>
+  <h1 class="title">Vier Rollen der KI im Unterricht</h1>
   <p class="subtitle">Tutor, Mentor, Co-Pilot, Lehrling: Dasselbe Sprachmodell kann vier verschiedene Aufgaben übernehmen, je nachdem, welche Rolle man ihm zuweist.</p>
   <p class="lead">Ethan Mollicks „Co-Intelligence" (2024) beschreibt KI als eine Vielzahl von Gegenübern. Diese Übersicht spitzt den Gedanken für den Unterricht in Mathematik und Werte &amp; Normen auf vier Rollen zu. Die Auswahl ist eine eigene didaktische Adaption, lose an Mollick angelehnt. Über allem steht seine Grundregel <strong>„Be the human in the loop"</strong>: Die KI liefert Entwürfe, aber das letzte Wort behält die Lehrkraft, die prüft und verantwortet, was daraus wird.</p>
 
   <div class="sec"><span class="sec-num">01</span><span class="sec-text">Warum das Rollenmodell zählt</span><span class="sec-rule"></span></div>
 
-  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit Einzelunterricht schnitten rund zwei Standardabweichungen besser ab als im Klassenverband. Diese Größenordnung gilt heute als optimistisch; spätere Studien finden deutlich kleinere Effekte, bestätigen aber die Richtung. Das eigentliche Problem ist praktisch: Ein Tutor pro Kind ist nicht bezahlbar. Mollick sieht in der KI die erste Technologie, die individuelle Begleitung wirtschaftlich in Reichweite bringt.</p>
+  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit Einzelunterricht schnitten rund zwei Standardabweichungen besser ab als im Klassenverband. Diese Größenordnung gilt heute als zu hoch gegriffen; der Vorsprung individueller Begleitung bleibt aber gut belegt. Das eigentliche Problem ist praktisch: Ein Tutor pro Kind ist nicht bezahlbar. Mollick sieht in der KI die erste Technologie, die individuelle Begleitung wirtschaftlich in Reichweite bringt.</p>
 
   <div class="grid" style="margin-top:8px;">
     <div class="card key">
@@ -424,13 +429,13 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 
   <div class="gate-note">
-    <span class="gn-lab">Die didaktische Übersetzung</span>
-    <p>Die vier Rollen decken sich mit dem, was guter Unterricht ohnehin braucht: gestuftes Begleiten (Tutor), Prozess-Feedback (Mentor), Entlastung in der Vorbereitung (Co-Pilot), Lernen durch Lehren (Lehrling). Die KI ersetzt keine dieser Funktionen; sie macht sie <strong>verfügbar, wenn die Lehrkraft nicht neben jedem Kind stehen kann</strong>.</p>
+    <span class="gn-lab">Was die Rollen im Unterricht tun</span>
+    <p>Die vier Rollen decken sich mit dem, was guter Unterricht ohnehin braucht: gestuftes Begleiten (Tutor), Prozess-Feedback (Mentor), Entlastung in der Vorbereitung (Co-Pilot), Lernen durch Lehren (Lehrling). Die KI macht sie verfügbar, wenn die Lehrkraft nicht neben jedem Kind stehen kann.</p>
   </div>
 
   <div class="faustregel">
     <p class="fr-lab">Die Leitfrage</p>
-    <p>Bevor man die KI einsetzt, klärt man eine Sache: In welcher Rolle? Ohne diese Entscheidung bleibt sie eine Antwortmaschine. Mit ihr wird sie zum Tutor, Mentor, Co-Piloten oder Lehrling.</p>
+    <p>Bevor man die KI einsetzt, legt man die Rolle fest: Tutor, Mentor, Co-Pilot oder Lehrling.</p>
   </div>
 
   <div class="foot">
@@ -453,11 +458,11 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="sec"><span class="sec-num">02</span><span class="sec-text">Die KI begleitet die Schüler:innen</span><span class="sec-rule"></span></div>
 
-  <p class="body">Die ersten beiden Rollen richten sich an die Schüler:innen selbst. Als <strong>Tutor</strong> hilft die KI, einen Stoff zu verstehen; als <strong>Mentor</strong> gibt sie Feedback auf den Lernprozess. Beide leben davon, dass die KI den nächsten Schritt einfordert, statt die Arbeit abzunehmen. So wird aus Mollicks „Tutor" Scaffolding im didaktischen Sinn.</p>
+  <p class="body">Die ersten beiden Rollen richten sich an die Schüler:innen selbst. Als <strong>Tutor</strong> hilft die KI, einen Stoff zu verstehen; als <strong>Mentor</strong> gibt sie Feedback auf den Lernprozess. Beide sollen den nächsten Schritt einfordern, statt die Arbeit abzunehmen. Die folgenden Beispiele beschreiben angestrebte Abläufe, keine dokumentierte Unterrichtserprobung.</p>
 
   <div class="sec"><span class="sec-num">03</span><span class="sec-text">Rolle 1 — Tutor</span><span class="sec-rule"></span></div>
 
-  <p class="body"><strong class="lead-in">Erklärt, ohne zu verraten:</strong> Die KI führt im sokratischen Dialog durch ein schwieriges Konzept. Sie gibt gestufte Hinweise und stellt Rückfragen, das Tempo passt sie laufend an. Vor allem aber bricht sie ab, bevor sie die Lösung ausplaudert. Das ist adaptives Scaffolding: Unterstützung, die sich zurückzieht, sobald die Schüler:innen sie nicht mehr brauchen.</p>
+  <p class="body"><strong class="lead-in">Erklären, ohne zu verraten:</strong> Die KI soll im sokratischen Dialog durch ein schwieriges Konzept führen, gestufte Hinweise geben und Rückfragen stellen. Der Auftrag ist, vor der fertigen Lösung zu stoppen. Angestrebt wird <strong>adaptives Scaffolding</strong>: Unterstützung, die mit wachsender Selbstständigkeit zurückgeht. Ein Rollen-Prompt garantiert dieses Verhalten nicht.</p>
 
   <p class="finding"><b class="lead-in">Mathematik:</b> Eine Schüler:in versteht nicht, warum man beim Bruchrechnen nicht einfach Zähler und Nenner addiert. Die KI fragt, statt vorzurechnen: „Du hast ½ Pizza und isst noch ⅓ dazu — kann das Ergebnis kleiner sein als ½?" Sie merkt selbst, dass ⅖ nicht stimmen kann, und arbeitet sich zum gemeinsamen Nenner vor.</p>
   <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Eine Schüler:in soll den Kategorischen Imperativ verstehen. Die KI lässt sie eine eigene Regel testen, statt den Gedanken fertig zu erklären: „Würde das funktionieren, wenn es alle täten?" So führt sie an Kants Gedanken heran, ohne ihn vorzugeben.</p>
@@ -470,8 +475,8 @@ figure.fig.tight { margin: 0 0 6px; }
   <p class="finding"><b class="lead-in">Mathematik:</b> Nach einer Beweisaufgabe spiegelt die KI: „Deine Schritte stimmen, aber du springst von Zeile 3 zu 4 ohne Begründung. Was rechtfertigt diesen Schritt?" Das ist Feedback auf die Beweisführung, nicht nur aufs Ergebnis.</p>
 
   <div class="gate-note">
-    <span class="gn-lab">Der gemeinsame Sperrriegel</span>
-    <p>Tutor wie Mentor funktionieren nur mit einem festen Verbot im Prompt: Sie dürfen das eigene Denken nicht ersetzen, weder durch eine fertige Lösung noch durch eine Note. Ohne diesen Riegel kippt der Tutor zum Lösungslieferanten und der Mentor zum Korrekturautomaten, und der Nutzen des Tutorings geht verloren.</p>
+    <span class="gn-lab">Die gemeinsame Promptvorgabe</span>
+    <p>Tutor und Mentor erhalten die Vorgabe, das eigene Denken nicht durch fertige Lösungen oder Noten zu ersetzen. Auch mit dieser Vorgabe kann das Modell Lösungen verraten oder unpassendes Feedback geben. Die Lehrkraft muss prüfen, ob der Dialog die vorgesehene Lernhandlung unterstützt.</p>
   </div>
 
   <div class="foot">
@@ -501,14 +506,12 @@ figure.fig.tight { margin: 0 0 6px; }
   <p class="body"><strong class="lead-in">Baut Strukturen mit:</strong> Der Co-Pilot entwirft mit, statt zu ersetzen: Er liefert einen ersten Entwurf für Lernpläne oder differenzierte Aufgaben, manchmal für eine ganze Stundenstruktur. Die Lehrkraft prüft diesen Entwurf und schärft ihn nach; die Verantwortung für das Ergebnis bleibt bei ihr. Mollick betont, dass KI die „Einsamkeit" der Vorbereitung aufhebt: ständiges Gegenüber statt leeres Blatt.</p>
 
   <p class="finding"><b class="lead-in">Mathematik:</b> Für ein Thema braucht es dieselbe Aufgabe auf zwei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Der Zeitgewinn liegt im Tippen, nicht im Denken: Aus Schreibarbeit wird Prüfarbeit.</p>
-  <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Für eine Einheit zu „Gerechtigkeit" entwirft die KI eine Dilemma-Geschichte als Einstieg. Die Lehrkraft passt sie an die Lebenswelt der Klasse an; der Co-Pilot liefert das Gerüst, nicht das fertige Material.</p>
 
   <div class="sec"><span class="sec-num">07</span><span class="sec-text">Rolle 4 — Lehrling</span><span class="sec-rule"></span></div>
 
-  <p class="body"><strong class="lead-in">Die Schüler:innen lehren die KI:</strong> Hier kehrt sich die Richtung um: Die KI gibt absichtlich eine fehlerhafte oder unvollständige Antwort, und die Schüler:innen müssen sie korrigieren. Wer einen Fehler in einer KI-Antwort findet, muss den Stoff verstanden haben. Das ist „Lernen durch Lehren" und zugleich Übung im kritischen Prüfen von KI-Ausgaben.</p>
+  <p class="body"><strong class="lead-in">Die Schüler:innen lehren die KI:</strong> Die KI erhält den Auftrag, eine fehlerhafte oder unvollständige Antwort zu geben; die Schüler:innen sollen sie korrigieren. Verständnis zeigt sich daran, dass sie den Fehler begründen und den Schritt richtigstellen, nicht am Fehlerfund allein. Das ist „Lernen durch Lehren" und zugleich Übung im kritischen Prüfen von KI-Ausgaben.</p>
 
   <p class="finding"><b class="lead-in">Mathematik:</b> Die KI „löst" eine Gleichung mit einem eingebauten Vorzeichenfehler und behauptet, sie sei richtig. Auftrag: „Ich habe einen Fehler gemacht — finde ihn und erklär mir, warum mein Schritt falsch war." Die Schüler:innen werden zu Prüfer:innen.</p>
-  <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Die KI vertritt eine bewusst schwache Begründung („Stehlen ist okay, wenn man es braucht"). Die Schüler:innen müssen ihr erklären, warum das Argument nicht trägt, und schärfen dabei ihr eigenes Urteil.</p>
 
   <blockquote class="quote">
     <p>„Always invite AI to the table." Gemeint ist: der KI bewusst eine Rolle zuweisen und am Ergebnis mitarbeiten, statt sie auszuschließen oder blind zu übernehmen.</p>
@@ -537,7 +540,7 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <table>
     <thead>
-      <tr><th style="width:14%">Rolle</th><th style="width:16%">Wer profitiert</th><th>Was die KI tut</th><th style="width:24%">Wozu</th></tr>
+      <tr><th style="width:14%">Rolle</th><th style="width:16%">Wer profitiert</th><th>Auftrag an die KI</th><th style="width:24%">Wozu</th></tr>
     </thead>
     <tbody>
       <tr><td class="math">Tutor</td><td>Schüler:in</td><td>Erklärt im sokratischen Dialog</td><td>Verstehen schwieriger Konzepte</td></tr>
@@ -553,8 +556,8 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <table>
     <tbody>
-      <tr><td class="math" style="width:20%">Rollen-Verwischung</td><td>Wird die Rolle nicht klar gesetzt, kippt jede zur Antwortmaschine: Der Tutor verrät die Lösung, der Co-Pilot liefert ungeprüftes Material.</td></tr>
-      <tr><td class="math">Halluzination</td><td>Die KI kann selbstbewusst Falsches behaupten. Gefährlich ist das besonders als Tutor und Co-Pilot. „Human in the loop": Jeder Output, der Schüler:innen erreicht, wird vorher geprüft.</td></tr>
+      <tr><td class="math" style="width:20%">Rollen-Verwischung</td><td>Auch bei klar gesetzter Rolle kann der Tutor die Lösung verraten oder der Mentor die Arbeit übernehmen. Rollenverhalten muss beobachtet und bei Bedarf korrigiert werden.</td></tr>
+      <tr><td class="math">Halluzination</td><td>Die KI kann selbstbewusst Falsches behaupten. Gefährlich ist das besonders als Tutor und Co-Pilot. Vorbereitetes Material wird vorab geprüft. In laufenden Einzelchats begleitet die Lehrkraft die Arbeit, sichtet ausgewählte Verläufe und klärt fragliche Antworten; jede Antwort vorab zu prüfen ist dort nicht möglich.</td></tr>
       <tr><td class="math">Datenschutz</td><td>Keine Klarnamen, keine Schülerdaten an externe Dienste. Pseudonymisieren nach Schema <span style="font-family:var(--mono)">&lt;klasse&gt;-S&lt;nr&gt;</span>. Die Rollen arbeiten an Stoff, nicht an Namen.</td></tr>
       <tr><td class="math">Falsche Phase</td><td>Beim ersten Kontakt braucht es Instruktion und klare Modelle (Rosenshine 2012), nicht sokratisches Bohren. Tutor, Mentor und Lehrling gehören in Übung und Vertiefung.</td></tr>
     </tbody>
@@ -563,10 +566,8 @@ figure.fig.tight { margin: 0 0 6px; }
   <div class="sec"><span class="sec-num">10</span><span class="sec-text">Was bleibt</span><span class="sec-rule"></span></div>
 
   <div class="verdict">
-    <p class="v-lab">Was das Rollenmodell für den Unterricht wirklich bedeutet</p>
-    <p>Der Gewinn liegt weniger in der KI selbst als in der <strong>Trennung der Rollen</strong>: Pauschale Nutzung liefert die schwächste Variante: eine Antwortmaschine. Wer vorab die passende Rolle wählt, gewinnt vier didaktisch sinnvolle Werkzeuge aus demselben Modell.</p>
-    <p>Individuelle Begleitung rückt damit näher, aber nur, solange die Lehrkraft <strong>im Loop bleibt</strong>.</p>
-    <p class="em">Die KI bleibt, mit Mollick, eine „alien intelligence": sehr fähig und grundlegend andersartig. Wie gut sie im Unterricht arbeitet, hängt an der Rolle, die man ihr gibt.</p>
+    <p class="v-lab">Folgerung</p>
+    <p>Das Rollenmodell hilft, einen <strong>didaktischen Auftrag</strong> festzulegen. Ob die KI ihn erfüllt, muss am Material und im Dialog geprüft werden. Die Lehrkraft entscheidet, wann sie unterstützt und wann eigenes Üben oder eine Erklärung nötig ist.</p>
   </div>
 
   <p style="font-family:var(--sans);font-size:9.5px;line-height:1.6;color:var(--gray);margin:8px 0 0;padding-top:6px;border-top:1px solid var(--hair);">
@@ -584,6 +585,11 @@ figure.fig.tight { margin: 0 0 6px; }
   </div>
 </section>
 
+
+<nav class="doc-ende screen-only" aria-label="Weiter">
+  <a href="../perspektiven.html">← Alle Perspektiven</a>
+  <a href="../index.html">Startseite</a>
+</nav>
 
 </body>
 </html>
