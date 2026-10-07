@@ -914,14 +914,14 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
 /* ==========================================================================
    Umbrüche: 1240 (Randspalte) · 1000 · 900 (Menü) · 760 · 520 · 400
    ========================================================================== */
-@media (min-width:1000px){
+@media (min-width:1240px){
   .js .rail{display:flex;}
-  /* Wo die Randspalte steht, hält der Satzspiegel links mindestens ihre
-     Breite frei: breit bleibt er zentriert, schmal (etwa beim Zoomen)
-     rückt er nach rechts. */
+  /* Wo die Randspalte steht, hält der Satzspiegel links ihre Breite plus
+     eine deutliche Lücke frei, rechts spiegelbildlich denselben Rand:
+     breit bleibt er zentriert, schmal (etwa beim Zoomen) wird er schmaler. */
   .js body:has(.rail) .u-shell{
-    margin-left:max(var(--rail), calc((100% - var(--col)) / 2));
-    margin-right:auto;
+    margin-left:max(13rem, calc((100% - var(--col)) / 2));
+    margin-right:max(13rem, calc((100% - var(--col)) / 2));
   }
 }
 
