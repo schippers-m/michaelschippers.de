@@ -273,6 +273,8 @@ p em,li em,p i,li i,dd em,.work-meta em,.reg-t em{
   -webkit-mask-image:radial-gradient(ellipse 52% 50% at 50% 42%,#000 62%,transparent 100%);
           mask-image:radial-gradient(ellipse 52% 50% at 50% 42%,#000 62%,transparent 100%);
 }
+/* Angaben zur Person beginnen unter dem Porträt (Unterkante ≈ 20,2rem ab Abschnittsanfang). */
+@media (min-width:1101px){.hero-fakten{margin-top:5.25rem;}}
 @media (max-width:1100px){.hero-portrait{display:none;}}
 
 /* ---------- Schaltflächen ---------- */
