@@ -262,10 +262,11 @@ p em,li em,p i,li i,dd em,.work-meta em,.reg-t em{
 /* Porträt in der Lücke rechts neben der Überschrift; Rand weich ausgeblendet */
 .hero{position:relative;}
 .hero-portrait{position:absolute;margin:0;aspect-ratio:3/4;
-  /* Von Michael justiert bei 2512px (1rem = 21,44px): oben 2,59rem, Breite 13,2rem.
-     Unter 1500px rückt es nach rechts, damit die Überschrift frei bleibt. */
+  /* Höhe und Breite von Michael justiert (oben 2,59rem, Breite 13,2rem).
+     Waagerecht mittig über der rechten Spalte (Angaben zur Person):
+     Rand + halbe Spaltenbreite − halbe Bildbreite; Spalte = (Satzbreite − Lücke) / 2. */
   top:2.59rem;width:13.2rem;
-  right:calc(var(--pad) + clamp(0px, 11.58rem - (1500px - 100vw) * .4, 11.58rem));
+  right:calc(var(--pad) + (100% - 2 * var(--pad) - 3.5rem) / 4 - 6.6rem);
 }
 .hero-portrait img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;
