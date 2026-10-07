@@ -81,8 +81,8 @@
 /* ---------- Basis ---------- */
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;
-  /* 1rem = Browsergrundgröße bis ~1500px, dann linear bis 1,34rem (~2300px) */
-  font-size:clamp(100%, calc(0.3651rem + 0.6772vw), 134%);
+  /* 80 % der früheren Skala: 0,8rem bis ~1500px, dann linear bis 1,072rem (~2300px) */
+  font-size:clamp(80%, calc(0.2921rem + 0.5418vw), 107.2%);
 }
 body{
   margin:0;background:var(--ink);color:var(--mid);
