@@ -1115,22 +1115,32 @@ body{font-size:1.1875rem;line-height:1.55;font-variant-numeric:oldstyle-nums pro
 :root{--mid:#BEBFC1;--lead:#D2D1CD;}
 body{font-weight:450;}
 .invert{font-weight:420;}
-.hero-lead,.sektion-kopf p,.forschung-lead{line-height:1.6;}
+body{line-height:1.5;}
+.hero-lead,.sektion-kopf p,.forschung-lead{line-height:1.5;}
+.reg-d,.bayes-aeste p{line-height:1.45;}
 .hero h1{font-weight:450;font-size:clamp(34px,4.2vw,3.75rem);line-height:1.1;}
 .h2,.invert h2{font-weight:450;}
 .h2{font-size:clamp(28px,3vw,2.5rem);}
 .reg-t{font-weight:520;}
 
-.hero{padding-top:3.25rem;}
-.hero-body{gap:3.5rem;margin-top:2.25rem;}
-.hero-actions{margin-top:1.75rem;}
-.sektion{padding-top:6rem;}
-.band-head{margin-bottom:2rem;}
-.sektion-kopf{gap:1.25rem 3.5rem;margin-bottom:2.25rem;}
-.reg-zeile{gap:2rem;padding:1.5rem 0;}
+/* Kopfleiste: etwas mehr Luft zum oberen Rand, wächst mit der Schrift. */
+.masthead-inner{min-height:4.75rem;}
+.hero{padding-top:2.5rem;}
+.hero-body{gap:3.5rem;margin-top:1.75rem;}
+.hero-actions{margin-top:1.5rem;}
+.hero-fakten > div{padding:.55rem 0;}
+.hero-fakten dd{line-height:1.4;}
+.sektion{padding-top:4.75rem;}
+.band-head{margin-bottom:1.5rem;}
+.sektion-kopf{gap:1.25rem 3.5rem;margin-bottom:1.75rem;}
+.reg-zeile{gap:2rem;padding:1.1rem 0;}
+.reg-d{margin-top:.35rem;}
+/* Eintrag mit Vorschaubild: Text oben anschließen statt mittig zum Bild. */
+.reg-eintrag{align-items:start;margin-top:.35rem;}
+.status-liste li{padding:.6rem 0;line-height:1.4;}
 .forschung-kurz{gap:3.5rem;}
-.invert{margin-top:6rem;}
-.invert-inner{padding-top:4rem;padding-bottom:4rem;}
+.invert{margin-top:4.75rem;}
+.invert-inner{padding-top:3.25rem;padding-bottom:3.25rem;}
 .invert-grid{gap:3.5rem;}
 .foot-inner{padding-top:2.5rem;padding-bottom:2.5rem;}
 .pagehead{padding-top:4rem;padding-bottom:3rem;column-gap:3.5rem;}
@@ -1148,4 +1158,4 @@ body{font-weight:450;}
 }
 /* Personentext: Flattersatz wie der übrige Lauftext; Blocksatz riss in der
    schmalen Spalte große Wortlücken. */
-.invert-text p{font-size:1.125rem;line-height:1.6;text-align:left;color:#2A2A26;}
+.invert-text p{font-size:1.125rem;line-height:1.5;text-align:left;color:#2A2A26;}
