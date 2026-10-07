@@ -236,19 +236,5 @@
 </footer>
 
 <script src="app.js?v=6"></script>
-<script>
-/* Nur mit ?justieren: Porträt ziehen, Versatz in rem wird eingeblendet. */
-if(location.search.indexOf('justieren')>-1){(function(){
-  var f=document.querySelector('.hero-portrait'),h=document.querySelector('.hero');if(!f)return;
-  var rem=parseFloat(getComputedStyle(document.documentElement).fontSize),x=0,y=0,sx,sy,ox,oy,on=false;
-  var b=document.createElement('div');b.className='justier-box';document.body.appendChild(b);
-  function z(){f.style.setProperty('--pdx',x.toFixed(2)+'rem');f.style.setProperty('--pdy',y.toFixed(2)+'rem');
-    b.textContent='Versatz: nach rechts '+x.toFixed(2)+'rem, nach unten '+y.toFixed(2)+'rem (Seitenbreite '+innerWidth+'px)';}
-  document.documentElement.classList.add('justieren');z();
-  f.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sy=e.clientY;ox=x;oy=y;f.setPointerCapture(e.pointerId);f.style.cursor='grabbing';});
-  f.addEventListener('pointermove',function(e){if(!on)return;x=ox+(e.clientX-sx)/rem;y=oy+(e.clientY-sy)/rem;z();});
-  f.addEventListener('pointerup',function(){on=false;f.style.cursor='';});
-})();}
-</script>
 </body>
 </html>
