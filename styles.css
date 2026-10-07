@@ -456,18 +456,18 @@ a.reg-zeile:hover .reg-t{text-decoration:underline;text-decoration-thickness:1px
 .forschung-kurz .txtlink{margin-top:24px;}
 
 /* ---------- Umgekehrte Fläche: Person & Kontakt ---------- */
-.invert{background:var(--paper);color:var(--paper-ink);margin-top:176px;}
+.invert{background:var(--paper);color:var(--paper-ink);margin-top:120px;}
 .invert h2,.invert h3,.invert h4{color:var(--paper-ink);}
 .invert .mono{color:var(--paper-dim);}
-.invert-inner{padding-top:104px;padding-bottom:104px;}
+.invert-inner{padding-top:64px;padding-bottom:64px;}
 .invert-grid{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
-  gap:72px;align-items:start;margin-top:34px;
+  gap:64px;align-items:start;margin-top:24px;
 }
 .invert h2{
   font-family:var(--display);font-size:clamp(30px,3.6vw,2.875rem);
   font-variation-settings:'opsz' 60,'wght' 360;letter-spacing:-.025em;
-  line-height:1.1;max-width:18ch;text-wrap:balance;
+  line-height:1.12;max-width:24ch;text-wrap:balance;
 }
 .invert h2 em{font-style:italic;font-variation-settings:'opsz' 60,'wght' 340;}
 .invert-text p{
@@ -476,7 +476,7 @@ a.reg-zeile:hover .reg-t{text-decoration:underline;text-decoration-thickness:1px
 }
 .invert-text p em{color:inherit;}
 .invert-text p + p{margin-top:18px;}
-.invert-actions{margin-top:34px;display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;}
+.invert-actions{margin-top:24px;display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;}
 .btn-ink{background:var(--paper-ink);color:var(--paper);}
 .btn-ink:hover{background:#33332F;}
 .link-ink{
@@ -486,7 +486,7 @@ a.reg-zeile:hover .reg-t{text-decoration:underline;text-decoration-thickness:1px
   border-bottom:1px solid var(--paper-rule);
 }
 .link-ink:hover{color:var(--paper-ink);border-color:var(--paper-ink);}
-.kontakt-adresse{margin-top:18px;font-family:var(--mono);font-size:0.75rem;letter-spacing:.04em;color:var(--paper-dim);}
+.kontakt-adresse{margin-top:10px;font-family:var(--mono);font-size:0.75rem;letter-spacing:.04em;color:var(--paper-dim);}
 .kontakt-adresse a{display:inline-block;padding:6px 0 2px;border-bottom:1px solid var(--paper-rule);}
 .kontakt-adresse a:hover{color:var(--paper-ink);border-color:var(--paper-ink);}
 
@@ -519,7 +519,7 @@ a.reg-zeile:hover .reg-t{text-decoration:underline;text-decoration-thickness:1px
   transition:stroke-dashoffset .55s cubic-bezier(.3,.7,.2,1);
 }
 .bayes-aeste{list-style:none;margin:0;padding:0;}
-.bayes-aeste li{padding:16px 0 16px 4px;transition:padding-left .3s var(--ease);}
+.bayes-aeste li{padding:10px 0 10px 4px;transition:padding-left .3s var(--ease);}
 .bayes-aeste h3{
   font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;
   text-transform:uppercase;margin-bottom:6px;color:var(--paper-ink);
@@ -1077,7 +1077,8 @@ body{font-size:1.1875rem;line-height:1.55;font-variant-numeric:oldstyle-nums pro
 .hero-body p,.hero-person{font-size:1.1875rem;}
 /* Überschriften: Garamond braucht keine Negativ-Sperrung, Gewicht 400/500 statt 340–380. */
 .hero h1{font-weight:400;letter-spacing:-.012em;line-height:1.08;font-size:clamp(36px,4.6vw,4.25rem);color:#e9e7e2;}
-.h2,.invert h2{font-weight:400;letter-spacing:-.006em;font-size:clamp(30px,3.6vw,2.875rem);}
+.h2{font-weight:400;letter-spacing:-.006em;font-size:clamp(30px,3.6vw,2.875rem);}
+.invert h2{font-weight:400;letter-spacing:-.006em;font-size:clamp(28px,2.9vw,2.25rem);}
 .reg-t{font-weight:500;letter-spacing:0;font-size:clamp(21px,2.1vw,1.6875rem);}
 .signature-name{font-weight:500;letter-spacing:0;font-size:1.3125rem;}
 .foot-claim,.bayes-hub-text,.verwandt-liste strong{letter-spacing:0;}
