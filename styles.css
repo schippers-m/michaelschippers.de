@@ -1062,7 +1062,7 @@ body{font-size:1.1875rem;line-height:1.55;font-variant-numeric:oldstyle-nums pro
 .sektion-kopf p{font-size:1.125rem;}
 .hero-body p,.hero-person{font-size:1.1875rem;}
 /* Überschriften: Garamond braucht keine Negativ-Sperrung, Gewicht 400/500 statt 340–380. */
-.hero h1{font-weight:400;letter-spacing:-.012em;line-height:1.02;font-size:clamp(44px,7vw,5.75rem);}
+.hero h1{font-weight:400;letter-spacing:-.012em;line-height:1.08;font-size:clamp(36px,4.6vw,4.25rem);color:#e9e7e2;}
 .h2,.invert h2{font-weight:400;letter-spacing:-.006em;font-size:clamp(30px,3.6vw,2.875rem);}
 .reg-t{font-weight:500;letter-spacing:0;font-size:clamp(21px,2.1vw,1.6875rem);}
 .signature-name{font-weight:500;letter-spacing:0;font-size:1.3125rem;}
