@@ -260,13 +260,20 @@ p em,li em,p i,li i,dd em,.work-meta em,.reg-t em{
 }
 .hero-fakten dd{margin:0;font-size:0.9375rem;line-height:1.5;color:var(--lead);}
 /* Porträt in der Lücke rechts neben der Überschrift; Rand weich ausgeblendet */
-.hero{position:relative;}
+.hero-kopf{position:relative;}
+/* Bildhöhe = Höhe der Überschrift (3 Zeilen × 1,1 × Schriftgröße), oben bündig mit ihr.
+   Breite = Höhe × 3/4. Waagerecht mittig über der rechten Spalte (Angaben zur Person):
+   halbe Spaltenbreite − halbe Bildbreite; Spalte = (Inhaltsbreite − Lücke) / 2.
+   Feinjustierung über drei Variablen (Werte zum Ausprobieren in den Entwicklerwerkzeugen):
+   --portrait-k  Größe relativ zur Überschrift (2.475 = Überschriftshöhe)
+   --portrait-dx waagerechte Verschiebung, positiv = nach links
+   --portrait-dy senkrechte Verschiebung, positiv = nach unten */
 .hero-portrait{position:absolute;margin:0;aspect-ratio:3/4;
-  /* Höhe und Breite von Michael justiert (oben 2,59rem, Breite 13,2rem).
-     Waagerecht mittig über der rechten Spalte (Angaben zur Person):
-     Rand + halbe Spaltenbreite − halbe Bildbreite; Spalte = (Satzbreite − Lücke) / 2. */
-  top:2.59rem;width:13.2rem;
-  right:calc(var(--pad) + (100% - 2 * var(--pad) - 3.5rem) / 4 - 6.6rem);
+  --portrait-k:2.935;--portrait-dx:0rem;--portrait-dy:0rem;
+  --portrait-w:calc(var(--portrait-k) * clamp(34px,4.2vw,3.75rem));
+  top:var(--portrait-dy);
+  width:var(--portrait-w);
+  right:calc((100% - 3.5rem) / 4 - var(--portrait-w) / 2 + var(--portrait-dx));
 }
 .hero-portrait img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;
@@ -398,7 +405,7 @@ p em,li em,p i,li i,dd em,.work-meta em,.reg-t em{
 .verwandt-liste .k{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);}
 .verwandt-liste strong{
   display:block;margin:12px 0 10px;font-weight:400;color:var(--white);
-  font-family:var(--display);font-variation-settings:'opsz' 36,'wght' 380;font-size:1.3125rem;line-height:1.22;letter-spacing:-.012em;
+  font-family:var(--display);font-variation-settings:'opsz' 36,'wght' 380;font-size:1.0625rem;line-height:1.22;letter-spacing:-.012em;
 }
 .verwandt-liste .t{font-size:0.9062rem;line-height:1.62;}
 .verwandt-liste .ziel{margin-top:auto;padding-top:18px;font-size:0.875rem;color:var(--lead);}
@@ -420,7 +427,7 @@ a.reg-zeile:hover{padding-left:12px;}
 .reg-datum{font-family:var(--sans);font-size:0.875rem;letter-spacing:0;text-transform:none;font-weight:400;}
 .reg-t{
   font-family:var(--display);font-variation-settings:'opsz' 40,'wght' 380;
-  font-size:clamp(20px,2vw,1.5625rem);line-height:1.2;letter-spacing:-.015em;color:var(--white);
+  font-size:clamp(16px,1.55vw,1.25rem);line-height:1.2;letter-spacing:-.015em;color:var(--white);
 }
 .reg-t em{font-size:1em;color:inherit;font-variation-settings:'opsz' 40,'wght' 350;}
 .reg-d{display:block;margin-top:8px;font-size:0.9062rem;line-height:1.6;color:var(--mid);max-width:62ch;}
@@ -435,11 +442,13 @@ a.reg-zeile:hover .reg-t{text-decoration:underline;text-decoration-thickness:1px
    Der dunkle Grund ist der Seitengrund; ohne Rahmen sitzt sie wie ein
    Diagramm in der Zeile, nicht als eigene Spalte. */
 .reg-eintrag{
-  display:grid;grid-template-columns:minmax(0,1fr) 15.5rem;
+  display:grid;grid-template-columns:minmax(0,1fr) 5rem;
   gap:28px;align-items:center;margin-top:8px;
 }
-.reg-eintrag .reg-d{margin-top:0;}
-.reg-bild{display:block;}
+/* Der Auszug füllt seine Spalte; die 62ch-Grenze aus .reg-d würde ihn sonst eng halten */
+.reg-eintrag .reg-d{margin-top:0;max-width:none;}
+/* Waage weiter nach rechts gerückt (Bild 13,5rem breit, Spalte nur 5rem, Rest ragt in die Pfeilspalte), der Text bekommt die Breite */
+.reg-bild{display:block;justify-self:end;width:13.5rem;margin-right:-10.5rem;}
 .reg-bild img{width:100%;height:auto;border:0;}
 
 /* ---------- Forschung auf der Startseite ---------- */
@@ -576,7 +585,7 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
 }
 .essay-date{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.1em;color:var(--dim);}
 .essay h2{
-  font-family:var(--display);font-size:clamp(22px,2.3vw,1.75rem);
+  font-family:var(--display);font-size:clamp(18px,1.8vw,1.375rem);
   font-variation-settings:'opsz' 40,'wght' 380;letter-spacing:-.02em;
   line-height:1.18;margin-bottom:10px;
 }
@@ -608,7 +617,7 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
 .werk-typ{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--lead);line-height:1.5;}
 .werk-fakt{font-family:var(--mono);font-size:0.75rem;letter-spacing:.06em;color:var(--dim);line-height:1.6;}
 .werk h2{
-  font-family:var(--display);font-size:clamp(26px,2.8vw,2.125rem);
+  font-family:var(--display);font-size:clamp(21px,2.2vw,1.6875rem);
   font-variation-settings:'opsz' 60,'wght' 370;letter-spacing:-.022em;line-height:1.12;margin-bottom:14px;
 }
 .werk-text{font-size:0.9688rem;line-height:1.7;max-width:64ch;}
@@ -656,7 +665,7 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
 .work-status .strich{display:block;width:44px;height:0;border-top:1.5px solid var(--dia);margin-bottom:6px;}
 .work-status .strich.offen{border-top-style:dashed;border-color:var(--dia-alt);}
 .work h3{
-  font-family:var(--display);font-size:clamp(24px,2.4vw,1.875rem);
+  font-family:var(--display);font-size:clamp(20px,1.85vw,1.5rem);
   font-variation-settings:'opsz' 48,'wght' 380;letter-spacing:-.02em;
   line-height:1.14;margin-bottom:12px;
 }
@@ -738,7 +747,7 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
   letter-spacing:.10em;text-transform:uppercase;color:var(--dim);margin-bottom:14px;
 }
 .paket-head h2{
-  font-family:var(--display);font-size:clamp(25px,2.8vw,2.125rem);
+  font-family:var(--display);font-size:clamp(21px,2.2vw,1.6875rem);
   font-variation-settings:'opsz' 60,'wght' 360;letter-spacing:-.025em;line-height:1.12;
 }
 .paket-head p{font-size:0.9375rem;line-height:1.68;color:var(--mid);margin-top:14px;}
@@ -1081,7 +1090,7 @@ body{font-size:1.1875rem;line-height:1.55;font-variant-numeric:oldstyle-nums pro
 .hero h1{font-weight:400;letter-spacing:-.012em;line-height:1.08;font-size:clamp(36px,4.6vw,4.25rem);color:#e9e7e2;}
 .h2{font-weight:400;letter-spacing:-.006em;font-size:clamp(30px,3.6vw,2.875rem);}
 .invert h2{font-weight:400;letter-spacing:-.006em;font-size:clamp(28px,2.9vw,2.25rem);}
-.reg-t{font-weight:500;letter-spacing:0;font-size:clamp(21px,2.1vw,1.6875rem);}
+.reg-t{font-weight:500;letter-spacing:0;font-size:clamp(17px,1.6vw,1.3125rem);}
 .signature-name{font-weight:500;letter-spacing:0;font-size:1.3125rem;}
 .foot-claim,.bayes-hub-text,.verwandt-liste strong{letter-spacing:0;}
 /* Etiketten (früher Mono): etwas größer, Versalien gesperrt wie im Buchsatz. */
