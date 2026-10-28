@@ -175,3 +175,35 @@ nur `vier-ki-rollen.html` → `macht-ki-uns-duemmer.html`.
 5. **Deng et al. g⁺ ≈ 0,71** bleibt nur sekundär bestätigt (siehe Fable-Bericht, 4.1).
 6. Die übrigen offenen Punkte des Fable-Berichts (De Simone, fobizz, AIS.chat, Mollick-Zitat)
    gelten unverändert.
+
+## Schlusskorrektur nach der Fable-Gegenprüfung (28.10.2026)
+
+Grundlage: strukturierte Fable-Prüfung (`/tmp/homepage-fable-adversarial.json`, Feld `result`),
+11 Befunde. Jeder Befund wurde am Text von cee8d66 geprüft; alle elf trugen und sind umgesetzt.
+Keine Design-, CSS- oder JS-Änderung, keine neue Erprobungs- oder Wirksamkeitsaussage.
+
+| Nr. | Beitrag | Befund | Umsetzung |
+|---|---|---|---|
+| 1 | D Vier Rollen | `<title>` „nach Ethan Mollick“, Meta „je mit … Grenze“ | Titel „— eine Orientierung“; Meta an den Perspektiven-Teaser angeglichen |
+| 2 | D ↔ B | Kant-Beispiel als Erstkontakt widerspricht Rosenshine-Satz und B | Beispiel als Vertiefung „nach der Einführung des Kategorischen Imperativs“ |
+| 3 | D | Sichtung von Schülerchats in der Revision verloren gegangen | Abschnitt 02: Lehrkraft sichtet Tutor-/Mentor-Verläufe stichprobenartig, Vorabprüfung jeder Antwort unmöglich |
+| 4 | D | Bloom fälschlich Mollick & Mollick 2023 zugeordnet | Bezug auf Ethan Mollick, *Co-Intelligence* (2024); Quelle wieder angebunden |
+| 5 | E | „falsch entschieden“/„versagt“/„trennt nicht zuverlässig“ uneinheitlich | Lead, S. 2, S. 4: Check 2 erkennt fehlende Mengenmodelle, kennt aber nur das Herunterstufen und sichert die Passung zum Interesse nicht |
+| 6 | C | Dialogkommentar „klarer als die Prozentzahl“ | „konkreter …, aber ebenso ungeprüft: Startpunkt für die eigene Prüfung, kein Befund“ |
+| 7 | E | Anime in der Faustregel als Positivbeispiel lesbar | „Anime: Zeitspannen, das Interesse bleibt Etikett.“ |
+| 8 | E | Vorher/Nachher der Skateboard-Karte unklar | Laut Historie (913fe14) zeigen A und D bereits die heruntergestufte Fassung; Notiz sagt das jetzt, ebenso bei Anime; „erste Fassung“ → „Vorfassung von D“ |
+| 9 | A | Taschenrechner-Unterrichtsverschiebung als unbelegter Befund | „konnte … frei werden“, als Praxiserfahrung markiert; Metaanalysen messen Leistung |
+| 10 | B | Fußzeile S. 1 wiederholt nur den Titel | „Trainingspartner mit eingeplanten Fehlern“ (aus dem Merksatz) |
+| 11 | C + `perspektiven.html` | „Wahrscheinlichkeitstheorie“ vs. Abschnitt 01 | Lead und Teaser: „aus der Prognosebewertung“ |
+
+Umbruchfolgen: Die erste Fassung von 7 schob die Fußzeile von E S. 1 aus dem Blatt, die erste
+Fassung von 3 ließ D S. 1 um drei Zeilen überlaufen. Beide Sätze wurden gekürzt; in D entfiel
+dafür „einer menschlichen Begleitung“ („dem nahekommt“) und der Vorname „Benjamin“.
+
+Tests: HTML-Parse und interne Links/Anker (5 Beiträge, `perspektiven.html`, `index.html`) ohne
+Befund; `git diff --check` sauber; Chromium-PDF 3/3/2/2/4 Seiten (A–E) = Zahl der Blätter, auf
+jeder Seite steht die Fußzeile mit korrekter Seitenangabe als letzte Zeile. D S. 1 liegt jetzt
+rund 10 pt tiefer als vorher und damit auf dem Niveau von A und B (Fußzeile y ≈ 798 von 842 pt).
+
+Offen: Der Bloom-Bezug in *Co-Intelligence* stützt sich auf Fables Prüfung und eigenes Wissen,
+ohne Seitenangabe; der Text nennt das Buch ohne Seitenzahl.
