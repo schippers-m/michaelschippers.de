@@ -411,11 +411,11 @@ figure.fig.tight { margin: 0 0 6px; }
   <p class="kicker">Ein Sprachmodell, vier Rollen</p>
   <h1 class="title">Vier Rollen der KI im Unterricht</h1>
   <p class="subtitle">Tutor, Mentor, Co-Pilot, Lehrling: Dasselbe Sprachmodell kann vier verschiedene Aufgaben übernehmen, je nachdem, welche Rolle man ihm zuweist.</p>
-  <p class="lead">Ethan Mollicks „Co-Intelligence" (2024) beschreibt KI als eine Vielzahl von Gegenübern. Diese Übersicht spitzt den Gedanken für den Unterricht in Mathematik und Werte &amp; Normen auf vier Rollen zu. Die Auswahl ist eine eigene didaktische Adaption, lose an Mollick angelehnt. Über allem steht seine Grundregel <strong>„Be the human in the loop"</strong>: Die KI liefert Entwürfe, aber das letzte Wort behält die Lehrkraft, die prüft und verantwortet, was daraus wird.</p>
+  <p class="lead">Ethan Mollicks „Co-Intelligence" (2024) beschreibt KI als eine Vielzahl von Gegenübern. Diese Übersicht spitzt den Gedanken für den Unterricht in Mathematik und Werte &amp; Normen auf vier Rollen zu. Die Auswahl ist eine eigene didaktische Adaption: Mollick &amp; Mollick (2023) unterscheiden sieben Rollen (Tutor, Coach, Mentor, Teammitglied, Werkzeug, Simulator, Schüler); hier sind es vier, übersetzt für zwei Fächer. Über allem steht seine Grundregel <strong>„Be the human in the loop"</strong>: Die KI liefert Entwürfe, aber das letzte Wort behält die Lehrkraft, die prüft und verantwortet, was daraus wird.</p>
 
   <div class="sec"><span class="sec-num">01</span><span class="sec-text">Warum das Rollenmodell zählt</span><span class="sec-rule"></span></div>
 
-  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit Einzelunterricht schnitten rund zwei Standardabweichungen besser ab als im Klassenverband. Diese Größenordnung gilt heute als zu hoch gegriffen; der Vorsprung individueller Begleitung bleibt aber gut belegt. Das eigentliche Problem ist praktisch: Ein Tutor pro Kind ist nicht bezahlbar. Mollick sieht in der KI die erste Technologie, die individuelle Begleitung wirtschaftlich in Reichweite bringt.</p>
+  <p class="body">Mollicks Ausgangspunkt ist Benjamin Blooms <strong>2-Sigma-Problem</strong> (1984): Schüler:innen mit Einzelunterricht schnitten rund zwei Standardabweichungen besser ab als im Klassenverband. Diese Größenordnung gilt heute als zu hoch gegriffen; VanLehn (2011) findet für menschliches Tutoring im Mittel etwa 0,8 Standardabweichungen. Der Vorsprung individueller Begleitung bleibt damit gut belegt. Das eigentliche Problem ist praktisch: Ein Tutor pro Kind ist nicht bezahlbar. Mollick sieht in der KI die erste Technologie, die individuelle Begleitung wirtschaftlich in Reichweite bringt.</p>
 
   <div class="grid" style="margin-top:8px;">
     <div class="card key">
@@ -458,18 +458,18 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="sec"><span class="sec-num">02</span><span class="sec-text">Die KI begleitet die Schüler:innen</span><span class="sec-rule"></span></div>
 
-  <p class="body">Die ersten beiden Rollen richten sich an die Schüler:innen selbst. Als <strong>Tutor</strong> hilft die KI, einen Stoff zu verstehen; als <strong>Mentor</strong> gibt sie Feedback auf den Lernprozess. Beide sollen den nächsten Schritt einfordern, statt die Arbeit abzunehmen. Die folgenden Beispiele beschreiben angestrebte Abläufe, keine dokumentierte Unterrichtserprobung.</p>
+  <p class="body">Die ersten beiden Rollen richten sich an die Schüler:innen selbst und unterscheiden sich im Zeitpunkt. Der <strong>Tutor</strong> arbeitet <em>vor</em> dem Ergebnis: Er führt durch einen Stoff, den die Lernenden noch nicht beherrschen, mit Rückfragen und gestuften Hilfen. Der <strong>Mentor</strong> arbeitet <em>am</em> Ergebnis: Er gibt Rückmeldung zu einem Entwurf, einer Lösung oder Argumentation, die schon vorliegt. Kurz: Der Tutor hilft beim Verstehen, der Mentor beim Überarbeiten. Beide sollen den nächsten Schritt einfordern, statt die Arbeit abzunehmen. Die folgenden Beispiele beschreiben angestrebte Abläufe, keine dokumentierte Unterrichtserprobung.</p>
 
   <div class="sec"><span class="sec-num">03</span><span class="sec-text">Rolle 1 — Tutor</span><span class="sec-rule"></span></div>
 
-  <p class="body"><strong class="lead-in">Erklären, ohne zu verraten:</strong> Die KI soll im sokratischen Dialog durch ein schwieriges Konzept führen, gestufte Hinweise geben und Rückfragen stellen. Der Auftrag ist, vor der fertigen Lösung zu stoppen. Angestrebt wird <strong>adaptives Scaffolding</strong>: Unterstützung, die mit wachsender Selbstständigkeit zurückgeht. Ein Rollen-Prompt garantiert dieses Verhalten nicht.</p>
+  <p class="body"><strong class="lead-in">Erklären, ohne zu verraten:</strong> Die KI soll im sokratischen Dialog durch ein schwieriges Konzept führen, gestufte Hinweise geben und Rückfragen stellen. Der Auftrag ist, vor der fertigen Lösung zu stoppen. Angestrebt wird <strong>adaptives Scaffolding</strong>: Unterstützung, die mit wachsender Selbstständigkeit zurückgeht. Ein Rollen-Prompt garantiert dieses Verhalten nicht. Eine ausgearbeitete Vorlage: <a href="../prompts.html#prompt-2-1">KI-Tutoren einrichten</a>.</p>
 
   <p class="finding"><b class="lead-in">Mathematik:</b> Ein:e Schüler:in versteht nicht, warum man beim Bruchrechnen nicht einfach Zähler und Nenner addiert. Die KI fragt, statt vorzurechnen: „Du hast ½ Pizza und isst noch ⅓ dazu — kann das Ergebnis kleiner sein als ½?" Sie merkt selbst, dass ⅖ nicht stimmen kann, und arbeitet sich zum gemeinsamen Nenner vor.</p>
   <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Ein:e Schüler:in soll den Kategorischen Imperativ verstehen. Die KI lässt sie eine eigene Regel testen, statt den Gedanken fertig zu erklären: „Würde das funktionieren, wenn es alle täten?" So führt sie an Kants Gedanken heran, ohne ihn vorzugeben.</p>
 
   <div class="sec"><span class="sec-num">04</span><span class="sec-text">Rolle 2 — Mentor</span><span class="sec-rule"></span></div>
 
-  <p class="body"><strong class="lead-in">Feedback auf den Prozess:</strong> Der Mentor spiegelt den Weg zum Ergebnis: Wo war die Argumentation stark, wo dünn? Welcher Gedanke trägt, welcher ist nur behauptet? Das ist formatives Feedback (Wiliam 2011), verfügbar in dem Moment, in dem die Lehrkraft es nicht 28 Mal parallel geben kann.</p>
+  <p class="body"><strong class="lead-in">Feedback auf den Prozess:</strong> Der Mentor spiegelt den Weg zum Ergebnis: Wo war die Argumentation stark, wo dünn? Welcher Gedanke trägt, welcher ist nur behauptet? Das ist formatives Feedback (Wiliam 2011), verfügbar in dem Moment, in dem die Lehrkraft es nicht 28 Mal parallel geben kann. Eine Vorlage dafür: <a href="../prompts.html#prompt-4-1">Rückmeldung statt Note</a>.</p>
 
   <p class="finding"><b class="lead-in">Werte &amp; Normen:</b> Ein:e Schüler:in hat eine Stellungnahme zur Sterbehilfe geschrieben. Die KI als Mentor markiert: „Dein zweites Argument ist eigentlich dasselbe wie dein erstes, nur umformuliert — hier fehlt ein neuer Gedanke." Bewertet wird die Qualität der Begründung, nicht die Haltung.</p>
   <p class="finding"><b class="lead-in">Mathematik:</b> Nach einer Beweisaufgabe spiegelt die KI: „Deine Schritte stimmen, aber du springst von Zeile 3 zu 4 ohne Begründung. Was rechtfertigt diesen Schritt?" Das ist Feedback auf die Beweisführung, nicht nur aufs Ergebnis.</p>
@@ -503,15 +503,15 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="sec"><span class="sec-num">06</span><span class="sec-text">Rolle 3 — Co-Pilot</span><span class="sec-rule"></span></div>
 
-  <p class="body"><strong class="lead-in">Baut Strukturen mit:</strong> Der Co-Pilot entwirft mit, statt zu ersetzen: Er liefert einen ersten Entwurf für Lernpläne oder differenzierte Aufgaben, manchmal für eine ganze Stundenstruktur. Die Lehrkraft prüft diesen Entwurf und schärft ihn nach; die Verantwortung für das Ergebnis bleibt bei ihr. Mollick betont, dass KI die „Einsamkeit" der Vorbereitung aufhebt: ständiges Gegenüber statt leeres Blatt.</p>
+  <p class="body"><strong class="lead-in">Baut Strukturen mit:</strong> Der Co-Pilot entwirft mit, statt zu ersetzen: Er liefert einen ersten Entwurf für Lernpläne oder differenzierte Aufgaben, manchmal für eine ganze Stundenstruktur. Die Lehrkraft prüft diesen Entwurf und schärft ihn nach; die Verantwortung für das Ergebnis bleibt bei ihr. Mollick beschreibt den Nutzen als ständiges Gegenüber beim Arbeiten: ein erster Entwurf statt eines leeren Blatts.</p>
 
-  <p class="finding"><b class="lead-in">Mathematik:</b> Für ein Thema braucht es dieselbe Aufgabe auf zwei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Der Zeitgewinn liegt im Tippen, nicht im Denken: Aus Schreibarbeit wird Prüfarbeit.</p>
+  <p class="finding"><b class="lead-in">Mathematik:</b> Für ein Thema braucht es dieselbe Aufgabe auf zwei Niveaus. Die KI liefert einen Erstentwurf für die [*]- und [**]-Stufe; die Lehrkraft korrigiert die Schärfe und entscheidet, was wirklich trägt. Der Zeitgewinn liegt im Tippen, nicht im Denken: Aus Schreibarbeit wird Prüfarbeit. Vorlage: <a href="../prompts.html#prompt-1-1">Aufgabe differenzieren</a>; wo die Idee bricht, zeigt der Werkstattbericht <a href="interessengeleitete-differenzierung.html">Ein Arbeitsblatt, zehn Welten</a>.</p>
 
   <div class="sec"><span class="sec-num">07</span><span class="sec-text">Rolle 4 — Lehrling</span><span class="sec-rule"></span></div>
 
   <p class="body"><strong class="lead-in">Die Schüler:innen lehren die KI:</strong> Die KI erhält den Auftrag, eine fehlerhafte oder unvollständige Antwort zu geben; die Schüler:innen sollen sie korrigieren. Verständnis zeigt sich daran, dass sie den Fehler begründen und den Schritt richtigstellen, nicht am Fehlerfund allein. Das ist „Lernen durch Lehren" und zugleich Übung im kritischen Prüfen von KI-Ausgaben.</p>
 
-  <p class="finding"><b class="lead-in">Mathematik:</b> Die KI „löst" eine Gleichung mit einem eingebauten Vorzeichenfehler und behauptet, sie sei richtig. Auftrag: „Ich habe einen Fehler gemacht — finde ihn und erklär mir, warum mein Schritt falsch war." Die Schüler:innen werden zu Prüfer:innen.</p>
+  <p class="finding"><b class="lead-in">Mathematik:</b> Die KI „löst" eine Gleichung mit einem eingebauten Vorzeichenfehler und behauptet, sie sei richtig. Auftrag: „Ich habe einen Fehler gemacht — finde ihn und erklär mir, warum mein Schritt falsch war." Die Schüler:innen werden zu Prüfer:innen. Als Aufgaben ausgearbeitet: <a href="../operatoren.html#op-vermuten">Erst urteilen, dann die KI fragen</a> und <a href="../operatoren.html#op-fehlvorstellung">Die Fehlvorstellung dahinter benennen</a>.</p>
 
   <blockquote class="quote">
     <p>„Always invite AI to the table." Gemeint ist: der KI bewusst eine Rolle zuweisen und am Ergebnis mitarbeiten, statt sie auszuschließen oder blind zu übernehmen.</p>
@@ -543,8 +543,8 @@ figure.fig.tight { margin: 0 0 6px; }
       <tr><th style="width:14%">Rolle</th><th style="width:16%">Wer profitiert</th><th>Auftrag an die KI</th><th style="width:24%">Wozu</th></tr>
     </thead>
     <tbody>
-      <tr><td class="math">Tutor</td><td>Schüler:in</td><td>Erklärt im sokratischen Dialog</td><td>Verstehen schwieriger Konzepte</td></tr>
-      <tr><td class="math">Mentor</td><td>Schüler:in</td><td>Spiegelt den Lern- und Denkprozess</td><td>Besser werden, nicht nur bewertet werden</td></tr>
+      <tr><td class="math">Tutor</td><td>Schüler:in</td><td>Führt vor der Lösung durch den Stoff: Rückfragen, gestufte Hilfen</td><td>Verstehen schwieriger Konzepte</td></tr>
+      <tr><td class="math">Mentor</td><td>Schüler:in</td><td>Gibt Rückmeldung zu einem vorliegenden Entwurf oder Lösungsweg</td><td>Besser werden, nicht nur bewertet werden</td></tr>
       <tr><td class="math">Co-Pilot</td><td>Lehrkraft</td><td>Entwirft Strukturen und Aufgaben mit</td><td>Vorbereitung entlasten</td></tr>
       <tr><td class="math">Lehrling</td><td>Schüler:in</td><td>Macht absichtlich Fehler</td><td>Lernen durch Lehren, KI prüfen lernen</td></tr>
     </tbody>
@@ -557,8 +557,8 @@ figure.fig.tight { margin: 0 0 6px; }
   <table>
     <tbody>
       <tr><td class="math" style="width:20%">Rollen-Verwischung</td><td>Auch bei klar gesetzter Rolle kann der Tutor die Lösung verraten oder der Mentor die Arbeit übernehmen. Rollenverhalten muss beobachtet und bei Bedarf korrigiert werden.</td></tr>
-      <tr><td class="math">Halluzination</td><td>Die KI kann selbstbewusst Falsches behaupten. Gefährlich ist das besonders als Tutor und Co-Pilot. Vorbereitetes Material wird vorab geprüft. In laufenden Einzelchats begleitet die Lehrkraft die Arbeit, sichtet ausgewählte Verläufe und klärt fragliche Antworten; jede Antwort vorab zu prüfen ist dort nicht möglich.</td></tr>
-      <tr><td class="math">Datenschutz</td><td>Keine Klarnamen oder persönlichen Angaben an externe Dienste. Pseudonyme bleiben personenbezogen; nur in freigegebenen schulischen Umgebungen verwenden. Mögliches Schema <span style="font-family:var(--mono)">&lt;klasse&gt;-S&lt;nr&gt;</span>. Die Rollen arbeiten an Stoff, nicht an Namen.</td></tr>
+      <tr><td class="math">Halluzination</td><td>Die KI kann selbstbewusst Falsches behaupten (dazu der Beitrag <a href="kalibrierung-blinder-fleck.html">Wenn die KI sich zu sicher ist</a>). Gefährlich ist das besonders als Tutor und Co-Pilot. Vorbereitetes Material wird vorab geprüft. In laufenden Einzelchats begleitet die Lehrkraft die Arbeit, sichtet ausgewählte Verläufe und klärt fragliche Antworten; jede Antwort vorab zu prüfen ist dort nicht möglich.</td></tr>
+      <tr><td class="math">Datenschutz</td><td>Keine Klarnamen oder persönlichen Angaben an externe Dienste. Pseudonyme bleiben personenbezogen; nur in von der Schule freigegebenen Umgebungen verwenden (welche dafür gebaut sind, steht im Beitrag <a href="maschine-als-gegenueber.html">Die Maschine als Gegenüber</a>). Mögliches Schema <span style="font-family:var(--mono)">&lt;klasse&gt;-S&lt;nr&gt;</span>. Die Rollen arbeiten an Stoff, nicht an Namen.</td></tr>
       <tr><td class="math">Falsche Phase</td><td>Beim ersten Kontakt braucht es Instruktion und klare Modelle (Rosenshine 2012), nicht sokratisches Bohren. Tutor, Mentor und Lehrling gehören in Übung und Vertiefung.</td></tr>
     </tbody>
   </table>
@@ -572,7 +572,8 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <p style="font-family:var(--sans);font-size:9.5px;line-height:1.6;color:var(--gray);margin:8px 0 0;padding-top:6px;border-top:1px solid var(--hair);">
     <strong style="color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:9px;font-family:var(--sans);">Quellen</strong><br>
-    Bloom, B. S. (1984): The 2 Sigma Problem. <em>Educational Researcher</em> 13(6), 4–16. ·
+    Bloom, B. S. (1984): The 2 Sigma Problem. <em>Educational Researcher</em> 13(6), 4–16. DOI <a href="https://doi.org/10.3102/0013189X013006004">10.3102/0013189X013006004</a>. ·
+    VanLehn, K. (2011): The Relative Effectiveness of Human Tutoring, Intelligent Tutoring Systems, and Other Tutoring Systems. <em>Educational Psychologist</em> 46(4), 197–221. DOI <a href="https://doi.org/10.1080/00461520.2011.611369">10.1080/00461520.2011.611369</a>. ·
     Mollick, E. &amp; Mollick, L. (2023): Assigning AI: Seven Approaches for Students, with Prompts. SSRN/<a href="https://arxiv.org/abs/2306.10052">arXiv:2306.10052</a>. ·
     Mollick, E. (2024): Co-Intelligence: Living and Working with AI. Portfolio/Penguin. ·
     Wiliam, D. (2011): Embedded Formative Assessment. Solution Tree. ·

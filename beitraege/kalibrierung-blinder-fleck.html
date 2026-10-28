@@ -430,7 +430,7 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="sec" style="margin:16px 0 9px;"><span class="sec-num">01</span><span class="sec-text">Was Kalibrierung meint</span><span class="sec-rule"></span></div>
 
-  <p class="body">Kalibrierung ist ein schlichter, prüfbarer Begriff. Wer in hundert Fällen jeweils „zu 80 Prozent sicher" ist, sollte in rund achtzig dieser Fälle recht behalten. Stimmt das Verhältnis von Selbstsicherheit und Trefferquote, ist eine Aussagequelle <strong>gut kalibriert</strong>. Liegt die angegebene Sicherheit über der Trefferquote, ist sie <strong>überkonfident</strong>; liegt sie darunter, ist sie unterkonfident. Kalibrierung ergänzt die Frage nach falschen Antworten um die Frage, ob die Quelle ihre Verlässlichkeit angemessen einschätzt.</p>
+  <p class="body">Kalibrierung ist ein schlichter, prüfbarer Begriff aus der Bewertung von Wahrscheinlichkeitsprognosen. Wer in hundert Fällen jeweils „zu 80 Prozent sicher" ist, sollte in rund achtzig dieser Fälle recht behalten. Stimmt das Verhältnis von angegebener Sicherheit und Trefferquote, ist eine Aussagequelle <strong>gut kalibriert</strong>. Liegt die angegebene Sicherheit über der Trefferquote, ist sie <strong>überkonfident</strong>; liegt sie darunter, unterkonfident. Gemessen wird also an einer bezifferten Sicherheit über viele Fälle. Drei Dinge sind dabei auseinanderzuhalten: der <em>sichere Tonfall</em> einer Antwort, der keine Zahl ist und sich nicht kalibrieren, nur durchschauen lässt; die <em>Selbstauskunft</em> im Chat („zu 80 Prozent sicher“), die eine Behauptung des Modells über sich selbst ist; und die <em>gemessene Kalibrierung</em>, die erst der Vergleich solcher Angaben mit der tatsächlichen Trefferquote ergibt.</p>
 
   <div class="grid" style="margin-top:9px;">
     <div class="card key" style="padding:11px 16px 10px;">
@@ -439,7 +439,7 @@ figure.fig.tight { margin: 0 0 6px; }
     </div>
     <div class="card key" style="padding:11px 16px 10px;">
       <div class="card-head"><span class="card-num">2</span><h3 class="card-title">Der menschliche Reflex</h3></div>
-      <p class="card-body">Selbstsicherheit kann als Kompetenzsignal gelesen werden, ohne dass die Antwort geprüft wurde. Die Forschung nennt die Neigung, einem automatischen System mehr zu vertrauen, als es verdient, <strong>Automation Bias</strong> (Parasuraman &amp; Manzey 2010).</p>
+      <p class="card-body">Selbstsicherheit kann als Kompetenzsignal gelesen werden, ohne dass die Antwort geprüft wurde. Die Forschung nennt die Neigung, einem automatischen System mehr zu vertrauen, als es verdient, <strong>Automation Bias</strong> (Parasuraman &amp; Manzey 2010, <em>Human Factors</em> 52(3), DOI <a href="https://doi.org/10.1177/0018720810376055">10.1177/0018720810376055</a>).</p>
     </div>
   </div>
 
@@ -447,11 +447,11 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="grid">
     <div class="card" style="padding:11px 16px 10px;">
-      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Chhikara (2025) findet bei den untersuchten Modellen auf dem Faktenbenchmark SimpleQA <strong>Überkonfidenz</strong>; das Ausmaß hängt auch vom Antwortformat ab. Sun et al. (2025) messen bei fünf Modellen an erzeugten Schlussfolgerungsaufgaben eine mittlere Überschätzung um <strong>20 bis 60 Prozentpunkte</strong>. Diese Preprints belegen keine feste Größenordnung für beliebige Chat-Aufgaben.</p>
-      <p class="card-cite" style="margin-top:6px;padding-top:5px;">Chhikara, P. (2025): Mind the Confidence Gap. <a href="https://arxiv.org/abs/2502.11028">arXiv:2502.11028</a> · Sun, F., Li, N., Wang, K. &amp; Goette, L. (2025): Large Language Models are overconfident and amplify human bias. <a href="https://arxiv.org/abs/2505.02151">arXiv:2505.02151</a> (Preprint)</p>
+      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Chhikara (2025) findet bei neun Modellen auf drei Faktenbenchmarks, darunter SimpleQA, <strong>Überkonfidenz</strong>; das Ausmaß hängt auch vom Antwortformat ab. Sun et al. (2025) messen bei fünf Modellen an erzeugten Schlussfolgerungsaufgaben eine Überschätzung der eigenen Trefferquote um <strong>20 bis 60 Prozentpunkte</strong>, gemessen als Differenz von erfragter Sicherheit und tatsächlicher Richtigkeit. Beide Arbeiten belegen keine feste Größenordnung für beliebige Chat-Aufgaben.</p>
+      <p class="card-cite" style="margin-top:6px;padding-top:5px;">Chhikara, P. (2025): Mind the Confidence Gap. <em>TMLR</em>; <a href="https://arxiv.org/abs/2502.11028">arXiv:2502.11028</a> · Sun, F., Li, N., Wang, K. &amp; Goette, L. (2025): Large Language Models are overconfident and amplify human bias. <a href="https://arxiv.org/abs/2505.02151">arXiv:2505.02151</a> (Preprint)</p>
     </div>
     <div class="card" style="padding:11px 16px 10px;">
-      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Schüler:innen.</b> Eine systematische Übersichtsarbeit fasst zusammen: Bei übermäßiger Stützung auf KI-Dialogsysteme kann sich die Denkarbeit vom Prüfen zum bloßen Akzeptieren verlagern. Hohe Konfidenz des Systems wird mit Verlässlichkeit verwechselt, insbesondere wenn kaum eigenes Vorwissen gegenhält.</p>
+      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Schüler:innen.</b> Eine systematische Übersichtsarbeit über 14 Studien fasst zusammen: Bei übermäßiger Stützung auf KI-Dialogsysteme kann sich die Denkarbeit vom Prüfen zum bloßen Akzeptieren verlagern; bequeme Abkürzungen verdrängen das langsame Abwägen. Dass dabei die Sicherheit des Systems mit Verlässlichkeit verwechselt wird, liegt nahe, ist in dieser Übersicht aber nicht eigens gemessen.</p>
       <p class="card-cite" style="margin-top:6px;padding-top:5px;">Zhai, C., Wibowo, S. &amp; Li, L. D. (2024): The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. <em>Smart Learning Environments</em> 11(1), Art. 28. DOI <a href="https://doi.org/10.1186/s40561-024-00316-7">10.1186/s40561-024-00316-7</a></p>
     </div>
   </div>
@@ -482,11 +482,11 @@ figure.fig.tight { margin: 0 0 6px; }
   <div class="grid" style="margin-top:6px;">
     <div class="card" style="padding:9px 16px 8px;">
       <div class="card-head"><span class="card-num dia">◇</span><h3 class="card-title">Mathematik</h3></div>
-      <p class="card-body"><strong>Beweisschritte lassen sich prüfen.</strong> KI einen Rechen- oder Beweisschritt vorschlagen lassen, jeden Schritt am Kriterium prüfen: Folgt er wirklich aus dem vorigen? Der souveräne Ton ersetzt keine Begründung; die Mathematik liefert das Korrektiv.</p>
+      <p class="card-body"><strong>Beweisschritte lassen sich prüfen.</strong> KI einen Rechen- oder Beweisschritt vorschlagen lassen, jeden Schritt am Kriterium prüfen: Folgt er wirklich aus dem vorigen? Der souveräne Ton ersetzt keine Begründung; die Mathematik liefert das Korrektiv. Aufgabe dazu: <a href="../operatoren.html#op-vermuten">Erst urteilen, dann die KI fragen</a>.</p>
     </div>
     <div class="card key" style="padding:9px 16px 8px;">
       <div class="card-head"><span class="card-num dia">◇</span><h3 class="card-title">Werte &amp; Normen</h3></div>
-      <p class="card-body"><strong>Sicheres Urteilen ist kein Argument.</strong> KI eine ethische Position vertreten lassen, betont entschieden, dann fragen: Trägt die Begründung, oder trägt nur der Ton? Die Maschine wird zum Gegenstand des Faches: Konfidenz, Autorität, Vertrauen.</p>
+      <p class="card-body"><strong>Sicheres Urteilen ist kein Argument.</strong> KI eine ethische Position vertreten lassen, betont entschieden, dann fragen: Trägt die Begründung, oder trägt nur der Ton? Die Maschine wird zum Gegenstand des Faches: Konfidenz, Autorität, Vertrauen. Aufgabe dazu: <a href="../operatoren.html#op-widersprechen">Die KI-Position angreifen</a>.</p>
     </div>
   </div>
   <p class="finding" style="margin-top:5px;">In beiden Fällen gehört zum Lernziel neben der richtigen Antwort die geprüfte Einschätzung, wie weit man ihr trauen darf.</p>
@@ -504,7 +504,7 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="gate-note" style="margin-top:8px;padding:8px 15px;">
     <span class="gn-lab">Was offen bleibt</span>
-    <p>Dies ist <b>kein Argument gegen KI im Unterricht</b>. Vorgeschlagen wird ein Begriff aus der Wahrscheinlichkeitstheorie, der benennt, was „Halluzination" verfehlt: Problematisch ist die gleichbleibende Sicherheit, mit der richtige und falsche Aussagen vorgetragen werden. Der Abstand zwischen geäußerter Sicherheit und Trefferquote hängt von Modell, Aufgabe und Messverfahren ab. Der GPT-4 Technical Report (OpenAI 2023) zeigt auf einem MMLU-Teilset schlechtere Kalibrierung nach dem Nachtraining. Er misst Wahrscheinlichkeiten der Antwortoptionen, nicht im Chat erfragte Sicherheit; die Messgrößen sind zu unterscheiden.</p>
+    <p>Dies ist <b>kein Argument gegen KI im Unterricht</b>. Vorgeschlagen wird ein Begriff aus der Wahrscheinlichkeitstheorie, der benennt, was „Halluzination" verfehlt: Problematisch ist die gleichbleibende Sicherheit, mit der richtige und falsche Aussagen vorgetragen werden. Der Abstand zwischen geäußerter Sicherheit und Trefferquote hängt von Modell, Aufgabe und Messverfahren ab. Der <a href="https://arxiv.org/abs/2303.08774">GPT-4 Technical Report</a> (OpenAI 2023) zeigt auf einem MMLU-Teilset schlechtere Kalibrierung nach dem Nachtraining. Er misst die modellinternen Wahrscheinlichkeiten der Antwortoptionen, nicht im Chat erfragte Sicherheit; das ist eine dritte Messgröße neben Tonfall und Selbstauskunft.</p>
   </div>
 
   <div class="verdict" style="padding:9px 18px;margin:7px 0 0;">
