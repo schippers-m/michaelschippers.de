@@ -126,9 +126,11 @@ Etikett, sondern schulische Freigabe und konkrete Datenverarbeitung benannt.
 - **Lin et al. (2024):** Effektstärken bestätigt (Interesse g = 0,55; kognitive
   Entlastung g = 0,54; Transfer g = 0,36). Ergänzt: Behalten g = 0,48 und die Basis des
   Transfereffekts (6 Effekte, n = 375), damit „dünne Datenbasis“ nachvollziehbar ist.
-- **Karte „Bei wenig Zugang“:** Beleg um Walkington (2013) erweitert; der Befund, dass
-  mathematikferne Lernende am meisten profitieren, stammt in erster Linie aus dieser
-  Studie (siehe 4.).
+- **Karte zum unterschiedlichen Nutzen:** Beleg um Walkington (2013) erweitert. In der
+  unabhängigen Nachprüfung nach Fables Commit wurde die Formulierung „mathematikferne
+  Lernende profitieren am meisten“ korrigiert: Der Abstract berichtet den stärksten
+  Nutzen für Lernende, die im Tutorsystem Schwierigkeiten hatten. Das ist nicht dasselbe
+  wie geringes Interesse an Mathematik.
 - **Werkzeugmarkt-Absatz:** Querverweis auf Prompt „Aufgabe differenzieren“
   (Differenzierung über die Anforderung statt über die Einkleidung).
 - **Quellen:** DOI-Links für Walkington 2013 (Titel laut Crossref vervollständigt),
@@ -172,7 +174,7 @@ bestätigt · ✘ nicht geprüft.
 | VanLehn 2011, Educational Psychologist 46(4):197–221 | ✔ | Crossref | https://doi.org/10.1080/00461520.2011.611369 |
 | Mollick & Mollick 2023, Assigning AI (sieben Rollen) | ✔ (Vorwissen) | arXiv-Eintrag | https://arxiv.org/abs/2306.10052 |
 | Lin, Lin, Zhang & Ginns 2024, Educ Psychol Rev 36:88; g 0,55/0,54/0,48/0,36 | ✔ | Suche mit Abstract-Zitaten, Semantic Scholar (Springer-Abruf 403) | https://doi.org/10.1007/s10648-024-09933-7 |
-| Walkington 2013, JEP 105(4):932–945 | ✔ | Crossref | https://doi.org/10.1037/a0031882 |
+| Walkington 2013, JEP 105(4):932–945 | ✔ | Crossref; Abstract über OpenAlex nachgeprüft | https://doi.org/10.1037/a0031882 |
 | Walkington & Bernacki 2019, IJAIED 29:58–88 | ✔ | Crossref | https://doi.org/10.1007/s40593-018-0168-1 |
 | Harp & Mayer 1998, JEP 90(3):414–434 | ✔ | Crossref | https://doi.org/10.1037/0022-0663.90.3.414 |
 | Kaminski, Sloutsky & Heckler 2008, Science 320:454–455 | ✔ | Crossref | https://doi.org/10.1126/science.1154659 |
@@ -222,10 +224,11 @@ bestätigt · ✘ nicht geprüft.
    422 + 337 im Abschlusstest. Nicht aus der Primärquelle verifiziert (PDF > 10 MB,
    Abruf blockiert). Deshalb keine Zahl mehr im Text; die Einschränkung „viele Zugeloste
    fehlten im Abschlusstest“ stützt sich auf Presse und Weltbank-Blog.
-3. **Walkington & Bernacki 2019 vs. Walkington 2013:** Welche der beiden Studien den
-   Befund „mathematikferne Lernende profitieren am meisten“ trägt, wurde nicht am Volltext
-   geprüft; die Karte nennt jetzt beide. Der Lin-et-al.-Wert für Transfer beruht auf nur
-   sechs Effekten; das steht jetzt im Text.
+3. **Walkington 2013:** Der zunächst als „mathematikferne Lernende profitieren am meisten“
+   wiedergegebene Befund war zu weit formuliert. Der über OpenAlex eingesehene Abstract
+   nennt Lernende, die im Tutorsystem Schwierigkeiten hatten; Beitrag und Bericht wurden
+   entsprechend korrigiert. Der Lin-et-al.-Wert für Transfer beruht auf nur sechs Effekten;
+   das steht im Text.
 4. **Zhai et al. 2024:** Nur Abstract und Metadaten eingesehen. Die abgeschwächte
    Formulierung („liegt nahe, ist dort nicht eigens gemessen“) ist bewusst vorsichtig;
    sollte der Volltext die Konfidenz-Verwechslung doch thematisieren, kann man wieder
