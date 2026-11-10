@@ -664,12 +664,12 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
 .work-status .s{color:var(--lead);}
 .work-status .strich{display:block;width:44px;height:0;border-top:1.5px solid var(--dia);margin-bottom:6px;}
 .work-status .strich.offen{border-top-style:dashed;border-color:var(--dia-alt);}
-.work h3{
+.work h2,.work h3{
   font-family:var(--display);font-size:clamp(20px,1.85vw,1.5rem);
   font-variation-settings:'opsz' 48,'wght' 380;letter-spacing:-.02em;
   line-height:1.14;margin-bottom:12px;
 }
-.work h3 em{font-style:normal;font-variation-settings:'opsz' 48,'wght' 380;}
+.work h2 em,.work h3 em{font-style:normal;font-variation-settings:'opsz' 48,'wght' 380;}
 .work p{font-size:0.9688rem;line-height:1.7;color:var(--mid);max-width:64ch;}
 .work-meta{
   display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule-soft);
@@ -947,7 +947,8 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
   .verwandt-liste a,.verwandt-liste li + li a{padding:22px 0 24px;}
   .verwandt-liste .ziel{padding-top:12px;}
   .reg-eintrag{grid-template-columns:minmax(0,1fr);gap:14px;}
-  .reg-bild{max-width:16rem;}
+  /* Einspaltig kein Überstand in die Pfeilspalte: sonst ragte die Waage bis 146px über den Bildschirmrand (390px). */
+  .reg-bild{max-width:16rem;margin-right:0;}
 }
 @media (max-width:1000px){
   .pagehead{grid-template-columns:minmax(0,1fr);}
