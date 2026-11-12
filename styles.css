@@ -1193,3 +1193,31 @@ body{line-height:1.5;}
 /* Personentext: Flattersatz wie der übrige Lauftext; Blocksatz riss in der
    schmalen Spalte große Wortlücken. */
 .invert-text p{font-size:1.125rem;line-height:1.5;text-align:left;color:#2A2A26;}
+
+/* ---------- Lage-Zeichen: wo ein Eintrag zwischen Mathematik, Philosophie und KI liegt ----------
+   Erzeugt mit notizen/lage.py; die gefüllte Fläche ist die Schnittmenge, nicht das ganze Feld. */
+.lage{display:block;width:28px;height:auto;margin-top:14px;overflow:visible;}
+.lage-kreis{fill:none;stroke:var(--dia-alt);stroke-width:1;vector-effect:non-scaling-stroke;}
+.lage-feld{fill:var(--dia);}
+.werk-meta .lage{margin-top:4px;}
+.forschung-buch .lage{margin-top:16px;}
+.lage-kreis.is-fett{stroke:var(--white);stroke-width:2.2;}
+/* Schlüssel unter der Überschrift: dreimal das Zeichen, je ein Kreis hervorgehoben */
+.lage-schluessel{grid-column:1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px;}
+.lage-schluessel li{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);}
+.lage-schluessel .lage{margin:0;flex:none;}
+.pagehead .lage-schluessel{margin-top:30px;}
+@media (max-width:760px){
+  .lage-schluessel{gap:10px 16px;}
+  .lage-schluessel li{gap:8px;letter-spacing:.08em;}
+  .reg-m .lage,.essay-date .lage{display:inline-block;vertical-align:middle;margin:0 0 0 14px;width:22px;}
+}
+@media print{.lage-kreis{stroke:#666;}.lage-feld{fill:#000;}}
+
+/* ---------- Abschnittsköpfe: eigenständiger als die Zeilenlinien der Register ----------
+   Die Kopflinie ist heller als die Trennlinien darunter, die Nummer steht weiß,
+   davor etwas mehr Luft. So liest sich ein neuer Abschnitt nicht als weitere Zeile. */
+.sektion{padding-top:6.5rem;}
+.band-head .idx{color:var(--white);}
+.band-head .fill{background:var(--dia-struct);}
+@media (max-width:760px){.sektion{padding-top:5.5rem;}}
