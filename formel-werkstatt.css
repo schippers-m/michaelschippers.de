@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Formel- & Satzwerkstatt — Ergänzung zu styles.css & grafik-werkstatt.css
+   ========================================================================== */
+
+.fw-paper-inner {
+  width: 100%;
+  max-width: 44rem;
+  color: var(--paper-ink);
+  font-family: var(--serif, "EB Garamond", Georgia, serif);
+}
+
+.fw-chipbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.fw-chip {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--lead);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  border-radius: 0;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.fw-chip:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+/* MathML-Satz auf hellem Papier */
+.fw-math-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 12rem;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 18, 0.08);
+  font-size: 1.55rem;
+  line-height: 1.6;
+}
+
+.fw-math-stage math {
+  font-size: 1.55rem;
+}
+
+.fw-blank-box {
+  display: inline-block;
+  min-width: 2.4em;
+  min-height: 1.15em;
+  border: 1.2px solid #2b2d31;
+  background: #f6f7f8;
+  vertical-align: middle;
+}
+
+.fw-sol-note {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: #36393f;
+  border-top: 1px dashed rgba(17, 17, 18, 0.22);
+  padding-top: 0.65rem;
+  width: 100%;
+  text-align: center;
+}
+
+/* LGS-Eingabematrix im Seitenpanel */
+.fw-lgs-grid {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.fw-lgs-row {
+  display: grid;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.fw-lgs-row .gw-input {
+  text-align: center;
+  padding: 0.35rem 0.3rem;
+}
+
+.fw-lgs-sep {
+  text-align: center;
+  font-family: var(--mono);
+  color: var(--dim);
+}
+
+/* Vorschau für Aufgabenblatt */
+.fw-sheet {
+  background: #ffffff;
+  padding: 1.6rem 1.8rem;
+  border: 1px solid rgba(17, 17, 18, 0.1);
+  color: #111112;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.fw-sheet-head {
+  border-bottom: 1.5px solid #111112;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.fw-sheet-meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #555860;
+}
+
+.fw-sheet-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 0.2rem 0 0.25rem;
+  color: #111112;
+}
+
+.fw-sheet-tools {
+  font-size: 0.9rem;
+  color: #4b4e56;
+}
+
+.fw-task {
+  margin-bottom: 1.15rem;
+}
+
+.fw-task-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.fw-task-pts {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: #4b4e56;
+}
+
+.fw-task-sol {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-left: 2.5px solid #2b2d31;
+  background: #f5f6f7;
+  font-size: 0.98rem;
+}
+
+/* Wertetabelle auf Papier */
+.fw-wtable-wrap {
+  background: #ffffff;
+  padding: 1.25rem;
+  border: 1px solid rgba(17, 17, 18, 0.08);
+  overflow-x: auto;
+}
+
+.fw-wtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 1rem;
+}
+
+.fw-wtable th,
+.fw-wtable td {
+  border: 1px solid #35373d;
+  padding: 0.45rem 0.65rem;
+  text-align: center;
+}
+
+.fw-wtable th {
+  background: #f1f2f4;
+  font-weight: 600;
+}
+
+/* Ausklappbare LaTeX-Codebox unter dem Papier */
+.fw-codebox {
+  border: 1px solid var(--rule);
+  background: var(--ink-raised);
+  padding: 0.85rem 1rem;
+}
+
+.fw-codebox-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.fw-codebox pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--lead);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 15rem;
+  overflow: auto;
+}
+
+/* Aufgaben-Editor im Seitenpanel */
+.fw-task-card {
+  border: 1px solid var(--rule);
+  padding: 0.65rem;
+  background: rgba(255, 255, 255, 0.02);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.fw-task-card-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.8rem auto;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+@media print {
+  .fw-codebox { display: none !important; }
+  .fw-sheet,
+  .fw-math-stage,
+  .fw-wtable-wrap {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+}

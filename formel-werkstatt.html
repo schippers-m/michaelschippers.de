@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
+<title>Formel- &amp; Satzwerkstatt – Michael Schippers</title>
+<meta name="description" content="LaTeX ohne Schmerz: Formeln, lineare Gleichungssysteme, Wertetabellen und Aufgabenblätter per Klick bauen – für LaTeX, Word, Druck und Material-Werkstatt.">
+<meta property="og:site_name" content="Michael Schippers">
+<meta property="og:title" content="Formel- &amp; Satzwerkstatt – Michael Schippers">
+<meta property="og:description" content="Formeln, LGS, Wertetabellen und Aufgabenblätter per Klick bauen – Export als LaTeX (.tex), Word-Formel, SVG/Word (.docx) und für die Material-Werkstatt.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://michaelschippers.de/formel-werkstatt.html">
+<meta property="og:image" content="https://michaelschippers.de/assets/og-michael-schippers.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://michaelschippers.de/formel-werkstatt.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="grafik-werkstatt.css">
+<link rel="stylesheet" href="formel-werkstatt.css">
+<script src="app.js" defer></script>
+<script src="formel-werkstatt.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Michael Schippers</span>
+      <span class="brand-tag">Mathematik · Didaktik · Philosophie</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
+      <a href="index.html">Start</a>
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html" aria-current="true">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<section class="u-shell pagehead">
+  <span class="mono"><a href="werke.html">Werkzeuge</a> · Formel- &amp; Satzwerkstatt</span>
+  <h1>Sauberer Mathematiksatz ohne LaTeX-Hürde.</h1>
+  <p class="lead">Brüche, Gleichungssysteme, Wertetabellen und komplette Aufgabenblätter per Klick zusammenstellen – umschaltbar zwischen <em>Aufgabenblatt</em> und <em>Lösungsblatt</em>.</p>
+</section>
+
+<section class="u-shell gw-shell" aria-label="Formel- &amp; Satzwerkstatt">
+
+  <div class="gw-noscript">
+    <p>Die Formel- &amp; Satzwerkstatt läuft lokal in Ihrem Browser, ohne Daten an einen Server zu senden. Bitte aktivieren Sie JavaScript, um das Werkzeug zu nutzen.</p>
+  </div>
+
+  <div id="fw-app" class="gw-app">
+    <div class="gw-topbar">
+      <div class="gw-tabs" role="tablist" aria-label="Werkzeug wählen">
+        <button type="button" class="gw-tab" role="tab" aria-selected="true" data-tab="formel">Formelbaukasten</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="lgs">LGS &amp; Matrizen</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="wtable">Wertetabelle</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="blatt">Aufgabenblatt (.tex)</button>
+      </div>
+
+      <div class="gw-toggles">
+        <div class="gw-seg" role="group" aria-label="Blatt-Ansicht">
+          <button type="button" aria-pressed="true" data-mode="aufgabe">Aufgabenblatt</button>
+          <button type="button" aria-pressed="false" data-mode="loesung">Lösungsblatt</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gw-studio">
+      <aside id="fw-panel" class="gw-panel" aria-label="Einstellungen"></aside>
+
+      <div class="gw-stage">
+        <div class="gw-stage-meta">
+          <span id="fw-dims" class="gw-dims">–</span>
+          <span id="fw-mode-note" class="gw-mode-note">–</span>
+        </div>
+
+        <div id="fw-paper" class="gw-paper" aria-label="Satzvorschau"></div>
+
+        <div class="fw-codebox" aria-label="Erzeugter LaTeX-Quelltext">
+          <div class="fw-codebox-head">
+            <span class="gw-label-mono">LaTeX-Quelltext</span>
+            <button type="button" id="fw-copy-tex-inline" class="gw-mini-btn">LaTeX kopieren</button>
+          </div>
+          <pre id="fw-tex-out"></pre>
+        </div>
+
+        <div class="gw-exportbar">
+          <button type="button" id="fw-copy-tex" class="gw-btn gw-btn-primary">LaTeX kopieren</button>
+          <button type="button" id="fw-copy-word" class="gw-btn" title="Kopiert MathML/HTML direkt für Strg+V in Word oder HTML">Für Word kopieren</button>
+          <button type="button" id="fw-dl-tex" class="gw-btn">.tex-Datei laden</button>
+          <button type="button" id="fw-dl-svg" class="gw-btn" hidden>SVG laden</button>
+          <button type="button" id="fw-copy-werkstatt" class="gw-btn" title="Kopiert Aufgaben- und Lösungsbaustein für die Material-Werkstatt">Für Werkstatt kopieren</button>
+          <button type="button" id="fw-share" class="gw-btn">Link kopieren</button>
+          <button type="button" id="fw-print" class="gw-btn">Drucken</button>
+        </div>
+
+        <p id="fw-status" class="gw-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gw-notes">
+    <div>
+      <h2>1 · LaTeX ohne Paket-Ballast</h2>
+      <p>Alle Formeln, Gleichungssysteme und Tabellen erzeugen gültigen LaTeX-Satz mit minimaler Standardpräambel (<code>scrartcl</code>, <code>amsmath</code>, <code>booktabs</code>) – direkt kompilierbar in TeX Live, MiKTeX oder Overleaf.</p>
+    </div>
+    <div>
+      <h2>2 · Direkt nach Word &amp; Material-Werkstatt</h2>
+      <p>Mit <em>Für Word kopieren</em> landen Gleichungen als MathML und Tabellen als HTML-Raster in der Zwischenablage; mit <em>Für Werkstatt kopieren</em> entstehen fertige Bausteine für die <a href="grafik-werkstatt.html">Grafik-</a> und Material-Werkstatt.</p>
+    </div>
+    <div>
+      <h2>3 · Lokal &amp; datensparsam</h2>
+      <p>Sämtliche Berechnungen – vom rationalen Gauß-Verfahren bis zur Wertetabelle – laufen direkt im Browser ohne Serververbindung.</p>
+    </div>
+  </div>
+
+</section>
+
+<footer class="foot">
+  <span>© Michael Schippers · IGS Delmenhorst</span>
+  <span class="links">
+    <a href="werke.html">Alle Werkzeuge</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </span>
+</footer>
+
+</main>
+</body>
+</html>
