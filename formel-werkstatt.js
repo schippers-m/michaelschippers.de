@@ -7,6 +7,7 @@
      ======================================================================== */
   function escXml(s) {
     return String(s ?? "")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -632,7 +633,9 @@
     for (let x = xMin; x <= xMax + step * 1e-6 && cols.length < 18; x += step) {
       cols.push(Math.abs(x) < 1e-12 ? 0 : Number(x.toFixed(6)));
     }
-    if (cols.length >= 18) warnings.push("Auf maximal 18 Spalten begrenzt.");
+    if (cols.length === 18 && xMin + 18 * step <= xMax + step * 1e-6) {
+      warnings.push("Auf maximal 18 Spalten begrenzt.");
+    }
 
     const fns = [];
     const c1 = compileMathExpr(wt.expr1);
@@ -955,13 +958,23 @@ ${tasksTex}
       wtable: clone(PRESETS.wtable.parabel.data),
       blatt: clone(PRESETS.blatt.sek1.data)
     };
-    if (typeof location !== "undefined" && location.hash && location.hash.startsWith("#s=")) {
+    let loadedFromHash = false;
+    if (typeof location !== "undefined" && location.hash && location.hash.startsWith("#s=") && location.hash.length <= 120000) {
       try {
         const json = decodeURIComponent(escape(atob(location.hash.slice(3))));
         const parsed = JSON.parse(json);
-        if (parsed && typeof parsed === "object") Object.assign(s, parsed);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          if (["formel", "lgs", "wtable", "blatt"].includes(parsed.tab)) s.tab = parsed.tab;
+          if (parsed.mode === "aufgabe" || parsed.mode === "loesung") s.mode = parsed.mode;
+          if (parsed.formel && typeof parsed.formel === "object" && !Array.isArray(parsed.formel)) Object.assign(s.formel, parsed.formel);
+          if (parsed.lgs && typeof parsed.lgs === "object" && Array.isArray(parsed.lgs.rows)) Object.assign(s.lgs, parsed.lgs);
+          if (parsed.wtable && typeof parsed.wtable === "object" && !Array.isArray(parsed.wtable)) Object.assign(s.wtable, parsed.wtable);
+          if (parsed.blatt && typeof parsed.blatt === "object" && Array.isArray(parsed.blatt.tasks)) Object.assign(s.blatt, parsed.blatt);
+          loadedFromHash = true;
+        }
       } catch { /* Hash ignorieren */ }
-    } else if (typeof location !== "undefined") {
+    }
+    if (!loadedFromHash && typeof location !== "undefined") {
       const qTab = new URLSearchParams(location.search).get("tab");
       if (qTab && ["formel", "lgs", "wtable", "blatt"].includes(qTab)) {
         s.tab = qTab;
@@ -1510,7 +1523,8 @@ ${tasksTex}
       const pkt = buildWerkstattHandoffPacket();
       if (window.opener && !window.opener.closed) {
         try {
-          window.opener.postMessage({ source: "gw-fw-handoff", kind: pkt.kind, payload: pkt.payload }, "*");
+          const targetOrigin = (location.protocol === "http:" || location.protocol === "https:") ? location.origin : "*";
+          window.opener.postMessage({ source: "gw-fw-handoff", kind: pkt.kind, payload: pkt.payload }, targetOrigin);
           setStatus("Direkt an das geöffnete Material-Werkstatt-Fenster übergeben.");
           return;
         } catch { /* Fallback unten */ }

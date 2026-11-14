@@ -5,13 +5,21 @@
   /* ========================================================================
      1. Hilfsfunktionen
      ======================================================================== */
+  const stripXmlIllegal = (s) =>
+    String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "");
+
   const escXml = (s) =>
-    String(s ?? "")
+    stripXmlIllegal(s)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+
+  const clampNum = (v, min, max, fallback) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+  };
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -1082,7 +1090,8 @@
           if (mode === "loesung" && String(t.sol || "").trim()) {
             teile.push({ lbl: "Lösung:", text: t.sol.trim(), pts: null });
           }
-          const rawH = Math.round(((Number(t.spaceMm) || 35) * 3.4) / 40) * 40;
+          const hMm = clampNum(t.spaceMm, 15, 200, 35);
+          const rawH = Math.round((hMm * 3.4) / 40) * 40;
           const feld = (mode === "aufgabe" && t.space !== "none")
             ? { art: t.space === "linien" ? "linien" : "karo", hoehe: Math.max(80, rawH) }
             : null;
@@ -1138,15 +1147,19 @@ ${tasksBlock}`;
   function extractMathIntegrityTokens(text) {
     const src = String(text ?? "");
     const latex = [];
-    const prose = src.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g, (_, a, b) => {
-      latex.push((a || b || "").replace(/\s+/g, " ").trim());
+    const prose = src.replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\$([^$\n]+?)\$/g, (_, a, b, c, d) => {
+      latex.push((a || b || c || d || "").replace(/\s+/g, " ").trim());
       return " ";
     });
     const numbers = (prose.match(/\b\d+(?:[.,]\d+)?\b/g) || []).map(n => n.replace(".", ","));
     const latexNums = (latex.join(" ").match(/\b\d+(?:[.,]\d+)?\b/g) || []).map(n => n.replace(".", ","));
     const allNumbers = [...numbers, ...latexNums];
-    const units = (src.match(/(?:€|EUR|%|m²|cm²|mm²|km²|cm³|m³|\b(?:cm|mm|dm|km|kg|mg|ml|min|sek|std)\b)/gi) || [])
-      .map(u => u.toLowerCase());
+    const unitRe = /\b\d+(?:[.,]\d+)?\s*(m|s|h|g|l|t)\b|(?:€|EUR|%|m²|cm²|mm²|dm²|km²|cm³|mm³|dm³|m³|\b(?:cm|mm|dm|km|kg|mg|ml|dl|cl|min|sek|std)\b)/gi;
+    const units = [];
+    let um;
+    while ((um = unitRe.exec(src))) {
+      units.push((um[1] || um[0]).toLowerCase());
+    }
     return { latex, numbers: allNumbers, units };
   }
 
@@ -1175,7 +1188,9 @@ ${tasksBlock}`;
       numDiff.missing.length === 0 &&
       numDiff.added.length === 0 &&
       unitDiff.missing.length === 0 &&
-      texDiff.missing.length === 0;
+      unitDiff.added.length === 0 &&
+      texDiff.missing.length === 0 &&
+      texDiff.added.length === 0;
 
     return { ok, numDiff, unitDiff, texDiff };
   }
@@ -1285,12 +1300,12 @@ ${tasksBlock}`;
     const prof = PROFILES[state.profile] || PROFILES.basis;
 
     const styleVars = [
-      `--kw-font-size:${opts.fontPt}pt`,
-      `--kw-line-height:${opts.lineHeight}`,
-      `--kw-letter-spacing:${opts.letterSpacingEm}em`,
-      `--kw-word-spacing:${opts.wordSpacingEm}em`,
-      `--kw-measure:${opts.measureCh}ch`,
-      `--kw-karo-mm:${opts.karoMm}mm`,
+      `--kw-font-size:${clampNum(opts.fontPt, 8, 36, 12)}pt`,
+      `--kw-line-height:${clampNum(opts.lineHeight, 1, 3, 1.5)}`,
+      `--kw-letter-spacing:${clampNum(opts.letterSpacingEm, 0, 0.5, 0.02)}em`,
+      `--kw-word-spacing:${clampNum(opts.wordSpacingEm, 0, 1, 0.08)}em`,
+      `--kw-measure:${clampNum(opts.measureCh, 25, 120, 56)}ch`,
+      `--kw-karo-mm:${clampNum(opts.karoMm, 3, 15, 5)}mm`,
       `--kw-grid-alpha:${opts.highContrast ? "0.42" : "0.24"}`
     ].join(";");
 
@@ -1333,7 +1348,7 @@ ${tasksBlock}`;
 
       let spaceHtml = "";
       if (mode === "aufgabe" && t.space !== "none") {
-        const hMm = Math.max(15, Number(t.spaceMm) || 35);
+        const hMm = clampNum(t.spaceMm, 15, 200, 35);
         const cls = t.space === "linien" ? "kw-linien" : t.space === "blank" ? "kw-blank-area" : "kw-karo";
         spaceHtml = `<div class="kw-space"><div class="${cls}" style="height:${hMm}mm" aria-label="Rechen- und Schreibfeld"></div></div>`;
       }
@@ -1377,7 +1392,7 @@ ${tasksBlock}`;
     }).join("");
 
     return `
-      <div class="${classes}" style="${styleVars}">
+      <div class="${escXml(classes)}" style="${escXml(styleVars)}">
         <header class="kw-sheet-head">
           <div class="kw-sheet-topmeta">
             <span>${escXml(sheet.sub || "Mathematik")}</span>
@@ -1612,7 +1627,7 @@ ${tasksBlock}`;
       });
 
       if (mode === "aufgabe" && t.space !== "none") {
-        const hTwips = Math.round((Number(t.spaceMm) || 35) * 56.7);
+        const hTwips = Math.round(clampNum(t.spaceMm, 15, 200, 35) * 56.7);
         bodyParts.push(`<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="222428"/><w:left w:val="single" w:sz="6" w:color="222428"/><w:bottom w:val="single" w:sz="6" w:color="222428"/><w:right w:val="single" w:sz="6" w:color="222428"/></w:tblBorders></w:tblPr><w:tr><w:trPr><w:trHeight w:val="${hTwips}" w:hRule="atLeast"/></w:trPr><w:tc><w:p/></w:tc></w:tr></w:tbl>`);
         bodyParts.push(p("", { spaceAfter: 90 }));
       }
@@ -1632,7 +1647,7 @@ ${tasksBlock}`;
 
     const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 </Types>`;
@@ -1683,6 +1698,70 @@ ${tasksBlock}`;
     state.opts = { ...p };
   }
 
+  function sanitizeSharedState(state, parsed) {
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
+    if (!parsed.sheet || typeof parsed.sheet !== "object" || !Array.isArray(parsed.sheet.tasks) || !parsed.sheet.tasks.length) {
+      return false;
+    }
+    if (["transform", "linter", "ki-bruecke"].includes(parsed.tab)) state.tab = parsed.tab;
+    if (parsed.mode === "aufgabe" || parsed.mode === "loesung") state.mode = parsed.mode;
+    if (typeof parsed.bwSim === "boolean") state.bwSim = parsed.bwSim;
+    const prof = PROFILES[parsed.profile] || PROFILES[state.profile] || PROFILES.adhs;
+    state.profile = prof.id;
+    const rawOpts = parsed.opts && typeof parsed.opts === "object" ? parsed.opts : {};
+    state.opts = {
+      ...prof,
+      fontPt: clampNum(rawOpts.fontPt, 8, 36, prof.fontPt),
+      lineHeight: clampNum(rawOpts.lineHeight, 1, 3, prof.lineHeight),
+      letterSpacingEm: clampNum(rawOpts.letterSpacingEm, 0, 0.5, prof.letterSpacingEm),
+      wordSpacingEm: clampNum(rawOpts.wordSpacingEm, 0, 1, prof.wordSpacingEm),
+      measureCh: clampNum(rawOpts.measureCh, 25, 120, prof.measureCh),
+      karoMm: clampNum(rawOpts.karoMm, 3, 15, prof.karoMm),
+      senseLines: typeof rawOpts.senseLines === "boolean" ? rawOpts.senseLines : prof.senseLines,
+      stepFrames: typeof rawOpts.stepFrames === "boolean" ? rawOpts.stepFrames : prof.stepFrames,
+      foldLines: typeof rawOpts.foldLines === "boolean" ? rawOpts.foldLines : prof.foldLines,
+      highlightMathSigns: typeof rawOpts.highlightMathSigns === "boolean" ? rawOpts.highlightMathSigns : prof.highlightMathSigns,
+      highlightOperators: typeof rawOpts.highlightOperators === "boolean" ? rawOpts.highlightOperators : prof.highlightOperators,
+      showWorkedExample: typeof rawOpts.showWorkedExample === "boolean" ? rawOpts.showWorkedExample : prof.showWorkedExample,
+      showVocabShelf: typeof rawOpts.showVocabShelf === "boolean" ? rawOpts.showVocabShelf : prof.showVocabShelf,
+      showGivenWanted: typeof rawOpts.showGivenWanted === "boolean" ? rawOpts.showGivenWanted : prof.showGivenWanted,
+      checkBoxes: typeof rawOpts.checkBoxes === "boolean" ? rawOpts.checkBoxes : prof.checkBoxes,
+      answerScaffold: typeof rawOpts.answerScaffold === "boolean" ? rawOpts.answerScaffold : prof.answerScaffold,
+      showEndMarker: typeof rawOpts.showEndMarker === "boolean" ? rawOpts.showEndMarker : prof.showEndMarker,
+      highContrast: typeof rawOpts.highContrast === "boolean" ? rawOpts.highContrast : prof.highContrast,
+      noItalics: typeof rawOpts.noItalics === "boolean" ? rawOpts.noItalics : prof.noItalics
+    };
+    const sh = parsed.sheet;
+    state.sheet = {
+      sub: String(sh.sub ?? state.sheet.sub ?? "Mathematik"),
+      meta: String(sh.meta ?? ""),
+      title: String(sh.title ?? "Arbeitsblatt"),
+      tools: String(sh.tools ?? ""),
+      tasks: sh.tasks.slice(0, 40).filter(t => t && typeof t === "object").map(t => ({
+        title: String(t.title ?? ""),
+        pts: String(t.pts ?? ""),
+        text: String(t.text ?? ""),
+        example: String(t.example ?? ""),
+        given: String(t.given ?? ""),
+        wanted: String(t.wanted ?? ""),
+        subtasks: Array.isArray(t.subtasks) ? t.subtasks.slice(0, 20).map(x => String(x ?? "")) : [],
+        vocab: Array.isArray(t.vocab) ? t.vocab.slice(0, 20).filter(v => v && typeof v === "object").map(v => ({
+          term: String(v.term ?? ""),
+          expl: String(v.expl ?? "")
+        })) : [],
+        space: ["karo", "linien", "blank", "none"].includes(t.space) ? t.space : "karo",
+        spaceMm: clampNum(t.spaceMm, 15, 200, 35),
+        answerStart: String(t.answerStart ?? ""),
+        sol: String(t.sol ?? "")
+      }))
+    };
+    if (!state.sheet.tasks.length) {
+      state.sheet = clone(PRESETS.prozent.data);
+      return false;
+    }
+    return true;
+  }
+
   function mountApp() {
     const root = document.getElementById("kw-app");
     if (!root) return;
@@ -1705,21 +1784,23 @@ ${tasksBlock}`;
     const uiOpen = { tuning: false, importBox: false, head: false };
 
     // Zustands-Link (#s=...) oder Direkt-Tab (?tab=...) einlesen, falls vorhanden
+    let loadedFromHash = false;
     try {
       const hash = location.hash || "";
-      if (hash.startsWith("#s=")) {
+      if (hash.startsWith("#s=") && hash.length <= 120000) {
         const parsed = JSON.parse(decodeURIComponent(escape(atob(hash.slice(3)))));
-        if (parsed?.sheet?.tasks) {
-          Object.assign(state, parsed);
+        if (sanitizeSharedState(state, parsed)) {
           activePreset = "";
-        }
-      } else {
-        const qTab = new URLSearchParams(location.search).get("tab");
-        if (qTab && ["transform", "linter", "ki-bruecke"].includes(qTab)) {
-          state.tab = qTab;
+          loadedFromHash = true;
         }
       }
     } catch { /* ungültigen Hash ignorieren */ }
+    if (!loadedFromHash) {
+      const qTab = new URLSearchParams(location.search).get("tab");
+      if (qTab && ["transform", "linter", "ki-bruecke"].includes(qTab)) {
+        state.tab = qTab;
+      }
+    }
 
     const setStatus = (msg) => {
       if (els.status) els.status.textContent = msg || "";
@@ -2227,7 +2308,8 @@ ${tasksBlock}`;
           const doc = buildMaterialWerkstattDoc(state, state.mode);
           if (window.opener && !window.opener.closed) {
             try {
-              window.opener.postMessage({ source: "gw-fw-handoff", kind: "werkstatt-doc", payload: doc }, "*");
+              const targetOrigin = (location.protocol === "http:" || location.protocol === "https:") ? location.origin : "*";
+              window.opener.postMessage({ source: "gw-fw-handoff", kind: "werkstatt-doc", payload: doc }, targetOrigin);
               setStatus("Direkt an das geöffnete Material-Werkstatt-Fenster übergeben.");
               return;
             } catch { /* Fallback */ }
@@ -2279,6 +2361,7 @@ ${tasksBlock}`;
     checkAiIntegrity,
     parseAiAdaptedOutput,
     renderSheetHtml,
+    sanitizeSharedState,
     buildStandalonePrintableHtml,
     buildDocxBytes
   };

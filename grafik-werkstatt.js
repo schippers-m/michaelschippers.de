@@ -290,6 +290,7 @@
      ======================================================================== */
   function escXml(s) {
     return String(s == null ? "" : s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -1609,19 +1610,40 @@
     const ky = kx;
 
     let mathGeom = null;
+    const geomErr = (msg) => ({ svg: svgWrap(130, 50, svgText(65, 25, msg)), wMm: 130, hMm: 50, meta: "130 × 50 mm · Eingabe prüfen", warnings: [msg] });
+    const parsePosDim = (raw, label, fallback, min = 0.05) => {
+      if (raw == null || String(raw).trim() === "") return { ok: true, v: fallback };
+      const n = parseNumberDE(raw);
+      if (!Number.isFinite(n) || n <= 0) return { ok: false, error: `${label} muss größer als 0 sein.` };
+      if (n < min) return { ok: false, error: `${label} ist zu klein (min. ${formatNumberDE(min)}).` };
+      return { ok: true, v: n };
+    };
 
     if (kind === "dreieck") {
       const tri = buildGeometryTriangle(g);
       if (!tri.ok) {
-        return { svg: svgWrap(130, 50, svgText(65, 25, tri.error)), wMm: 130, hMm: 50, meta: "130 × 50 mm · Eingabe prüfen", warnings: [tri.error] };
+        return geomErr(tri.error);
       }
       mathGeom = { kind: "dreieck", tri };
     } else if (kind === "viereck") {
       const sub = g.quadType || "rechteck";
-      const a = Math.max(0.5, parseNumberDE(g.qa) || 7);
-      const b = Math.max(0.5, parseNumberDE(g.qb) || 4);
-      const cTop = Math.max(0.5, parseNumberDE(g.qc) || 4);
-      const alpha = Math.max(15, Math.min(165, parseNumberDE(g.qAlpha) || 65));
+      const ra = parsePosDim(g.qa, "Seite a", 7);
+      const rb = parsePosDim(g.qb, sub === "trapez" ? "Höhe h" : "Seite b", 4);
+      const rc = parsePosDim(g.qc, "Seite c", 4);
+      if (!ra.ok) return geomErr(ra.error);
+      if (!rb.ok) return geomErr(rb.error);
+      if (sub === "trapez" && !rc.ok) return geomErr(rc.error);
+      const a = ra.v;
+      const b = rb.v;
+      const cTop = rc.v;
+      let alpha = 65;
+      if (sub === "parallelogramm") {
+        const rawAlpha = g.qAlpha == null || String(g.qAlpha).trim() === "" ? 65 : parseNumberDE(g.qAlpha);
+        if (!Number.isFinite(rawAlpha) || rawAlpha < 15 || rawAlpha > 165) {
+          return geomErr("Winkel α muss zwischen 15° und 165° liegen.");
+        }
+        alpha = rawAlpha;
+      }
       const RAD = Math.PI / 180;
       let pts;
       if (sub === "rechteck") {
@@ -1633,7 +1655,7 @@
         pts = { A: { x: 0, y: 0 }, B: { x: a, y: 0 }, C: { x: a + dx, y: h }, D: { x: dx, y: h } };
         mathGeom = { kind: "viereck", sub, a, b, alpha, beta: 180 - alpha, h, dx, pts };
       } else {
-        const h = Math.max(0.5, parseNumberDE(g.qb) || 4);
+        const h = b;
         const dx = (a - cTop) / 2;
         pts = { A: { x: 0, y: 0 }, B: { x: a, y: 0 }, C: { x: dx + cTop, y: h }, D: { x: dx, y: h } };
         const slant = Math.hypot(dx, h);
@@ -1642,15 +1664,17 @@
     } else if (kind === "polygon") {
       const poly = parseGeomPolygon(g.polyPoints || "A(0|0); B(6|0); C(6|2); D(3|4); E(0|2)");
       if (!poly.ok) {
-        return { svg: svgWrap(130, 50, svgText(65, 25, poly.error)), wMm: 130, hMm: 50, meta: "130 × 50 mm · Eingabe prüfen", warnings: [poly.error] };
+        return geomErr(poly.error);
       }
       mathGeom = { kind: "polygon", poly };
     } else if (kind === "prisma_frei") {
       const poly = parseGeomPolygon(g.polyPoints || "0|0; 5|0; 5|2; 2|2; 2|4; 0|4");
       if (!poly.ok) {
-        return { svg: svgWrap(130, 50, svgText(65, 25, poly.error)), wMm: 130, hMm: 50, meta: "130 × 50 mm · Eingabe prüfen", warnings: [poly.error] };
+        return geomErr(poly.error);
       }
-      const l = Math.max(0.5, parseNumberDE(g.sb) || 4);
+      const rl = parsePosDim(g.sb, "Tiefe l", 4);
+      if (!rl.ok) return geomErr(rl.error);
+      const l = rl.v;
       const n = poly.pts.length;
       const verts = [
         ...poly.pts.map(p => ({ x: p.x, y: 0, z: p.y })),
@@ -1703,9 +1727,13 @@
         proj: { proj2d: proj.proj2d, outEdges }
       };
     } else if (kind === "quader") {
-      const a = Math.max(0.5, parseNumberDE(g.sa) || 5);
-      const b = Math.max(0.5, parseNumberDE(g.sb) || 4);
-      const h = Math.max(0.5, parseNumberDE(g.sh) || 3);
+      const ra = parsePosDim(g.sa, "Länge a", 5);
+      const rb = parsePosDim(g.sb, "Tiefe b", 4);
+      const rh = parsePosDim(g.sh, "Höhe h", 3);
+      if (!ra.ok) return geomErr(ra.error);
+      if (!rb.ok) return geomErr(rb.error);
+      if (!rh.ok) return geomErr(rh.error);
+      const a = ra.v, b = rb.v, h = rh.v;
       const verts = [
         { x: 0, y: 0, z: 0 }, { x: a, y: 0, z: 0 }, { x: a, y: b, z: 0 }, { x: 0, y: b, z: 0 },
         { x: 0, y: 0, z: h }, { x: a, y: 0, z: h }, { x: a, y: b, z: h }, { x: 0, y: b, z: h }
@@ -1720,9 +1748,13 @@
       ];
       mathGeom = { kind, a, b, h, verts, proj: computeSolidProjection(verts, faces, edges, { kx, ky }) };
     } else if (kind === "pyramide") {
-      const a = Math.max(0.5, parseNumberDE(g.sa) || 5);
-      const b = Math.max(0.5, parseNumberDE(g.sb) || 5);
-      const h = Math.max(0.5, parseNumberDE(g.sh) || 4.5);
+      const ra = parsePosDim(g.sa, "Grundseite a", 5);
+      const rb = parsePosDim(g.sb, "Grundseite b", 5);
+      const rh = parsePosDim(g.sh, "Höhe h", 4.5);
+      if (!ra.ok) return geomErr(ra.error);
+      if (!rb.ok) return geomErr(rb.error);
+      if (!rh.ok) return geomErr(rh.error);
+      const a = ra.v, b = rb.v, h = rh.v;
       const verts = [
         { x: 0, y: 0, z: 0 }, { x: a, y: 0, z: 0 }, { x: a, y: b, z: 0 }, { x: 0, y: b, z: 0 },
         { x: a / 2, y: b / 2, z: h },
@@ -1738,9 +1770,13 @@
       ];
       mathGeom = { kind, a, b, h, verts, proj: computeSolidProjection(verts, faces, edges, { kx, ky }) };
     } else if (kind === "prisma") {
-      const a = Math.max(0.5, parseNumberDE(g.sa) || 5);
-      const hD = Math.max(0.5, parseNumberDE(g.sh) || 3.5);
-      const l = Math.max(0.5, parseNumberDE(g.sb) || 6);
+      const ra = parsePosDim(g.sa, "Grundseite a", 5);
+      const rh = parsePosDim(g.sh, "Dreieckshöhe h", 3.5);
+      const rl = parsePosDim(g.sb, "Tiefe l", 6);
+      if (!ra.ok) return geomErr(ra.error);
+      if (!rh.ok) return geomErr(rh.error);
+      if (!rl.ok) return geomErr(rl.error);
+      const a = ra.v, hD = rh.v, l = rl.v;
       const topOff = 0.5;
       const verts = [
         { x: 0, y: 0, z: 0 }, { x: a, y: 0, z: 0 }, { x: a * topOff, y: 0, z: hD },
@@ -1757,28 +1793,44 @@
       ];
       mathGeom = { kind, a, l, hD, verts, proj: computeSolidProjection(verts, faces, edges, { kx, ky }) };
     } else if (kind === "kegel") {
-      const r = Math.max(0.4, parseNumberDE(g.sr) || 2.5);
-      const h = Math.max(0.5, parseNumberDE(g.sh) || 5);
+      const rr = parsePosDim(g.sr, "Radius r", 2.5);
+      const rh = parsePosDim(g.sh, "Höhe h", 5);
+      if (!rr.ok) return geomErr(rr.error);
+      if (!rh.ok) return geomErr(rh.error);
+      const r = rr.v, h = rh.v;
       const ryU = r * 0.36;
       mathGeom = { kind: "kegel", r, h, ryU };
     } else if (kind === "kugel") {
-      const r = Math.max(0.4, parseNumberDE(g.sr) || 3);
+      const rr = parsePosDim(g.sr, "Radius r", 3);
+      if (!rr.ok) return geomErr(rr.error);
+      const r = rr.v;
       mathGeom = { kind: "kugel", r };
     } else if (kind === "netz_quader") {
-      const a = Math.max(0.5, parseNumberDE(g.sa) || 4);
-      const b = Math.max(0.5, parseNumberDE(g.sb) || 3);
-      const h = Math.max(0.5, parseNumberDE(g.sh) || 2);
+      const ra = parsePosDim(g.sa, "Länge a", 4);
+      const rb = parsePosDim(g.sb, "Breite b", 3);
+      const rh = parsePosDim(g.sh, "Höhe h", 2);
+      if (!ra.ok) return geomErr(ra.error);
+      if (!rb.ok) return geomErr(rb.error);
+      if (!rh.ok) return geomErr(rh.error);
+      const a = ra.v, b = rb.v, h = rh.v;
       mathGeom = { kind: "netz_quader", a, b, h };
     } else if (kind === "netz_pyramide") {
-      const a = Math.max(0.5, parseNumberDE(g.sa) || 4);
-      const b = Math.max(0.5, parseNumberDE(g.sb) || 4);
-      const h = Math.max(0.5, parseNumberDE(g.sh) || 3);
+      const ra = parsePosDim(g.sa, "Grundseite a", 4);
+      const rb = parsePosDim(g.sb, "Grundseite b", 4);
+      const rh = parsePosDim(g.sh, "Höhe h", 3);
+      if (!ra.ok) return geomErr(ra.error);
+      if (!rb.ok) return geomErr(rb.error);
+      if (!rh.ok) return geomErr(rh.error);
+      const a = ra.v, b = rb.v, h = rh.v;
       const ha = Math.hypot(h, b / 2);
       const hb = Math.hypot(h, a / 2);
       mathGeom = { kind: "netz_pyramide", a, b, h, ha, hb };
     } else {
-      const r = Math.max(0.4, parseNumberDE(g.sr) || 2.5);
-      const h = Math.max(0.5, parseNumberDE(g.sh) || 5);
+      const rr = parsePosDim(g.sr, "Radius r", 2.5);
+      const rh = parsePosDim(g.sh, "Höhe h", 5);
+      if (!rr.ok) return geomErr(rr.error);
+      if (!rh.ok) return geomErr(rh.error);
+      const r = rr.v, h = rh.v;
       const ryU = r * 0.36;
       mathGeom = { kind: "zylinder", r, h, ryU };
     }
@@ -3304,15 +3356,25 @@
       geometry: clone(PRESETS.geometry.quader.data),
       dist: clone(PRESETS.dist.normal_sigma.data)
     };
-    if (typeof location !== "undefined" && location.hash && location.hash.startsWith("#s=")) {
+    let loadedFromHash = false;
+    if (typeof location !== "undefined" && location.hash && location.hash.startsWith("#s=") && location.hash.length <= 120000) {
       try {
         const json = decodeURIComponent(escape(atob(location.hash.slice(3))));
         const parsed = JSON.parse(json);
-        if (parsed && typeof parsed === "object") {
-          Object.assign(s, parsed);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          if (["coord", "tree", "table", "numberline", "boxplot", "geometry", "dist"].includes(parsed.tab)) s.tab = parsed.tab;
+          if (parsed.mode === "aufgabe" || parsed.mode === "loesung") s.mode = parsed.mode;
+          if (parsed.palette === "sw" || parsed.palette === "farbe") s.palette = parsed.palette;
+          ["coord", "tree", "table", "numberline", "boxplot", "geometry", "dist"].forEach((k) => {
+            if (parsed[k] && typeof parsed[k] === "object" && !Array.isArray(parsed[k])) {
+              Object.assign(s[k], parsed[k]);
+            }
+          });
+          loadedFromHash = true;
         }
       } catch { /* ungültigen Hash ignorieren */ }
-    } else if (typeof location !== "undefined") {
+    }
+    if (!loadedFromHash && typeof location !== "undefined") {
       const qTab = new URLSearchParams(location.search).get("tab");
       if (qTab && ["coord", "tree", "table", "numberline", "boxplot", "geometry", "dist"].includes(qTab)) {
         s.tab = qTab;
@@ -4492,7 +4554,8 @@
       const payload = buildWerkstattPayload();
       if (window.opener && !window.opener.closed) {
         try {
-          window.opener.postMessage({ source: "gw-fw-handoff", kind: "svg-baustein", payload }, "*");
+          const targetOrigin = (location.protocol === "http:" || location.protocol === "https:") ? location.origin : "*";
+          window.opener.postMessage({ source: "gw-fw-handoff", kind: "svg-baustein", payload }, targetOrigin);
           setStatus("Grafik direkt an das geöffnete Material-Werkstatt-Fenster übergeben.");
           return;
         } catch { /* Fallback unten */ }
