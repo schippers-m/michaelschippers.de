@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
+<title>Klarblatt-Werkstatt – Michael Schippers</title>
+<meta name="description" content="Mathematik-Arbeitsblätter für ADHS, LRS, Autismus, DaZ, Sehbeeinträchtigung und Dyskalkulie umbauen – mit Stolperstein-Prüfer, S/W-Kopiercheck und Word-/PDF-Export.">
+<meta property="og:site_name" content="Michael Schippers">
+<meta property="og:title" content="Klarblatt-Werkstatt – Michael Schippers">
+<meta property="og:description" content="Barrierearme Fassungen für den Nachteilsausgleich in Mathematik – lokal im Browser, ohne Login, ohne Datenweitergabe.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://michaelschippers.de/klarblatt-werkstatt.html">
+<meta property="og:image" content="https://michaelschippers.de/assets/og-michael-schippers.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://michaelschippers.de/klarblatt-werkstatt.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="grafik-werkstatt.css?v=3">
+<link rel="stylesheet" href="klarblatt-werkstatt.css?v=1">
+</head>
+<body>
+
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="masthead">
+  <div class="u-shell masthead-inner">
+    <a class="signature" href="index.html">
+      <span class="signature-name">Dr. Michael Schippers</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
+      <a href="index.html">Start</a>
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html" aria-current="true">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<section class="u-shell pagehead">
+  <nav class="mono" aria-label="Werkstätten"><a href="werke.html">Werkzeuge</a> · <a href="grafik-werkstatt.html">Grafik-Werkstatt</a> · <a href="formel-werkstatt.html">Formel &amp; Satz</a> · <a href="klarblatt-werkstatt.html" aria-current="page">Klarblatt-Werkstatt</a></nav>
+  <h1>Arbeitsblätter für <em>jeden Zugang</em>.</h1>
+  <p class="lead">Mathematik-Aufgaben in evidenzbasierte Fassungen für ADHS, LRS, Autismus, DaZ, Sehbeeinträchtigung oder Dyskalkulie umbauen – mit Stolperstein-Prüfer, S/W-Kopiercheck und A4-Druck.</p>
+</section>
+
+<section class="u-shell gw-shell" aria-label="Klarblatt-Werkstatt">
+
+  <div class="gw-noscript">
+    <p>Die Klarblatt-Werkstatt läuft vollständig lokal in Ihrem Browser, ohne Daten an einen Server zu senden. Bitte aktivieren Sie JavaScript, um das Werkzeug zu nutzen.</p>
+  </div>
+
+  <div id="kw-app" class="gw-app">
+    <div class="gw-topbar">
+      <div class="gw-tabs" role="tablist" aria-label="Arbeitsbereich wählen">
+        <button type="button" class="gw-tab" role="tab" aria-selected="true" data-tab="transform">Blatt &amp; Fassung</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="linter">Stolperstein-Prüfer</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="ki-bruecke">KI-Sprachbrücke</button>
+      </div>
+
+      <div class="gw-toggles">
+        <div class="gw-seg" role="group" aria-label="Blatt-Ansicht">
+          <button type="button" aria-pressed="true" data-mode="aufgabe">Aufgabenblatt</button>
+          <button type="button" aria-pressed="false" data-mode="loesung">Lösungsblatt</button>
+        </div>
+        <button type="button" id="kw-bw-toggle" class="gw-btn" aria-pressed="false" title="Simuliert eine typische Schwarz-Weiß-Schulkopie">S/W-Kopiercheck</button>
+      </div>
+    </div>
+
+    <div class="gw-studio">
+      <aside id="kw-panel" class="gw-panel" aria-label="Fassung und Aufgaben"></aside>
+
+      <div class="gw-stage">
+        <div class="gw-stage-meta">
+          <span id="kw-dims" class="gw-dims">–</span>
+          <span id="kw-mode-note" class="gw-mode-note">–</span>
+        </div>
+
+        <div id="kw-stage-body"></div>
+
+        <div class="gw-exportbar">
+          <button type="button" id="kw-print" class="gw-btn gw-btn-primary">Drucken / PDF</button>
+          <select id="kw-export-select" class="gw-select gw-export-select" aria-label="Exportieren oder übergeben">
+            <option value="">Weitere Exporte …</option>
+            <optgroup label="Druck &amp; Textverarbeitung">
+              <option value="dl-docx">Word-Dokument laden (.docx)</option>
+              <option value="copy-word">Für Word kopieren (HTML + MathML)</option>
+              <option value="dl-html">Eigenständiges HTML laden (.html)</option>
+            </optgroup>
+            <optgroup label="Material-Werkstatt &amp; Teilen">
+              <option value="handoff-werkstatt">In Material-Werkstatt übergeben ↗</option>
+              <option value="dl-werkstatt-json">Werkstatt-JSON laden (.json)</option>
+              <option value="share">Zustands-Link kopieren</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <p id="kw-status" class="gw-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gw-notes">
+    <div>
+      <h2>1 · Evidenz statt Mythen</h2>
+      <p>Gute Lesbarkeit entsteht nicht durch Schmuckschriften oder blasse Pastellflächen, sondern durch serifenfreie Typo, Linkssatz ohne Blocksatz, großzügige Abstände, klare Begrenzungen und echte Schwarz-Weiß-Kopierfestigkeit.</p>
+    </div>
+    <div>
+      <h2>2 · Sprache entlasten, Mathe halten</h2>
+      <p>Nach dem Prinzip des sprachsensiblen Fachunterrichts werden verschachtelte Sätze entzerrt und Stolperwörter in einem Wortgeländer erklärt – mathematische Relationen und Operatoren bleiben vollständig erhalten.</p>
+    </div>
+    <div>
+      <h2>3 · Lokal &amp; DSGVO-konform</h2>
+      <p>Alle Fassungen, die Stolperstein-Diagnose und die Exporte laufen offline im Browser. Es werden weder Schülerdaten noch Arbeitsblätter an einen Server übertragen.</p>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="u-shell foot-inner">
+    <div>
+      <div class="foot-claim">teacher <em>on</em> the loop</div>
+      <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
+    </div>
+    <nav class="foot-links" aria-label="Fußzeile">
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js?v=6"></script>
+<script defer src="klarblatt-werkstatt.js?v=2"></script>
+</body>
+</html>

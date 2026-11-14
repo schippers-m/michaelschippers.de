@@ -3312,6 +3312,11 @@
           Object.assign(s, parsed);
         }
       } catch { /* ungültigen Hash ignorieren */ }
+    } else if (typeof location !== "undefined") {
+      const qTab = new URLSearchParams(location.search).get("tab");
+      if (qTab && ["coord", "tree", "table", "numberline", "boxplot", "geometry", "dist"].includes(qTab)) {
+        s.tab = qTab;
+      }
     }
     return s;
   }

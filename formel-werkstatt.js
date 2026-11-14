@@ -961,6 +961,11 @@ ${tasksTex}
         const parsed = JSON.parse(json);
         if (parsed && typeof parsed === "object") Object.assign(s, parsed);
       } catch { /* Hash ignorieren */ }
+    } else if (typeof location !== "undefined") {
+      const qTab = new URLSearchParams(location.search).get("tab");
+      if (qTab && ["formel", "lgs", "wtable", "blatt"].includes(qTab)) {
+        s.tab = qTab;
+      }
     }
     return s;
   }

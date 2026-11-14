@@ -9,6 +9,11 @@
   padding-bottom: 4rem;
 }
 
+.pagehead .mono a[aria-current="page"] {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
 /* Ohne JavaScript bleibt ein klarer Hinweis sichtbar; die App startet mit html.js */
 .gw-noscript {
   border: 1px solid var(--rule);
