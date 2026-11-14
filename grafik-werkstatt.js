@@ -1764,6 +1764,18 @@
     } else if (kind === "kugel") {
       const r = Math.max(0.4, parseNumberDE(g.sr) || 3);
       mathGeom = { kind: "kugel", r };
+    } else if (kind === "netz_quader") {
+      const a = Math.max(0.5, parseNumberDE(g.sa) || 4);
+      const b = Math.max(0.5, parseNumberDE(g.sb) || 3);
+      const h = Math.max(0.5, parseNumberDE(g.sh) || 2);
+      mathGeom = { kind: "netz_quader", a, b, h };
+    } else if (kind === "netz_pyramide") {
+      const a = Math.max(0.5, parseNumberDE(g.sa) || 4);
+      const b = Math.max(0.5, parseNumberDE(g.sb) || 4);
+      const h = Math.max(0.5, parseNumberDE(g.sh) || 3);
+      const ha = Math.hypot(h, b / 2);
+      const hb = Math.hypot(h, a / 2);
+      mathGeom = { kind: "netz_pyramide", a, b, h, ha, hb };
     } else {
       const r = Math.max(0.4, parseNumberDE(g.sr) || 2.5);
       const h = Math.max(0.5, parseNumberDE(g.sh) || 5);
@@ -1777,6 +1789,16 @@
       rawPts = Object.values(mathGeom.pts || mathGeom.tri.pts).map(p => ({ u: p.x, v: p.y }));
     } else if (mathGeom.kind === "polygon") {
       rawPts = mathGeom.poly.pts.map(p => ({ u: p.x, v: p.y }));
+    } else if (mathGeom.kind === "netz_quader") {
+      rawPts = [
+        { u: -mathGeom.h, v: 0 },
+        { u: mathGeom.a + mathGeom.h, v: 2 * mathGeom.b + 2 * mathGeom.h }
+      ];
+    } else if (mathGeom.kind === "netz_pyramide") {
+      rawPts = [
+        { u: -mathGeom.hb, v: -mathGeom.ha },
+        { u: mathGeom.a + mathGeom.hb, v: mathGeom.b + mathGeom.ha }
+      ];
     } else if (mathGeom.kind === "zylinder") {
       rawPts = [
         { u: -mathGeom.r, v: -mathGeom.ryU },
@@ -1855,6 +1877,20 @@
       inner += `<polygon points="${A.x.toFixed(2)},${A.y.toFixed(2)} ${B.x.toFixed(2)},${B.y.toFixed(2)} ${C.x.toFixed(2)},${C.y.toFixed(2)}" ${fillAttr("light")} stroke="${lineCol}" stroke-width="0.52" stroke-linejoin="round"/>`;
 
       const Hc = toSvg(t.pts.C.x, 0);
+      if (g.showCompass && t.triMode === "sss") {
+        const drawCompassArc = (center, radiusMm, targetPt, halfSpan = 0.42) => {
+          const ang = Math.atan2(targetPt.y - center.y, targetPt.x - center.x);
+          const a1 = ang - halfSpan;
+          const a2 = ang + halfSpan;
+          const x1 = center.x + radiusMm * Math.cos(a1);
+          const y1 = center.y + radiusMm * Math.sin(a1);
+          const x2 = center.x + radiusMm * Math.cos(a2);
+          const y2 = center.y + radiusMm * Math.sin(a2);
+          return `<path d="M${x1.toFixed(2)} ${y1.toFixed(2)} A${radiusMm.toFixed(2)} ${radiusMm.toFixed(2)} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" fill="none" stroke="${accent}" stroke-width="0.34" stroke-dasharray="1.3 0.9"/>`;
+        };
+        inner += drawCompassArc(A, t.b * mmPerUnit, C);
+        inner += drawCompassArc(B, t.a * mmPerUnit, C);
+      }
       const showHeightLine = g.showAltitude && (mode === "loesung" || g.triMode === "sss");
       if (showHeightLine) {
         const footInside = t.pts.C.x >= -1e-6 && t.pts.C.x <= t.c + 1e-6;
@@ -2134,7 +2170,7 @@
           size: 2.65, color: accent, pill: true, pillPadX: 0.45, pillPadY: 0.18
         });
       }
-    } else {
+    } else if (kind === "quader" || kind === "pyramide" || kind === "prisma") {
       // Quader, Pyramide, Prisma
       const m = mathGeom;
       const pts2 = m.proj.proj2d.map(p => toSvg(p.u, p.v));
@@ -2195,6 +2231,96 @@
           inner += svgText((pts2[1].x + pts2[2].x) / 2 + 2.2, (pts2[1].y + pts2[2].y) / 2 - 1.2, geomLbl("s", s, 2) || "s", { size: 2.55, anchor: "start", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
         }
       }
+    } else if (mathGeom.kind === "netz_quader") {
+      const m = mathGeom;
+      const rectPoly = (u, v, rw, rh, shade) => {
+        if (surface === "durchsichtig") return "";
+        const p1 = toSvg(u, v), p2 = toSvg(u + rw, v + rh);
+        const rx = Math.min(p1.x, p2.x), ry = Math.min(p1.y, p2.y);
+        return `<rect x="${rx.toFixed(2)}" y="${ry.toFixed(2)}" width="${Math.abs(p2.x - p1.x).toFixed(2)}" height="${Math.abs(p2.y - p1.y).toFixed(2)}" ${fillAttr(shade)} stroke="none"/>`;
+      };
+      inner += rectPoly(0, 0, m.a, m.b, "top");
+      inner += rectPoly(0, m.b, m.a, m.h, "light");
+      inner += rectPoly(0, m.b + m.h, m.a, m.b, "top");
+      inner += rectPoly(0, 2 * m.b + m.h, m.a, m.h, "light");
+      inner += rectPoly(-m.h, m.b + m.h, m.h, m.b, "light");
+      inner += rectPoly(m.a, m.b + m.h, m.h, m.b, "light");
+
+      const foldLines = [
+        [toSvg(0, m.b), toSvg(m.a, m.b)],
+        [toSvg(0, m.b + m.h), toSvg(m.a, m.b + m.h)],
+        [toSvg(0, 2 * m.b + m.h), toSvg(m.a, 2 * m.b + m.h)],
+        [toSvg(0, m.b + m.h), toSvg(0, 2 * m.b + m.h)],
+        [toSvg(m.a, m.b + m.h), toSvg(m.a, 2 * m.b + m.h)]
+      ];
+      foldLines.forEach(([p1, p2]) => {
+        inner += `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${hiddenCol}" stroke-width="0.38" stroke-dasharray="1.4 1.0"/>`;
+      });
+
+      const outline = [
+        [-m.h, m.b + m.h], [0, m.b + m.h], [0, 0], [m.a, 0], [m.a, m.b + m.h],
+        [m.a + m.h, m.b + m.h], [m.a + m.h, 2 * m.b + m.h], [m.a, 2 * m.b + m.h],
+        [m.a, 2 * m.b + 2 * m.h], [0, 2 * m.b + 2 * m.h], [0, 2 * m.b + m.h], [-m.h, 2 * m.b + m.h]
+      ].map(([u, v]) => toSvg(u, v));
+      inner += `<polygon points="${outline.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ")}" fill="none" stroke="${lineCol}" stroke-width="0.52" stroke-linejoin="round"/>`;
+
+      if (showLabels) {
+        const pA = toSvg(m.a / 2, 0);
+        const pB = toSvg(-m.h, m.b + m.h + m.b / 2);
+        const pH = toSvg(-m.h / 2, m.b + m.h);
+        inner += svgText(pA.x, pA.y + 3.4, geomLbl("a", m.a), { size: 2.75, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        inner += svgText(pB.x - 2.2, pB.y, geomLbl("b", m.b), { size: 2.75, anchor: "end", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        inner += svgText(pH.x, pH.y + 3.4, geomLbl("h", m.h), { size: 2.7, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+      }
+      if (mode === "loesung") {
+        const gc = toSvg(m.a / 2, m.b + m.h + m.b / 2);
+        inner += svgText(gc.x, gc.y, "G", { size: 2.9, weight: "700", color: accent, pill: true, pillPadX: 0.4, pillPadY: 0.16 });
+        const surfArea = 2 * (m.a * m.b + m.a * m.h + m.b * m.h);
+        const vol = m.a * m.b * m.h;
+        const unitSq = unit === "ohne" ? "" : ` ${unit}²`;
+        const unitCub = unit === "ohne" ? "" : ` ${unit}³`;
+        inner += svgText(wMm / 2, 6.2, `O = ${formatNumberDE(surfArea, 2)}${unitSq} · V = ${formatNumberDE(vol, 2)}${unitCub}`, {
+          size: 2.6, color: accent, pill: true, pillPadX: 0.45, pillPadY: 0.18
+        });
+      }
+    } else if (mathGeom.kind === "netz_pyramide") {
+      const m = mathGeom;
+      const B0 = toSvg(0, 0), B1 = toSvg(m.a, 0), B2 = toSvg(m.a, m.b), B3 = toSvg(0, m.b);
+      const S0 = toSvg(m.a / 2, -m.ha);
+      const S1 = toSvg(m.a + m.hb, m.b / 2);
+      const S2 = toSvg(m.a / 2, m.b + m.ha);
+      const S3 = toSvg(-m.hb, m.b / 2);
+      if (surface !== "durchsichtig") {
+        inner += `<polygon points="${B0.x.toFixed(2)},${B0.y.toFixed(2)} ${B1.x.toFixed(2)},${B1.y.toFixed(2)} ${B2.x.toFixed(2)},${B2.y.toFixed(2)} ${B3.x.toFixed(2)},${B3.y.toFixed(2)}" ${fillAttr("top")} stroke="none"/>`;
+        [[B0, B1, S0], [B1, B2, S1], [B2, B3, S2], [B3, B0, S3]].forEach(([p1, p2, p3]) => {
+          inner += `<polygon points="${p1.x.toFixed(2)},${p1.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)} ${p3.x.toFixed(2)},${p3.y.toFixed(2)}" ${fillAttr("light")} stroke="none"/>`;
+        });
+      }
+      [[B0, B1], [B1, B2], [B2, B3], [B3, B0]].forEach(([p1, p2]) => {
+        inner += `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${hiddenCol}" stroke-width="0.38" stroke-dasharray="1.4 1.0"/>`;
+      });
+      const starPts = [B0, S0, B1, S1, B2, S2, B3, S3].map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+      inner += `<polygon points="${starPts}" fill="none" stroke="${lineCol}" stroke-width="0.52" stroke-linejoin="round"/>`;
+
+      if (showLabels) {
+        inner += svgText((B0.x + B1.x) / 2, B0.y - 2.3, geomLbl("a", m.a), { size: 2.7, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        inner += svgText(B1.x - 2.2, (B1.y + B2.y) / 2, geomLbl("b", m.b), { size: 2.7, anchor: "end", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+      }
+      if (mode === "loesung") {
+        const foot = toSvg(m.a / 2, m.b);
+        inner += `<line x1="${S2.x.toFixed(2)}" y1="${S2.y.toFixed(2)}" x2="${foot.x.toFixed(2)}" y2="${foot.y.toFixed(2)}" stroke="${accent}" stroke-width="0.38" stroke-dasharray="1.3 0.9"/>`;
+        inner += drawGeomAngleSvg(foot.x, foot.y, S2, B2, accent, { radius: 3.0, isRight: true }).svg;
+        inner += svgText(foot.x + 1.8, (S2.y + foot.y) / 2, geomLbl("h_a", m.ha, 2) || "h_a", { size: 2.5, anchor: "start", color: accent, pill: true, pillPadX: 0.3, pillPadY: 0.12 });
+        const gc = toSvg(m.a / 2, m.b / 2);
+        inner += svgText(gc.x, gc.y, "G", { size: 2.8, weight: "700", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        const surfArea = m.a * m.b + m.a * m.ha + m.b * m.hb;
+        const vol = (m.a * m.b * m.h) / 3;
+        const unitSq = unit === "ohne" ? "" : ` ${unit}²`;
+        const unitCub = unit === "ohne" ? "" : ` ${unit}³`;
+        inner += svgText(wMm / 2, 6.2, `O = ${formatNumberDE(surfArea, 2)}${unitSq} · V = ${formatNumberDE(vol, 2)}${unitCub}`, {
+          size: 2.55, color: accent, pill: true, pillPadX: 0.45, pillPadY: 0.18
+        });
+      }
     }
 
     const kindNames = {
@@ -2207,7 +2333,9 @@
       prisma_frei: "Freies Prisma (Schrägbild)",
       zylinder: "Zylinder (Schrägbild)",
       kegel: "Kegel (Schrägbild)",
-      kugel: "Kugel"
+      kugel: "Kugel",
+      netz_quader: "Quadernetz",
+      netz_pyramide: "Pyramidennetz"
     };
     const scaleLabel = isTrueScale ? " · Maßstab 1:1" : (showGrid ? " · 5-mm-Karo" : "");
     const meta = `${Math.round(wMm)} × ${Math.round(hMm)} mm · ${kindNames[kind] || "Geometrie"}${scaleLabel}`;
@@ -3095,7 +3223,33 @@
           sa: "5", sb: "4", sh: "5", sr: "3",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
           gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
-          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showLabels: true
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showCompass: false, showLabels: true
+        }
+      },
+      netz_quader: {
+        label: "Quadernetz (1:1)",
+        data: {
+          kind: "netz_quader", triMode: "sss",
+          a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
+          quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
+          sa: "4", sb: "3", sh: "2", sr: "2,5",
+          unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showCompass: false, showLabels: true
+        }
+      },
+      netz_pyramide: {
+        label: "Pyramidennetz (1:1)",
+        data: {
+          kind: "netz_pyramide", triMode: "sss",
+          a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
+          quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
+          sa: "4", sb: "4", sh: "3", sr: "2,5",
+          unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showCompass: false, showLabels: true
         }
       }
     },
@@ -3683,6 +3837,10 @@
                   <option value="kegel" ${g.kind === "kegel" ? "selected" : ""}>Kegel</option>
                   <option value="kugel" ${g.kind === "kugel" ? "selected" : ""}>Kugel</option>
                 </optgroup>
+                <optgroup label="Körpernetze (1:1 Zeichenvorlage)">
+                  <option value="netz_quader" ${g.kind === "netz_quader" ? "selected" : ""}>Quadernetz</option>
+                  <option value="netz_pyramide" ${g.kind === "netz_pyramide" ? "selected" : ""}>Pyramidennetz</option>
+                </optgroup>
               </select>
             </div>
             ${g.kind === "dreieck" ? `
@@ -3816,6 +3974,7 @@
               <label class="gw-check"><input id="g-verts" type="checkbox" ${g.showVertices !== false ? "checked" : ""}> Eckpunkte (A, B, …)</label>
               <label class="gw-check"><input id="g-angles" type="checkbox" ${g.showAngles !== false ? "checked" : ""}> Winkelbögen</label>
               ${g.kind !== "polygon" ? `<label class="gw-check"><input id="g-alt" type="checkbox" ${g.showAltitude ? "checked" : ""}> Höhe h einzeichnen</label>` : ""}
+              ${g.kind === "dreieck" && g.triMode === "sss" ? `<label class="gw-check"><input id="g-compass" type="checkbox" ${g.showCompass ? "checked" : ""}> Zirkelbögen (Konstruktion)</label>` : ""}
             ` : ""}
           </div>
           <p class="gw-hint" style="margin-top:0.5rem;">Im Aufgabenblatt-Modus bleiben gesuchte Maße, Eckpunkt-Hinweise und Hilfslinien verdeckt.</p>
@@ -4175,6 +4334,7 @@
         bind("g-verts", "showVertices", { isCheck: true });
         bind("g-angles", "showAngles", { isCheck: true });
         bind("g-alt", "showAltitude", { isCheck: true });
+        bind("g-compass", "showCompass", { isCheck: true });
       } else if (state.tab === "dist") {
         const d = state.dist;
         const bind = (id, key, { isCheck = false, rerender = false } = {}) => {
