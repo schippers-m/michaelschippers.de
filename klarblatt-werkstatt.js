@@ -347,7 +347,15 @@
   function texToReadableText(rawTex, mode = "loesung") {
     let s = preprocessGaps(rawTex, mode);
     s = s.replace(/\\fbox\{[^}]*\}/g, "[   ]");
-    s = s.replace(/\\(?:d|t)?frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1/$2)");
+    const wrapFracPart = part => {
+      const t = part.trim();
+      return /^(?:\d+(?:[.,]\d+)?|[a-zA-Z])$/.test(t) ? t : `(${t})`;
+    };
+    for (let i = 0; i < 6; i++) {
+      const next = s.replace(/\\(?:d|t)?frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, num, den) => `(${wrapFracPart(num)}/${wrapFracPart(den)})`);
+      if (next === s) break;
+      s = next;
+    }
     s = s.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
     s = s.replace(/\\(?:text|mathrm|operatorname)\{([^{}]+)\}/g, "$1");
     s = s.replace(/\\mathbb\{([A-Z])\}/g, (_, c) => BB_MAP[c] || c);
@@ -934,7 +942,7 @@
     const chunks = [];
     let current = null;
 
-    const startRe = /^(?:Aufgabe\s+(\d+)|(\d+)\s*[.)])\s*(.*)$/i;
+    const startRe = /^(?:Aufgabe\s+(\d+)\s*:?|(\d+)\s*[.)])\s*(.*)$/i;
     for (const rawLine of lines) {
       const line = rawLine.trim();
       if (!line) {
@@ -981,8 +989,9 @@
   }
 
   function importMaterialWerkstattJson(jsonObj) {
-    if (!jsonObj || typeof jsonObj !== "object" || !jsonObj.typ) {
-      throw new Error("Keine gültige Material-Werkstatt-JSON (Feld 'typ' fehlt).");
+    const allowedTypes = new Set(["arbeitsblatt", "lzk", "test", "klausur", "rueckmeldebogen", "lernzettel"]);
+    if (!jsonObj || typeof jsonObj !== "object" || !allowedTypes.has(String(jsonObj.typ || ""))) {
+      throw new Error("Kein unterstütztes Material-Werkstatt-JSON (unbekannter oder fehlender Dokumenttyp).");
     }
     const tasks = [];
     const seiten = Array.isArray(jsonObj.seiten) ? jsonObj.seiten : [];
@@ -990,20 +999,53 @@
       if (Array.isArray(seite.bloecke)) {
         for (const b of seite.bloecke) {
           const teile = Array.isArray(b.teile) ? b.teile : [];
-          const firstText = teile[0]?.text || b.titel || "";
-          const subtasks = teile.slice(1).map(t => `${t.lbl ? `${t.lbl} ` : ""}${t.text || ""}`.trim()).filter(Boolean);
+          let firstText = "";
+          let example = "";
+          let given = "";
+          let wanted = "";
+          let vocab = "";
+          let sol = "";
+          const subtasks = [];
+          for (const t of teile) {
+            if (!t || typeof t !== "object") continue;
+            const lbl = String(t.lbl || "").trim();
+            const txt = String(t.text || "").trim();
+            if (/^Lösung\s*:?$/i.test(lbl)) {
+              if (txt) sol = sol ? `${sol}\n${txt}` : txt;
+            } else if (/^Muster\s*:?$/i.test(lbl)) {
+              if (txt) example = example ? `${example}\n${txt}` : txt;
+            } else if (/^Wortgeländer\s*:?$/i.test(lbl)) {
+              if (txt) {
+                vocab = txt.split(/\s*·\s*/).map(item => {
+                  const m = item.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+                  return m ? `${m[1].trim()} = ${m[2].trim()}` : item.trim();
+                }).filter(Boolean).join("; ");
+              }
+            } else if (/^Struktur\s*:?$/i.test(lbl)) {
+              const gm = txt.match(/Gegeben:\s*([^|]+)/i);
+              const wm = txt.match(/Gesucht:\s*(.+)$/i);
+              if (gm) given = gm[1].trim() === "—" ? "" : gm[1].trim();
+              if (wm) wanted = wm[1].trim() === "—" ? "" : wm[1].trim();
+            } else if (!firstText && (!lbl || !/^(?:☐\s*)?[a-f]\)$/i.test(lbl))) {
+              firstText = lbl ? `${lbl} ${txt}`.trim() : txt;
+            } else {
+              const cleanSub = txt && /^(?:☐\s*)?[a-f]\)$/i.test(lbl) ? txt : `${lbl ? `${lbl} ` : ""}${txt}`.trim();
+              if (cleanSub) subtasks.push(cleanSub);
+            }
+          }
+          if (!firstText) firstText = String(b.titel || "").trim();
           tasks.push({
-            title: b.titel || `Aufgabe ${tasks.length + 1}`,
+            title: String(b.titel || `Aufgabe ${tasks.length + 1}`).replace(/^Aufgabe\s+\d+\s*:\s*/i, "") || `Aufgabe ${tasks.length + 1}`,
             pts: b.punkte != null ? String(b.punkte) : "",
             text: firstText,
             subtasks,
-            example: "",
-            given: "",
-            wanted: "",
-            vocab: "",
+            example,
+            given,
+            wanted,
+            vocab,
             answerStart: "",
-            sol: "",
-            space: "karo",
+            sol,
+            space: b.feld?.art === "linien" ? "linien" : "karo",
             spaceMm: 35
           });
         }
@@ -1028,12 +1070,15 @@
         }
       }
     }
+    if (!tasks.length) {
+      throw new Error("Keine importierbaren Aufgaben im Werkstatt-JSON gefunden.");
+    }
     return {
       title: jsonObj.kopf?.titel || "Importiertes Blatt",
       sub: jsonObj.kopf?.sub || "Mathematik",
       meta: jsonObj.kopf?.meta || "",
       tools: jsonObj.hilfsmittel || "ohne Hilfsmittel",
-      tasks: tasks.length ? tasks : clone(PRESETS.prozent.data.tasks)
+      tasks
     };
   }
 
@@ -1151,16 +1196,32 @@ ${tasksBlock}`;
       latex.push((a || b || c || d || "").replace(/\s+/g, " ").trim());
       return " ";
     });
-    const numbers = (prose.match(/\b\d+(?:[.,]\d+)?\b/g) || []).map(n => n.replace(".", ","));
-    const latexNums = (latex.join(" ").match(/\b\d+(?:[.,]\d+)?\b/g) || []).map(n => n.replace(".", ","));
-    const allNumbers = [...numbers, ...latexNums];
-    const unitRe = /\b\d+(?:[.,]\d+)?\s*(m|s|h|g|l|t)\b|(?:€|EUR|%|m²|cm²|mm²|dm²|km²|cm³|mm³|dm³|m³|\b(?:cm|mm|dm|km|kg|mg|ml|dl|cl|min|sek|std)\b)/gi;
+    const normNum = (sign, num) => `${sign ? "-" : ""}${num.replace(".", ",")}`;
+    const extractNums = str => {
+      const out = [];
+      const numRe = /(?<![\w.,)])([−-])(\d+(?:[.,]\d+)?)|\b(\d+(?:[.,]\d+)?)\b/g;
+      let m;
+      while ((m = numRe.exec(str))) {
+        out.push(m[1] ? normNum(m[1], m[2]) : normNum("", m[3]));
+      }
+      return out;
+    };
+    const allNumbers = [...extractNums(prose), ...extractNums(latex.join(" "))];
+    const unitRe = /((?:(?<![\w.,)])[−-])?\d+(?:[.,]\d+)?)\s*(°C|°F|°|€|EUR|%|m²|cm²|mm²|dm²|km²|cm³|mm³|dm³|m³|cm|mm|dm|km|kg|mg|ml|dl|cl|min|sek|std|m|s|h|g|l|t)(?![a-zA-Zäöüß²³])|(°C|°F|€|EUR|%|m²|cm²|mm²|dm²|km²|cm³|mm³|dm³|m³|\b(?:cm|mm|dm|km|kg|mg|ml|dl|cl|min|sek|std)\b)/gi;
     const units = [];
+    const pairs = [];
     let um;
     while ((um = unitRe.exec(src))) {
-      units.push((um[1] || um[0]).toLowerCase());
+      if (um[1] && um[2]) {
+        const numNorm = um[1].replace("−", "-").replace(".", ",");
+        const unitNorm = um[2].toLowerCase();
+        units.push(unitNorm);
+        pairs.push(`${numNorm} ${unitNorm}`);
+      } else if (um[3]) {
+        units.push(um[3].toLowerCase());
+      }
     }
-    return { latex, numbers: allNumbers, units };
+    return { latex, numbers: allNumbers, units, pairs };
   }
 
   function checkAiIntegrity(originalText, adaptedText) {
@@ -1182,6 +1243,7 @@ ${tasksBlock}`;
 
     const numDiff = countDiff(orig.numbers, adap.numbers);
     const unitDiff = countDiff(orig.units, adap.units);
+    const pairDiff = countDiff(orig.pairs, adap.pairs);
     const texDiff = countDiff(orig.latex, adap.latex);
 
     const ok =
@@ -1189,38 +1251,100 @@ ${tasksBlock}`;
       numDiff.added.length === 0 &&
       unitDiff.missing.length === 0 &&
       unitDiff.added.length === 0 &&
+      pairDiff.missing.length === 0 &&
+      pairDiff.added.length === 0 &&
       texDiff.missing.length === 0 &&
       texDiff.added.length === 0;
 
-    return { ok, numDiff, unitDiff, texDiff };
+    return { ok, numDiff, unitDiff, pairDiff, texDiff };
   }
 
-  function parseAiAdaptedOutput(rawText, existingTasks) {
-    const blocks = String(rawText ?? "").split(/(?=^Aufgabe\s+\d+\s*:?)/gim).map(s => s.trim()).filter(Boolean);
-    if (!blocks.length) return null;
-    return existingTasks.map((orig, idx) => {
-      const blk = blocks[idx];
-      if (!blk) return clone(orig);
-      const lines = blk.split("\n").map(l => l.trim()).filter(Boolean);
+  function parseAiBlockList(rawText) {
+    const lines = String(rawText ?? "").split("\n");
+    const parsed = [];
+    let cur = null;
+    for (const rawLine of lines) {
+      const trimmed = rawLine.trim();
+      const head = trimmed.match(/^Aufgabe\s+(\d+)\s*:?\s*(.*)$/i);
+      if (head) {
+        if (cur) parsed.push(cur);
+        cur = { nr: Number(head[1]), lines: head[2] ? [head[2]] : [] };
+      } else if (cur && trimmed) {
+        cur.lines.push(trimmed);
+      }
+    }
+    if (cur) parsed.push(cur);
+    return parsed.map(blk => {
       const textLines = [];
       const subtasks = [];
-      let vocab = orig.vocab || "";
-      for (let i = 0; i < lines.length; i++) {
-        const l = lines[i];
-        if (i === 0 && /^Aufgabe\s+\d+/i.test(l)) continue;
+      let vocab = null;
+      for (const l of blk.lines) {
         const vocM = l.match(/^Wortgeländer\s*:\s*(.+)$/i);
         if (vocM) { vocab = vocM[1].trim(); continue; }
         const subM = l.match(/^[a-f]\)\s*(.+)$/i);
         if (subM) { subtasks.push(subM[1].trim()); continue; }
         textLines.push(l);
       }
+      return { nr: blk.nr, text: textLines.join(" ").trim(), subtasks, vocab };
+    });
+  }
+
+  function validateAiBlocks(rawText, expectedCount) {
+    const blocks = parseAiBlockList(rawText);
+    if (!blocks.length) return { ok: false, reason: "Keine „Aufgabe N:“-Blöcke gefunden.", byNum: null, blocks };
+    const byNum = new Map();
+    for (const blk of blocks) {
+      if (!Number.isInteger(blk.nr) || blk.nr < 1 || blk.nr > expectedCount) {
+        return { ok: false, reason: `Unerwartete Aufgabennummer: Aufgabe ${blk.nr} (erwartet 1–${expectedCount}).`, byNum: null, blocks };
+      }
+      if (byNum.has(blk.nr)) {
+        return { ok: false, reason: `Doppelte Aufgabennummer: Aufgabe ${blk.nr}.`, byNum: null, blocks };
+      }
+      byNum.set(blk.nr, blk);
+    }
+    if (byNum.size !== expectedCount) {
+      return { ok: false, reason: `Anzahl der Aufgaben weicht ab (${byNum.size} statt ${expectedCount}).`, byNum: null, blocks };
+    }
+    return { ok: true, reason: "", byNum, blocks };
+  }
+
+  function parseAiAdaptedOutput(rawText, existingTasks) {
+    const res = validateAiBlocks(rawText, existingTasks.length);
+    if (!res.ok) return null;
+    return existingTasks.map((orig, idx) => {
+      const blk = res.byNum.get(idx + 1);
       return {
         ...clone(orig),
-        text: textLines.join(" ").trim() || orig.text,
-        subtasks: subtasks.length ? subtasks : orig.subtasks,
-        vocab
+        text: blk.text || orig.text,
+        subtasks: blk.subtasks.length ? blk.subtasks : orig.subtasks,
+        vocab: blk.vocab !== null ? blk.vocab : (orig.vocab || "")
       };
     });
+  }
+
+  function evaluateAiResponse(originalTasks, aiOutput) {
+    const raw = String(aiOutput ?? "").trim();
+    if (!raw) return null;
+    const origCombined = originalTasks.map(t => `${t.text} ${(t.subtasks || []).join(" ")}`).join("\n");
+    if (/^Aufgabe\s+\d+\b/im.test(raw)) {
+      const check = validateAiBlocks(raw, originalTasks.length);
+      if (!check.ok) {
+        return {
+          ok: false,
+          structureError: check.reason,
+          numDiff: { missing: [], added: [] },
+          unitDiff: { missing: [], added: [] },
+          pairDiff: { missing: [], added: [] },
+          texDiff: { missing: [], added: [] }
+        };
+      }
+      const adapCombined = originalTasks.map((_, idx) => {
+        const blk = check.byNum.get(idx + 1);
+        return `${blk.text} ${blk.subtasks.join(" ")}`;
+      }).join("\n");
+      return { ...checkAiIntegrity(origCombined, adapCombined), structureError: "" };
+    }
+    return { ...checkAiIntegrity(origCombined, raw), structureError: "" };
   }
 
   /* ========================================================================
@@ -1417,21 +1541,17 @@ ${tasksBlock}`;
   }
 
   /* ========================================================================
-     10. Standalone-HTML & Reiner JS Word (.docx)-Export
+     10. Standalone-HTML, Word-Zwischenablage & Reiner JS Word (.docx)-Export
      ======================================================================== */
-  function buildStandalonePrintableHtml(state, mode) {
-    const inner = renderSheetHtml(state, mode);
-    const title = escXml(state.sheet.title || "Arbeitsblatt");
-    return `<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<title>${title}</title>
-<style>
-  @page { size: A4 portrait; margin: 12mm 14mm; }
-  body { margin: 0; padding: 14mm; background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
-  @media print { body { padding: 0; } }
-  .kw-sheet { width: 100%; max-width: 210mm; margin: 0 auto; font-family: Arial, Helvetica, sans-serif; font-size: var(--kw-font-size, 12pt); line-height: var(--kw-line-height, 1.45); letter-spacing: var(--kw-letter-spacing, 0em); word-spacing: var(--kw-word-spacing, 0em); text-align: left; }
+  function buildSheetCss(opts) {
+    const fontPt = clampNum(opts.fontPt, 8, 36, 12);
+    const lineHeight = clampNum(opts.lineHeight, 1, 3, 1.45);
+    const letterSpacing = clampNum(opts.letterSpacingEm, 0, 0.5, 0);
+    const wordSpacing = clampNum(opts.wordSpacingEm, 0, 1, 0);
+    const measureCh = clampNum(opts.measureCh, 25, 120, 64);
+    const karoMm = clampNum(opts.karoMm, 3, 15, 5);
+    return `
+  .kw-sheet { width: 100%; max-width: 210mm; margin: 0 auto; font-family: Arial, Helvetica, sans-serif; font-size: ${fontPt}pt; line-height: ${lineHeight}; letter-spacing: ${letterSpacing}em; word-spacing: ${wordSpacing}em; text-align: left; color: ${opts.highContrast ? "#000" : "#111"}; }
   .kw-sheet * { box-sizing: border-box; }
   .kw-sheet math, .kw-sheet math * { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Noto Sans Math", math, serif; }
   .kw-sheet.is-high-contrast { color: #000; }
@@ -1448,7 +1568,7 @@ ${tasksBlock}`;
   .kw-task.is-framed { border: 1.4px solid #222; padding: 0.75rem 0.85rem; }
   .kw-task-head { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.22); padding-bottom: 0.25rem; margin-bottom: 0.5rem; }
   .kw-task-num { font-weight: 700; }
-  .kw-task-body { max-width: var(--kw-measure, 64ch); }
+  .kw-task-body { max-width: ${measureCh}ch; }
   .kw-sense-line { display: block; margin-bottom: 0.28rem; }
   .kw-op { font-weight: 700; text-decoration: underline; }
   .kw-math-sign { font-weight: 700; padding: 0 0.14em; font-size: 1.12em; }
@@ -1461,7 +1581,7 @@ ${tasksBlock}`;
   .kw-subtasks { display: grid; gap: 0.4rem; margin: 0.5rem 0; }
   .kw-subtask-row { display: flex; align-items: flex-start; gap: 0.5rem; }
   .kw-checkbox { display: inline-block; width: 1.05em; height: 1.05em; border: 1.5px solid #111; margin-top: 0.2em; flex: none; }
-  .kw-karo { width: 100%; border: 1.2px solid #222; background-image: linear-gradient(to right, rgba(0,0,0,0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.24) 1px, transparent 1px); background-size: var(--kw-karo-mm, 5mm) var(--kw-karo-mm, 5mm); }
+  .kw-karo { width: 100%; border: 1.2px solid #222; background-image: linear-gradient(to right, rgba(0,0,0,0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.24) 1px, transparent 1px); background-size: ${karoMm}mm ${karoMm}mm; }
   .kw-linien { width: 100%; border: 1.2px solid #222; background-image: linear-gradient(to bottom, transparent calc(10mm - 1px), rgba(0,0,0,0.35) 1px); background-size: 100% 10mm; }
   .kw-blank-area { width: 100%; border: 1.2px solid #222; }
   .kw-answer-line { margin-top: 0.5rem; font-size: 0.92em; }
@@ -1469,7 +1589,82 @@ ${tasksBlock}`;
   .kw-fold-line { margin: 0.85rem 0 1rem; border-top: 1.3px dashed #333; text-align: center; font-size: 0.72em; }
   .kw-fold-line span { background: #fff; padding: 0 0.5rem; position: relative; top: -0.68em; }
   .kw-solution-box { margin-top: 0.55rem; padding: 0.45rem 0.65rem; border: 1.2px solid #222; border-left-width: 3.5px; background: #f5f6f7; }
-  .kw-sheet-foot { margin-top: 1rem; padding-top: 0.45rem; border-top: 1px solid rgba(0,0,0,0.25); display: flex; justify-content: space-between; font-size: 0.75em; color: #444; }
+  .kw-sheet-foot { margin-top: 1rem; padding-top: 0.45rem; border-top: 1px solid rgba(0,0,0,0.25); display: flex; justify-content: space-between; font-size: 0.75em; color: #444; }`;
+  }
+
+  function buildWordClipboardHtml(state, mode = "aufgabe") {
+    const opts = state.opts;
+    const fontPt = clampNum(opts.fontPt, 8, 36, 12);
+    const lineHeight = clampNum(opts.lineHeight, 1, 3, 1.45);
+    const raw = renderSheetHtml(state, mode)
+      .replace(/<div class="kw-sheet([^"]*)" style="([^"]*)"/i, (_, cls, st) => `<div class="kw-sheet${cls}" style="font-family:Arial,Helvetica,sans-serif;font-size:${fontPt}pt;line-height:${lineHeight};color:${opts.highContrast ? "#000" : "#111"};${st}"`)
+      .replace(/<article class="kw-task is-framed">/g, '<article class="kw-task is-framed" style="border:1.4px solid #222;padding:10px 12px;margin-bottom:14px;">')
+      .replace(/<div class="kw-vocab-box">/g, '<div class="kw-vocab-box" style="border:1.2px solid #222;padding:6px 9px;margin:6px 0;">')
+      .replace(/<div class="kw-solution-box">/g, '<div class="kw-solution-box" style="border:1.2px solid #222;border-left-width:3.5px;padding:6px 9px;margin-top:8px;background:#f5f6f7;">');
+    return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${buildSheetCss(opts)}</style></head><body>${raw}</body></html>`;
+  }
+
+  function buildPlainTextSheet(state, mode = "aufgabe") {
+    const sheet = state.sheet;
+    const opts = state.opts;
+    const out = [
+      `${sheet.title || "Arbeitsblatt"}${mode === "loesung" ? " (Lösungsblatt)" : ""}`,
+      `${sheet.sub || "Mathematik"}${sheet.meta ? " · " + sheet.meta : ""}`,
+      sheet.tools ? `Hilfsmittel: ${sheet.tools}` : ""
+    ].filter(Boolean);
+
+    sheet.tasks.forEach((t, idx) => {
+      const n = idx + 1;
+      const lines = [
+        `Aufgabe ${n}${t.title ? " · " + t.title : ""}${t.pts ? ` (${t.pts} P.)` : ""}`
+      ];
+      if (opts.showWorkedExample && String(t.example || "").trim()) {
+        lines.push(`Musterbeispiel: ${texToReadableText(t.example, mode)}`);
+      }
+      lines.push(texToReadableText(t.text, mode));
+      if (opts.showVocabShelf) {
+        const vList = getEffectiveVocab(t);
+        if (vList.length) {
+          lines.push(`Wortgeländer: ${vList.map(v => `${v.term}${v.expl ? ` (${texToReadableText(v.expl, mode)})` : ""}`).join(" · ")}`);
+        }
+      }
+      if (opts.showGivenWanted && (t.given || t.wanted)) {
+        lines.push(`Gegeben: ${texToReadableText(t.given || "—", mode)} | Gesucht: ${texToReadableText(t.wanted || "—", mode)}`);
+      }
+      (t.subtasks || []).forEach((st, sIdx) => {
+        const prefix = opts.checkBoxes ? `☐ ${String.fromCharCode(97 + sIdx)}) ` : `${String.fromCharCode(97 + sIdx)}) `;
+        lines.push(`${prefix}${texToReadableText(st, mode)}`);
+      });
+      if (mode === "aufgabe" && t.space !== "none") {
+        const spaceLabel = t.space === "linien" ? "Schreiblinien" : t.space === "blank" ? "Freies Feld" : `Rechenkaro (${clampNum(opts.karoMm, 3, 15, 5)} mm)`;
+        lines.push(`[${spaceLabel}, ${clampNum(t.spaceMm, 15, 200, 35)} mm]`);
+      }
+      if (mode === "aufgabe" && opts.answerScaffold && String(t.answerStart || "").trim()) {
+        lines.push(`Antwort: ${texToReadableText(t.answerStart, mode)}`);
+      }
+      if (mode === "loesung" && String(t.sol || "").trim()) {
+        lines.push(`Lösung: ${texToReadableText(t.sol, "loesung")}`);
+      }
+      if (opts.showEndMarker) {
+        lines.push(`Ende Aufgabe ${n}`);
+      }
+      out.push(lines.join("\n"));
+    });
+    return out.join("\n\n");
+  }
+
+  function buildStandalonePrintableHtml(state, mode) {
+    const inner = renderSheetHtml(state, mode);
+    const title = escXml(state.sheet.title || "Arbeitsblatt");
+    return `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>${title}</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm 14mm; }
+  body { margin: 0; padding: 14mm; background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
+  @media print { body { padding: 0; } }${buildSheetCss(state.opts)}
 </style>
 </head>
 <body>${inner}</body>
@@ -1627,8 +1822,30 @@ ${tasksBlock}`;
       });
 
       if (mode === "aufgabe" && t.space !== "none") {
-        const hTwips = Math.round(clampNum(t.spaceMm, 15, 200, 35) * 56.7);
-        bodyParts.push(`<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="222428"/><w:left w:val="single" w:sz="6" w:color="222428"/><w:bottom w:val="single" w:sz="6" w:color="222428"/><w:right w:val="single" w:sz="6" w:color="222428"/></w:tblBorders></w:tblPr><w:tr><w:trPr><w:trHeight w:val="${hTwips}" w:hRule="atLeast"/></w:trPr><w:tc><w:p/></w:tc></w:tr></w:tbl>`);
+        const hMm = clampNum(t.spaceMm, 15, 200, 35);
+        const emptyCellPara = `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="auto"/></w:pPr></w:p>`;
+        if (t.space === "karo") {
+          const karoMm = clampNum(opts.karoMm, 3, 15, 5);
+          const cellTwips = Math.round(karoMm * 56.7);
+          const cols = Math.max(8, Math.floor(9600 / cellTwips));
+          const colW = Math.floor(9600 / cols);
+          const totalW = colW * cols;
+          const rows = Math.max(2, Math.round(hMm / karoMm));
+          const gridCols = Array.from({ length: cols }, () => `<w:gridCol w:w="${colW}"/>`).join("");
+          const rowCells = Array.from({ length: cols }, () => `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/></w:tcPr>${emptyCellPara}</w:tc>`).join("");
+          const trXml = `<w:tr><w:trPr><w:trHeight w:val="${cellTwips}" w:hRule="exact"/></w:trPr>${rowCells}</w:tr>`;
+          const rowsXml = Array.from({ length: rows }, () => trXml).join("");
+          bodyParts.push(`<w:tbl><w:tblPr><w:tblW w:w="${totalW}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="222428"/><w:left w:val="single" w:sz="6" w:color="222428"/><w:bottom w:val="single" w:sz="6" w:color="222428"/><w:right w:val="single" w:sz="6" w:color="222428"/><w:insideH w:val="single" w:sz="4" w:color="A0A5AE"/><w:insideV w:val="single" w:sz="4" w:color="A0A5AE"/></w:tblBorders></w:tblPr><w:tblGrid>${gridCols}</w:tblGrid>${rowsXml}</w:tbl>`);
+        } else if (t.space === "linien") {
+          const rowTwips = 567;
+          const rows = Math.max(2, Math.round(hMm / 10));
+          const trXml = `<w:tr><w:trPr><w:trHeight w:val="${rowTwips}" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="9600" w:type="dxa"/></w:tcPr>${emptyCellPara}</w:tc></w:tr>`;
+          const rowsXml = Array.from({ length: rows }, () => trXml).join("");
+          bodyParts.push(`<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="222428"/><w:left w:val="single" w:sz="6" w:color="222428"/><w:bottom w:val="single" w:sz="6" w:color="222428"/><w:right w:val="single" w:sz="6" w:color="222428"/><w:insideH w:val="single" w:sz="4" w:color="888D96"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="9600"/></w:tblGrid>${rowsXml}</w:tbl>`);
+        } else {
+          const hTwips = Math.round(hMm * 56.7);
+          bodyParts.push(`<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="222428"/><w:left w:val="single" w:sz="6" w:color="222428"/><w:bottom w:val="single" w:sz="6" w:color="222428"/><w:right w:val="single" w:sz="6" w:color="222428"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="9600"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="${hTwips}" w:hRule="atLeast"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="9600" w:type="dxa"/></w:tcPr>${emptyCellPara}</w:tc></w:tr></w:tbl>`);
+        }
         bodyParts.push(p("", { spaceAfter: 90 }));
       }
 
@@ -1745,10 +1962,13 @@ ${tasksBlock}`;
         given: String(t.given ?? ""),
         wanted: String(t.wanted ?? ""),
         subtasks: Array.isArray(t.subtasks) ? t.subtasks.slice(0, 20).map(x => String(x ?? "")) : [],
-        vocab: Array.isArray(t.vocab) ? t.vocab.slice(0, 20).filter(v => v && typeof v === "object").map(v => ({
-          term: String(v.term ?? ""),
-          expl: String(v.expl ?? "")
-        })) : [],
+        vocab: typeof t.vocab === "string"
+          ? t.vocab.slice(0, 1200)
+          : (Array.isArray(t.vocab)
+              ? t.vocab.slice(0, 20).filter(v => v && typeof v === "object")
+                  .map(v => `${String(v.term ?? "").trim()}${v.expl ? ` = ${String(v.expl).trim()}` : ""}`)
+                  .filter(Boolean).join("; ").slice(0, 1200)
+              : ""),
         space: ["karo", "linien", "blank", "none"].includes(t.space) ? t.space : "karo",
         spaceMm: clampNum(t.spaceMm, 15, 200, 35),
         answerStart: String(t.answerStart ?? ""),
@@ -2188,18 +2408,22 @@ ${tasksBlock}`;
 
       // Tab: KI-Sprachbrücke
       const prompt = buildAiPromptForProfile(state.sheet, state.profile);
-      const origCombined = state.sheet.tasks.map(t => `${t.text} ${(t.subtasks || []).join(" ")}`).join("\n");
       const renderIntegrityMarkup = () => {
-        const integrity = state.aiOutput.trim() ? checkAiIntegrity(origCombined, state.aiOutput) : null;
+        const integrity = evaluateAiResponse(state.sheet.tasks, state.aiOutput);
         if (!integrity) return "";
         if (integrity.ok) {
-          return `<div class="kw-lint-item"><div class="kw-lint-head"><span class="kw-lint-title">Integritätsprüfung bestanden</span><span class="kw-badge kw-badge-ok">100 % treu</span></div><div class="kw-lint-msg">Alle Zahlen, Maßeinheiten und \\(…\\)-Ausdrücke aus dem Original sind unverändert erhalten.</div></div>`;
+          return `<div class="kw-lint-item"><div class="kw-lint-head"><span class="kw-lint-title">Plausibilitätsprüfung bestanden</span><span class="kw-badge kw-badge-ok">Geprüft</span></div><div class="kw-lint-msg">Erfasste Zahlen, Vorzeichen, Zahl-Einheit-Paare und Formeln stimmen mit dem Original überein (Text bitte trotzdem gegenlesen).</div></div>`;
         }
         const msgs = [];
+        if (integrity.structureError) msgs.push(integrity.structureError);
         if (integrity.numDiff.missing.length) msgs.push(`Fehlende Zahlen: ${integrity.numDiff.missing.join(", ")}`);
         if (integrity.numDiff.added.length) msgs.push(`Neu erfundene Zahlen: ${integrity.numDiff.added.join(", ")}`);
         if (integrity.unitDiff.missing.length) msgs.push(`Fehlende Einheiten: ${integrity.unitDiff.missing.join(", ")}`);
-        if (integrity.texDiff.missing.length) msgs.push(`Veränderte/fehlende Formeln: ${integrity.texDiff.missing.join(" | ")}`);
+        if (integrity.unitDiff.added.length) msgs.push(`Zusätzliche Einheiten: ${integrity.unitDiff.added.join(", ")}`);
+        if (integrity.pairDiff.missing.length) msgs.push(`Veränderte Zahl-Einheit-Paare (fehlend): ${integrity.pairDiff.missing.join(", ")}`);
+        if (integrity.pairDiff.added.length) msgs.push(`Veränderte Zahl-Einheit-Paare (neu): ${integrity.pairDiff.added.join(", ")}`);
+        if (integrity.texDiff.missing.length) msgs.push(`Fehlende Formeln: ${integrity.texDiff.missing.join(" | ")}`);
+        if (integrity.texDiff.added.length) msgs.push(`Zusätzliche Formeln: ${integrity.texDiff.added.join(" | ")}`);
         return `<div class="kw-lint-item"><div class="kw-lint-head"><span class="kw-lint-title">Abweichung in KI-Fassung entdeckt!</span><span class="kw-badge kw-badge-err">Prüfen</span></div><div class="kw-lint-msg">${escXml(msgs.join(" · "))}</div></div>`;
       };
 
@@ -2296,29 +2520,20 @@ ${tasksBlock}`;
           downloadBlob(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), `${slug}-${state.profile}.docx`);
           setStatus("Bearbeitbares Word-Dokument (.docx) geladen.");
         } else if (act === "copy-word") {
-          const html = renderSheetHtml(state, state.mode);
-          const plain = state.sheet.tasks.map((t, i) => `Aufgabe ${i + 1}: ${t.text}`).join("\n\n");
+          const html = buildWordClipboardHtml(state, state.mode);
+          const plain = buildPlainTextSheet(state, state.mode);
           const ok = await copyPlainOrRich(plain, html);
-          setStatus(ok ? "Blatt (HTML + MathML) für Word in die Zwischenablage kopiert." : "Kopieren blockiert.");
+          setStatus(ok ? "Blatt (HTML + MathML + Plaintext) für Word in die Zwischenablage kopiert." : "Kopieren blockiert.");
         } else if (act === "dl-werkstatt-json") {
           const doc = buildMaterialWerkstattDoc(state, state.mode);
           downloadText(JSON.stringify(doc, null, 2), `${slug}-${state.profile}-werkstatt.json`, "application/json;charset=utf-8");
           setStatus("Werkstatt-JSON heruntergeladen.");
         } else if (act === "handoff-werkstatt") {
           const doc = buildMaterialWerkstattDoc(state, state.mode);
-          if (window.opener && !window.opener.closed) {
+          if (window.opener && !window.opener.closed && (location.protocol === "http:" || location.protocol === "https:")) {
             try {
-              const targetOrigin = (location.protocol === "http:" || location.protocol === "https:") ? location.origin : "*";
-              window.opener.postMessage({ source: "gw-fw-handoff", kind: "werkstatt-doc", payload: doc }, targetOrigin);
+              window.opener.postMessage({ source: "gw-fw-handoff", kind: "werkstatt-doc", payload: doc }, location.origin);
               setStatus("Direkt an das geöffnete Material-Werkstatt-Fenster übergeben.");
-              return;
-            } catch { /* Fallback */ }
-          }
-          if (location.protocol === "file:") {
-            try {
-              localStorage.setItem("material-werkstatt-eingang-v1", JSON.stringify({ kind: "werkstatt-doc", payload: doc, ts: Date.now() }));
-              window.open("../material-werkstatt/werkstatt.html#eingang", "material-werkstatt");
-              setStatus("An die lokale Material-Werkstatt übergeben.");
               return;
             } catch { /* Fallback */ }
           }
@@ -2360,7 +2575,10 @@ ${tasksBlock}`;
     extractMathIntegrityTokens,
     checkAiIntegrity,
     parseAiAdaptedOutput,
+    evaluateAiResponse,
     renderSheetHtml,
+    buildWordClipboardHtml,
+    buildPlainTextSheet,
     sanitizeSharedState,
     buildStandalonePrintableHtml,
     buildDocxBytes
