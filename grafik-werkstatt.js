@@ -408,6 +408,21 @@
     ].join("");
   }
 
+  function buildDotGrid(x0, y0, wMm, hMm, stepMm = 5) {
+    let d = "";
+    const cols = Math.round(wMm / stepMm);
+    const rows = Math.round(hMm / stepMm);
+    const r = 0.24;
+    for (let i = 1; i < cols; i++) {
+      const x = x0 + i * stepMm;
+      for (let j = 1; j < rows; j++) {
+        const y = y0 + j * stepMm;
+        d += `M${(x - r).toFixed(2)} ${(y - r).toFixed(2)}h${(2 * r).toFixed(2)}v${(2 * r).toFixed(2)}h-${(2 * r).toFixed(2)}z`;
+      }
+    }
+    return d ? `<path d="${d}" fill="#8e949e"/>` : "";
+  }
+
   /* ========================================================================
      3. Paletten & Linienstile (Kopiererfest S/W vs. gedämpfte Druckfarben)
      ======================================================================== */
@@ -1517,15 +1532,76 @@
     });
   }
 
+  function parseGeomPolygon(rawText) {
+    const tokens = String(rawText || "").split(/[;\n]+/).map(s => s.trim()).filter(Boolean);
+    const pts = [];
+    const defaultLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (let i = 0; i < tokens.length; i++) {
+      const m = tokens[i].match(/^([A-Za-zÄÖÜäöüß]\w{0,3})?\s*\(?\s*([^|()]+)\s*\|\s*([^|()]+)\s*\)?$/);
+      if (!m) return { ok: false, error: `Punkt „${tokens[i]}“ nicht erkannt (z. B. A(0|0); B(5|0)).` };
+      const x = parseNumberDE(m[2]);
+      const y = parseNumberDE(m[3]);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        return { ok: false, error: `Ungültige Koordinaten bei „${tokens[i]}“.` };
+      }
+      pts.push({ label: m[1] || defaultLetters[i % defaultLetters.length], x, y });
+    }
+    if (pts.length < 3) {
+      return { ok: false, error: "Mindestens 3 Eckpunkte für ein Vieleck angeben." };
+    }
+    let signed2 = 0;
+    let perimeter = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      signed2 += a.x * b.y - b.x * a.y;
+      perimeter += Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    const area = Math.abs(signed2) / 2;
+    if (area < 1e-6) {
+      return { ok: false, error: "Die Eckpunkte dürfen nicht auf einer Geraden liegen." };
+    }
+    const ordered = signed2 < 0 ? [...pts].reverse() : pts;
+    return { ok: true, pts: ordered, area, perimeter };
+  }
+
+  function pointInPoly2D(px, py, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y;
+      const xj = poly[j].x, yj = poly[j].y;
+      const onSeg = Math.abs((px - xj) * (yi - yj) - (py - yj) * (xi - xj)) < 1e-7 &&
+        px >= Math.min(xi, xj) - 1e-7 && px <= Math.max(xi, xj) + 1e-7 &&
+        py >= Math.min(yi, yj) - 1e-7 && py <= Math.max(yi, yj) + 1e-7;
+      if (onSeg) return false;
+      const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
   function renderGeometry(g, mode, palette) {
     const warnings = [];
     const kind = g.kind || "dreieck";
     const unit = g.unit || "cm";
-    const showGrid = Boolean(g.showGrid);
-    const showLabels = g.showLabels !== false;
+    const gridStyle = g.gridStyle || (g.showGrid === false ? "none" : "karo");
+    const showGrid = gridStyle !== "none";
+    const labelMode = g.showLabels === false ? "none" : (g.labelMode || "wert");
+    const showLabels = labelMode !== "none";
+    const surface = g.surface || "durchsichtig";
     const accent = palette === "farbe" ? getSeriesStyle("farbe", 1).stroke : "#1b1c1e";
     const lineCol = "#1b1c1e";
     const hiddenCol = "#6b7078";
+
+    const fillAttr = (shade = "light") => {
+      if (surface === "durchsichtig") return `fill="none"`;
+      if (surface === "getoent") return `fill="${shade === "top" ? "#f4f5f7" : "#e6e9ee"}" fill-opacity="0.42"`;
+      return `fill="${shade === "top" ? "#ffffff" : "#f6f6f8"}"`;
+    };
+    const geomLbl = (name, val, dec = 2) => {
+      if (labelMode === "none") return "";
+      if (labelMode === "name") return name;
+      return `${name} = ${formatGeomValue(val, unit, dec)}`;
+    };
 
     // Kavalier-Faktoren: "0,5" streng oder "Karo-Diagonalen" (1 cm Tiefe = +0,5 cm rechts & hoch)
     const isKaroCav = g.cavalierMode === "karo";
@@ -1563,6 +1639,69 @@
         const slant = Math.hypot(dx, h);
         mathGeom = { kind: "viereck", sub: "trapez", a, c: cTop, h, dx, slant, pts };
       }
+    } else if (kind === "polygon") {
+      const poly = parseGeomPolygon(g.polyPoints || "A(0|0); B(6|0); C(6|2); D(3|4); E(0|2)");
+      if (!poly.ok) {
+        return { svg: svgWrap(130, 50, svgText(65, 25, poly.error)), wMm: 130, hMm: 50, meta: "130 × 50 mm · Eingabe prüfen", warnings: [poly.error] };
+      }
+      mathGeom = { kind: "polygon", poly };
+    } else if (kind === "prisma_frei") {
+      const poly = parseGeomPolygon(g.polyPoints || "0|0; 5|0; 5|2; 2|2; 2|4; 0|4");
+      if (!poly.ok) {
+        return { svg: svgWrap(130, 50, svgText(65, 25, poly.error)), wMm: 130, hMm: 50, meta: "130 × 50 mm · Eingabe prüfen", warnings: [poly.error] };
+      }
+      const l = Math.max(0.5, parseNumberDE(g.sb) || 4);
+      const n = poly.pts.length;
+      const verts = [
+        ...poly.pts.map(p => ({ x: p.x, y: 0, z: p.y })),
+        ...poly.pts.map(p => ({ x: p.x, y: l, z: p.y }))
+      ];
+      // Seitenflächen (CCW nach außen: [j, i, i+n, j+n]), Front immer sichtbar, Rück immer verdeckt
+      const sideFaces = [];
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        sideFaces.push([j, i, i + n, j + n]);
+      }
+      const proj = computeSolidProjection(verts, sideFaces, [], { kx, ky });
+      const front2d = poly.pts.map(p => ({ x: p.x, y: p.y }));
+      const edgeVisible = new Map();
+      const keyOf = (i, j) => (i < j ? `${i}-${j}` : `${j}-${i}`);
+      const markEdge = (i, j, vis) => {
+        const k = keyOf(i, j);
+        edgeVisible.set(k, Boolean(edgeVisible.get(k)) || vis);
+      };
+      // Vordere Kanten immer sichtbar
+      for (let i = 0; i < n; i++) markEdge(i, (i + 1) % n, true);
+      // Seiten- & Rückkanten: über Seitenflächen + Verdeckungsprüfung durch Frontpolygon
+      sideFaces.forEach((f, fi) => {
+        const sideVis = proj.faceVisible[fi];
+        for (let k = 0; k < 4; k++) {
+          const i = f[k], j = f[(k + 1) % 4];
+          let vis = sideVis;
+          if (vis && (i >= n || j >= n)) {
+            const mp = {
+              x: (proj.proj2d[i].u + proj.proj2d[j].u) / 2,
+              y: (proj.proj2d[i].v + proj.proj2d[j].v) / 2
+            };
+            if (pointInPoly2D(mp.x, mp.y, front2d)) vis = false;
+          }
+          markEdge(i, j, vis);
+        }
+      });
+      const outEdges = [];
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        outEdges.push({ i, j, visible: Boolean(edgeVisible.get(keyOf(i, j))) });
+        outEdges.push({ i: i + n, j: j + n, visible: Boolean(edgeVisible.get(keyOf(i + n, j + n))) });
+        outEdges.push({ i, j: i + n, visible: Boolean(edgeVisible.get(keyOf(i, i + n))) });
+      }
+      mathGeom = {
+        kind: "prisma_frei",
+        poly,
+        l,
+        verts,
+        proj: { proj2d: proj.proj2d, outEdges }
+      };
     } else if (kind === "quader") {
       const a = Math.max(0.5, parseNumberDE(g.sa) || 5);
       const b = Math.max(0.5, parseNumberDE(g.sb) || 4);
@@ -1587,8 +1726,8 @@
       const verts = [
         { x: 0, y: 0, z: 0 }, { x: a, y: 0, z: 0 }, { x: a, y: b, z: 0 }, { x: 0, y: b, z: 0 },
         { x: a / 2, y: b / 2, z: h },
-        { x: a / 2, y: b / 2, z: 0 }, // 5: Fußpunkt M
-        { x: a / 2, y: 0, z: 0 }      // 6: Seitenmitte vorne (für h_a)
+        { x: a / 2, y: b / 2, z: 0 },
+        { x: a / 2, y: 0, z: 0 }
       ];
       const faces = [
         [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4], [3, 2, 1, 0]
@@ -1599,14 +1738,14 @@
       ];
       mathGeom = { kind, a, b, h, verts, proj: computeSolidProjection(verts, faces, edges, { kx, ky }) };
     } else if (kind === "prisma") {
-      const a = Math.max(0.5, parseNumberDE(g.sa) || 5);     // Grundseite Dreieck
-      const hD = Math.max(0.5, parseNumberDE(g.sh) || 3.5);  // Dreieckshöhe
-      const l = Math.max(0.5, parseNumberDE(g.sb) || 6);     // Körpertiefe
+      const a = Math.max(0.5, parseNumberDE(g.sa) || 5);
+      const hD = Math.max(0.5, parseNumberDE(g.sh) || 3.5);
+      const l = Math.max(0.5, parseNumberDE(g.sb) || 6);
       const topOff = 0.5;
       const verts = [
         { x: 0, y: 0, z: 0 }, { x: a, y: 0, z: 0 }, { x: a * topOff, y: 0, z: hD },
         { x: 0, y: l, z: 0 }, { x: a, y: l, z: 0 }, { x: a * topOff, y: l, z: hD },
-        { x: a * topOff, y: 0, z: 0 } // 6: Höhenfußpunkt vorn
+        { x: a * topOff, y: 0, z: 0 }
       ];
       const faces = [
         [0, 1, 2], [4, 3, 5], [1, 4, 5, 2], [3, 0, 2, 5], [3, 4, 1, 0]
@@ -1617,12 +1756,18 @@
         [0, 3], [1, 4], [2, 5]
       ];
       mathGeom = { kind, a, l, hD, verts, proj: computeSolidProjection(verts, faces, edges, { kx, ky }) };
-    } else {
-      // Zylinder: Radius r (= sa/2 oder r direkt), Höhe h
+    } else if (kind === "kegel") {
       const r = Math.max(0.4, parseNumberDE(g.sr) || 2.5);
       const h = Math.max(0.5, parseNumberDE(g.sh) || 5);
-      const ellRatio = 0.36;
-      const ryU = r * ellRatio;
+      const ryU = r * 0.36;
+      mathGeom = { kind: "kegel", r, h, ryU };
+    } else if (kind === "kugel") {
+      const r = Math.max(0.4, parseNumberDE(g.sr) || 3);
+      mathGeom = { kind: "kugel", r };
+    } else {
+      const r = Math.max(0.4, parseNumberDE(g.sr) || 2.5);
+      const h = Math.max(0.5, parseNumberDE(g.sh) || 5);
+      const ryU = r * 0.36;
       mathGeom = { kind: "zylinder", r, h, ryU };
     }
 
@@ -1630,10 +1775,22 @@
     let rawPts = [];
     if (mathGeom.kind === "dreieck" || mathGeom.kind === "viereck") {
       rawPts = Object.values(mathGeom.pts || mathGeom.tri.pts).map(p => ({ u: p.x, v: p.y }));
+    } else if (mathGeom.kind === "polygon") {
+      rawPts = mathGeom.poly.pts.map(p => ({ u: p.x, v: p.y }));
     } else if (mathGeom.kind === "zylinder") {
       rawPts = [
         { u: -mathGeom.r, v: -mathGeom.ryU },
         { u: mathGeom.r, v: mathGeom.h + mathGeom.ryU }
+      ];
+    } else if (mathGeom.kind === "kegel") {
+      rawPts = [
+        { u: -mathGeom.r, v: -mathGeom.ryU },
+        { u: mathGeom.r, v: mathGeom.h }
+      ];
+    } else if (mathGeom.kind === "kugel") {
+      rawPts = [
+        { u: -mathGeom.r, v: -mathGeom.r },
+        { u: mathGeom.r, v: mathGeom.r }
       ];
     } else {
       rawPts = mathGeom.proj.proj2d;
@@ -1649,35 +1806,42 @@
     let mmPerUnit;
     let isTrueScale = false;
     if (g.scaleMode === "1zu1" && unit === "cm") {
-      if (spanU * 10 <= 170 && spanV * 10 <= 125) {
+      if (spanU * 10 <= 165 && spanV * 10 <= 125) {
         mmPerUnit = 10;
         isTrueScale = true;
       } else {
-        mmPerUnit = Math.min(130 / spanU, 90 / spanV);
+        mmPerUnit = Math.min(125 / spanU, 90 / spanV);
         warnings.push("Für Maßstab 1:1 zu groß – Darstellung proportional verkleinert.");
       }
     } else {
-      mmPerUnit = Math.min(90 / spanU, 58 / spanV);
+      mmPerUnit = Math.min(88 / spanU, 58 / spanV);
       mmPerUnit = Math.max(4, Math.min(24, mmPerUnit));
     }
 
-    const pad = 12;
-    const rawW = spanU * mmPerUnit + 2 * pad;
-    const rawH = spanV * mmPerUnit + 2 * pad;
+    const padL = 14;
+    const padR = 24;
+    const padT = 14;
+    const padB = 18;
+    const rawW = spanU * mmPerUnit + padL + padR;
+    const rawH = spanV * mmPerUnit + padT + padB;
     const wMm = showGrid ? Math.ceil(rawW / 5) * 5 : Math.ceil(rawW);
     const hMm = showGrid ? Math.ceil(rawH / 5) * 5 : Math.ceil(rawH);
 
-    // Ankerpunkt im SVG-Raum auf 5-mm-Schnittpunkt legen, falls Karo aktiv
-    const baseOffX = (wMm - spanU * mmPerUnit) / 2 - minU * mmPerUnit;
-    const baseOffY = (hMm + spanV * mmPerUnit) / 2 + minV * mmPerUnit;
+    // Ankerpunkt auf 5-mm-Schnittpunkt legen und links/unten/rechts genug Raum für Maße lassen
+    const baseOffX = padL + (wMm - padL - padR - spanU * mmPerUnit) / 2 - minU * mmPerUnit;
+    const baseOffY = padT + (hMm - padT - padB + spanV * mmPerUnit) / 2 + minV * mmPerUnit;
     const ox = showGrid ? Math.round(baseOffX / 5) * 5 : baseOffX;
     const oy = showGrid ? Math.round(baseOffY / 5) * 5 : baseOffY;
 
     const toSvg = (u, v) => ({ x: ox + u * mmPerUnit, y: oy - v * mmPerUnit });
 
     let inner = "";
-    if (showGrid) {
+    if (gridStyle === "karo") {
       inner += buildGridPaths(0, 0, wMm, hMm, 5, 2);
+    } else if (gridStyle === "cm") {
+      inner += buildGridPaths(0, 0, wMm, hMm, 10, 1);
+    } else if (gridStyle === "dots") {
+      inner += buildDotGrid(0, 0, wMm, hMm, 5);
     }
 
     if (mathGeom.kind === "dreieck") {
@@ -1688,9 +1852,8 @@
       const cx = (A.x + B.x + C.x) / 3;
       const cy = (A.y + B.y + C.y) / 3;
 
-      inner += `<polygon points="${A.x.toFixed(2)},${A.y.toFixed(2)} ${B.x.toFixed(2)},${B.y.toFixed(2)} ${C.x.toFixed(2)},${C.y.toFixed(2)}" fill="#fafafb" stroke="${lineCol}" stroke-width="0.52" stroke-linejoin="round"/>`;
+      inner += `<polygon points="${A.x.toFixed(2)},${A.y.toFixed(2)} ${B.x.toFixed(2)},${B.y.toFixed(2)} ${C.x.toFixed(2)},${C.y.toFixed(2)}" ${fillAttr("light")} stroke="${lineCol}" stroke-width="0.52" stroke-linejoin="round"/>`;
 
-      // Höhe h_c (in Aufgabe optional oder ohne Wert, in Lösung mit Fußpunkt & Wert)
       const Hc = toSvg(t.pts.C.x, 0);
       const showHeightLine = g.showAltitude && (mode === "loesung" || g.triMode === "sss");
       if (showHeightLine) {
@@ -1702,16 +1865,17 @@
         inner += `<line x1="${C.x.toFixed(2)}" y1="${C.y.toFixed(2)}" x2="${Hc.x.toFixed(2)}" y2="${Hc.y.toFixed(2)}" stroke="${accent}" stroke-width="0.4" stroke-dasharray="1.5 1.1"/>`;
         const refFoot = Math.abs(A.x - Hc.x) > 4 ? A : B;
         inner += drawGeomAngleSvg(Hc.x, Hc.y, C, refFoot, accent, { radius: 3.6, isRight: true }).svg;
-        const hText = mode === "loesung" ? `h_c = ${formatGeomValue(t.hc, unit, 2)}` : "h_c";
+        const hText = mode === "loesung" ? geomLbl("h_c", t.hc, 2) || "h_c" : "h_c";
         inner += svgText(Hc.x + 2.2, (C.y + Hc.y) / 2, hText, {
           size: 2.55, anchor: "start", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.15
         });
       }
 
-      // Winkelbögen
       const angLabelFor = (name, val, given) => {
-        if (mode === "loesung") return `${name} = ${formatNumberDE(val, 1)}°`;
-        return given ? `${name} = ${formatNumberDE(val, 1)}°` : name;
+        if (labelMode === "none") return "";
+        if (labelMode === "name") return name;
+        if (mode === "loesung" || given) return `${name} = ${formatNumberDE(val, 1)}°`;
+        return name;
       };
       const aGiven = t.triMode === "sws" || t.triMode === "wsw";
       const bGiven = t.triMode === "wsw";
@@ -1736,7 +1900,6 @@
         inner += radA.svg + radB.svg + radC.svg;
       }
 
-      // Ecken A, B, C
       if (g.showVertices !== false) {
         [
           { p: A, ang: radA.midAng + Math.PI, name: "A" },
@@ -1749,14 +1912,12 @@
         });
       }
 
-      // Seiten c, a, b
       if (showLabels) {
         const aShowVal = mode === "loesung" || t.triMode === "sss";
         const bShowVal = mode === "loesung" || t.triMode === "sss" || t.triMode === "sws";
-        const cShowVal = true; // in SSS, SWS, WSW ist c immer gegeben
-        inner += drawGeomSegmentLabel(A, B, cx, cy, cShowVal ? `c = ${formatGeomValue(t.c, unit)}` : "c", lineCol, 3.6);
-        inner += drawGeomSegmentLabel(B, C, cx, cy, aShowVal ? `a = ${formatGeomValue(t.a, unit)}` : "a", lineCol, 3.6);
-        inner += drawGeomSegmentLabel(C, A, cx, cy, bShowVal ? `b = ${formatGeomValue(t.b, unit)}` : "b", lineCol, 3.6);
+        inner += drawGeomSegmentLabel(A, B, cx, cy, geomLbl("c", t.c), lineCol, 3.6);
+        inner += drawGeomSegmentLabel(B, C, cx, cy, aShowVal ? geomLbl("a", t.a) : "a", lineCol, 3.6);
+        inner += drawGeomSegmentLabel(C, A, cx, cy, bShowVal ? geomLbl("b", t.b) : "b", lineCol, 3.6);
       }
     } else if (mathGeom.kind === "viereck") {
       const m = mathGeom;
@@ -1767,7 +1928,7 @@
       const cx = (A.x + B.x + C.x + D.x) / 4;
       const cy = (A.y + B.y + C.y + D.y) / 4;
 
-      inner += `<polygon points="${A.x.toFixed(2)},${A.y.toFixed(2)} ${B.x.toFixed(2)},${B.y.toFixed(2)} ${C.x.toFixed(2)},${C.y.toFixed(2)} ${D.x.toFixed(2)},${D.y.toFixed(2)}" fill="#fafafb" stroke="${lineCol}" stroke-width="0.52" stroke-linejoin="round"/>`;
+      inner += `<polygon points="${A.x.toFixed(2)},${A.y.toFixed(2)} ${B.x.toFixed(2)},${B.y.toFixed(2)} ${C.x.toFixed(2)},${C.y.toFixed(2)} ${D.x.toFixed(2)},${D.y.toFixed(2)}" ${fillAttr("light")} stroke="${lineCol}" stroke-width="0.52" stroke-linejoin="round"/>`;
 
       if (m.sub === "rechteck") {
         if (g.showAngles !== false) {
@@ -1776,43 +1937,44 @@
         }
         if (mode === "loesung") {
           inner += `<line x1="${A.x.toFixed(2)}" y1="${A.y.toFixed(2)}" x2="${C.x.toFixed(2)}" y2="${C.y.toFixed(2)}" stroke="${accent}" stroke-width="0.4" stroke-dasharray="1.5 1.1"/>`;
-          inner += svgText((A.x + C.x) / 2, (A.y + C.y) / 2 - 2.3, `e = ${formatGeomValue(m.diag, unit, 2)}`, {
+          inner += svgText((A.x + C.x) / 2, (A.y + C.y) / 2 - 2.3, geomLbl("e", m.diag, 2) || "e", {
             size: 2.6, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.15
           });
         }
         if (showLabels) {
-          inner += drawGeomSegmentLabel(A, B, cx, cy, `a = ${formatGeomValue(m.a, unit)}`, lineCol, 3.6);
-          inner += drawGeomSegmentLabel(B, C, cx, cy, `b = ${formatGeomValue(m.b, unit)}`, lineCol, 4.2);
+          inner += drawGeomSegmentLabel(A, B, cx, cy, geomLbl("a", m.a), lineCol, 3.6);
+          inner += drawGeomSegmentLabel(B, C, cx, cy, geomLbl("b", m.b), lineCol, 4.2);
         }
       } else if (m.sub === "parallelogramm") {
         const H = toSvg(m.pts.D.x, 0);
         if (g.showAltitude || mode === "loesung") {
           inner += `<line x1="${D.x.toFixed(2)}" y1="${D.y.toFixed(2)}" x2="${H.x.toFixed(2)}" y2="${H.y.toFixed(2)}" stroke="${accent}" stroke-width="0.4" stroke-dasharray="1.5 1.1"/>`;
           inner += drawGeomAngleSvg(H.x, H.y, D, B, accent, { radius: 3.4, isRight: true }).svg;
-          const hTxt = mode === "loesung" ? `h_a = ${formatGeomValue(m.h, unit, 2)}` : "h_a";
+          const hTxt = mode === "loesung" ? (geomLbl("h_a", m.h, 2) || "h_a") : "h_a";
           inner += svgText(H.x + 2, (D.y + H.y) / 2, hTxt, { size: 2.55, anchor: "start", color: accent, pill: true, pillPadX: 0.3, pillPadY: 0.14 });
         }
         if (g.showAngles !== false) {
-          inner += drawGeomAngleSvg(A.x, A.y, B, D, accent, { radius: 5.8, label: `α = ${formatNumberDE(m.alpha, 1)}°` }).svg;
+          const alLbl = labelMode === "name" ? "α" : labelMode === "none" ? "" : `α = ${formatNumberDE(m.alpha, 1)}°`;
+          const beLbl = labelMode === "name" ? "β" : labelMode === "none" ? "" : `β = ${formatNumberDE(m.beta, 1)}°`;
+          inner += drawGeomAngleSvg(A.x, A.y, B, D, accent, { radius: 5.8, label: alLbl }).svg;
           if (mode === "loesung") {
-            inner += drawGeomAngleSvg(B.x, B.y, C, A, accent, { radius: 5.8, label: `β = ${formatNumberDE(m.beta, 1)}°` }).svg;
+            inner += drawGeomAngleSvg(B.x, B.y, C, A, accent, { radius: 5.8, label: beLbl }).svg;
           }
         }
         if (showLabels) {
-          inner += drawGeomSegmentLabel(A, B, cx, cy, `a = ${formatGeomValue(m.a, unit)}`, lineCol, 3.6);
-          inner += drawGeomSegmentLabel(A, D, cx, cy, `b = ${formatGeomValue(m.b, unit)}`, lineCol, 4.2);
+          inner += drawGeomSegmentLabel(A, B, cx, cy, geomLbl("a", m.a), lineCol, 3.6);
+          inner += drawGeomSegmentLabel(A, D, cx, cy, geomLbl("b", m.b), lineCol, 4.2);
         }
       } else {
-        // Trapez
         const H = toSvg(m.pts.D.x, 0);
         inner += `<line x1="${D.x.toFixed(2)}" y1="${D.y.toFixed(2)}" x2="${H.x.toFixed(2)}" y2="${H.y.toFixed(2)}" stroke="${accent}" stroke-width="0.4" stroke-dasharray="1.5 1.1"/>`;
         inner += drawGeomAngleSvg(H.x, H.y, D, B, accent, { radius: 3.4, isRight: true }).svg;
-        inner += svgText(H.x + 2, (D.y + H.y) / 2, `h = ${formatGeomValue(m.h, unit)}`, { size: 2.55, anchor: "start", color: accent, pill: true, pillPadX: 0.3, pillPadY: 0.14 });
         if (showLabels) {
-          inner += drawGeomSegmentLabel(A, B, cx, cy, `a = ${formatGeomValue(m.a, unit)}`, lineCol, 3.6);
-          inner += drawGeomSegmentLabel(C, D, cx, cy, `c = ${formatGeomValue(m.c, unit)}`, lineCol, 3.6);
+          inner += svgText(H.x + 2, (D.y + H.y) / 2, geomLbl("h", m.h), { size: 2.55, anchor: "start", color: accent, pill: true, pillPadX: 0.3, pillPadY: 0.14 });
+          inner += drawGeomSegmentLabel(A, B, cx, cy, geomLbl("a", m.a), lineCol, 3.6);
+          inner += drawGeomSegmentLabel(C, D, cx, cy, geomLbl("c", m.c), lineCol, 3.6);
           if (mode === "loesung") {
-            inner += drawGeomSegmentLabel(B, C, cx, cy, `b = ${formatGeomValue(m.slant, unit, 2)}`, accent, 4.2);
+            inner += drawGeomSegmentLabel(B, C, cx, cy, geomLbl("b", m.slant, 2), accent, 4.2);
           }
         }
       }
@@ -1823,6 +1985,41 @@
         inner += svgText(C.x + 2.6, C.y - 2.4, "C", { size: 3.0, weight: "700", color: lineCol });
         inner += svgText(D.x - 2.6, D.y - 2.4, "D", { size: 3.0, weight: "700", color: lineCol });
       }
+    } else if (mathGeom.kind === "polygon") {
+      const poly = mathGeom.poly;
+      const sPts = poly.pts.map(p => toSvg(p.x, p.y));
+      const cx = sPts.reduce((acc, p) => acc + p.x, 0) / sPts.length;
+      const cy = sPts.reduce((acc, p) => acc + p.y, 0) / sPts.length;
+      inner += `<polygon points="${sPts.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ")}" ${fillAttr("light")} stroke="${lineCol}" stroke-width="0.54" stroke-linejoin="round"/>`;
+
+      const sideNames = "abcdefghijklmnopqrstuvwxyz";
+      for (let i = 0; i < sPts.length; i++) {
+        const p1 = sPts[i], p2 = sPts[(i + 1) % sPts.length];
+        const m1 = poly.pts[i], m2 = poly.pts[(i + 1) % poly.pts.length];
+        const len = Math.hypot(m2.x - m1.x, m2.y - m1.y);
+        if (g.showAngles !== false && i < 8) {
+          const prev = sPts[(i - 1 + sPts.length) % sPts.length];
+          inner += drawGeomAngleSvg(p1.x, p1.y, p2, prev, accent, { radius: 4.2 }).svg;
+        }
+        if (g.showVertices !== false) {
+          const prev = sPts[(i - 1 + sPts.length) % sPts.length];
+          const midAng = drawGeomAngleSvg(p1.x, p1.y, p2, prev, accent, { radius: 0.1 }).midAng;
+          inner += `<circle cx="${p1.x.toFixed(2)}" cy="${p1.y.toFixed(2)}" r="0.6" fill="${lineCol}"/>`;
+          inner += svgText(p1.x - 3.6 * Math.cos(midAng), p1.y - 3.6 * Math.sin(midAng), poly.pts[i].label, {
+            size: 2.95, weight: "700", color: lineCol, pill: true, pillPadX: 0.25, pillPadY: 0.1
+          });
+        }
+        if (showLabels) {
+          const lbl = labelMode === "name" ? sideNames[i % sideNames.length] : formatGeomValue(len, unit, 1);
+          inner += drawGeomSegmentLabel(p1, p2, cx, cy, lbl, lineCol, 3.4);
+        }
+      }
+      if (mode === "loesung") {
+        const unitSq = unit && unit !== "ohne" ? ` ${unit}²` : "";
+        inner += svgText(wMm / 2, hMm - 5.2, `A = ${formatNumberDE(poly.area, 2)}${unitSq} · u = ${formatGeomValue(poly.perimeter, unit, 2)}`, {
+          size: 2.7, color: accent, pill: true, pillPadX: 0.45, pillPadY: 0.18
+        });
+      }
     } else if (mathGeom.kind === "zylinder") {
       const m = mathGeom;
       const topC = toSvg(0, m.h);
@@ -1830,45 +2027,127 @@
       const rx = m.r * mmPerUnit;
       const ry = m.ryU * mmPerUnit;
 
-      // Subtile Körperfüllung + Mantellinien
-      inner += `<rect x="${(topC.x - rx).toFixed(2)}" y="${topC.y.toFixed(2)}" width="${(2 * rx).toFixed(2)}" height="${(botC.y - topC.y).toFixed(2)}" fill="#f7f7f9"/>`;
-      // Hintere (verdeckte) Boden-Halbellipse gestrichelt
+      if (surface !== "durchsichtig") {
+        inner += `<rect x="${(topC.x - rx).toFixed(2)}" y="${topC.y.toFixed(2)}" width="${(2 * rx).toFixed(2)}" height="${(botC.y - topC.y).toFixed(2)}" ${fillAttr("light")}/>`;
+      }
       inner += `<path d="M ${(botC.x - rx).toFixed(2)} ${botC.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} 0 0 1 ${(botC.x + rx).toFixed(2)} ${botC.y.toFixed(2)}" fill="none" stroke="${hiddenCol}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>`;
-      // Vordere Boden-Halbellipse durchgezogen
-      inner += `<path d="M ${(botC.x - rx).toFixed(2)} ${botC.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} 0 0 0 ${(botC.x + rx).toFixed(2)} ${botC.y.toFixed(2)}" fill="#f7f7f9" stroke="${lineCol}" stroke-width="0.52"/>`;
-      // Seitenkanten
+      inner += `<path d="M ${(botC.x - rx).toFixed(2)} ${botC.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} 0 0 0 ${(botC.x + rx).toFixed(2)} ${botC.y.toFixed(2)}" ${fillAttr("light")} stroke="${lineCol}" stroke-width="0.52"/>`;
       inner += `<line x1="${(topC.x - rx).toFixed(2)}" y1="${topC.y.toFixed(2)}" x2="${(botC.x - rx).toFixed(2)}" y2="${botC.y.toFixed(2)}" stroke="${lineCol}" stroke-width="0.52"/>`;
       inner += `<line x1="${(topC.x + rx).toFixed(2)}" y1="${topC.y.toFixed(2)}" x2="${(botC.x + rx).toFixed(2)}" y2="${botC.y.toFixed(2)}" stroke="${lineCol}" stroke-width="0.52"/>`;
-      // Deckel-Ellipse
-      inner += `<ellipse cx="${topC.x.toFixed(2)}" cy="${topC.y.toFixed(2)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="#ffffff" stroke="${lineCol}" stroke-width="0.52"/>`;
+      inner += `<ellipse cx="${topC.x.toFixed(2)}" cy="${topC.y.toFixed(2)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" ${fillAttr("top")} stroke="${lineCol}" stroke-width="0.52"/>`;
 
-      // Radius r oben
       inner += `<circle cx="${topC.x.toFixed(2)}" cy="${topC.y.toFixed(2)}" r="0.55" fill="${lineCol}"/>`;
       inner += `<line x1="${topC.x.toFixed(2)}" y1="${topC.y.toFixed(2)}" x2="${(topC.x + rx).toFixed(2)}" y2="${topC.y.toFixed(2)}" stroke="${accent}" stroke-width="0.42"/>`;
       if (showLabels) {
-        inner += svgText(topC.x + rx * 0.5, topC.y - 2.2, `r = ${formatGeomValue(m.r, unit)}`, { size: 2.7, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
-        inner += svgText(topC.x + rx + 2.4, (topC.y + botC.y) / 2, `h = ${formatGeomValue(m.h, unit)}`, { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        inner += svgText(topC.x + rx * 0.5, topC.y - 2.2, geomLbl("r", m.r), { size: 2.7, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        inner += svgText(topC.x + rx + 2.4, (topC.y + botC.y) / 2, geomLbl("h", m.h), { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
       }
       if (mode === "loesung") {
-        // Mittelachse + Durchmesser d unten
         inner += `<line x1="${topC.x.toFixed(2)}" y1="${topC.y.toFixed(2)}" x2="${botC.x.toFixed(2)}" y2="${botC.y.toFixed(2)}" stroke="${accent}" stroke-width="0.38" stroke-dasharray="1.5 1.1"/>`;
         inner += `<line x1="${(botC.x - rx).toFixed(2)}" y1="${botC.y.toFixed(2)}" x2="${(botC.x + rx).toFixed(2)}" y2="${botC.y.toFixed(2)}" stroke="${accent}" stroke-width="0.36" stroke-dasharray="1.2 1.0"/>`;
-        inner += svgText(botC.x, botC.y - 2.0, `d = ${formatGeomValue(2 * m.r, unit)}`, { size: 2.55, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        inner += svgText(botC.x, botC.y - 2.0, geomLbl("d", 2 * m.r) || "d", { size: 2.55, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+      }
+    } else if (mathGeom.kind === "kegel") {
+      const m = mathGeom;
+      const apex = toSvg(0, m.h);
+      const botC = toSvg(0, 0);
+      const rx = m.r * mmPerUnit;
+      const ry = m.ryU * mmPerUnit;
+      if (surface !== "durchsichtig") {
+        inner += `<polygon points="${(botC.x - rx).toFixed(2)},${botC.y.toFixed(2)} ${apex.x.toFixed(2)},${apex.y.toFixed(2)} ${(botC.x + rx).toFixed(2)},${botC.y.toFixed(2)}" ${fillAttr("light")}/>`;
+      }
+      inner += `<path d="M ${(botC.x - rx).toFixed(2)} ${botC.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} 0 0 1 ${(botC.x + rx).toFixed(2)} ${botC.y.toFixed(2)}" fill="none" stroke="${hiddenCol}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>`;
+      inner += `<path d="M ${(botC.x - rx).toFixed(2)} ${botC.y.toFixed(2)} A ${rx.toFixed(2)} ${ry.toFixed(2)} 0 0 0 ${(botC.x + rx).toFixed(2)} ${botC.y.toFixed(2)}" ${fillAttr("light")} stroke="${lineCol}" stroke-width="0.52"/>`;
+      inner += `<line x1="${(botC.x - rx).toFixed(2)}" y1="${botC.y.toFixed(2)}" x2="${apex.x.toFixed(2)}" y2="${apex.y.toFixed(2)}" stroke="${lineCol}" stroke-width="0.52"/>`;
+      inner += `<line x1="${(botC.x + rx).toFixed(2)}" y1="${botC.y.toFixed(2)}" x2="${apex.x.toFixed(2)}" y2="${apex.y.toFixed(2)}" stroke="${lineCol}" stroke-width="0.52"/>`;
+      inner += `<line x1="${apex.x.toFixed(2)}" y1="${apex.y.toFixed(2)}" x2="${botC.x.toFixed(2)}" y2="${botC.y.toFixed(2)}" stroke="${accent}" stroke-width="0.4" stroke-dasharray="1.5 1.1"/>`;
+      inner += `<line x1="${botC.x.toFixed(2)}" y1="${botC.y.toFixed(2)}" x2="${(botC.x + rx).toFixed(2)}" y2="${botC.y.toFixed(2)}" stroke="${accent}" stroke-width="0.42"/>`;
+      inner += `<circle cx="${botC.x.toFixed(2)}" cy="${botC.y.toFixed(2)}" r="0.55" fill="${accent}"/>`;
+      inner += drawGeomAngleSvg(botC.x, botC.y, apex, { x: botC.x + rx, y: botC.y }, accent, { radius: 3.4, isRight: true }).svg;
+      if (showLabels) {
+        inner += svgText(botC.x - 1.8, (apex.y + botC.y) / 2, geomLbl("h", m.h), { size: 2.65, anchor: "end", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        inner += svgText(botC.x + rx * 0.5, botC.y + 2.4, geomLbl("r", m.r), { size: 2.65, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+      }
+      if (mode === "loesung") {
+        const sLen = Math.hypot(m.r, m.h);
+        inner += svgText((apex.x + botC.x + rx) / 2 + 2.2, (apex.y + botC.y) / 2 - 1.0, geomLbl("s", sLen, 2) || "s", {
+          size: 2.6, anchor: "start", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14
+        });
+      }
+    } else if (mathGeom.kind === "kugel") {
+      const m = mathGeom;
+      const center = toSvg(0, 0);
+      const R = m.r * mmPerUnit;
+      const ry = R * 0.32;
+      inner += `<circle cx="${center.x.toFixed(2)}" cy="${center.y.toFixed(2)}" r="${R.toFixed(2)}" ${fillAttr("light")} stroke="${lineCol}" stroke-width="0.54"/>`;
+      inner += `<path d="M ${(center.x - R).toFixed(2)} ${center.y.toFixed(2)} A ${R.toFixed(2)} ${ry.toFixed(2)} 0 0 1 ${(center.x + R).toFixed(2)} ${center.y.toFixed(2)}" fill="none" stroke="${hiddenCol}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>`;
+      inner += `<path d="M ${(center.x - R).toFixed(2)} ${center.y.toFixed(2)} A ${R.toFixed(2)} ${ry.toFixed(2)} 0 0 0 ${(center.x + R).toFixed(2)} ${center.y.toFixed(2)}" fill="none" stroke="${lineCol}" stroke-width="0.45"/>`;
+      inner += `<circle cx="${center.x.toFixed(2)}" cy="${center.y.toFixed(2)}" r="0.65" fill="${accent}"/>`;
+      inner += `<line x1="${center.x.toFixed(2)}" y1="${center.y.toFixed(2)}" x2="${(center.x + R).toFixed(2)}" y2="${center.y.toFixed(2)}" stroke="${accent}" stroke-width="0.44"/>`;
+      if (showLabels) {
+        inner += svgText(center.x + R * 0.5, center.y - 2.1, geomLbl("r", m.r), { size: 2.75, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+      }
+      if (mode === "loesung") {
+        inner += `<line x1="${(center.x - R).toFixed(2)}" y1="${center.y.toFixed(2)}" x2="${center.x.toFixed(2)}" y2="${center.y.toFixed(2)}" stroke="${accent}" stroke-width="0.36" stroke-dasharray="1.2 1.0"/>`;
+        inner += svgText(center.x, center.y + ry + 3.2, geomLbl("d", 2 * m.r) || "d", { size: 2.65, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+      }
+    } else if (mathGeom.kind === "prisma_frei") {
+      const m = mathGeom;
+      const pts2 = m.proj.proj2d.map(p => toSvg(p.u, p.v));
+      const n = m.poly.pts.length;
+      if (surface !== "durchsichtig") {
+        const frontPtsAttr = pts2.slice(0, n).map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+        inner += `<polygon points="${frontPtsAttr}" ${fillAttr("light")}/>`;
+      }
+      m.proj.outEdges.filter(e => !e.visible).forEach((e) => {
+        const p1 = pts2[e.i], p2 = pts2[e.j];
+        inner += `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${hiddenCol}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>`;
+      });
+      m.proj.outEdges.filter(e => e.visible).forEach((e) => {
+        const p1 = pts2[e.i], p2 = pts2[e.j];
+        inner += `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${lineCol}" stroke-width="0.52" stroke-linecap="round"/>`;
+      });
+      if (showLabels) {
+        // Unterste Frontkante + größte rechte Tiefenkante beschriften
+        let bestDepthEdge = { idx: 0, score: -Infinity };
+        for (let i = 0; i < n; i++) {
+          const p = pts2[i];
+          if (p.x > bestDepthEdge.score) bestDepthEdge = { idx: i, score: p.x };
+        }
+        const df = pts2[bestDepthEdge.idx], db = pts2[bestDepthEdge.idx + n];
+        inner += svgText((df.x + db.x) / 2 + 2.6, (df.y + db.y) / 2 + 1.8, geomLbl("k", m.l), { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+        const frontC = pts2.slice(0, n);
+        const fcx = frontC.reduce((a, p) => a + p.x, 0) / n;
+        const fcy = frontC.reduce((a, p) => a + p.y, 0) / n;
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n;
+          const m1 = m.poly.pts[i], m2 = m.poly.pts[j];
+          const len = Math.hypot(m2.x - m1.x, m2.y - m1.y);
+          inner += drawGeomSegmentLabel(frontC[i], frontC[j], fcx, fcy, labelMode === "name" ? `s${i + 1}` : formatGeomValue(len, unit, 1), lineCol, 3.3);
+        }
+      }
+      if (mode === "loesung") {
+        const vol = m.poly.area * m.l;
+        const u2 = unit && unit !== "ohne" ? ` ${unit}²` : "";
+        const u3 = unit && unit !== "ohne" ? ` ${unit}³` : "";
+        inner += svgText(wMm / 2, hMm - 5.2, `G = ${formatNumberDE(m.poly.area, 2)}${u2} · V = ${formatNumberDE(vol, 2)}${u3}`, {
+          size: 2.65, color: accent, pill: true, pillPadX: 0.45, pillPadY: 0.18
+        });
       }
     } else {
       // Quader, Pyramide, Prisma
       const m = mathGeom;
       const pts2 = m.proj.proj2d.map(p => toSvg(p.u, p.v));
 
-      // Leichte Vorderflächen-Füllung (erst vor Kanten)
-      if (kind === "quader") {
-        inner += `<polygon points="${pts2[0].x.toFixed(2)},${pts2[0].y.toFixed(2)} ${pts2[1].x.toFixed(2)},${pts2[1].y.toFixed(2)} ${pts2[5].x.toFixed(2)},${pts2[5].y.toFixed(2)} ${pts2[4].x.toFixed(2)},${pts2[4].y.toFixed(2)}" fill="#f6f6f8"/>`;
-        inner += `<polygon points="${pts2[4].x.toFixed(2)},${pts2[4].y.toFixed(2)} ${pts2[5].x.toFixed(2)},${pts2[5].y.toFixed(2)} ${pts2[6].x.toFixed(2)},${pts2[6].y.toFixed(2)} ${pts2[7].x.toFixed(2)},${pts2[7].y.toFixed(2)}" fill="#fbfbfc"/>`;
-      } else if (kind === "prisma") {
-        inner += `<polygon points="${pts2[0].x.toFixed(2)},${pts2[0].y.toFixed(2)} ${pts2[1].x.toFixed(2)},${pts2[1].y.toFixed(2)} ${pts2[2].x.toFixed(2)},${pts2[2].y.toFixed(2)}" fill="#f5f5f7"/>`;
+      if (surface !== "durchsichtig") {
+        if (kind === "quader") {
+          inner += `<polygon points="${pts2[0].x.toFixed(2)},${pts2[0].y.toFixed(2)} ${pts2[1].x.toFixed(2)},${pts2[1].y.toFixed(2)} ${pts2[5].x.toFixed(2)},${pts2[5].y.toFixed(2)} ${pts2[4].x.toFixed(2)},${pts2[4].y.toFixed(2)}" ${fillAttr("light")}/>`;
+          inner += `<polygon points="${pts2[4].x.toFixed(2)},${pts2[4].y.toFixed(2)} ${pts2[5].x.toFixed(2)},${pts2[5].y.toFixed(2)} ${pts2[6].x.toFixed(2)},${pts2[6].y.toFixed(2)} ${pts2[7].x.toFixed(2)},${pts2[7].y.toFixed(2)}" ${fillAttr("top")}/>`;
+        } else if (kind === "prisma") {
+          inner += `<polygon points="${pts2[0].x.toFixed(2)},${pts2[0].y.toFixed(2)} ${pts2[1].x.toFixed(2)},${pts2[1].y.toFixed(2)} ${pts2[2].x.toFixed(2)},${pts2[2].y.toFixed(2)}" ${fillAttr("light")}/>`;
+        }
       }
 
-      // Erst verdeckte Kanten (gestrichelt), dann sichtbare (durchgezogen)
       m.proj.outEdges.filter(e => !e.visible).forEach((e) => {
         const p1 = pts2[e.i], p2 = pts2[e.j];
         inner += `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${hiddenCol}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>`;
@@ -1878,45 +2157,42 @@
         inner += `<line x1="${p1.x.toFixed(2)}" y1="${p1.y.toFixed(2)}" x2="${p2.x.toFixed(2)}" y2="${p2.y.toFixed(2)}" stroke="${lineCol}" stroke-width="0.52" stroke-linecap="round"/>`;
       });
 
-      // Bemaßung + Lösungs-Hilfslinien je Körpertyp
       if (kind === "quader") {
         if (showLabels) {
-          inner += svgText((pts2[0].x + pts2[1].x) / 2, pts2[0].y + 3.4, `a = ${formatGeomValue(m.a, unit)}`, { size: 2.75, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
-          inner += svgText((pts2[1].x + pts2[2].x) / 2 + 2.8, (pts2[1].y + pts2[2].y) / 2 + 1.8, `b = ${formatGeomValue(m.b, unit)}`, { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
-          inner += svgText(pts2[2].x + 2.2, (pts2[2].y + pts2[6].y) / 2, `h = ${formatGeomValue(m.h, unit)}`, { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[0].x + pts2[1].x) / 2, pts2[0].y + 3.4, geomLbl("a", m.a), { size: 2.75, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[1].x + pts2[2].x) / 2 + 2.8, (pts2[1].y + pts2[2].y) / 2 + 1.8, geomLbl("b", m.b), { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText(pts2[2].x + 2.2, (pts2[2].y + pts2[6].y) / 2, geomLbl("h", m.h), { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
         }
         if (mode === "loesung") {
           const dSpace = Math.hypot(m.a, m.b, m.h);
           inner += `<line x1="${pts2[0].x.toFixed(2)}" y1="${pts2[0].y.toFixed(2)}" x2="${pts2[6].x.toFixed(2)}" y2="${pts2[6].y.toFixed(2)}" stroke="${accent}" stroke-width="0.42" stroke-dasharray="1.8 1.0 0.4 1.0"/>`;
-          inner += svgText((pts2[0].x + pts2[6].x) / 2 - 1.5, (pts2[0].y + pts2[6].y) / 2 - 2.3, `d = ${formatGeomValue(dSpace, unit, 2)}`, { size: 2.6, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[0].x + pts2[6].x) / 2 - 1.5, (pts2[0].y + pts2[6].y) / 2 - 2.3, geomLbl("d", dSpace, 2) || "d", { size: 2.6, color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
         }
       } else if (kind === "pyramide") {
-        // Körperhöhe h (S -> M = verts 4 -> 5)
         inner += `<line x1="${pts2[4].x.toFixed(2)}" y1="${pts2[4].y.toFixed(2)}" x2="${pts2[5].x.toFixed(2)}" y2="${pts2[5].y.toFixed(2)}" stroke="${accent}" stroke-width="0.4" stroke-dasharray="1.4 1.0"/>`;
         inner += `<circle cx="${pts2[5].x.toFixed(2)}" cy="${pts2[5].y.toFixed(2)}" r="0.55" fill="${accent}"/>`;
         if (showLabels) {
-          inner += svgText((pts2[0].x + pts2[1].x) / 2, pts2[0].y + 3.4, `a = ${formatGeomValue(m.a, unit)}`, { size: 2.75, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
-          inner += svgText((pts2[1].x + pts2[2].x) / 2 + 2.8, (pts2[1].y + pts2[2].y) / 2 + 1.8, `b = ${formatGeomValue(m.b, unit)}`, { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
-          inner += svgText(pts2[5].x - 1.8, (pts2[4].y + pts2[5].y) / 2, `h = ${formatGeomValue(m.h, unit)}`, { size: 2.65, anchor: "end", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[0].x + pts2[1].x) / 2, pts2[0].y + 3.4, geomLbl("a", m.a), { size: 2.75, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[1].x + pts2[2].x) / 2 + 2.8, (pts2[1].y + pts2[2].y) / 2 + 1.8, geomLbl("b", m.b), { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText(pts2[5].x - 1.8, (pts2[4].y + pts2[5].y) / 2, geomLbl("h", m.h), { size: 2.65, anchor: "end", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
         }
         if (mode === "loesung") {
           const ha = Math.hypot(m.h, m.b / 2);
           inner += `<line x1="${pts2[4].x.toFixed(2)}" y1="${pts2[4].y.toFixed(2)}" x2="${pts2[6].x.toFixed(2)}" y2="${pts2[6].y.toFixed(2)}" stroke="${accent}" stroke-width="0.38" stroke-dasharray="1.2 0.9"/>`;
           inner += `<line x1="${pts2[5].x.toFixed(2)}" y1="${pts2[5].y.toFixed(2)}" x2="${pts2[6].x.toFixed(2)}" y2="${pts2[6].y.toFixed(2)}" stroke="${accent}" stroke-width="0.34" stroke-dasharray="1.0 0.9"/>`;
-          inner += svgText((pts2[4].x + pts2[6].x) / 2 + 1.6, (pts2[4].y + pts2[6].y) / 2 + 0.5, `h_a = ${formatGeomValue(ha, unit, 2)}`, { size: 2.5, anchor: "start", color: accent, pill: true, pillPadX: 0.3, pillPadY: 0.12 });
+          inner += svgText((pts2[4].x + pts2[6].x) / 2 + 1.6, (pts2[4].y + pts2[6].y) / 2 + 0.5, geomLbl("h_a", ha, 2) || "h_a", { size: 2.5, anchor: "start", color: accent, pill: true, pillPadX: 0.3, pillPadY: 0.12 });
         }
       } else if (kind === "prisma") {
-        // Dreieckshöhe h_D vorn (verts 2 -> 6)
         inner += `<line x1="${pts2[2].x.toFixed(2)}" y1="${pts2[2].y.toFixed(2)}" x2="${pts2[6].x.toFixed(2)}" y2="${pts2[6].y.toFixed(2)}" stroke="${accent}" stroke-width="0.4" stroke-dasharray="1.4 1.0"/>`;
         inner += drawGeomAngleSvg(pts2[6].x, pts2[6].y, pts2[2], pts2[1], accent, { radius: 3.2, isRight: true }).svg;
         if (showLabels) {
-          inner += svgText((pts2[0].x + pts2[1].x) / 2, pts2[0].y + 3.4, `g = ${formatGeomValue(m.a, unit)}`, { size: 2.75, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
-          inner += svgText((pts2[1].x + pts2[4].x) / 2 + 2.6, (pts2[1].y + pts2[4].y) / 2 + 1.6, `k = ${formatGeomValue(m.l, unit)}`, { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
-          inner += svgText(pts2[6].x + 1.6, (pts2[2].y + pts2[6].y) / 2, `h_D = ${formatGeomValue(m.hD, unit)}`, { size: 2.6, anchor: "start", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[0].x + pts2[1].x) / 2, pts2[0].y + 3.4, geomLbl("g", m.a), { size: 2.75, color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[1].x + pts2[4].x) / 2 + 2.6, (pts2[1].y + pts2[4].y) / 2 + 1.6, geomLbl("k", m.l), { size: 2.75, anchor: "start", color: lineCol, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText(pts2[6].x + 1.6, (pts2[2].y + pts2[6].y) / 2, geomLbl("h_D", m.hD), { size: 2.6, anchor: "start", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
         }
         if (mode === "loesung") {
           const s = Math.hypot(m.a / 2, m.hD);
-          inner += svgText((pts2[1].x + pts2[2].x) / 2 + 2.2, (pts2[1].y + pts2[2].y) / 2 - 1.2, `s = ${formatGeomValue(s, unit, 2)}`, { size: 2.55, anchor: "start", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
+          inner += svgText((pts2[1].x + pts2[2].x) / 2 + 2.2, (pts2[1].y + pts2[2].y) / 2 - 1.2, geomLbl("s", s, 2) || "s", { size: 2.55, anchor: "start", color: accent, pill: true, pillPadX: 0.35, pillPadY: 0.14 });
         }
       }
     }
@@ -1924,10 +2200,14 @@
     const kindNames = {
       dreieck: "Dreieck",
       viereck: "Viereck",
+      polygon: "Freies Vieleck",
       quader: "Quader (Schrägbild)",
       pyramide: "Pyramide (Schrägbild)",
       prisma: "Dreiecksprisma (Schrägbild)",
-      zylinder: "Zylinder (Schrägbild)"
+      prisma_frei: "Freies Prisma (Schrägbild)",
+      zylinder: "Zylinder (Schrägbild)",
+      kegel: "Kegel (Schrägbild)",
+      kugel: "Kugel"
     };
     const scaleLabel = isTrueScale ? " · Maßstab 1:1" : (showGrid ? " · 5-mm-Karo" : "");
     const meta = `${Math.round(wMm)} × ${Math.round(hMm)} mm · ${kindNames[kind] || "Geometrie"}${scaleLabel}`;
@@ -2681,9 +2961,11 @@
           kind: "dreieck", triMode: "sss",
           a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
           quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
           sa: "5", sb: "4", sh: "3", sr: "2,5",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
-          showGrid: false, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
         }
       },
       dreieck_recht: {
@@ -2692,9 +2974,11 @@
           kind: "dreieck", triMode: "sws",
           a: "5", b: "4", c: "6", alpha: "90", beta: "50", gamma: "40",
           quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
           sa: "5", sb: "4", sh: "3", sr: "2,5",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
-          showGrid: false, showVertices: true, showAngles: true, showAltitude: false, showLabels: true
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showLabels: true
         }
       },
       parallelogramm: {
@@ -2703,9 +2987,24 @@
           kind: "viereck", triMode: "sss",
           a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
           quadType: "parallelogramm", qa: "6", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
           sa: "5", sb: "4", sh: "3", sr: "2,5",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
           showGrid: true, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
+        }
+      },
+      polygon_haus: {
+        label: "Freies Vieleck (Haus/L)",
+        data: {
+          kind: "polygon", triMode: "sss",
+          a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
+          quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(4|0); C(4|3); D(2|5); E(0|3)",
+          sa: "5", sb: "4", sh: "3", sr: "2,5",
+          unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showLabels: true
         }
       },
       quader: {
@@ -2714,8 +3013,10 @@
           kind: "quader", triMode: "sss",
           a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
           quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
           sa: "5", sb: "4", sh: "3", sr: "2,5",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
           showGrid: true, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
         }
       },
@@ -2725,20 +3026,37 @@
           kind: "pyramide", triMode: "sss",
           a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
           quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
           sa: "5", sb: "5", sh: "4,5", sr: "2,5",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
-          showGrid: false, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
         }
       },
       prisma: {
-        label: "Prisma (Schrägbild)",
+        label: "Dreiecksprisma",
         data: {
           kind: "prisma", triMode: "sss",
           a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
           quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
           sa: "5", sb: "6", sh: "3,5", sr: "2,5",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "karo",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
           showGrid: true, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
+        }
+      },
+      prisma_l: {
+        label: "L-Prisma (Freies Prisma)",
+        data: {
+          kind: "prisma_frei", triMode: "sss",
+          a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
+          quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
+          sa: "5", sb: "4", sh: "3", sr: "2,5",
+          unit: "cm", scaleMode: "1zu1", cavalierMode: "karo",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showLabels: true
         }
       },
       zylinder: {
@@ -2747,9 +3065,37 @@
           kind: "zylinder", triMode: "sss",
           a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
           quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
           sa: "5", sb: "4", sh: "5", sr: "2,5",
           unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
-          showGrid: false, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
+        }
+      },
+      kegel: {
+        label: "Kegel (Schrägbild)",
+        data: {
+          kind: "kegel", triMode: "sss",
+          a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
+          quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
+          sa: "5", sb: "4", sh: "5", sr: "2,5",
+          unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: true, showLabels: true
+        }
+      },
+      kugel: {
+        label: "Kugel (Schrägbild)",
+        data: {
+          kind: "kugel", triMode: "sss",
+          a: "6", b: "5", c: "8", alpha: "50", beta: "65", gamma: "65",
+          quadType: "rechteck", qa: "7", qb: "4", qc: "4", qAlpha: "65",
+          polyPoints: "A(0|0); B(5|0); C(5|2); D(2|2); E(2|4); F(0|4)",
+          sa: "5", sb: "4", sh: "5", sr: "3",
+          unit: "cm", scaleMode: "1zu1", cavalierMode: "streng",
+          gridStyle: "karo", surface: "durchsichtig", labelMode: "wert",
+          showGrid: true, showVertices: true, showAngles: true, showAltitude: false, showLabels: true
         }
       }
     },
@@ -3307,8 +3653,11 @@
 
       if (state.tab === "geometry") {
         const g = state.geometry;
-        const isPlane = g.kind === "dreieck" || g.kind === "viereck";
-        const isSolidCav = g.kind === "quader" || g.kind === "pyramide" || g.kind === "prisma";
+        const isPlane = g.kind === "dreieck" || g.kind === "viereck" || g.kind === "polygon";
+        const isSolidCav = g.kind === "quader" || g.kind === "pyramide" || g.kind === "prisma" || g.kind === "prisma_frei";
+        const gridStyle = g.gridStyle || (g.showGrid === false ? "none" : "karo");
+        const surface = g.surface || "durchsichtig";
+        const labelMode = g.showLabels === false ? "none" : (g.labelMode || "wert");
         return `
         <div class="gw-group">
           <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
@@ -3323,12 +3672,16 @@
                 <optgroup label="Ebene Geometrie">
                   <option value="dreieck" ${g.kind === "dreieck" ? "selected" : ""}>Dreieck (SSS / SWS / WSW)</option>
                   <option value="viereck" ${g.kind === "viereck" ? "selected" : ""}>Viereck (Rechteck / Parallelogramm / Trapez)</option>
+                  <option value="polygon" ${g.kind === "polygon" ? "selected" : ""}>Freies Vieleck (Koordinaten)</option>
                 </optgroup>
-                <optgroup label="Schrägbilder (Kavalier 45°)">
+                <optgroup label="Schrägbilder (Kavalier 45°) &amp; Körper">
                   <option value="quader" ${g.kind === "quader" ? "selected" : ""}>Quader</option>
                   <option value="pyramide" ${g.kind === "pyramide" ? "selected" : ""}>Pyramide</option>
                   <option value="prisma" ${g.kind === "prisma" ? "selected" : ""}>Dreiecksprisma</option>
+                  <option value="prisma_frei" ${g.kind === "prisma_frei" ? "selected" : ""}>Freies Prisma (L- / Haus-Körper)</option>
                   <option value="zylinder" ${g.kind === "zylinder" ? "selected" : ""}>Zylinder</option>
+                  <option value="kegel" ${g.kind === "kegel" ? "selected" : ""}>Kegel</option>
+                  <option value="kugel" ${g.kind === "kugel" ? "selected" : ""}>Kugel</option>
                 </optgroup>
               </select>
             </div>
@@ -3374,11 +3727,24 @@
               ` : g.quadType === "trapez" ? `
                 <div class="gw-field"><label for="g-qc">Oberseite c</label><input id="g-qc" class="gw-input" value="${escXml(g.qc)}"></div>
               ` : ""}
-            ` : g.kind === "zylinder" ? `
+            ` : g.kind === "polygon" ? `
+              <div class="gw-field">
+                <label for="g-poly">Eckpunkte (z. B. A(0|0); B(4|0); C(4|3); D(2|5))</label>
+                <textarea id="g-poly" class="gw-textarea" rows="2">${escXml(g.polyPoints || "")}</textarea>
+              </div>
+            ` : g.kind === "prisma_frei" ? `
+              <div class="gw-field">
+                <label for="g-poly">Grundfläche (Punkte z. B. A(0|0); B(5|0); C(5|2)…)</label>
+                <textarea id="g-poly" class="gw-textarea" rows="2">${escXml(g.polyPoints || "")}</textarea>
+              </div>
+              <div class="gw-field"><label for="g-sb">Tiefe k</label><input id="g-sb" class="gw-input" value="${escXml(g.sb)}"></div>
+            ` : (g.kind === "zylinder" || g.kind === "kegel") ? `
               <div class="gw-row-2">
                 <div class="gw-field"><label for="g-sr">Radius r</label><input id="g-sr" class="gw-input" value="${escXml(g.sr)}"></div>
                 <div class="gw-field"><label for="g-sh">Höhe h</label><input id="g-sh" class="gw-input" value="${escXml(g.sh)}"></div>
               </div>
+            ` : g.kind === "kugel" ? `
+              <div class="gw-field"><label for="g-sr">Radius r</label><input id="g-sr" class="gw-input" value="${escXml(g.sr)}"></div>
             ` : `
               <div class="gw-row-3">
                 <div class="gw-field"><label for="g-sa">${g.kind === "prisma" ? "Grundkante g" : "Breite a"}</label><input id="g-sa" class="gw-input" value="${escXml(g.sa)}"></div>
@@ -3408,24 +3774,51 @@
                 </select>
               </div>
             </div>
-            ${isSolidCav ? `
+            <div class="gw-row-2">
               <div class="gw-field">
-                <label for="g-cav">Tiefenverkürzung (45°)</label>
-                <select id="g-cav" class="gw-select">
-                  <option value="streng" ${g.cavalierMode === "streng" ? "selected" : ""}>Kavalier 0,5 (streng)</option>
-                  <option value="karo" ${g.cavalierMode === "karo" ? "selected" : ""}>Karo-Diagonalen (1 Kästchen / cm)</option>
+                <label for="g-gridstyle">Hintergrund</label>
+                <select id="g-gridstyle" class="gw-select">
+                  <option value="karo" ${gridStyle === "karo" ? "selected" : ""}>5-mm-Karo (Standard)</option>
+                  <option value="cm" ${gridStyle === "cm" ? "selected" : ""}>1-cm-Karo</option>
+                  <option value="dots" ${gridStyle === "dots" ? "selected" : ""}>Punktraster (5 mm)</option>
+                  <option value="none" ${gridStyle === "none" ? "selected" : ""}>Ohne Karo</option>
                 </select>
               </div>
-            ` : ""}
-            <label class="gw-check"><input id="g-grid" type="checkbox" ${g.showGrid ? "checked" : ""}> 5-mm-Karo</label>
-            <label class="gw-check"><input id="g-labels" type="checkbox" ${g.showLabels !== false ? "checked" : ""}> Bemaßung anzeigen</label>
+              <div class="gw-field">
+                <label for="g-surface">Flächen</label>
+                <select id="g-surface" class="gw-select">
+                  <option value="durchsichtig" ${surface === "durchsichtig" ? "selected" : ""}>Durchsichtig (Standard)</option>
+                  <option value="getoent" ${surface === "getoent" ? "selected" : ""}>Leicht getönt</option>
+                  <option value="weiss" ${surface === "weiss" ? "selected" : ""}>Weiß (deckend)</option>
+                </select>
+              </div>
+            </div>
+            <div class="gw-row-2">
+              <div class="gw-field">
+                <label for="g-labelmode">Bemaßung</label>
+                <select id="g-labelmode" class="gw-select">
+                  <option value="wert" ${labelMode === "wert" ? "selected" : ""}>Name &amp; Wert</option>
+                  <option value="name" ${labelMode === "name" ? "selected" : ""}>Nur Buchstaben</option>
+                  <option value="none" ${labelMode === "none" ? "selected" : ""}>Ohne Maße</option>
+                </select>
+              </div>
+              ${isSolidCav ? `
+                <div class="gw-field">
+                  <label for="g-cav">Tiefe (45°)</label>
+                  <select id="g-cav" class="gw-select">
+                    <option value="streng" ${g.cavalierMode === "streng" ? "selected" : ""}>Kavalier 0,5 (streng)</option>
+                    <option value="karo" ${g.cavalierMode === "karo" ? "selected" : ""}>Karo-Diagonale (1 Kästchen/cm)</option>
+                  </select>
+                </div>
+              ` : `<div></div>`}
+            </div>
             ${isPlane ? `
               <label class="gw-check"><input id="g-verts" type="checkbox" ${g.showVertices !== false ? "checked" : ""}> Eckpunkte (A, B, …)</label>
               <label class="gw-check"><input id="g-angles" type="checkbox" ${g.showAngles !== false ? "checked" : ""}> Winkelbögen</label>
-              <label class="gw-check"><input id="g-alt" type="checkbox" ${g.showAltitude ? "checked" : ""}> Höhe h einzeichnen</label>
+              ${g.kind !== "polygon" ? `<label class="gw-check"><input id="g-alt" type="checkbox" ${g.showAltitude ? "checked" : ""}> Höhe h einzeichnen</label>` : ""}
             ` : ""}
           </div>
-          <p class="gw-hint" style="margin-top:0.5rem;">Im Aufgabenblatt-Modus bleiben gesuchte Winkel, Längen und Hilfslinien verdeckt.</p>
+          <p class="gw-hint" style="margin-top:0.5rem;">Im Aufgabenblatt-Modus bleiben gesuchte Maße, Eckpunkt-Hinweise und Hilfslinien verdeckt.</p>
           ${warnDiv}
         </div>`;
       }
@@ -3755,11 +4148,12 @@
         });
       } else if (state.tab === "geometry") {
         const g = state.geometry;
-        const bind = (id, key, { isCheck = false, rerender = false } = {}) => {
+        const bind = (id, key, { isCheck = false, rerender = false, onChange = null } = {}) => {
           const el = els.panel.querySelector(`#${id}`);
           if (!el) return;
           el.addEventListener(isCheck || el.tagName === "SELECT" ? "change" : "input", () => {
             g[key] = isCheck ? el.checked : el.value;
+            if (onChange) onChange(g[key]);
             if (rerender) renderPanel();
             updatePreview();
           });
@@ -3770,12 +4164,14 @@
         bind("g-alpha", "alpha"); bind("g-beta", "beta");
         bind("g-quadtype", "quadType", { rerender: true });
         bind("g-qa", "qa"); bind("g-qb", "qb"); bind("g-qc", "qc"); bind("g-qalpha", "qAlpha");
+        bind("g-poly", "polyPoints");
         bind("g-sa", "sa"); bind("g-sb", "sb"); bind("g-sh", "sh"); bind("g-sr", "sr");
         bind("g-unit", "unit");
         bind("g-scalemode", "scaleMode");
         bind("g-cav", "cavalierMode");
-        bind("g-grid", "showGrid", { isCheck: true });
-        bind("g-labels", "showLabels", { isCheck: true });
+        bind("g-gridstyle", "gridStyle", { onChange: (v) => { g.showGrid = v !== "none"; } });
+        bind("g-surface", "surface");
+        bind("g-labelmode", "labelMode", { onChange: (v) => { g.showLabels = v !== "none"; } });
         bind("g-verts", "showVertices", { isCheck: true });
         bind("g-angles", "showAngles", { isCheck: true });
         bind("g-alt", "showAltitude", { isCheck: true });
@@ -4024,6 +4420,7 @@
     renderGeometry,
     buildGeometryTriangle,
     computeSolidProjection,
+    parseGeomPolygon,
     renderDist,
     normalCdf,
     binomialPmfAll,
