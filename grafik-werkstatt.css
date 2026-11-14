@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Grafik-Werkstatt — Ergänzung zu styles.css (michaelschippers.de)
+   Stufe 1: Maßstabstreue Mathematik-Grafiken für Arbeitsblätter & Klausuren.
+   Hält alle Tokens der Hauptseite ein (Graustufen, 0px Ecken, EB Garamond).
+   ========================================================================== */
+
+.gw-shell {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Ohne JavaScript bleibt ein klarer Hinweis sichtbar; die App startet mit html.js */
+.gw-noscript {
+  border: 1px solid var(--rule);
+  padding: 1.5rem;
+  color: var(--lead);
+}
+.js .gw-noscript { display: none; }
+html:not(.js) .gw-app { display: none; }
+
+/* ---------- Obere Werkzeugleiste (Modi + globale Schalter) ---------- */
+.gw-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.75rem;
+}
+
+.gw-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gw-tab,
+.gw-seg button,
+.gw-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+  border-radius: 0;
+}
+
+.gw-tab:hover,
+.gw-seg button:hover,
+.gw-btn:hover {
+  color: var(--white);
+  border-color: var(--lead);
+}
+
+.gw-tab[aria-selected="true"],
+.gw-seg button[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+
+.gw-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.gw-seg {
+  display: inline-flex;
+}
+.gw-seg button + button {
+  margin-left: -1px;
+}
+.gw-seg button[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Zweispaltiges Studio: links Eingabe, rechts Papiervorschau ---------- */
+.gw-studio {
+  display: grid;
+  grid-template-columns: minmax(19rem, 24.5rem) minmax(0, 1fr);
+  gap: 2.25rem 2.75rem;
+  align-items: start;
+}
+
+/* ---------- Linkes Eingabe-Panel ---------- */
+.gw-panel {
+  border-top: 1px solid var(--rule);
+}
+
+.gw-group {
+  padding: 1rem 0 1.15rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.gw-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.gw-label-mono {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.gw-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gw-preset {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--mid);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  padding: 0.35rem 0.7rem;
+  min-height: 36px;
+  cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+  border-radius: 0;
+}
+.gw-preset:hover {
+  color: var(--white);
+  border-color: var(--lead);
+}
+.gw-preset.is-active {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.gw-fields {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.gw-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.gw-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.gw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.gw-field label,
+.gw-field-title {
+  font-size: 0.9375rem;
+  color: var(--lead);
+  line-height: 1.3;
+}
+
+.gw-input,
+.gw-select,
+.gw-textarea {
+  width: 100%;
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  padding: 0.48rem 0.65rem;
+  min-height: 40px;
+  border-radius: 0;
+  transition: border-color .18s;
+}
+
+.gw-textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.gw-input:focus,
+.gw-select:focus,
+.gw-textarea:focus {
+  outline: none;
+  border-color: var(--white);
+}
+
+.gw-select option {
+  background: var(--ink-raised);
+  color: var(--white);
+}
+
+.gw-check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9688rem;
+  color: var(--mid);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.gw-check input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--white);
+  cursor: pointer;
+  flex: none;
+}
+
+/* Funktionszeilen & Dynamische Listen */
+.gw-fn-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.gw-fn-item {
+  border: 1px solid var(--rule-soft);
+  background: var(--ink-raised);
+  padding: 0.6rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.gw-fn-top {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.gw-fn-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+}
+
+.gw-icon-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--dim);
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 0.5rem;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+.gw-icon-btn:hover {
+  color: var(--white);
+  border-color: var(--lead);
+}
+
+.gw-mini-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--lead);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  min-height: 36px;
+  cursor: pointer;
+}
+.gw-mini-btn:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+/* Vierfeldertafel-Editor-Matrix */
+.gw-matrix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  align-items: stretch;
+}
+.gw-matrix-head {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.25rem;
+}
+.gw-matrix-rowhead {
+  justify-content: flex-start;
+  text-align: left;
+}
+.gw-cell-box {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  background: var(--ink-raised);
+}
+.gw-cell-box .gw-input {
+  border: 0;
+  min-height: 36px;
+  padding: 0.35rem 0.45rem;
+  text-align: center;
+}
+.gw-cell-pin {
+  appearance: none;
+  border: 0;
+  border-top: 1px solid var(--rule-soft);
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.25rem;
+  cursor: pointer;
+}
+.gw-cell-pin[aria-pressed="true"] {
+  background: rgba(250, 250, 248, 0.12);
+  color: var(--white);
+}
+
+/* Ast-Tabelle für Baumdiagramm */
+.gw-branch-list {
+  display: grid;
+  gap: 0.45rem;
+}
+.gw-branch-row {
+  display: grid;
+  grid-template-columns: 3.2rem 4.2rem minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  align-items: center;
+}
+.gw-branch-tag {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: .06em;
+  color: var(--dim);
+}
+
+.gw-hint {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.gw-warn {
+  border-left: 2px solid var(--lead);
+  padding: 0.45rem 0.75rem;
+  background: var(--ink-raised);
+  color: var(--lead);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ---------- Rechtes Vorschau- & Export-Pult ---------- */
+.gw-stage {
+  position: sticky;
+  top: 5.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.gw-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.gw-dims {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--lead);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.gw-mode-note {
+  font-size: 0.9375rem;
+  color: var(--dim);
+}
+
+/* Blatt-Fläche analog zu .blattprobe aus styles.css */
+.gw-paper {
+  background: var(--sheet);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-rule);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22rem;
+  overflow: auto;
+}
+
+.gw-paper svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(17, 17, 18, 0.08);
+}
+
+/* Export-Leiste unter der Vorschau */
+.gw-exportbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.gw-btn-primary {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+.gw-btn-primary:hover {
+  background: var(--dia);
+  border-color: var(--dia);
+  color: var(--ink);
+}
+
+.gw-status {
+  font-size: 0.9375rem;
+  color: var(--lead);
+  min-height: 1.4em;
+}
+
+/* Kompakte Praxishinweise unter dem Studio */
+.gw-notes {
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 2.5rem;
+}
+
+.gw-notes h2 {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.65rem;
+}
+
+.gw-notes p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--mid);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .gw-studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gw-stage {
+    position: static;
+    order: -1;
+  }
+  .gw-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .gw-paper {
+    padding: 0.75rem;
+    min-height: 16rem;
+  }
+  .gw-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Druck: nur das Blatt, exakt in Millimeter-Maßstab ---------- */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  .pagehead,
+  .gw-topbar,
+  .gw-panel,
+  .gw-stage-meta,
+  .gw-exportbar,
+  .gw-status,
+  .gw-notes,
+  .hinweis-kasten,
+  .foot {
+    display: none !important;
+  }
+  .gw-shell {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .gw-studio {
+    display: block !important;
+  }
+  .gw-stage {
+    position: static !important;
+  }
+  .gw-paper {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  .gw-paper svg {
+    /* Behält die physischen mm-Attribute aus width="…mm" height="…mm" */
+    max-width: none !important;
+    box-shadow: none !important;
+  }
+}

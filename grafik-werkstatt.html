@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Grafik-Werkstatt — Michael Schippers</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Maßstabstreue Vektorgrafiken für Mathematik-Arbeitsblätter und Klausuren: 5-mm-Karo-Koordinatensysteme, Baumdiagramme, Vierfeldertafeln, Zahlenstrahle und Boxplots – umschaltbar zwischen Aufgabenblatt und Lösungsblatt.">
+<link rel="canonical" href="https://michaelschippers.de/grafik-werkstatt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Schippers">
+<meta property="og:title" content="Grafik-Werkstatt: Kopierfeste Mathe-Grafiken — Michael Schippers">
+<meta property="og:description" content="Maßstabstreue 5-mm-Karo-Koordinatensysteme, Baumdiagramme, Vierfeldertafeln, Zahlenstrahle und Boxplots als SVG und 300-DPI-PNG – direkt im Browser, ohne Login.">
+<meta property="og:url" content="https://michaelschippers.de/grafik-werkstatt.html">
+<meta property="og:image" content="https://michaelschippers.de/assets/og-michael-schippers.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dr. Michael Schippers – Wo Mathematik, Philosophie und KI zusammenlaufen.">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="grafik-werkstatt.css?v=1">
+</head>
+<body>
+
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="masthead">
+  <div class="u-shell masthead-inner">
+    <a class="signature" href="index.html">
+      <span class="signature-name">Dr. Michael Schippers</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptnavigation">
+      <a href="index.html">Start</a>
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html" aria-current="true">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<section class="u-shell pagehead">
+  <span class="mono"><a href="werke.html">Werkzeuge</a> · Grafik-Werkstatt</span>
+  <h1>Grafiken für Arbeitsblätter und Klausuren.</h1>
+  <p class="lead">Maßstabstreue Vektorgrafiken auf 5-mm-Karo – kopierfest für Schwarzweißdruck, mit einem Klick umschaltbar zwischen <em>Aufgabenblatt</em> und <em>Lösungsblatt</em>.</p>
+</section>
+
+<section class="u-shell gw-shell" aria-label="Grafik-Werkstatt">
+
+  <div class="gw-noscript">
+    <p>Die Grafik-Werkstatt erzeugt Vektorgrafiken und 300-DPI-PNGs direkt in Ihrem Browser, ohne Daten an einen Server zu senden. Bitte aktivieren Sie JavaScript, um das Werkzeug zu nutzen.</p>
+  </div>
+
+  <div id="gw-app" class="gw-app">
+    <div class="gw-topbar">
+      <div class="gw-tabs" role="tablist" aria-label="Grafiktyp wählen">
+        <button type="button" class="gw-tab" role="tab" aria-selected="true" data-tab="coord">Koordinatensystem</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="tree">Baumdiagramm</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="table">Vierfeldertafel</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="numberline">Zahlenstrahl</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="boxplot">Boxplot</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="geometry">Geometrie &amp; Schrägbilder</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="dist">Verteilung &amp; Diagramm</button>
+      </div>
+
+      <div class="gw-toggles">
+        <div class="gw-seg" role="group" aria-label="Blatt-Ansicht">
+          <button type="button" aria-pressed="true" data-mode="aufgabe">Aufgabenblatt</button>
+          <button type="button" aria-pressed="false" data-mode="loesung">Lösungsblatt</button>
+        </div>
+        <div class="gw-seg" role="group" aria-label="Darstellung">
+          <button type="button" aria-pressed="true" data-palette="sw">Kopiererfest S/W</button>
+          <button type="button" aria-pressed="false" data-palette="farbe">Farbig</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gw-studio">
+      <aside id="gw-panel" class="gw-panel" aria-label="Einstellungen"></aside>
+
+      <div class="gw-stage">
+        <div class="gw-stage-meta">
+          <span id="gw-dims" class="gw-dims">–</span>
+          <span id="gw-mode-note" class="gw-mode-note">–</span>
+        </div>
+
+        <div id="gw-paper" class="gw-paper" aria-label="Vorschau der Grafik"></div>
+
+        <div class="gw-exportbar">
+          <button type="button" id="gw-copy-png" class="gw-btn gw-btn-primary">PNG kopieren (300 DPI)</button>
+          <button type="button" id="gw-dl-png" class="gw-btn">PNG laden (cm-genau)</button>
+          <button type="button" id="gw-dl-docx" class="gw-btn" title="Word-Dokument mit cm-genau eingebetteter 300-DPI-Grafik">Word (.docx)</button>
+          <button type="button" id="gw-dl-svg" class="gw-btn">SVG laden</button>
+          <button type="button" id="gw-dl-pair" class="gw-btn">Aufgabe + Lösung</button>
+          <button type="button" id="gw-copy-werkstatt" class="gw-btn" title="Kopiert Aufgaben- und Lösungs-SVG für die Material-Werkstatt">Werkstatt-Baustein</button>
+          <button type="button" id="gw-share" class="gw-btn">Link kopieren</button>
+          <button type="button" id="gw-print" class="gw-btn">Drucken</button>
+        </div>
+
+        <p id="gw-status" class="gw-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gw-notes">
+    <div>
+      <h2>1 · Echter 5-mm-Maßstab</h2>
+      <p>Koordinatensysteme arbeiten intern in Millimetern. Beim Druck aus dem Browser („Tatsächliche Größe / 100 %“) oder beim Datei-Import der 300-DPI-PNG-Datei in Word und LibreOffice entspricht ein Karo exakt 5 × 5 mm.</p>
+    </div>
+    <div>
+      <h2>2 · Kopierfest statt bunt</h2>
+      <p>Mehrere Graphen unterscheiden sich im S/W-Modus automatisch über Linienstile (durchgezogen, gestrichelt, gepunktet, Strich-Punkt). Auch im Farbmodus bleiben Linien nach dem Graustufen-Kopieren auseinanderhaltbar.</p>
+    </div>
+    <div>
+      <h2>3 · Office- &amp; Werkstatt-tauglich</h2>
+      <p>Die exportierten SVGs verzichten bewusst auf fragiles SVG-Clipping, Marker-Referenzen und fremde Schriften. Dadurch verrutschen weder Achsenbeschriftungen noch Brüche beim Einfügen in Word, LibreOffice oder Inkscape.</p>
+    </div>
+  </div>
+
+  <div class="hinweis-kasten">
+    <p class="mono">Zur Einordnung</p>
+    <p>Dieses Werkzeug läuft vollständig im Browser, ohne Anmeldung, ohne Server und ohne Telemetrie. Über „Link kopieren“ lässt sich der komplette Stand einer Klausurgrafik als URL sichern und im nächsten Schuljahr unverändert weiterbearbeiten.</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="u-shell foot-inner">
+    <div>
+      <div class="foot-claim">teacher <em>on</em> the loop</div>
+      <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
+    </div>
+    <nav class="foot-links" aria-label="Fußzeile">
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js?v=6"></script>
+<script defer src="grafik-werkstatt.js?v=1"></script>
+</body>
+</html>
