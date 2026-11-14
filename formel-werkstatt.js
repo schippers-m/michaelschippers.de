@@ -388,7 +388,7 @@
         }
         if (c === "fbox") {
           readBracedTokens();
-          return `<mrow><mo>[</mo><mspace width="1.2em"/><mo>]</mo></mrow>`;
+          return `<mtext class="fw-mml-gap">&#160;&#160;&#160;</mtext>`;
         }
         if (c === "phantom") {
           readBracedTokens();

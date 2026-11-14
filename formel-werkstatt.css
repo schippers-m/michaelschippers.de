@@ -9,6 +9,27 @@
   font-family: var(--serif, "EB Garamond", Georgia, serif);
 }
 
+/* Verhindert Grid-Überlauf durch breite Code-/Tabellenboxen */
+.gw-studio > .gw-stage,
+.gw-studio > .gw-panel {
+  min-width: 0;
+}
+
+/* Echter OpenType-MATH-Font für sauber gestreckte Wurzeln, Brüche & Integrale */
+.fw-paper-inner math,
+.fw-paper-inner math * {
+  font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Noto Sans Math", math, serif;
+}
+
+.fw-mml-gap {
+  display: inline-block;
+  min-width: 1.45em;
+  border: 1.3px solid #1b1c1e;
+  background: #f3f4f6;
+  padding: 0.03em 0.25em;
+  margin: 0 0.08em;
+}
+
 .fw-chipbar {
   display: flex;
   flex-wrap: wrap;

@@ -17,21 +17,19 @@
 <link rel="canonical" href="https://michaelschippers.de/formel-werkstatt.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css?v=24">
-<link rel="stylesheet" href="grafik-werkstatt.css">
-<link rel="stylesheet" href="formel-werkstatt.css">
-<script src="app.js" defer></script>
-<script src="formel-werkstatt.js" defer></script>
+<link rel="stylesheet" href="grafik-werkstatt.css?v=1">
+<link rel="stylesheet" href="formel-werkstatt.css?v=2">
 </head>
 <body>
+
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 
-<header class="top">
-  <div class="top-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-name">Michael Schippers</span>
-      <span class="brand-tag">Mathematik · Didaktik · Philosophie</span>
+<header class="masthead">
+  <div class="u-shell masthead-inner">
+    <a class="signature" href="index.html">
+      <span class="signature-name">Dr. Michael Schippers</span>
     </a>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     <nav class="menu" id="menu" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="perspektiven.html">Perspektiven</a>
@@ -46,8 +44,8 @@
 
 <section class="u-shell pagehead">
   <span class="mono"><a href="werke.html">Werkzeuge</a> · Formel- &amp; Satzwerkstatt</span>
-  <h1>Sauberer Mathematiksatz ohne LaTeX-Hürde.</h1>
-  <p class="lead">Brüche, Gleichungssysteme, Wertetabellen und komplette Aufgabenblätter per Klick zusammenstellen – umschaltbar zwischen <em>Aufgabenblatt</em> und <em>Lösungsblatt</em>.</p>
+  <h1>Formeln &amp; Blätter ohne <em>LaTeX-Hürde</em>.</h1>
+  <p class="lead">Brüche, Gleichungssysteme, Wertetabellen und Aufgabenblätter per Klick zusammenstellen – umschaltbar zwischen <em>Aufgabenblatt</em> und <em>Lösungsblatt</em>.</p>
 </section>
 
 <section class="u-shell gw-shell" aria-label="Formel- &amp; Satzwerkstatt">
@@ -124,15 +122,26 @@
 
 </section>
 
+</main>
+
 <footer class="foot">
-  <span>© Michael Schippers · IGS Delmenhorst</span>
-  <span class="links">
-    <a href="werke.html">Alle Werkzeuge</a>
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
-  </span>
+  <div class="u-shell foot-inner">
+    <div>
+      <div class="foot-claim">teacher <em>on</em> the loop</div>
+      <div class="foot-note">© 2026 Michael Schippers · Oldenburg</div>
+    </div>
+    <nav class="foot-links" aria-label="Fußzeile">
+      <a href="perspektiven.html">Perspektiven</a>
+      <a href="werke.html">Werkzeuge</a>
+      <a href="forschung.html">Forschung</a>
+      <a href="index.html#person">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
 </footer>
 
-</main>
+<script src="app.js?v=6"></script>
+<script defer src="formel-werkstatt.js?v=2"></script>
 </body>
 </html>
