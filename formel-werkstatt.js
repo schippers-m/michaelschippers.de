@@ -741,10 +741,16 @@ ${tasksTex}
 `;
   }
 
-  function buildMaterialWerkstattDoc(ws) {
+  function cleanGapSyntaxForKaTeX(raw, mode = "aufgabe") {
+    return String(raw || "").replace(/\[\[([^\]]+)\]\]/g, (_, inner) =>
+      mode === "loesung" ? inner : `\\fbox{\\phantom{${inner}}}`
+    );
+  }
+
+  function buildMaterialWerkstattDoc(ws, mode = "aufgabe") {
     return {
       typ: "arbeitsblatt",
-      tag: "Arbeitsblatt",
+      tag: mode === "loesung" ? "Lösungsblatt" : "Arbeitsblatt",
       kopf: {
         schule: "IGS DELMENHORST",
         sub: ws.sub || "Mathematik",
@@ -755,15 +761,25 @@ ${tasksTex}
       felder: [{ lbl: "Name", br: 2 }, { lbl: "Datum", br: 1 }],
       hilfsmittel: ws.tools || "ohne Hilfsmittel",
       seiten: [{
-        bloecke: ws.tasks.map((t) => ({
-          titel: "",
-          punkte: parseNumberDE(t.pts) || null,
-          teile: [{
+        bloecke: ws.tasks.map((t) => {
+          const teile = [{
             lbl: "",
-            text: t.text,
+            text: cleanGapSyntaxForKaTeX(t.text, mode),
             pts: parseNumberDE(t.pts) || null
-          }]
-        }))
+          }];
+          if (mode === "loesung" && String(t.sol || "").trim()) {
+            teile.push({
+              lbl: "Lösung:",
+              text: cleanGapSyntaxForKaTeX(t.sol, "loesung"),
+              pts: null
+            });
+          }
+          return {
+            titel: "",
+            punkte: parseNumberDE(t.pts) || null,
+            teile
+          };
+        })
       }]
     };
   }
@@ -799,6 +815,20 @@ ${tasksTex}
         data: {
           tex: "P(X = k) = \\binom{n}{k} \\cdot p^{k} \\cdot (1 - p)^{[[n-k]]}",
           note: "Binomialverteilung mit n Versuchen und Trefferwahrscheinlichkeit p."
+        }
+      },
+      scheitel: {
+        label: "Scheitelpunktform",
+        data: {
+          tex: "f(x) = a \\cdot (x - d)^2 + [[e]]",
+          note: "Scheitelpunkt S(d | e) ablesen."
+        }
+      },
+      diffquot: {
+        label: "Differenzenquotient",
+        data: {
+          tex: "m_s = \\frac{f(x_2) - f(x_1)}{[[x_2 - x_1]]}",
+          note: "Mittlere Änderungsrate im Intervall [x₁; x₂]."
         }
       }
     },
@@ -846,6 +876,15 @@ ${tasksTex}
           xMin: "-2", xMax: "4", step: "1", decimals: 1,
           taskHide: "alternate", borders: true
         }
+      },
+      exp: {
+        label: "Exponentialfunktion",
+        data: {
+          expr1: "2 * 1,5^x", name1: "f(x)",
+          expr2: "", name2: "g(x)",
+          xMin: "0", xMax: "5", step: "1", decimals: 2,
+          taskHide: "values", borders: true
+        }
       }
     },
     blatt: {
@@ -871,6 +910,18 @@ ${tasksTex}
           tools: "WTR, Formelsammlung",
           tasks: [
             { text: "Bestimme die Fläche unter \\(f(x) = -x^2 + 4\\) über \\([-2; 2]\\): \\(\\int_{-2}^{2} (-x^2 + 4)\\,dx\\).", sol: "\\(\\left[-\\frac{1}{3}x^3 + 4x\\right]_{-2}^{2} = \\frac{32}{3} \\approx 10{,}67\\)", pts: "5" }
+          ]
+        }
+      },
+      stochastik: {
+        label: "Stochastik: Binomial & Baum",
+        data: {
+          title: "Übungsblatt: Bernoulli-Ketten",
+          sub: "Mathematik · Sek II",
+          meta: "20 Minuten",
+          tools: "WTR",
+          tasks: [
+            { text: "Ein Würfel wird 10-mal geworfen. Berechne \\(P(X = 2) = \\binom{10}{2} \\cdot \\left(\\frac{1}{6}\\right)^2 \\cdot \\left([[\\frac{5}{6}]]\\right)^8\\).", sol: "\\(P(X = 2) \\approx 0{,}2907\\)", pts: "4" }
           ]
         }
       }
@@ -1001,11 +1052,45 @@ ${tasksTex}
   /* ========================================================================
      8. UI-Mount
      ======================================================================== */
+  function buildWtableToCoordState(wtable, mode = "aufgabe") {
+    const cleanName = (n, fallback) => String(n || fallback).replace(/\(x\)$/i, "").trim() || fallback;
+    const fns = [];
+    if (String(wtable.expr1 || "").trim()) {
+      fns.push({ name: cleanName(wtable.name1, "f"), expr: String(wtable.expr1).trim(), solutionOnly: false, style: "auto" });
+    }
+    if (String(wtable.expr2 || "").trim()) {
+      fns.push({ name: cleanName(wtable.name2, "g"), expr: String(wtable.expr2).trim(), solutionOnly: false, style: "auto" });
+    }
+    if (!fns.length) fns.push({ name: "f", expr: "0,5x^2 - 2", solutionOnly: false, style: "auto" });
+    return {
+      tab: "coord",
+      mode,
+      coord: {
+        xMin: String(wtable.xMin ?? "-5"),
+        xMax: String(wtable.xMax ?? "5"),
+        yMin: "-5",
+        yMax: "5",
+        scale: "10",
+        grid: "karo",
+        tickStep: "auto",
+        piTicks: false,
+        xLabel: "x",
+        yLabel: "y",
+        emptyGridInTask: false,
+        pointsText: "",
+        pointsSolutionOnly: true,
+        functions: fns
+      }
+    };
+  }
+
   function mountApp() {
     const root = document.getElementById("fw-app");
     if (!root) return;
 
     const state = createInitialState();
+    const isPicker = typeof location !== "undefined" && new URLSearchParams(location.search).get("picker") === "1" && !!(typeof window !== "undefined" && window.opener);
+    const activePresets = { formel: "pq", lgs: "lgs2", wtable: "parabel", blatt: "sek1" };
     const els = {
       tabs: [...root.querySelectorAll("[data-tab]")],
       modeBtns: [...root.querySelectorAll("[data-mode]")],
@@ -1016,12 +1101,7 @@ ${tasksTex}
       texOut: root.querySelector("#fw-tex-out"),
       status: root.querySelector("#fw-status"),
       btnCopyTex: root.querySelector("#fw-copy-tex"),
-      btnCopyTexInline: root.querySelector("#fw-copy-tex-inline"),
-      btnCopyWord: root.querySelector("#fw-copy-word"),
-      btnDlTex: root.querySelector("#fw-dl-tex"),
-      btnDlSvg: root.querySelector("#fw-dl-svg"),
-      btnCopyWerkstatt: root.querySelector("#fw-copy-werkstatt"),
-      btnShare: root.querySelector("#fw-share"),
+      exportSelect: root.querySelector("#fw-export-select"),
       btnPrint: root.querySelector("#fw-print")
     };
 
@@ -1030,7 +1110,7 @@ ${tasksTex}
     function setStatus(msg) {
       els.status.textContent = msg;
       clearTimeout(statusTimer);
-      if (msg) statusTimer = setTimeout(() => { els.status.textContent = ""; }, 4200);
+      if (msg) statusTimer = setTimeout(() => { els.status.textContent = ""; }, 4500);
     }
 
     async function copyPlainOrRich(text, htmlFlavor = null) {
@@ -1074,9 +1154,15 @@ ${tasksTex}
       els.modeNote.textContent = state.mode === "aufgabe"
         ? "Ansicht: Aufgabenblatt (Lösungen/Lücken verborgen)"
         : "Ansicht: Lösungsblatt (vollständig für Erwartungshorizont)";
-      if (els.btnDlSvg) els.btnDlSvg.hidden = state.tab !== "wtable";
-      if (els.btnCopyWerkstatt) {
-        els.btnCopyWerkstatt.textContent = state.tab === "blatt" ? "Werkstatt-JSON laden" : state.tab === "wtable" ? "Werkstatt-Baustein" : "Für Werkstatt kopieren";
+      if (els.btnCopyTex) {
+        els.btnCopyTex.textContent = isPicker ? "An Material-Werkstatt übergeben" : "LaTeX kopieren";
+      }
+      if (els.exportSelect) {
+        els.exportSelect.querySelectorAll("[data-only-tab]").forEach((opt) => {
+          const ok = opt.dataset.onlyTab === state.tab;
+          opt.hidden = !ok;
+          opt.disabled = !ok;
+        });
       }
     }
 
@@ -1094,9 +1180,17 @@ ${tasksTex}
 
     function makePresetButtons(tabKey) {
       const entries = Object.entries(PRESETS[tabKey]);
-      return `<div class="gw-presets">${entries.map(([k, p]) =>
-        `<button type="button" class="gw-preset" data-preset="${k}">${escXml(p.label)}</button>`
-      ).join("")}</div>`;
+      const cur = activePresets[tabKey] || "";
+      return `
+        <div class="gw-field">
+          <label for="fw-preset-select" class="gw-label-mono">Vorlage</label>
+          <select id="fw-preset-select" class="gw-select">
+            <option value="">Vorlage wählen …</option>
+            ${entries.map(([k, p]) =>
+              `<option value="${k}" ${cur === k ? "selected" : ""}>${escXml(p.label)}</option>`
+            ).join("")}
+          </select>
+        </div>`;
     }
 
     function buildPanelHtml() {
@@ -1105,17 +1199,16 @@ ${tasksTex}
         const f = state.formel;
         return `
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
             ${makePresetButtons("formel")}
           </div>
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Bausteine einfügen</span></div>
-            <div class="fw-chipbar">
-              ${SNIPPETS.map((s, idx) => `<button type="button" class="fw-chip" data-snip="${idx}">${escXml(s.label)}</button>`).join("")}
+            <div class="gw-group-head">
+              <span class="gw-label-mono">Formel &amp; Lösungsnotiz</span>
+              <select id="fw-snip-select" class="gw-select fw-snip-select" aria-label="Baustein an Cursorposition einfügen">
+                <option value="">+ Baustein …</option>
+                ${SNIPPETS.map((s, idx) => `<option value="${idx}">${escXml(s.label)}</option>`).join("")}
+              </select>
             </div>
-          </div>
-          <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Formel &amp; Lösungsnotiz</span></div>
             <div class="gw-fields">
               <div class="gw-field">
                 <label for="f-tex">Ausdruck (Teile in [[…]] werden im Aufgabenblatt zur Lücke)</label>
@@ -1134,7 +1227,6 @@ ${tasksTex}
         const g = state.lgs;
         return `
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
             ${makePresetButtons("lgs")}
           </div>
           <div class="gw-group">
@@ -1167,7 +1259,6 @@ ${tasksTex}
         const wt = state.wtable;
         return `
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
             ${makePresetButtons("wtable")}
           </div>
           <div class="gw-group">
@@ -1204,7 +1295,6 @@ ${tasksTex}
       const ws = state.blatt;
       return `
         <div class="gw-group">
-          <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
           ${makePresetButtons("blatt")}
         </div>
         <div class="gw-group">
@@ -1241,24 +1331,30 @@ ${tasksTex}
     }
 
     function bindPanelEvents() {
-      els.panel.querySelectorAll("[data-preset]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const p = PRESETS[state.tab][btn.dataset.preset];
+      const presetSel = els.panel.querySelector("#fw-preset-select");
+      if (presetSel) {
+        presetSel.addEventListener("change", () => {
+          const k = presetSel.value;
+          const p = PRESETS[state.tab]?.[k];
           if (!p) return;
+          activePresets[state.tab] = k;
           state[state.tab] = clone(p.data);
           renderPanel();
           updatePreview();
           setStatus(`Vorlage „${p.label}“ geladen.`);
         });
-      });
+      }
 
       if (state.tab === "formel") {
         const ta = els.panel.querySelector("#f-tex");
         ta.addEventListener("input", () => { state.formel.tex = ta.value; updatePreview(); });
         els.panel.querySelector("#f-note").addEventListener("input", (e) => { state.formel.note = e.target.value; updatePreview(); });
-        els.panel.querySelectorAll("[data-snip]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const ins = SNIPPETS[Number(btn.dataset.snip)].ins;
+        const snipSel = els.panel.querySelector("#fw-snip-select");
+        if (snipSel) {
+          snipSel.addEventListener("change", () => {
+            if (snipSel.value === "") return;
+            const ins = SNIPPETS[Number(snipSel.value)].ins;
+            snipSel.value = "";
             const s = ta.selectionStart ?? ta.value.length;
             const e = ta.selectionEnd ?? ta.value.length;
             ta.value = ta.value.slice(0, s) + ins + ta.value.slice(e);
@@ -1267,7 +1363,7 @@ ${tasksTex}
             ta.selectionStart = ta.selectionEnd = s + ins.length;
             updatePreview();
           });
-        });
+        }
       } else if (state.tab === "lgs") {
         const g = state.lgs;
         els.panel.querySelector("#l-size").addEventListener("change", (e) => {
@@ -1353,50 +1449,86 @@ ${tasksTex}
       const ok = await copyPlainOrRich(lastView.tex);
       setStatus(ok ? "LaTeX-Code in Zwischenablage kopiert." : "Kopieren blockiert – Text oben direkt markieren.");
     };
-    els.btnCopyTex.addEventListener("click", copyTexAction);
-    els.btnCopyTexInline.addEventListener("click", copyTexAction);
 
-    els.btnCopyWord.addEventListener("click", async () => {
+    const copyWordAction = async () => {
       if (!lastView) return;
       const ok = await copyPlainOrRich(lastView.wordClip || lastView.tex, lastView.wordClip || null);
       setStatus(ok ? "Für Word/HTML kopiert (Strg+V fügt Formel/Tabelle ein)." : "Kopieren in diesem Browser blockiert.");
-    });
+    };
 
-    els.btnDlTex.addEventListener("click", () => {
+    const dlTexAction = () => {
       if (!lastView) return;
       const body = state.tab === "blatt" ? lastView.tex : `\\documentclass[a4paper,11pt]{scrartcl}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage[ngerman]{babel}\n\\usepackage{amsmath,amssymb,booktabs}\n\\begin{document}\n${lastView.tex}\n\\end{document}\n`;
       downloadText(body, `satz-${state.tab}-${state.mode}.tex`, "application/x-tex;charset=utf-8");
       setStatus("Eigenständige .tex-Datei heruntergeladen.");
-    });
+    };
 
-    els.btnDlSvg.addEventListener("click", () => {
+    const dlSvgAction = () => {
       if (!lastView?.svg) return;
       downloadText(lastView.svg, `wertetabelle-${state.mode}.svg`, "image/svg+xml;charset=utf-8");
       setStatus("Maßstabstreues Wertetabellen-SVG geladen.");
-    });
+    };
 
-    els.btnCopyWerkstatt.addEventListener("click", async () => {
+    function buildWerkstattHandoffPacket() {
       if (state.tab === "blatt") {
-        const doc = buildMaterialWerkstattDoc(state.blatt);
-        downloadText(JSON.stringify(doc, null, 2), `${(state.blatt.title || "arbeitsblatt").replace(/[^\w\u00c0-\u024f -]/g, "").trim() || "arbeitsblatt"}.json`, "application/json;charset=utf-8");
-        setStatus("Arbeitsblatt als Werkstatt-JSON geladen (in Material-Werkstatt über „Laden“ öffnen).");
-        return;
+        return { kind: "werkstatt-doc", payload: buildMaterialWerkstattDoc(state.blatt, state.mode) };
       }
       if (state.tab === "wtable") {
         const a = renderView(state, "aufgabe");
         const l = renderView(state, "loesung");
-        const payload = JSON.stringify({ typ: "grafik-werkstatt", modus: state.mode, svg: state.mode === "loesung" ? l.svg : a.svg, aufgabe: a.svg, loesung: l.svg });
-        const ok = await copyPlainOrRich(payload);
+        return {
+          kind: "svg-baustein",
+          payload: { typ: "grafik-werkstatt", modus: state.mode, svg: state.mode === "loesung" ? l.svg : a.svg, aufgabe: a.svg, loesung: l.svg }
+        };
+      }
+      const cleanTex = state.tab === "formel" ? texToLatexOutput(state.formel.tex, state.mode) : lastView.tex.replace(/^\\\[|\\\]$/g, "").trim();
+      return { kind: "math-tex", payload: `\\( ${cleanTex} \\)` };
+    }
+
+    const copyWerkstattAction = async () => {
+      const pkt = buildWerkstattHandoffPacket();
+      if (pkt.kind === "werkstatt-doc") {
+        downloadText(JSON.stringify(pkt.payload, null, 2), `${(state.blatt.title || "arbeitsblatt").replace(/[^\w\u00c0-\u024f -]/g, "").trim() || "arbeitsblatt"}.json`, "application/json;charset=utf-8");
+        setStatus("Arbeitsblatt als Werkstatt-JSON geladen (in Material-Werkstatt über „Laden“ öffnen).");
+        return;
+      }
+      if (pkt.kind === "svg-baustein") {
+        const ok = await copyPlainOrRich(JSON.stringify(pkt.payload));
         setStatus(ok ? "Wertetabellen-Baustein kopiert – in Material-Werkstatt mit „+ Grafik“ einfügen." : "Kopieren blockiert – bitte „SVG laden“ nutzen.");
         return;
       }
-      const cleanTex = state.tab === "formel" ? texToLatexOutput(state.formel.tex, state.mode) : lastView.tex.replace(/^\\\[|\\\]$/g, "").trim();
-      const snippet = `\\( ${cleanTex} \\)`;
-      const ok = await copyPlainOrRich(snippet);
+      const ok = await copyPlainOrRich(pkt.payload);
       setStatus(ok ? "Als \\( … \\)-Ausdruck für die Material-Werkstatt kopiert." : "Kopieren blockiert.");
-    });
+    };
 
-    els.btnShare.addEventListener("click", async () => {
+    const handoffWerkstattAction = async () => {
+      const pkt = buildWerkstattHandoffPacket();
+      if (window.opener && !window.opener.closed) {
+        try {
+          window.opener.postMessage({ source: "gw-fw-handoff", kind: pkt.kind, payload: pkt.payload }, "*");
+          setStatus("Direkt an das geöffnete Material-Werkstatt-Fenster übergeben.");
+          return;
+        } catch { /* Fallback unten */ }
+      }
+      if (location.protocol === "file:") {
+        try {
+          localStorage.setItem("material-werkstatt-eingang-v1", JSON.stringify({ ...pkt, ts: Date.now() }));
+          window.open("../material-werkstatt/werkstatt.html#eingang", "material-werkstatt");
+          setStatus("An die lokale Material-Werkstatt übergeben.");
+          return;
+        } catch { /* Fallback unten */ }
+      }
+      await copyWerkstattAction();
+    };
+
+    const handoffGraphAction = () => {
+      const target = buildWtableToCoordState(state.wtable, state.mode);
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(target))));
+      window.open(`grafik-werkstatt.html#s=${encoded}`, "_blank", "noopener");
+      setStatus("Wertetabelle in der Grafik-Werkstatt als Funktionsgraph geöffnet.");
+    };
+
+    const shareAction = async () => {
       try {
         const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
         const url = `${location.origin === "null" ? location.href.split("#")[0] : location.origin + location.pathname}#s=${encoded}`;
@@ -1406,9 +1538,32 @@ ${tasksTex}
       } catch {
         setStatus("Link konnte nicht erzeugt werden.");
       }
-    });
+    };
 
-    els.btnPrint.addEventListener("click", () => window.print());
+    if (els.btnCopyTex) {
+      els.btnCopyTex.addEventListener("click", () => {
+        if (isPicker) handoffWerkstattAction();
+        else copyTexAction();
+      });
+    }
+
+    if (els.exportSelect) {
+      els.exportSelect.addEventListener("change", () => {
+        const act = els.exportSelect.value;
+        els.exportSelect.value = "";
+        switch (act) {
+          case "copy-word": copyWordAction(); break;
+          case "dl-tex": dlTexAction(); break;
+          case "dl-svg": dlSvgAction(); break;
+          case "handoff-werkstatt": handoffWerkstattAction(); break;
+          case "copy-werkstatt": copyWerkstattAction(); break;
+          case "handoff-graph": handoffGraphAction(); break;
+          case "share": shareAction(); break;
+        }
+      });
+    }
+
+    if (els.btnPrint) els.btnPrint.addEventListener("click", () => window.print());
 
     updateTopBar();
     renderPanel();
@@ -1423,6 +1578,7 @@ ${tasksTex}
     buildValueTable,
     buildWorksheetTex,
     buildMaterialWerkstattDoc,
+    buildWtableToCoordState,
     PRESETS
   };
 

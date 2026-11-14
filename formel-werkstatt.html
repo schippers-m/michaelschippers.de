@@ -17,8 +17,8 @@
 <link rel="canonical" href="https://michaelschippers.de/formel-werkstatt.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css?v=24">
-<link rel="stylesheet" href="grafik-werkstatt.css?v=1">
-<link rel="stylesheet" href="formel-werkstatt.css?v=2">
+<link rel="stylesheet" href="grafik-werkstatt.css?v=2">
+<link rel="stylesheet" href="formel-werkstatt.css?v=3">
 </head>
 <body>
 
@@ -82,21 +82,27 @@
 
         <div id="fw-paper" class="gw-paper" aria-label="Satzvorschau"></div>
 
-        <div class="fw-codebox" aria-label="Erzeugter LaTeX-Quelltext">
-          <div class="fw-codebox-head">
-            <span class="gw-label-mono">LaTeX-Quelltext</span>
-            <button type="button" id="fw-copy-tex-inline" class="gw-mini-btn">LaTeX kopieren</button>
-          </div>
+        <details class="fw-codebox" aria-label="Erzeugter LaTeX-Quelltext">
+          <summary>LaTeX-Quelltext</summary>
           <pre id="fw-tex-out"></pre>
-        </div>
+        </details>
 
         <div class="gw-exportbar">
           <button type="button" id="fw-copy-tex" class="gw-btn gw-btn-primary">LaTeX kopieren</button>
-          <button type="button" id="fw-copy-word" class="gw-btn" title="Kopiert MathML/HTML direkt für Strg+V in Word oder HTML">Für Word kopieren</button>
-          <button type="button" id="fw-dl-tex" class="gw-btn">.tex-Datei laden</button>
-          <button type="button" id="fw-dl-svg" class="gw-btn" hidden>SVG laden</button>
-          <button type="button" id="fw-copy-werkstatt" class="gw-btn" title="Kopiert Aufgaben- und Lösungsbaustein für die Material-Werkstatt">Für Werkstatt kopieren</button>
-          <button type="button" id="fw-share" class="gw-btn">Link kopieren</button>
+          <select id="fw-export-select" class="gw-select gw-export-select" aria-label="Exportieren oder übergeben">
+            <option value="">Weitere Exporte …</option>
+            <optgroup label="Word, LaTeX &amp; Grafik">
+              <option value="copy-word">Für Word / HTML kopieren (MathML)</option>
+              <option value="dl-tex">.tex-Datei laden</option>
+              <option value="dl-svg" data-only-tab="wtable">Wertetabellen-SVG laden</option>
+            </optgroup>
+            <optgroup label="Material-Werkstatt &amp; Teilen">
+              <option value="handoff-werkstatt">In Material-Werkstatt übergeben ↗</option>
+              <option value="copy-werkstatt">Werkstatt-Baustein / JSON kopieren</option>
+              <option value="handoff-graph" data-only-tab="wtable">Als Funktionsgraph öffnen ↗</option>
+              <option value="share">Zustands-Link kopieren</option>
+            </optgroup>
+          </select>
           <button type="button" id="fw-print" class="gw-btn">Drucken</button>
         </div>
 
@@ -142,6 +148,6 @@
 </footer>
 
 <script src="app.js?v=6"></script>
-<script defer src="formel-werkstatt.js?v=2"></script>
+<script defer src="formel-werkstatt.js?v=3"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css?v=24">
-<link rel="stylesheet" href="grafik-werkstatt.css?v=1">
+<link rel="stylesheet" href="grafik-werkstatt.css?v=2">
 </head>
 <body>
 
@@ -93,12 +93,22 @@
 
         <div class="gw-exportbar">
           <button type="button" id="gw-copy-png" class="gw-btn gw-btn-primary">PNG kopieren (300 DPI)</button>
-          <button type="button" id="gw-dl-png" class="gw-btn">PNG laden (cm-genau)</button>
-          <button type="button" id="gw-dl-docx" class="gw-btn" title="Word-Dokument mit cm-genau eingebetteter 300-DPI-Grafik">Word (.docx)</button>
-          <button type="button" id="gw-dl-svg" class="gw-btn">SVG laden</button>
-          <button type="button" id="gw-dl-pair" class="gw-btn">Aufgabe + Lösung</button>
-          <button type="button" id="gw-copy-werkstatt" class="gw-btn" title="Kopiert Aufgaben- und Lösungs-SVG für die Material-Werkstatt">Werkstatt-Baustein</button>
-          <button type="button" id="gw-share" class="gw-btn">Link kopieren</button>
+          <select id="gw-export-select" class="gw-select gw-export-select" aria-label="Exportieren oder übergeben">
+            <option value="">Weitere Exporte …</option>
+            <optgroup label="Herunterladen &amp; Kopieren">
+              <option value="copy-png">300-DPI-PNG kopieren</option>
+              <option value="dl-png">300-DPI-PNG laden (cm-genau)</option>
+              <option value="dl-docx">Word-Dokument (.docx, cm-genau)</option>
+              <option value="dl-svg">SVG laden (aktuell)</option>
+              <option value="dl-pair">Aufgaben- &amp; Lösungs-SVG (beide)</option>
+            </optgroup>
+            <optgroup label="Material-Werkstatt &amp; Teilen">
+              <option value="handoff-werkstatt">In Material-Werkstatt übergeben ↗</option>
+              <option value="copy-werkstatt">Werkstatt-Baustein kopieren</option>
+              <option value="handoff-wtable" data-only-tab="coord">Als Wertetabelle öffnen ↗</option>
+              <option value="share">Zustands-Link kopieren</option>
+            </optgroup>
+          </select>
           <button type="button" id="gw-print" class="gw-btn">Drucken</button>
         </div>
 
@@ -149,6 +159,6 @@
 </footer>
 
 <script src="app.js?v=6"></script>
-<script defer src="grafik-werkstatt.js?v=1"></script>
+<script defer src="grafik-werkstatt.js?v=2"></script>
 </body>
 </html>

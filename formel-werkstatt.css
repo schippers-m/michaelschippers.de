@@ -203,18 +203,55 @@
   font-weight: 600;
 }
 
+.fw-snip-select {
+  width: auto;
+  min-width: 11.5rem;
+  min-height: 32px;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: .05em;
+  color: var(--lead);
+}
+
 /* Ausklappbare LaTeX-Codebox unter dem Papier */
 .fw-codebox {
   border: 1px solid var(--rule);
   background: var(--ink-raised);
-  padding: 0.85rem 1rem;
+  padding: 0.65rem 0.95rem;
 }
 
-.fw-codebox-head {
+.fw-codebox summary {
+  cursor: pointer;
+  list-style: none;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.fw-codebox summary::-webkit-details-marker {
+  display: none;
+}
+
+.fw-codebox summary::after {
+  content: "+";
+  font-size: 0.95rem;
+  color: var(--lead);
+}
+
+.fw-codebox[open] summary {
+  margin-bottom: 0.55rem;
+  color: var(--white);
+}
+
+.fw-codebox[open] summary::after {
+  content: "−";
 }
 
 .fw-codebox pre {

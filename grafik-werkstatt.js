@@ -2833,11 +2833,45 @@
     }
   }
 
+  function buildCoordToWtableState(coord, mode = "aufgabe") {
+    const active = (coord.functions || []).filter(f => f && String(f.expr || "").trim());
+    const f1 = active[0] || { name: "f", expr: "0,5x^2 - 2" };
+    const f2 = active[1] || null;
+    const rawStep = String(coord.tickStep || "1").trim();
+    const step = rawStep === "auto" || !rawStep ? "1" : rawStep;
+    const fmtName = (n, fallback) => {
+      const s = String(n || fallback).trim();
+      return s.includes("(") ? s : `${s}(x)`;
+    };
+    return {
+      tab: "wtable",
+      mode,
+      wtable: {
+        expr1: String(f1.expr || "").trim(),
+        name1: fmtName(f1.name, "f"),
+        expr2: f2 ? String(f2.expr || "").trim() : "",
+        name2: f2 ? fmtName(f2.name, "g") : "g(x)",
+        xMin: String(coord.xMin ?? "-3"),
+        xMax: String(coord.xMax ?? "3"),
+        step,
+        decimals: 1,
+        taskHide: "values",
+        borders: true
+      }
+    };
+  }
+
   function mountApp() {
     const root = document.getElementById("gw-app");
     if (!root) return;
 
     const state = createInitialState();
+    const isPicker = typeof location !== "undefined" && new URLSearchParams(location.search).get("picker") === "1" && !!(typeof window !== "undefined" && window.opener);
+    const activePresets = {
+      coord: "standard", tree: "urne", table: "umfrage",
+      numberline: "brueche", boxplot: "klasse", geometry: "quader", dist: "normal_sigma"
+    };
+
     const els = {
       tabs: [...root.querySelectorAll("[data-tab]")],
       modeBtns: [...root.querySelectorAll("[data-mode]")],
@@ -2847,13 +2881,8 @@
       dims: root.querySelector("#gw-dims"),
       modeNote: root.querySelector("#gw-mode-note"),
       status: root.querySelector("#gw-status"),
-      btnCopyPng: root.querySelector("#gw-copy-png"),
-      btnDlPng: root.querySelector("#gw-dl-png"),
-      btnDlDocx: root.querySelector("#gw-dl-docx"),
-      btnDlSvg: root.querySelector("#gw-dl-svg"),
-      btnDlPair: root.querySelector("#gw-dl-pair"),
-      btnCopyWerkstatt: root.querySelector("#gw-copy-werkstatt"),
-      btnShare: root.querySelector("#gw-share"),
+      btnPrimary: root.querySelector("#gw-copy-png"),
+      exportSelect: root.querySelector("#gw-export-select"),
       btnPrint: root.querySelector("#gw-print")
     };
 
@@ -2863,8 +2892,12 @@
       els.status.textContent = msg;
       clearTimeout(statusTimer);
       if (msg) {
-        statusTimer = setTimeout(() => { els.status.textContent = ""; }, 4000);
+        statusTimer = setTimeout(() => { els.status.textContent = ""; }, 4500);
       }
+    }
+
+    function canClipboardPng() {
+      return Boolean(window.isSecureContext && navigator.clipboard?.write && typeof ClipboardItem !== "undefined");
     }
 
     function updateTopBar() {
@@ -2874,6 +2907,18 @@
       els.modeNote.textContent = state.mode === "aufgabe"
         ? "Ansicht: Aufgabenblatt (Lösungen/Lücken ausgeblendet)"
         : "Ansicht: Lösungsblatt (vollständig für Erwartungshorizont)";
+      if (els.btnPrimary) {
+        if (isPicker) els.btnPrimary.textContent = "An Material-Werkstatt übergeben";
+        else if (!canClipboardPng()) els.btnPrimary.textContent = "300-DPI-PNG laden (cm-genau)";
+        else els.btnPrimary.textContent = "PNG kopieren (300 DPI)";
+      }
+      if (els.exportSelect) {
+        els.exportSelect.querySelectorAll("[data-only-tab]").forEach((opt) => {
+          const ok = opt.dataset.onlyTab === state.tab;
+          opt.hidden = !ok;
+          opt.disabled = !ok;
+        });
+      }
     }
 
     function updatePreview() {
@@ -2894,9 +2939,17 @@
 
     function makePresetButtons(tabKey) {
       const entries = Object.entries(PRESETS[tabKey]);
-      return `<div class="gw-presets">${entries.map(([k, p]) =>
-        `<button type="button" class="gw-preset" data-preset="${k}">${escXml(p.label)}</button>`
-      ).join("")}</div>`;
+      const cur = activePresets[tabKey] || "";
+      return `
+        <div class="gw-field">
+          <label for="gw-preset-select" class="gw-label-mono">Vorlage</label>
+          <select id="gw-preset-select" class="gw-select">
+            <option value="">Vorlage wählen …</option>
+            ${entries.map(([k, p]) =>
+              `<option value="${k}" ${cur === k ? "selected" : ""}>${escXml(p.label)}</option>`
+            ).join("")}
+          </select>
+        </div>`;
     }
 
     /* ---------- Steuer-Panels je Grafiktyp ---------- */
@@ -3454,17 +3507,20 @@
     }
 
     function bindPanelEvents() {
-      // Vorlagen
-      els.panel.querySelectorAll("[data-preset]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const p = PRESETS[state.tab][btn.dataset.preset];
+      // Vorlagen (Dropdown)
+      const presetSel = els.panel.querySelector("#gw-preset-select");
+      if (presetSel) {
+        presetSel.addEventListener("change", () => {
+          const k = presetSel.value;
+          const p = PRESETS[state.tab]?.[k];
           if (!p) return;
+          activePresets[state.tab] = k;
           state[state.tab] = clone(p.data);
           renderPanel();
           updatePreview();
           setStatus(`Vorlage „${p.label}“ geladen.`);
         });
-      });
+      }
 
       if (state.tab === "coord") {
         const c = state.coord;
@@ -3777,21 +3833,48 @@
       });
     });
 
-    // Export-Aktionen
-    els.btnCopyPng.addEventListener("click", () => {
+    async function copyPlainText(text) {
+      if (navigator.clipboard?.writeText) {
+        try { await navigator.clipboard.writeText(text); return true; } catch { /* Fallback */ }
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return ok;
+      } catch { return false; }
+    }
+
+    function buildWerkstattPayload() {
+      const a = renderGraphic(state, "aufgabe");
+      const l = renderGraphic(state, "loesung");
+      return {
+        typ: "grafik-werkstatt",
+        modus: state.mode,
+        svg: state.mode === "loesung" ? l.svg : a.svg,
+        aufgabe: a.svg,
+        loesung: l.svg
+      };
+    }
+
+    function actCopyPng() {
       if (!lastRender) return;
-      if (!window.isSecureContext || !navigator.clipboard?.write || typeof ClipboardItem === "undefined") {
-        setStatus("Zwischenablage im lokalen Dateimodus nicht verfügbar – bitte „PNG laden (300 DPI)“ nutzen.");
+      if (!canClipboardPng()) {
+        setStatus("Zwischenablage im lokalen Dateimodus nicht verfügbar – nutze „300-DPI-PNG laden“.");
         return;
       }
-      // Synchrones ClipboardItem-Promise (wichtig für Safari!)
       const pngPromise = svgStringTo300DpiPngBlob(lastRender.svg, lastRender.wMm, lastRender.hMm, 300);
       navigator.clipboard.write([new ClipboardItem({ "image/png": pngPromise })])
         .then(() => setStatus("300-DPI-PNG in Zwischenablage kopiert (Strg+V in Word/PowerPoint)."))
-        .catch(() => setStatus("Kopieren blockiert – bitte „PNG laden (300 DPI)“ nutzen."));
-    });
+        .catch(() => setStatus("Kopieren blockiert – bitte „300-DPI-PNG laden“ nutzen."));
+    }
 
-    els.btnDlPng.addEventListener("click", async () => {
+    async function actDlPng() {
       if (!lastRender) return;
       try {
         const blob = await svgStringTo300DpiPngBlob(lastRender.svg, lastRender.wMm, lastRender.hMm, 300);
@@ -3800,32 +3883,30 @@
       } catch {
         setStatus("PNG-Export in diesem Browser fehlgeschlagen.");
       }
-    });
-
-    if (els.btnDlDocx) {
-      els.btnDlDocx.addEventListener("click", async () => {
-        if (!lastRender) return;
-        try {
-          const pngBlob = await svgStringTo300DpiPngBlob(lastRender.svg, lastRender.wMm, lastRender.hMm, 300);
-          const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
-          const docxBytes = buildDocxFromPngBytes(pngBytes, lastRender.wMm, lastRender.hMm, `grafik-${state.tab}`);
-          const blob = new Blob([docxBytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-          triggerDownload(blob, `grafik-${state.tab}-${state.mode}.docx`);
-          setStatus(`Word-Dokument (.docx) mit exakter Größe (${Math.round(lastRender.wMm)} × ${Math.round(lastRender.hMm)} mm) geladen.`);
-        } catch {
-          setStatus("Word-Export in diesem Browser fehlgeschlagen.");
-        }
-      });
     }
 
-    els.btnDlSvg.addEventListener("click", () => {
+    async function actDlDocx() {
+      if (!lastRender) return;
+      try {
+        const pngBlob = await svgStringTo300DpiPngBlob(lastRender.svg, lastRender.wMm, lastRender.hMm, 300);
+        const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+        const docxBytes = buildDocxFromPngBytes(pngBytes, lastRender.wMm, lastRender.hMm, `grafik-${state.tab}`);
+        const blob = new Blob([docxBytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+        triggerDownload(blob, `grafik-${state.tab}-${state.mode}.docx`);
+        setStatus(`Word-Dokument (.docx) mit exakter Größe (${Math.round(lastRender.wMm)} × ${Math.round(lastRender.hMm)} mm) geladen.`);
+      } catch {
+        setStatus("Word-Export in diesem Browser fehlgeschlagen.");
+      }
+    }
+
+    function actDlSvg() {
       if (!lastRender) return;
       const blob = new Blob([lastRender.svg], { type: "image/svg+xml;charset=utf-8" });
       triggerDownload(blob, `grafik-${state.tab}-${state.mode}.svg`);
-      setStatus("Maßstabstreues SVG geladen (für Word, LibreOffice, Inkscape, Materialwerkstatt).");
-    });
+      setStatus("Maßstabstreues SVG geladen (für Word, LibreOffice, Inkscape, Material-Werkstatt).");
+    }
 
-    els.btnDlPair.addEventListener("click", () => {
+    function actDlPair() {
       const a = renderGraphic(state, "aufgabe");
       const l = renderGraphic(state, "loesung");
       triggerDownload(new Blob([a.svg], { type: "image/svg+xml;charset=utf-8" }), `grafik-${state.tab}-aufgabe.svg`);
@@ -3833,66 +3914,93 @@
         triggerDownload(new Blob([l.svg], { type: "image/svg+xml;charset=utf-8" }), `grafik-${state.tab}-loesung.svg`);
       }, 200);
       setStatus("Beide Varianten geladen: Aufgabenblatt-SVG und Lösungsblatt-SVG.");
-    });
-
-    if (els.btnCopyWerkstatt) {
-      els.btnCopyWerkstatt.addEventListener("click", async () => {
-        const a = renderGraphic(state, "aufgabe");
-        const l = renderGraphic(state, "loesung");
-        const payload = JSON.stringify({
-          typ: "grafik-werkstatt",
-          modus: state.mode,
-          svg: state.mode === "loesung" ? l.svg : a.svg,
-          aufgabe: a.svg,
-          loesung: l.svg
-        });
-        let copied = false;
-        if (navigator.clipboard?.writeText) {
-          try {
-            await navigator.clipboard.writeText(payload);
-            copied = true;
-          } catch { /* Fallback unten */ }
-        }
-        if (!copied) {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = payload;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            copied = document.execCommand("copy");
-            ta.remove();
-          } catch { copied = false; }
-        }
-        if (copied) {
-          setStatus("Werkstatt-Baustein (Aufgabe + Lösung) kopiert – in Material-Werkstatt mit „+ Grafik“ einfügen.");
-        } else {
-          triggerDownload(new Blob([payload], { type: "application/json;charset=utf-8" }), `grafik-${state.tab}-werkstatt.json`);
-          setStatus("Zwischenablage blockiert – Werkstatt-Baustein als JSON geladen.");
-        }
-      });
     }
 
-    els.btnShare.addEventListener("click", () => {
+    async function actCopyWerkstatt() {
+      const payload = buildWerkstattPayload();
+      const jsonStr = JSON.stringify(payload);
+      if (await copyPlainText(jsonStr)) {
+        setStatus("Werkstatt-Baustein (Aufgabe + Lösung) kopiert – in Material-Werkstatt mit „+ Grafik“ einfügen.");
+      } else {
+        triggerDownload(new Blob([jsonStr], { type: "application/json;charset=utf-8" }), `grafik-${state.tab}-werkstatt.json`);
+        setStatus("Zwischenablage blockiert – Werkstatt-Baustein als JSON geladen.");
+      }
+    }
+
+    async function actHandoffWerkstatt() {
+      const payload = buildWerkstattPayload();
+      if (window.opener && !window.opener.closed) {
+        try {
+          window.opener.postMessage({ source: "gw-fw-handoff", kind: "svg-baustein", payload }, "*");
+          setStatus("Grafik direkt an das geöffnete Material-Werkstatt-Fenster übergeben.");
+          return;
+        } catch { /* Fallback unten */ }
+      }
+      if (location.protocol === "file:") {
+        try {
+          localStorage.setItem("material-werkstatt-eingang-v1", JSON.stringify({ kind: "svg-baustein", payload, ts: Date.now() }));
+          window.open("../material-werkstatt/werkstatt.html#eingang", "material-werkstatt");
+          setStatus("Grafik an die lokale Material-Werkstatt übergeben.");
+          return;
+        } catch { /* Fallback auf Zwischenablage */ }
+      }
+      const ok = await copyPlainText(JSON.stringify(payload));
+      setStatus(ok
+        ? "Baustein in Zwischenablage kopiert – in Material-Werkstatt unter „+ Grafik“ einfügen (1-Klick-Rückgabe: dort „Grafik-Werkstatt ↗“ öffnen)."
+        : "Baustein als JSON geladen – in Material-Werkstatt unter „+ Grafik“ importieren.");
+      if (!ok) {
+        triggerDownload(new Blob([JSON.stringify(payload)], { type: "application/json;charset=utf-8" }), `grafik-${state.tab}-werkstatt.json`);
+      }
+    }
+
+    function actHandoffWtable() {
+      const target = buildCoordToWtableState(state.coord, state.mode);
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(target))));
+      window.open(`formel-werkstatt.html#s=${encoded}`, "_blank", "noopener");
+      setStatus("Funktionen in der Formel- & Satzwerkstatt als Wertetabelle geöffnet.");
+    }
+
+    async function actShare() {
       try {
         const json = JSON.stringify(state);
         const encoded = btoa(unescape(encodeURIComponent(json)));
         const url = `${location.origin === "null" ? location.href.split("#")[0] : location.origin + location.pathname}#s=${encoded}`;
         history.replaceState(null, "", `#s=${encoded}`);
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(url)
-            .then(() => setStatus("Zustands-Link kopiert (für späteres Weiterbearbeiten)."))
-            .catch(() => setStatus("Zustand in Adresszeile gespeichert."));
-        } else {
-          setStatus("Zustand in Adresszeile gespeichert.");
-        }
+        const ok = await copyPlainText(url);
+        setStatus(ok ? "Zustands-Link kopiert (für späteres Weiterbearbeiten)." : "Zustand in Adresszeile gespeichert.");
       } catch {
         setStatus("Link konnte nicht erzeugt werden.");
       }
-    });
+    }
 
-    els.btnPrint.addEventListener("click", () => window.print());
+    // Export-Aktionen
+    if (els.btnPrimary) {
+      els.btnPrimary.addEventListener("click", () => {
+        if (isPicker) actHandoffWerkstatt();
+        else if (!canClipboardPng()) actDlPng();
+        else actCopyPng();
+      });
+    }
+
+    if (els.exportSelect) {
+      els.exportSelect.addEventListener("change", () => {
+        const act = els.exportSelect.value;
+        els.exportSelect.value = "";
+        switch (act) {
+          case "copy-png": actCopyPng(); break;
+          case "dl-png": actDlPng(); break;
+          case "dl-docx": actDlDocx(); break;
+          case "dl-svg": actDlSvg(); break;
+          case "dl-pair": actDlPair(); break;
+          case "handoff-werkstatt": actHandoffWerkstatt(); break;
+          case "copy-werkstatt": actCopyWerkstatt(); break;
+          case "handoff-wtable": actHandoffWtable(); break;
+          case "share": actShare(); break;
+        }
+      });
+    }
+
+    if (els.btnPrint) els.btnPrint.addEventListener("click", () => window.print());
 
     updateTopBar();
     renderPanel();
@@ -3920,6 +4028,7 @@
     normalCdf,
     binomialPmfAll,
     buildDocxFromPngBytes,
+    buildCoordToWtableState,
     PRESETS
   };
 
