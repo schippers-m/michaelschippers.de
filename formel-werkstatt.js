@@ -1,4 +1,4 @@
-/*! Formel- & Satzwerkstatt — client-side, ohne externe Abhängigkeiten */
+/*! Formel-Werkstatt — client-side, ohne externe Abhängigkeiten */
 (() => {
   "use strict";
 
@@ -197,7 +197,9 @@
     approx: "≈", equiv: "≡", to: "→", rightarrow: "→",
     Rightarrow: "⇒", Leftarrow: "⇐", Leftrightarrow: "⇔",
     in: "∈", notin: "∉", subset: "⊂", subseteq: "⊆",
-    infty: "∞", degree: "°", partial: "∂", forall: "∀", exists: "∃"
+    infty: "∞", degree: "°", partial: "∂", forall: "∀", exists: "∃",
+    setminus: "∖", emptyset: "∅", varnothing: "∅", cup: "∪", cap: "∩", mid: "∣",
+    ldots: "…", cdots: "⋯", perp: "⊥", parallel: "∥", angle: "∠"
   };
   const TEXT_OPS = new Set(["sin", "cos", "tan", "ln", "log", "exp", "lim", "max", "min", "det", "gcd", "kgV", "ggT"]);
   const BIG_OPS = { int: "∫", sum: "∑", prod: "∏", lim: "lim" };
@@ -397,7 +399,7 @@
         }
         if (c === "text" || c === "mathrm" || c === "operatorname") {
           const tks = readBracedTokens();
-          return `<mtext>${escXml(tokensToText(tks))}</mtext>`;
+          return `<mtext>${escXml(tokensToText(tks)).replace(/^ +| +$/g, (sp) => "&#160;".repeat(sp.length))}</mtext>`;
         }
         if (c === "mathbb") {
           const tks = readBracedTokens();
@@ -755,7 +757,7 @@ ${tasksTex}
       typ: "arbeitsblatt",
       tag: mode === "loesung" ? "Lösungsblatt" : "Arbeitsblatt",
       kopf: {
-        schule: "IGS DELMENHORST",
+        schule: "",
         sub: ws.sub || "Mathematik",
         kicker: "Mathematik",
         titel: ws.title || "Arbeitsblatt",
@@ -1328,7 +1330,7 @@ ${tasksTex}
         </div>
         <div class="gw-group">
           <div class="gw-group-head">
-            <span class="gw-label-mono">Aufgaben (LaTeX in \( … \))</span>
+            <span class="gw-label-mono">Aufgaben (LaTeX in \\( … \\))</span>
             <button type="button" id="b-add-task" class="gw-mini-btn" ${ws.tasks.length >= 6 ? "disabled" : ""}>+ Aufgabe</button>
           </div>
           <div class="gw-fn-list">
@@ -1553,7 +1555,7 @@ ${tasksTex}
         const url = `${location.origin === "null" ? location.href.split("#")[0] : location.origin + location.pathname}#s=${encoded}`;
         history.replaceState(null, "", `#s=${encoded}`);
         const ok = await copyPlainOrRich(url);
-        setStatus(ok ? "Zustands-Link kopiert." : "Zustand in Adresszeile gespeichert.");
+        setStatus(ok ? "Link mit diesem Stand kopiert. Wer ihn öffnet, sieht genau diesen Stand." : "Stand in der Adresszeile gespeichert; Adresse kopieren oder als Lesezeichen sichern.");
       } catch {
         setStatus("Link konnte nicht erzeugt werden.");
       }

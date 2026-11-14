@@ -274,7 +274,7 @@
           return `<mspace width="1em"/>`;
         }
         if (c === "text" || c === "mathrm" || c === "operatorname") {
-          return `<mtext>${escXml(tokensToText(readBracedTokens()))}</mtext>`;
+          return `<mtext>${escXml(tokensToText(readBracedTokens())).replace(/^ +| +$/g, (sp) => "&#160;".repeat(sp.length))}</mtext>`;
         }
         if (c === "mathbb") {
           const tks = readBracedTokens();
@@ -591,30 +591,30 @@
           {
             title: "Fahrrad-Rabatt",
             pts: "4",
-            text: "Ein Fahrrad, das im Frühjahr noch \\(480\\text{ €}\\) gekostet hat, wird im Herbst um \\(20\\%\\) günstiger angeboten, bevor beim Kauf im Laden zusätzlich ein Barzahlungsrabatt von \\(15\\text{ €}\\) abgezogen wird. Findest du heraus, wie viel das Fahrrad am Ende kostet?",
+            text: "Ein Fahrrad, das im Frühjahr noch 480 € gekostet hat, wird im Herbst um 20 % günstiger angeboten, bevor beim Kauf im Laden zusätzlich ein Barzahlungsrabatt von 15 € abgezogen wird. Findest du heraus, wie viel das Fahrrad am Ende kostet?",
             subtasks: [
               "Berechne zuerst den Preis nach den 20 % Rabatt.",
               "Ziehe danach den Barzahlungsrabatt von 15 € ab."
             ],
-            example: "Beispiel: \\(300\\text{ €}\\) werden um \\(10\\%\\) günstiger → \\(300 \\cdot 0{,}90 = 270\\text{ €}\\).",
-            given: "Alter Preis: \\(480\\text{ €}\\), Rabatt: \\(20\\%\\), Abzug: \\(15\\text{ €}\\)",
-            wanted: "Endpreis in \\(\\text{€}\\)",
+            example: "Beispiel: 300 € werden um 10 % günstiger → \\(300 \\cdot 0{,}90 = 270\\) €.",
+            given: "Alter Preis: 480 €, Rabatt: 20 %, Abzug: 15 €",
+            wanted: "Endpreis in €",
             vocab: "",
             answerStart: "Das Fahrrad kostet am Ende ______ €.",
-            sol: "Zwischenpreis: \\(480 \\cdot 0{,}80 = 384\\text{ €}\\). Endpreis: \\(384 - 15 = 369\\text{ €}\\).",
+            sol: "Zwischenpreis: \\(480 \\cdot 0{,}80 = 384\\) €. Endpreis: \\(384 - 15 = 369\\) €.",
             space: "karo",
             spaceMm: 35
           },
           {
             title: "Mitglieder im Sportverein",
             pts: "4",
-            text: "Im letzten Jahr hatte der Sportverein \\(250\\) Mitglieder, und nachdem neue Angebote geschaffen wurden, stieg die Zahl um \\(12\\%\\), wobei mindestens \\(30\\) Jugendliche neu eingetreten sein sollen. Prüfe, ob diese Aussage stimmt.",
+            text: "Im letzten Jahr hatte der Sportverein 250 Mitglieder, und nachdem neue Angebote geschaffen wurden, stieg die Zahl um 12 %, wobei mindestens 30 Jugendliche neu eingetreten sein sollen. Prüfe, ob diese Aussage stimmt.",
             subtasks: [
               "Berechne die Anzahl der neuen Mitglieder (12 % von 250).",
               "Prüfe: Ist das Ergebnis mindestens 30?"
             ],
             example: "",
-            given: "Mitglieder vorher: \\(250\\), Anstieg: \\(12\\%\\)",
+            given: "Mitglieder vorher: 250, Anstieg: 12 %",
             wanted: "Anzahl neuer Mitglieder; Prüfung der Aussage",
             vocab: "",
             answerStart: "Die Aussage stimmt / stimmt nicht, weil ______.",
@@ -656,8 +656,8 @@
             pts: "4",
             text: "Löse die Gleichung: \\(\\frac{2}{3}x - 4 = 8\\).",
             subtasks: [
-              "Addiere auf beiden Seiten \\(4\\).",
-              "Multipliziere beide Seiten mit \\(3\\) und teile durch \\(2\\)."
+              "Addiere auf beiden Seiten 4.",
+              "Multipliziere beide Seiten mit 3 und teile durch 2."
             ],
             example: "",
             given: "Gleichung \\(\\frac{2}{3}x - 4 = 8\\)",
@@ -710,17 +710,17 @@
           {
             title: "Einkauf für das Klassenfest",
             pts: "4",
-            text: "Für \\(5\\) Flaschen Apfelsaft werden an der Kasse insgesamt \\(7{,}50\\text{ €}\\) bezahlt. Berechne, wie viel \\(8\\) Flaschen kosten, wenn jede Flasche denselben Preis hat.",
+            text: "Für 5 Flaschen Apfelsaft werden an der Kasse insgesamt 7,50 € bezahlt. Berechne, wie viel 8 Flaschen kosten, wenn jede Flasche denselben Preis hat.",
             subtasks: [
               "Berechne den Preis für 1 Flasche (durch 5 teilen).",
               "Berechne den Preis für 8 Flaschen (mal 8 nehmen)."
             ],
-            example: "Muster: \\(3\\text{ Hefte} \\to 4{,}50\\text{ €} \\Rightarrow 1\\text{ Heft} \\to 1{,}50\\text{ €} \\Rightarrow 4\\text{ Hefte} \\to 6{,}00\\text{ €}\\).",
-            given: "\\(5\\) Flaschen kosten \\(7{,}50\\text{ €}\\)",
-            wanted: "Preis für \\(8\\) Flaschen",
+            example: "Muster: \\(3\\text{ Hefte} \\to 4{,}50\\text{ €} \\Rightarrow 1\\text{ Heft} \\to 1{,}50\\text{ €} \\Rightarrow 4\\text{ Hefte} \\to 6{,}00\\) €.",
+            given: "5 Flaschen kosten 7,50 €",
+            wanted: "Preis für 8 Flaschen",
             vocab: "proportional = doppelte Menge bedeutet doppelter Preis",
             answerStart: "8 Flaschen kosten ______ €.",
-            sol: "\\(1\\) Flasche: \\(7{,}50 : 5 = 1{,}50\\text{ €}\\). \\(8\\) Flaschen: \\(8 \\cdot 1{,}50 = 12{,}00\\text{ €}\\).",
+            sol: "1 Flasche: \\(7{,}50 : 5 = 1{,}50\\) €. 8 Flaschen: \\(8 \\cdot 1{,}50 = 12{,}00\\) €.",
             space: "karo",
             spaceMm: 35
           }
@@ -1091,11 +1091,11 @@
 
     return {
       typ: "arbeitsblatt",
-      tag: `${mode === "loesung" ? "Lösungen" : "Arbeitsblatt"} · ${prof.id.toUpperCase()}`,
+      tag: mode === "loesung" ? "Lösungen" : "Arbeitsblatt",
       kopf: {
-        schule: "IGS DELMENHORST",
+        schule: "",
         sub: sheet.sub || "Mathematik",
-        kicker: `Mathematik · Fassung: ${prof.label}`,
+        kicker: "Mathematik",
         titel: sheet.title || "Arbeitsblatt",
         meta: sheet.meta || ""
       },
@@ -1172,7 +1172,7 @@
       return `Aufgabe ${i + 1}${t.title ? ` (${t.title})` : ""}:\n${t.text}${subs ? `\n${subs}` : ""}`;
     }).join("\n\n");
 
-    return `Du bist Fachredakteur*in für sprachsensiblen Mathematikunterricht (Sek I).
+    return `Du arbeitest als Fachredaktion für sprachsensiblen Mathematikunterricht (Sek I).
 Passe die folgenden Mathematik-Aufgaben für das Förderprofil „${prof.label}“ an.
 
 STRENGE REGELN (bitte exakt einhalten):
@@ -1533,7 +1533,6 @@ ${tasksBlock}`;
         </header>
         ${tasksHtml}
         <footer class="kw-sheet-foot">
-          <span>Fassung: ${escXml(prof.label)} · ${opts.fontPt} pt</span>
           <span>Erstellt mit Klarblatt-Werkstatt</span>
         </footer>
       </div>
@@ -1786,7 +1785,7 @@ ${tasksBlock}`;
     };
 
     const bodyParts = [];
-    bodyParts.push(p(docxRunsFromMixedText(`${sheet.sub || "Mathematik"}  ·  ${sheet.meta || ""}  (${prof.label})`, mode, szSmall), { spaceAfter: 60 }));
+    bodyParts.push(p(docxRunsFromMixedText(`${sheet.sub || "Mathematik"}  ·  ${sheet.meta || ""}`, mode, szSmall), { spaceAfter: 60 }));
     bodyParts.push(p(docxRunsFromMixedText(sheet.title || "Arbeitsblatt", mode, szTitle, { bold: true }), { spaceAfter: 100 }));
     bodyParts.push(p(docxRunsFromMixedText("Name: _______________________   Klasse: ________   Datum: ____________", mode, szSmall), { spaceAfter: 100 }));
     if (sheet.tools) {
@@ -2042,7 +2041,7 @@ ${tasksBlock}`;
         <div class="gw-group">
           <div class="gw-group-head">
             <span class="gw-label-mono">Fassung</span>
-            <span class="kw-badge ${warnCount > 0 ? "kw-badge-warn" : "kw-badge-ok"}">${warnCount} Hinweise</span>
+            <span class="kw-badge ${warnCount > 0 ? "kw-badge-warn" : "kw-badge-ok"}">${warnCount === 1 ? "1 Hinweis" : `${warnCount} Hinweise`}</span>
           </div>
           <div class="gw-fields">
             <div class="gw-field">
@@ -2051,7 +2050,8 @@ ${tasksBlock}`;
                 ${Object.values(PROFILES).map(p => `<option value="${p.id}" ${state.profile === p.id ? "selected" : ""}>${escXml(p.label)}</option>`).join("")}
               </select>
             </div>
-            <p class="gw-hint">${escXml(prof.shortDesc)}</p>
+            <p class="gw-hint">${escXml(prof.shortDesc)} Die Fassung ändert die Gestaltung; Satzbau und Wortwahl prüft der Stolperstein-Prüfer.</p>
+            <p class="gw-hint">Für Klassenarbeiten: Nachteilsausgleich ändert die Form, nicht die Anforderung. Musterbeispiel, Gegeben/Gesucht und Antwortsatz sind inhaltliche Hilfen und gehören nur hinein, wenn sie für alle gelten oder die Förderplanung sie vorsieht.</p>
             <details id="kw-tuning-details" class="kw-task-details" ${uiOpen.tuning ? "open" : ""}>
               <summary>Fassung gezielt anpassen</summary>
               <div class="kw-task-extra">
@@ -2106,7 +2106,7 @@ ${tasksBlock}`;
             <details id="kw-import-details" class="kw-task-details" ${uiOpen.importBox ? "open" : ""}>
               <summary>Rohtext oder JSON einfügen</summary>
               <div class="kw-import-box">
-                <textarea id="kw-raw-import" class="gw-textarea" rows="4" placeholder="Aufgabentext aus Word/PDF oder Material-Werkstatt-JSON hier einfügen …">${escXml(state.rawImport)}</textarea>
+                <textarea id="kw-raw-import" class="gw-textarea" rows="4" placeholder="Aufgabentext aus Word oder PDF hier einfügen …">${escXml(state.rawImport)}</textarea>
                 <div class="gw-row-2">
                   <button type="button" id="kw-do-import" class="gw-mini-btn">Text übernehmen</button>
                   <label class="gw-mini-btn" style="text-align:center;">JSON-Datei<input type="file" id="kw-json-file" accept=".json,application/json" style="display:none;"></label>
@@ -2144,7 +2144,7 @@ ${tasksBlock}`;
                   <input class="gw-input" data-t-field="pts" value="${escXml(t.pts)}" placeholder="P.">
                   <button type="button" class="gw-icon-btn" data-t-del="${idx}" aria-label="Aufgabe entfernen">×</button>
                 </div>
-                <textarea class="gw-textarea" rows="3" data-t-field="text" placeholder="Aufgabentext mit \\( ... \\)">${escXml(t.text)}</textarea>
+                <textarea class="gw-textarea" rows="3" data-t-field="text" placeholder="Aufgabentext; Zahlen und Einheiten einfach tippen, Formeln bei Bedarf in \\( … \\)">${escXml(t.text)}</textarea>
                 <details class="kw-task-details">
                   <summary>Schreibfeld, Teilschritte, Beispiel &amp; Lösung</summary>
                   <div class="kw-task-extra">
@@ -2369,10 +2369,10 @@ ${tasksBlock}`;
       const issues = analyzeWorksheet(state.sheet, state.profile);
       const warnCount = issues.filter(i => i.severity !== "ok").length;
 
-      els.dims.textContent = `${prof.label} · ${state.opts.fontPt} pt · ${state.opts.karoMm}-mm-Karo · ${state.sheet.tasks.length} Aufgabe(n)`;
+      els.dims.textContent = `${prof.label} · ${state.opts.fontPt} pt · ${state.opts.karoMm}-mm-Karo · ${state.sheet.tasks.length === 1 ? "1 Aufgabe" : `${state.sheet.tasks.length} Aufgaben`}`;
       els.modeNote.textContent = state.bwSim
         ? "S/W-Kopiercheck aktiv (Graustufen-Vorschau)"
-        : `${state.mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt"} · ${warnCount} Stolperstein-Hinweis(e)`;
+        : `${state.mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt"} · ${warnCount === 1 ? "1 Stolperstein-Hinweis" : `${warnCount} Stolperstein-Hinweise`}`;
 
       if (state.tab === "transform") {
         els.stageBody.innerHTML = `<div class="kw-paper-wrap ${state.bwSim ? "is-bw-sim" : ""}">${renderSheetHtml(state, state.mode)}</div>`;
@@ -2546,7 +2546,7 @@ ${tasksBlock}`;
             const url = `${location.origin === "null" ? location.href.split("#")[0] : location.origin + location.pathname}#s=${encoded}`;
             history.replaceState(null, "", `#s=${encoded}`);
             const ok = await copyPlainOrRich(url);
-            setStatus(ok ? "Zustands-Link kopiert." : "Zustand in Adresszeile gespeichert.");
+            setStatus(ok ? "Link mit diesem Stand kopiert. Wer ihn öffnet, sieht genau diesen Stand." : "Stand in der Adresszeile gespeichert; Adresse kopieren oder als Lesezeichen sichern.");
           } catch {
             setStatus("Link konnte nicht erzeugt werden.");
           }

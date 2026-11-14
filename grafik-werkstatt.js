@@ -3526,7 +3526,6 @@
         const c = state.coord;
         return `
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
             ${makePresetButtons("coord")}
           </div>
           <div class="gw-group">
@@ -3621,7 +3620,6 @@
         const t = state.tree;
         return `
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
             ${makePresetButtons("tree")}
           </div>
           <div class="gw-group">
@@ -3708,7 +3706,6 @@
         ];
         return `
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
             ${makePresetButtons("table")}
           </div>
           <div class="gw-group">
@@ -3765,7 +3762,6 @@
         const nl = state.numberline;
         return `
           <div class="gw-group">
-            <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
             ${makePresetButtons("numberline")}
           </div>
           <div class="gw-group">
@@ -3825,7 +3821,6 @@
         const bp = state.boxplot;
         return `
         <div class="gw-group">
-          <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
           ${makePresetButtons("boxplot")}
         </div>
         <div class="gw-group">
@@ -3881,7 +3876,6 @@
         const labelMode = g.showLabels === false ? "none" : (g.labelMode || "wert");
         return `
         <div class="gw-group">
-          <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
           ${makePresetButtons("geometry")}
         </div>
         <div class="gw-group">
@@ -4053,7 +4047,6 @@
       const d = state.dist;
       return `
         <div class="gw-group">
-          <div class="gw-group-head"><span class="gw-label-mono">Vorlagen</span></div>
           ${makePresetButtons("dist")}
         </div>
         <div class="gw-group">
@@ -4581,7 +4574,7 @@
       const target = buildCoordToWtableState(state.coord, state.mode);
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(target))));
       window.open(`formel-werkstatt.html#s=${encoded}`, "_blank", "noopener");
-      setStatus("Funktionen in der Formel- & Satzwerkstatt als Wertetabelle geöffnet.");
+      setStatus("Funktionen in der Formel-Werkstatt als Wertetabelle geöffnet.");
     }
 
     async function actShare() {
@@ -4591,7 +4584,7 @@
         const url = `${location.origin === "null" ? location.href.split("#")[0] : location.origin + location.pathname}#s=${encoded}`;
         history.replaceState(null, "", `#s=${encoded}`);
         const ok = await copyPlainText(url);
-        setStatus(ok ? "Zustands-Link kopiert (für späteres Weiterbearbeiten)." : "Zustand in Adresszeile gespeichert.");
+        setStatus(ok ? "Link mit diesem Stand kopiert. Wer ihn öffnet, sieht genau diesen Stand." : "Stand in der Adresszeile gespeichert; Adresse kopieren oder als Lesezeichen sichern.");
       } catch {
         setStatus("Link konnte nicht erzeugt werden.");
       }

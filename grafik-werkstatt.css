@@ -103,6 +103,7 @@ html:not(.js) .gw-app { display: none; }
 .gw-toggles {
   display: flex;
   flex-wrap: wrap;
+  margin-left: auto; /* in allen Werkstätten rechtsbündig, auch nach Umbruch */
   align-items: center;
   gap: 0.75rem 1.25rem;
 }
@@ -495,6 +496,72 @@ html:not(.js) .gw-app { display: none; }
 
 .gw-export-select option:disabled {
   color: var(--dim);
+}
+
+/* Exportmenü (werkstatt-menue.js ersetzt die Auswahlliste durch Knöpfe) */
+.gw-export-select[hidden] { display: none !important; }
+.gw-menu {
+  position: relative;
+  flex: 1 1 13.5rem;
+  max-width: 21rem;
+}
+.gw-menu-knopf {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.gw-menu-pfeil { font-size: 0.7rem; }
+.gw-menu-knopf[aria-expanded="true"] {
+  color: var(--white);
+  border-color: var(--lead);
+}
+.gw-menu-liste {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  min-width: 15rem;
+  background: var(--ink-raised);
+  border: 1px solid var(--lead);
+  padding: 0.35rem 0;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.gw-menu-liste[hidden] { display: none; }
+.gw-menu-gruppe {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 0.6rem 0.9rem 0.25rem;
+}
+.gw-menu-gruppe:not(:first-child) {
+  border-top: 1px solid var(--rule-soft);
+  margin-top: 0.3rem;
+}
+.gw-menu-liste [role="menuitem"] {
+  appearance: none;
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--mid);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+.gw-menu-liste [role="menuitem"]:hover,
+.gw-menu-liste [role="menuitem"]:focus-visible {
+  background: var(--white);
+  color: var(--ink);
+  outline: none;
 }
 
 .gw-btn-primary {

@@ -28,19 +28,23 @@
   color: var(--lead);
 }
 
+/* Schweregrade in Graustufen wie der Rest der Seite:
+   kritisch = gefüllt, Hinweis = kräftige Linie, in Ordnung = gestrichelt. */
+.kw-badge-err {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
 .kw-badge-warn {
-  border-color: #d4a656;
-  color: #f0c97a;
+  border-color: var(--lead);
+  color: var(--white);
 }
 
 .kw-badge-ok {
-  border-color: #6ea87a;
-  color: #a6d8af;
-}
-
-.kw-badge-err {
-  border-color: #d07070;
-  color: #f3a6a6;
+  border-style: dashed;
+  border-color: var(--rule);
+  color: var(--dim);
 }
 
 /* Aufgaben-Karten im Eingabepanel */

@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Dr. Michael Schippers – Wo Mathematik, Philosophie und KI zusammenlaufen.">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css?v=24">
-<link rel="stylesheet" href="grafik-werkstatt.css?v=3">
+<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="grafik-werkstatt.css?v=4">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
 <main id="inhalt">
 
 <section class="u-shell pagehead">
-  <nav class="mono" aria-label="Werkstätten"><a href="werke.html">Werkzeuge</a> · <a href="grafik-werkstatt.html" aria-current="page">Grafik-Werkstatt</a> · <a href="formel-werkstatt.html">Formel &amp; Satz</a> · <a href="klarblatt-werkstatt.html">Klarblatt-Werkstatt</a></nav>
+  <nav class="mono" aria-label="Werkstätten"><a href="werke.html">Werkzeuge</a> · <a href="grafik-werkstatt.html" aria-current="page">Grafik-Werkstatt</a> · <a href="formel-werkstatt.html">Formel-Werkstatt</a> · <a href="klarblatt-werkstatt.html">Klarblatt-Werkstatt</a></nav>
   <h1>Grafiken für Arbeitsblätter und Klausuren.</h1>
   <p class="lead">Maßstabstreue Vektorgrafiken auf 5-mm-Karo – kopierfest für Schwarzweißdruck, mit einem Klick umschaltbar zwischen <em>Aufgabenblatt</em> und <em>Lösungsblatt</em>.</p>
 </section>
@@ -64,8 +64,8 @@
         <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="table">Vierfeldertafel</button>
         <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="numberline">Zahlenstrahl</button>
         <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="boxplot">Boxplot</button>
-        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="geometry">Geometrie &amp; Schrägbilder</button>
-        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="dist">Verteilung &amp; Diagramm</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="geometry">Geometrie &amp; Körper</button>
+        <button type="button" class="gw-tab" role="tab" aria-selected="false" data-tab="dist">Diagramme</button>
       </div>
 
       <div class="gw-toggles">
@@ -74,7 +74,7 @@
           <button type="button" aria-pressed="false" data-mode="loesung">Lösungsblatt</button>
         </div>
         <div class="gw-seg" role="group" aria-label="Darstellung">
-          <button type="button" aria-pressed="true" data-palette="sw">Kopiererfest S/W</button>
+          <button type="button" aria-pressed="true" data-palette="sw">Kopierfest S/W</button>
           <button type="button" aria-pressed="false" data-palette="farbe">Farbig</button>
         </div>
       </div>
@@ -93,7 +93,7 @@
 
         <div class="gw-exportbar">
           <button type="button" id="gw-copy-png" class="gw-btn gw-btn-primary">PNG kopieren (300 DPI)</button>
-          <select id="gw-export-select" class="gw-select gw-export-select" aria-label="Exportieren oder übergeben">
+          <select id="gw-export-select" class="gw-select gw-export-select" aria-label="Weitere Exporte">
             <option value="">Weitere Exporte …</option>
             <optgroup label="Herunterladen &amp; Kopieren">
               <option value="copy-png">300-DPI-PNG kopieren</option>
@@ -102,11 +102,13 @@
               <option value="dl-svg">SVG laden (aktuell)</option>
               <option value="dl-pair">Aufgaben- &amp; Lösungs-SVG (beide)</option>
             </optgroup>
-            <optgroup label="Material-Werkstatt &amp; Teilen">
-              <option value="handoff-werkstatt">In Material-Werkstatt übergeben ↗</option>
-              <option value="copy-werkstatt">Werkstatt-Baustein kopieren</option>
-              <option value="handoff-wtable" data-only-tab="coord">Als Wertetabelle öffnen ↗</option>
-              <option value="share">Zustands-Link kopieren</option>
+            <optgroup label="Weiterarbeiten &amp; Teilen">
+              <option value="handoff-wtable" data-only-tab="coord">In der Formel-Werkstatt als Wertetabelle öffnen ↗</option>
+              <option value="share">Link mit diesem Stand kopieren</option>
+            </optgroup>
+            <optgroup label="Material-Werkstatt" data-werkstatt>
+              <option value="handoff-werkstatt" data-werkstatt>In Material-Werkstatt übergeben ↗</option>
+              <option value="copy-werkstatt" data-werkstatt>Werkstatt-Baustein kopieren</option>
             </optgroup>
           </select>
           <button type="button" id="gw-print" class="gw-btn">Drucken</button>
@@ -127,14 +129,9 @@
       <p>Mehrere Graphen unterscheiden sich im S/W-Modus automatisch über Linienstile (durchgezogen, gestrichelt, gepunktet, Strich-Punkt). Auch im Farbmodus bleiben Linien nach dem Graustufen-Kopieren auseinanderhaltbar.</p>
     </div>
     <div>
-      <h2>3 · Office- &amp; Werkstatt-tauglich</h2>
-      <p>Die exportierten SVGs verzichten bewusst auf fragiles SVG-Clipping, Marker-Referenzen und fremde Schriften. Dadurch verrutschen weder Achsenbeschriftungen noch Brüche beim Einfügen in Word, LibreOffice oder Inkscape.</p>
+      <h2>3 · Läuft lokal im Browser</h2>
+      <p>Ohne Anmeldung, ohne Server, ohne Zählpixel. Die SVGs verzichten auf Clipping und fremde Schriften und verrutschen deshalb nicht in Word, LibreOffice oder Inkscape. <em>Link mit diesem Stand kopieren</em> sichert eine Grafik als Adresse fürs nächste Schuljahr.</p>
     </div>
-  </div>
-
-  <div class="hinweis-kasten">
-    <p class="mono">Zur Einordnung</p>
-    <p>Dieses Werkzeug läuft vollständig im Browser, ohne Anmeldung, ohne Server und ohne Telemetrie. Über „Link kopieren“ lässt sich der komplette Stand einer Klausurgrafik als URL sichern und im nächsten Schuljahr unverändert weiterbearbeiten.</p>
   </div>
 
 </section>
@@ -159,6 +156,7 @@
 </footer>
 
 <script src="app.js?v=6"></script>
-<script defer src="grafik-werkstatt.js?v=3"></script>
+<script defer src="werkstatt-menue.js?v=1"></script>
+<script defer src="grafik-werkstatt.js?v=4"></script>
 </body>
 </html>
