@@ -20,6 +20,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="teacher-loop.css?v=2">
 <style>
 /* Die Druckfußzeile zusammenhalten; lange Navigation bekommt eine eigene Zeile. */
 @media print {
@@ -60,6 +61,7 @@
 </section>
 
 <section class="u-shell section">
+  <div class="band-head"><span class="idx">01</span><span class="label">Beiträge</span><span class="fill"></span><a class="more" href="#loop">Das Prinzip dahinter ↓</a></div>
   <ol class="essays">
 
     <li class="essay rise">
@@ -117,6 +119,51 @@
   <p class="doku-hinweis">Jeder Beitrag ist ein eigenständiges Dokument im A4-Format. Am Bildschirm liest es sich als Folge von Seiten; über „Als PDF speichern“ lässt es sich drucken oder ablegen.</p>
 </section>
 
+<section class="u-shell sektion" id="loop" aria-labelledby="loop-titel">
+  <div class="band-head"><span class="idx">02</span><span class="label">Prinzip · Überblick</span><span class="fill"></span></div>
+  <div class="sektion-kopf">
+    <h2 class="h2" id="loop-titel">Teacher <em>on</em> the Loop.</h2>
+    <p>Das Prinzip hinter den Beiträgen: KI kann Aufgaben entwerfen, Hinweise geben oder gezielt irren — das fachliche Urteil bleibt in jedem Schritt bei der Lehrkraft. Die Rollen Co‑Pilot, Tutor und Lehrling stammen aus <a href="beitraege/vier-ki-rollen.html">Vier Rollen der KI im Unterricht</a>.</p>
+  </div>
+</section>
+
+<section class="totl-scroll-section" id="totlSection" data-static="true" aria-label="Fünf Stufen von klassischer Vorbereitung bis Teacher on the Loop">
+  <div class="totl-sticky-frame">
+    <div class="totl-frame-inner">
+      <div class="totl-stage">
+        <svg id="totlSvg" role="img" aria-label="Diagramm: Fünf Stufen von klassischer Vorbereitung bis Teacher on the Loop"></svg>
+      </div>
+      <div class="totl-steps" id="totlSteps">
+        <div class="totl-step" data-state="active">
+          <p class="totl-step-kicker">01 · Ohne KI</p>
+          <h3 class="totl-step-title">Klassische Vorbereitung</h3>
+          <p class="totl-step-body">Die Lehrkraft entwirft Aufgaben und Erklärungen selbst, sichtet Lösungen direkt und steuert das Lerntempo im Raum.</p>
+        </div>
+        <div class="totl-step" data-state="active">
+          <p class="totl-step-kicker">02 · Co-Pilot</p>
+          <h3 class="totl-step-title">Entlastung vor der Stunde</h3>
+          <p class="totl-step-body">Die KI liefert Rohentwürfe für Aufgabenblätter oder Differenzierungen. Nichts geht ungeprüft in die Klasse.</p>
+        </div>
+        <div class="totl-step" data-state="active">
+          <p class="totl-step-kicker">03 · Tutor &amp; Mentor</p>
+          <h3 class="totl-step-title">Dialogische Lernbegleitung</h3>
+          <p class="totl-step-body">Lernende erhalten gestufte Hinweise und Rückmeldungen auf eigene Entwürfe — innerhalb eines klaren Auftragsrahmens.</p>
+        </div>
+        <div class="totl-step" data-state="active">
+          <p class="totl-step-kicker">04 · Lehrling</p>
+          <h3 class="totl-step-title">Arbeit am gezielten Irrtum</h3>
+          <p class="totl-step-body">Die KI legt fehlerhafte Lösungswege vor. Die Klasse sucht den Denkfehler, prüft Geltungsgrenzen und begründet selbst.</p>
+        </div>
+        <div class="totl-step" data-state="active">
+          <p class="totl-step-kicker">05 · Teacher on the Loop</p>
+          <h3 class="totl-step-title">Rückkopplung mit Prüfinstanz</h3>
+          <p class="totl-step-body">Vorbereitung, KI-Dialoge und Klassendiagnose greifen ineinander — die Schleife schließt sich nicht autonom, sondern über das Urteil der Lehrkraft.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -137,5 +184,6 @@
 </footer>
 
 <script src="app.js?v=6"></script>
+<script src="teacher-loop.js?v=2" defer></script>
 </body>
 </html>
