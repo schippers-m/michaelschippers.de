@@ -93,43 +93,61 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.addEventListener('load', showUpTo);
 })();
 
-/* ---------- 4. Filter und Aufklapper (Operatoren, Prompt-Pakete) ----------
-   Filter: Knöpfe mit aria-pressed, Pakete werden per hidden ausgeblendet,
-   eine Statuszeile sagt, wie viel gerade zu sehen ist. Springt ein Anker auf
-   ein ausgeblendetes Paket, wird der Filter zurückgesetzt. */
+/* ---------- 4. Filter und Aufklapper (Werkzeuge, Operatoren, Prompt-Pakete) ----------
+   Filter: Knöpfe mit aria-pressed, Pakete ([data-paket]) oder Katalogzeilen
+   ([data-kat]) werden per hidden ausgeblendet, eine Statuszeile sagt, wie viel
+   gerade zu sehen ist. Springt ein Anker auf ein ausgeblendetes Ziel, wird der
+   Filter zurückgesetzt; ein Ziel-<details> wird dabei geöffnet. */
 (() => {
   const bar = document.querySelector('.filter-bar');
   if (!bar) return;
   const btns = [...bar.querySelectorAll('[data-filter]')];
   const pakete = [...document.querySelectorAll('[data-paket]')];
+  const zeilen = pakete.length ? [] : [...document.querySelectorAll('[data-kat]')];
+  if (!pakete.length && !zeilen.length) return;
   const status = bar.querySelector('.filter-status');
   const einheit = bar.dataset.einheit || 'Einträge';
   const karte = bar.dataset.karte || 'article';
-  const total = pakete.reduce((n, p) => n + p.querySelectorAll(karte).length, 0);
+  const total = pakete.length
+    ? pakete.reduce((n, p) => n + p.querySelectorAll(karte).length, 0)
+    : zeilen.length;
 
   const apply = f => {
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f ? 'true' : 'false'));
     let n = 0;
-    pakete.forEach(p => {
-      const zeigen = f === 'all' || p.dataset.paket === f;
-      p.hidden = !zeigen;
-      if (zeigen) n += p.querySelectorAll(karte).length;
-    });
-    // Das erste sichtbare Paket bekommt keine Trennlinie über dem Kopf.
-    pakete.forEach(p => p.classList.remove('erstes'));
-    const first = pakete.find(p => !p.hidden);
-    if (first) first.classList.add('erstes');
+    if (pakete.length) {
+      pakete.forEach(p => {
+        const zeigen = f === 'all' || p.dataset.paket === f;
+        p.hidden = !zeigen;
+        if (zeigen) n += p.querySelectorAll(karte).length;
+      });
+      // Das erste sichtbare Paket bekommt keine Trennlinie über dem Kopf.
+      pakete.forEach(p => p.classList.remove('erstes'));
+      const first = pakete.find(p => !p.hidden);
+      if (first) first.classList.add('erstes');
+    } else {
+      zeilen.forEach(z => {
+        const zeigen = f === 'all' || z.dataset.kat === f;
+        z.hidden = !zeigen;
+        if (zeigen) n++;
+      });
+    }
     if (status) status.textContent = f === 'all' ? `${total} ${einheit}` : `${n} von ${total} ${einheit}`;
   };
   btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
   apply('all');
 
-  window.addEventListener('hashchange', () => {
+  const checkHash = () => {
     const id = location.hash && decodeURIComponent(location.hash.slice(1));
     const t = id && document.getElementById(id);
-    const p = t && t.closest('[data-paket]');
-    if (p && p.hidden) { apply('all'); t.scrollIntoView(); }
-  });
+    if (!t) return;
+    const p = t.closest('[data-paket], [data-kat]');
+    if (p && p.hidden) apply('all');
+    if (t.matches('details')) t.open = true;
+    t.scrollIntoView();
+  };
+  window.addEventListener('hashchange', checkHash);
+  if (location.hash) checkHash();
 
   // Alle Aufklapper auf einmal schließen: lange offene Seiten wieder ordnen.
   const zu = bar.querySelector('.alle-zu');
@@ -265,4 +283,17 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.addEventListener('resize', zeichnen);
   window.addEventListener('load', zeichnen);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(zeichnen);
+})();
+
+/* ---------- 5. Sprungmarke auf einen Aufklapper öffnet ihn (z. B. werke.html#probe) ----------
+   Unabhängig vom Filter: werke.html hat keine Filterleiste mehr. */
+(() => {
+  if (document.querySelector('.filter-bar')) return; // dort erledigt das der Filter-Block
+  const oeffnen = () => {
+    const id = location.hash && decodeURIComponent(location.hash.slice(1));
+    const t = id && document.getElementById(id);
+    if (t && t.matches('details') && !t.open) { t.open = true; t.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', oeffnen);
+  if (location.hash) oeffnen();
 })();
