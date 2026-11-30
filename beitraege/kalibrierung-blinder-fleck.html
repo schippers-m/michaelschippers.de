@@ -467,20 +467,20 @@ figure.fig.tight { margin: 0 0 6px; }
   <p class="kicker">Ein Begriff für die Schul-KI-Debatte · Sicherheit und Vertrauen</p>
   <h1 class="title">Wenn die KI sich zu sicher ist</h1>
   <p class="subtitle">Wie geäußerte Sicherheit und Trefferquote zusammenpassen.</p>
-  <p class="lead" style="margin-top:12px;padding-top:9px;">Sprachmodelle formulieren Falsches im selben ruhigen Ton wie Richtiges. Der Beitrag überträgt dafür einen Begriff aus der Prognosebewertung in die Schuldebatte: Kalibrierung. Er schärft eine Unterscheidung; ein erprobtes Unterrichtsverfahren beschreibt er nicht.</p>
+  <p class="lead" style="margin-top:12px;padding-top:9px;">Sprachmodelle formulieren Fehler genauso ruhig und bestimmt wie richtige Antworten. Aus der Prognosebewertung lässt sich dafür ein nüchterner Begriff in die Schuldebatte holen: Kalibrierung. Ein fertiges Unterrichtsverfahren entsteht daraus noch nicht, wohl aber eine klarere Sprache für das Problem.</p>
 
   <div class="sec" style="margin:16px 0 9px;"><span class="sec-num">01</span><span class="sec-text">Was Kalibrierung meint</span><span class="sec-rule"></span></div>
 
-  <p class="body">Kalibrierung ist ein schlichter, prüfbarer Begriff aus der Bewertung von Wahrscheinlichkeitsprognosen. Wer in hundert Fällen jeweils „zu 80 Prozent sicher" ist, sollte in rund achtzig dieser Fälle recht behalten. Stimmt das Verhältnis von angegebener Sicherheit und Trefferquote, ist eine Aussagequelle <strong>gut kalibriert</strong>. Liegt die angegebene Sicherheit über der Trefferquote, ist sie <strong>überkonfident</strong>; liegt sie darunter, unterkonfident. Gemessen wird also an einer bezifferten Sicherheit über viele Fälle. Drei Dinge sind dabei auseinanderzuhalten: der <em>sichere Tonfall</em> einer Antwort, der keine Zahl ist und sich nicht kalibrieren, nur durchschauen lässt; die <em>Selbstauskunft</em> im Chat („zu 80 Prozent sicher“), die eine Behauptung des Modells über sich selbst ist; und die <em>gemessene Kalibrierung</em>, die erst der Vergleich solcher Angaben mit der tatsächlichen Trefferquote ergibt. Kalibrierung ist eine Eigenschaft über viele Fälle; an einer einzelnen Antwort lässt sie sich nicht ablesen.</p>
+  <p class="body">In der Bewertung von Wahrscheinlichkeitsprognosen ist Kalibrierung ein einfacher, prüfbarer Maßstab. Wer bei hundert Fragen jeweils „zu 80 Prozent sicher“ angibt, sollte in rund achtzig dieser Fälle auch richtig liegen. Passt die angegebene Sicherheit zur Trefferquote, gilt eine Quelle als gut kalibriert. Schätzt sie sich systematisch höher ein, als sie trifft, spricht man von Überkonfidenz, im umgekehrten Fall von Unterkonfidenz. Dafür braucht es immer viele Fälle mit bezifferten Einschätzungen. Drei Ebenen sollte man dabei sauber trennen. Erstens den <em>sicheren Tonfall</em> einer Antwort, der keine Zahl enthält und sich deshalb nur durchschauen lässt. Zweitens die <em>Selbstauskunft</em> im Chat („zu 80 Prozent sicher“), also eine bloße Behauptung des Modells über sich selbst. Und drittens die <em>gemessene Kalibrierung</em>, die erst herauskommt, wenn man solche Angaben über viele Durchgänge mit der echten Trefferquote vergleicht. An einer einzelnen Antwort lässt sich Kalibrierung also gar nicht ablesen.</p>
 
   <div class="grid" style="margin-top:9px;">
     <div class="card key" style="padding:11px 16px 10px;">
       <div class="card-head"><span class="card-num">1</span><h2 class="card-title">Sicherheit ist kein Wissen</h2></div>
-      <p class="card-body">Der zuversichtliche Tonfall eines Sprachmodells entsteht aus dem Sprachmuster, nicht aus geprüftem Wissen. Die Form bleibt souverän, auch wenn der Inhalt kippt.</p>
+      <p class="card-body">Der überzeugte Tonfall eines Sprachmodells kommt aus gelernten Sprachmustern und hängt nicht daran, ob eine Aussage geprüft wurde. Deshalb klingt selbst ein grober Fehler oft tadellos.</p>
     </div>
     <div class="card key" style="padding:11px 16px 10px;">
       <div class="card-head"><span class="card-num">2</span><h2 class="card-title">Der menschliche Reflex</h2></div>
-      <p class="card-body">Selbstsicherheit kann als Kompetenzsignal gelesen werden, ohne dass die Antwort geprüft wurde. Die Forschung nennt die Neigung, einem automatischen System mehr zu vertrauen, als es verdient, <strong>Automation Bias</strong> (Parasuraman &amp; Manzey 2010, <em>Human Factors</em> 52(3), DOI <a href="https://doi.org/10.1177/0018720810376055">10.1177/0018720810376055</a>).</p>
+      <p class="card-body">Ein sicheres Auftreten wirkt schnell wie Kompetenz, noch bevor jemand den Inhalt geprüft hat. In der Forschung heißt diese Neigung, einem automatischen System zu bereitwillig zu folgen, Automation Bias (Parasuraman &amp; Manzey 2010, <em>Human Factors</em> 52(3), DOI <a href="https://doi.org/10.1177/0018720810376055">10.1177/0018720810376055</a>).</p>
     </div>
   </div>
 
@@ -488,15 +488,15 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="grid">
     <div class="card" style="padding:11px 16px 10px;">
-      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Chhikara (2025) findet bei neun Modellen auf drei Faktenbenchmarks, darunter SimpleQA, <strong>Überkonfidenz</strong>; das Ausmaß hängt auch vom Antwortformat ab. Sun et al. (2025) messen bei fünf Modellen an erzeugten Schlussfolgerungsaufgaben eine Überschätzung der eigenen Trefferquote um <strong>20 bis 60 Prozentpunkte</strong>, gemessen als Differenz von erfragter Sicherheit und tatsächlicher Richtigkeit. Beide Arbeiten belegen keine feste Größenordnung für beliebige Chat-Aufgaben.</p>
+      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Chhikara (2025) beobachtet bei neun Modellen auf drei Faktenbenchmarks, darunter SimpleQA, deutliche Überkonfidenz, wobei das Ausmaß vom Antwortformat abhängt. Sun et al. (2025) messen bei fünf Modellen an erzeugten Schlussfolgerungsaufgaben eine Überschätzung der eigenen Trefferquote um 20 bis 60 Prozentpunkte, berechnet als Differenz zwischen erfragter Sicherheit und tatsächlicher Richtigkeit. Eine feste Kennzahl für beliebige Schulaufgaben folgt daraus allerdings nicht.</p>
       <p class="card-cite" style="margin-top:6px;padding-top:5px;">Chhikara, P. (2025): Mind the Confidence Gap. <em>TMLR</em>; <a href="https://arxiv.org/abs/2502.11028">arXiv:2502.11028</a> · Sun, F., Li, N., Wang, K. &amp; Goette, L. (2025): Large Language Models are overconfident and amplify human bias. <a href="https://arxiv.org/abs/2505.02151">arXiv:2505.02151</a> (Preprint)</p>
     </div>
     <div class="card" style="padding:11px 16px 10px;">
-      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Schüler:innen.</b> Eine systematische Übersichtsarbeit über 14 Studien fasst zusammen: Bei übermäßiger Stützung auf KI-Dialogsysteme kann sich die Denkarbeit vom Prüfen zum bloßen Akzeptieren verlagern; bequeme Abkürzungen verdrängen das langsame Abwägen. Dass dabei die Sicherheit des Systems mit Verlässlichkeit verwechselt wird, liegt nahe, ist in dieser Übersicht aber nicht eigens gemessen.</p>
+      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Schüler:innen.</b> Eine systematische Übersichtsarbeit über 14 Studien kommt zu einem nüchternen Schluss. Wenn Lernende sich zu stark auf KI-Dialogsysteme stützen, rutscht die Denkarbeit leicht vom Prüfen ins bloße Abnicken, weil die bequeme Abkürzung das langsame Abwägen verdrängt. Ob dabei konkret der sichere Ton mit Verlässlichkeit verwechselt wird, liegt nahe, wurde in dieser Übersicht aber nicht eigens erhoben.</p>
       <p class="card-cite" style="margin-top:6px;padding-top:5px;">Zhai, C., Wibowo, S. &amp; Li, L. D. (2024): The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. <em>Smart Learning Environments</em> 11(1), Art. 28. DOI <a href="https://doi.org/10.1186/s40561-024-00316-7">10.1186/s40561-024-00316-7</a></p>
     </div>
   </div>
-  <p class="finding" style="margin-top:9px;margin-bottom:0;"><b>Beide Befunde greifen ineinander.</b> Eine überkonfidente Quelle trifft auf einen Vertrauensreflex, der Konfidenz für Kompetenz nimmt. Riskant ist weniger der Fehler selbst als der sichere Ton, in dem er auftritt.</p>
+  <p class="finding" style="margin-top:9px;margin-bottom:0;"><b>Beide Befunde greifen ineinander.</b> Eine zu selbstsichere Quelle trifft auf Menschen, die Sicherheit leicht als Zeichen von Wissen nehmen. Problematisch ist dabei oft weniger der Fehler an sich als der Ton, mit dem er daherkommt.</p>
 
   <div class="foot" style="padding-top:9px;">
     <span>kalibrierung-blinder-fleck · Seite 1/2</span>
@@ -518,39 +518,39 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="sec" style="margin:0 0 7px;"><span class="sec-num">03</span><span class="sec-text">Vom Begriff zur Prüfpraxis</span><span class="sec-rule"></span></div>
 
-  <p class="body">Wer eine einzelne KI-Rechnung nachprüft, misst keine Kalibrierung, sondern prüft, ob dieser einen Antwort zu trauen ist. Das ist Quellenkritik, und dafür sind zwei Fächer besonders greifbar. Kalibrierung im strengen Sinn würde erst sichtbar, wenn man zählt: etwa zwanzig prüfbare Fragen stellen, jeweils die Sicherheit erfragen und je Sicherheitsstufe die Trefferquote bestimmen. Das wäre eine Übung zu relativen Häufigkeiten, gültig nur für genau diese Fragen; erprobt ist sie nicht.</p>
+  <p class="body">Wer eine einzelne KI-Rechnung nachrechnet, misst natürlich noch keine Kalibrierung, sondern prüft erst einmal nur, ob diese eine Antwort stimmt. Das ist im Grunde Quellenkritik, und gerade zwei Fächer machen sie greifbar. Kalibrierung im engeren Sinn käme erst ins Spiel, wenn man systematisch zählt. Man könnte etwa zwanzig prüfbare Fragen stellen, jeweils die Sicherheit abfragen und danach je Stufe die Trefferquote bestimmen. Das ergäbe eine anschauliche Übung zu relativen Häufigkeiten für genau diesen Fragensatz, praktisch erprobt habe ich sie bisher aber noch nicht.</p>
 
   <div class="grid" style="margin-top:6px;">
     <div class="card" style="padding:9px 16px 8px;">
       <div class="card-head"><span class="card-num dia">◇</span><h2 class="card-title">Mathematik</h2></div>
-      <p class="card-body"><strong>Beweisschritte lassen sich prüfen.</strong> KI einen Rechen- oder Beweisschritt vorschlagen lassen, jeden Schritt am Kriterium prüfen: Folgt er wirklich aus dem vorigen? Der souveräne Ton ersetzt keine Begründung; die Mathematik liefert das Korrektiv. Aufgabe dazu: <a href="../operatoren.html#op-vermuten">Erst urteilen, dann die KI fragen</a>.</p>
+      <p class="card-body"><strong>Beweisschritte lassen sich prüfen.</strong> Die KI schlägt einen Rechen- oder Beweisschritt vor, und jeder Schritt wird am Kriterium geprüft. Folgt er wirklich aus dem vorigen? Ein überzeugter Ton ersetzt eben keine Begründung, und die Mathematik liefert das direkte Korrektiv. Passende Aufgabe: <a href="../operatoren.html#op-vermuten">Erst urteilen, dann die KI fragen</a>.</p>
     </div>
     <div class="card key" style="padding:9px 16px 8px;">
       <div class="card-head"><span class="card-num dia">◇</span><h2 class="card-title">Werte &amp; Normen</h2></div>
-      <p class="card-body"><strong>Sicheres Urteilen ist kein Argument.</strong> KI eine ethische Position vertreten lassen, betont entschieden, dann fragen: Trägt die Begründung, oder trägt nur der Ton? Die Maschine wird zum Gegenstand des Faches: Konfidenz, Autorität, Vertrauen. Aufgabe dazu: <a href="../operatoren.html#op-widersprechen">Die KI-Position angreifen</a>.</p>
+      <p class="card-body"><strong>Sicheres Urteilen ist kein Argument.</strong> Die KI vertritt betont entschieden eine ethische Position, und die Klasse fragt nach. Trägt die Begründung oder nur der Tonfall? Damit wird die Maschine selbst zum Thema des Faches, rund um Autorität und Vertrauen. Passende Aufgabe: <a href="../operatoren.html#op-widersprechen">Die KI-Position angreifen</a>.</p>
     </div>
   </div>
-  <p class="finding" style="margin-top:5px;">In beiden Fällen gehört zum Lernziel neben der richtigen Antwort die geprüfte Einschätzung, wie weit man ihr trauen darf.</p>
+  <p class="finding" style="margin-top:5px;">In beiden Fällen geht es nicht nur um das Ergebnis, sondern auch um ein begründetes Urteil darüber, wie weit man ihm trauen darf.</p>
 
   <div class="sec" style="margin:11px 0 8px;"><span class="sec-num">04</span><span class="sec-text">Nachfragen und Nachrechnen</span><span class="sec-rule"></span></div>
 
   <div class="dialog" style="padding:9px 15px;">
     <span class="dialog-lab" style="margin-bottom:6px;">Nachfragen ersetzt nicht das Nachrechnen: Beispiel Mathematik</span>
     <div class="turn" style="margin-bottom:5px;"><span class="turn-who">S</span><span class="turn-text">Stimmt deine Lösung des Gleichungssystems?</span></div>
-    <div class="turn ki-row" style="margin-bottom:5px;"><span class="turn-who">KI</span><span class="turn-text">Ja, die Lösung ist korrekt. [klingt sicher; in Zeile 3 steckt ein Vorzeichenfehler]</span></div>
+    <div class="turn ki-row" style="margin-bottom:5px;"><span class="turn-who">KI</span><span class="turn-text">Ja, die Lösung ist korrekt. [klingt sicher, enthält in Zeile 3 aber einen Vorzeichenfehler]</span></div>
     <div class="turn" style="margin-bottom:5px;"><span class="turn-who">S</span><span class="turn-text">Wie sicher bist du, von 0 bis 100? Und welchen Schritt sollte ich nachrechnen?</span></div>
     <div class="turn ki-row"><span class="turn-who">KI</span><span class="turn-text">95. Am ehesten das Einsetzen in Zeile 4.</span></div>
   </div>
-  <p class="finding" style="margin-top:6px;">Der Ausschnitt ist erfunden und bewusst nicht geschönt: Zeile 4 stimmt, der Fehler steht in Zeile 3. Die 95 ist eine Selbstauskunft, keine gemessene Kalibrierung. Die Nachfrage unterbricht den sicheren Ton; die Frage nach dem Schritt ist konkreter als die Prozentzahl, aber ebenso ungeprüft: Sie liefert einen Startpunkt für die eigene Prüfung, keinen Befund. Gefunden wird der Fehler erst durch eigene Prüfung, hier die Probe in beiden Ausgangsgleichungen. In Werte &amp; Normen entspricht dem: Welches Argument prüfe ich zuerst selbst?</p>
+  <p class="finding" style="margin-top:6px;">Dieses Beispiel ist erfunden und absichtlich nicht geglättet. Zeile 4 stimmt nämlich, während der eigentliche Fehler in Zeile 3 steckt. Die 95 bleibt eine bloße Selbstauskunft. Immerhin unterbricht die Rückfrage den souveränen Ton, und die Frage nach dem heiklen Schritt hilft weiter als eine Prozentzahl, auch wenn der Hinweis der KI genauso ungeprüft bleibt. Aufgedeckt wird der Fehler erst durch die eigene Probe in beiden Ausgangsgleichungen. In Werte &amp; Normen entspräche dem die Frage, welches Argument man als Erstes selbst überprüft.</p>
 
   <div class="gate-note" style="margin-top:8px;padding:8px 15px;">
     <span class="gn-lab">Was offen bleibt</span>
-    <p>Wie groß der Abstand zwischen geäußerter Sicherheit und Trefferquote im Schulalltag ist, hängt von Modell, Aufgabe und Messverfahren ab. Der <a href="https://arxiv.org/abs/2303.08774">GPT-4 Technical Report</a> (OpenAI 2023) zeigt auf einem MMLU-Teilset schlechtere Kalibrierung nach dem Nachtraining, gemessen an modellinternen Wahrscheinlichkeiten der Antwortoptionen, nicht an erfragter Sicherheit. Offen ist auch, ob der Begriff im Unterricht mehr leistet als die vertraute Aufforderung, Quellen zu prüfen; das müsste eine Erprobung zeigen.</p>
+    <p>Wie weit geäußerte Sicherheit und Trefferquote im Schulalltag auseinanderlaufen, hängt stark von Modell, Aufgabe und Messweg ab. Der <a href="https://arxiv.org/abs/2303.08774">GPT-4 Technical Report</a> (OpenAI 2023) zeigt auf einem MMLU-Teilset eine schlechtere Kalibrierung nach dem Nachtraining, dort allerdings über modellinterne Wahrscheinlichkeiten gemessen und nicht über erfragte Prozentwerte. Offen bleibt zudem, ob der Begriff im Unterricht wirklich mehr bewegt als die vertraute Quellenkritik. Das lässt sich erst im Praxiseinsatz klären.</p>
   </div>
 
   <div class="verdict" style="padding:9px 18px;margin:7px 0 0;">
     <p class="v-lab" style="margin-bottom:5px;">Im Unterricht</p>
-    <p style="margin-bottom:5px;">Der Begriff trennt, was im Gespräch mit einer KI leicht verschwimmt: Ton, Selbstauskunft, Trefferquote. Ein neues Verfahren folgt daraus nicht, wohl aber ein genauerer Blick auf ein altes: Vertrauen in eine Antwort braucht einen sachlichen Grund, in der Mathematik den nachgerechneten Schritt, in Werte und Normen die Begründung, die ohne den Ton trägt.</p>
+    <p style="margin-bottom:5px;">Der Begriff hilft, drei Dinge sauber auseinanderzuhalten, die im Chat ständig verschwimmen, nämlich Tonfall, Selbstauskunft und tatsächliche Trefferquote. Ein ganz neues Verfahren folgt daraus zwar nicht, aber ein schärferer Blick auf ein altes Prinzip. Vertrauen in eine Antwort braucht einen sachlichen Grund, sei es der nachgerechnete Schritt in der Mathematik oder die tragfähige Begründung in Werte &amp; Normen.</p>
   </div>
 
   <div class="foot" style="padding-top:6px;margin-top:6px;">
