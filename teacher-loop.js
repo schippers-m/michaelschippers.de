@@ -27,52 +27,129 @@
   /* ---- Geometrie ---- */
   const BAND_H = 72;
   const BAND_RX = 5;
-  const CENTER_X = 276;
+  const LEFT_X = 24;
   const BAND_W = 504;
-  const LEFT_X = CENTER_X - BAND_W / 2;   // 24
-  const RIGHT_X = CENTER_X + BAND_W / 2;  // 528
+  const RIGHT_X = LEFT_X + BAND_W;         // 528
   const TOP_PAD = 24;
   const BAND_GAP_Y = 128;
+  const LAST_EXTRA_GAP = 20;               // Platz für Labels oberhalb Band 05
   const ICON_SIZE = 40;
-  const ICON_START_PX = 58;
-  const ICON_SPACING_PX = 82;
-  const AI_GAP = 10;
-  const LAGE_R = 25;
+  const TEACHER_X = LEFT_X + 58;           // 82 — durchgehende Prüf-Achse
+  const SIG_X = RIGHT_X - 38;              // 490
+  const END_R = 25;
+  const BUS_X = RIGHT_X + 16;              // 544 — Sammelschiene 02/03/04 -> 05
   const NODE_SPACING = 24;
   const CURVE_R = 10;
 
+  /* Fünf inhaltlich eigenständige Modi (konsistent zu vier-ki-rollen.html):
+     01 Ohne KI:       Lehrkraft -> Material -> Klasse
+     02 Co-Pilot:      Lehrkraft <-> Co-Pilot -> geprüftes Material (nur vor der Stunde)
+     03 Tutor/Mentor:  Lehrkraft -> Auftrag -> Lernende <-> Tutor/Mentor
+     04 Lehrling:      Lehrkraft <-> Lehrling (Irrtum) -> Klasse (prüft & begründet)
+     05 Teacher/Loop:  Lehrkraft -> KI-Dialoge <-> Klassendiagnose -> Urteil der Lehrkraft
+  */
   const BANDS_CFG = [
-    { idxLabel: '01', stageLevel: 1, items: [{ kind: 'teacher', label: 'Lehrkraft' }, { kind: 'board', label: 'Material' }] },
-    { idxLabel: '02', stageLevel: 2, items: [{ kind: 'teacher', label: 'Lehrkraft' }, { kind: 'board', label: 'Material' }, { kind: 'copilot', label: 'Co-Pilot' }] },
-    { idxLabel: '03', stageLevel: 3, items: [{ kind: 'teacher', label: 'Lehrkraft' }, { kind: 'board', label: 'Auftrag' }, { kind: 'copilot', label: 'Co-Pilot' }, { kind: 'tutor', label: 'Tutor/Mentor' }] },
-    { idxLabel: '04', stageLevel: 4, items: [{ kind: 'teacher', label: 'Lehrkraft' }, { kind: 'board', label: 'Auftrag' }, { kind: 'copilot', label: 'Co-Pilot' }, { kind: 'tutor', label: 'Lehrling' }], nodes: { rows: 2, fill: false } },
-    { idxLabel: '05', stageLevel: 5, items: [{ kind: 'teacher', label: 'Lehrkraft' }, { kind: 'tutor', label: 'KI-System' }], nodes: { rows: 2, fill: true }, hideLabels: true }
+    {
+      idxLabel: '01',
+      stageLevel: 1,
+      items: [
+        { kind: 'teacher', x: TEACHER_X, halfW: 22, label: 'Lehrkraft' },
+        { kind: 'board', x: 204, halfW: 22, label: 'Material' },
+        { kind: 'class', x: 334, halfW: 24, label: 'Klasse' }
+      ],
+      links: [
+        { from: 0, to: 1, dir: 'right', tone: 'human' },
+        { from: 1, to: 2, dir: 'right', tone: 'human' },
+        { from: 2, to: 'end', dir: 'right', tone: 'human' }
+      ]
+    },
+    {
+      idxLabel: '02',
+      stageLevel: 2,
+      items: [
+        { kind: 'teacher', x: TEACHER_X, halfW: 22, label: 'Lehrkraft' },
+        { kind: 'copilot', x: 204, halfW: 22, label: 'Co-Pilot' },
+        { kind: 'board-checked', x: 334, halfW: 22, label: 'Material' }
+      ],
+      links: [
+        { from: 0, to: 1, dir: 'both', tone: 'ai' },
+        { from: 1, to: 2, dir: 'right', tone: 'human' },
+        { from: 2, to: 'end', dir: 'right', tone: 'human' }
+      ]
+    },
+    {
+      idxLabel: '03',
+      stageLevel: 3,
+      items: [
+        { kind: 'teacher', x: TEACHER_X, halfW: 22, label: 'Lehrkraft' },
+        { kind: 'board', x: 174, halfW: 22, label: 'Auftrag' },
+        { kind: 'nodes', x: 280, cols: 3, rows: 2, halfW: 34, label: 'Lernende' },
+        { kind: 'tutor', x: 388, halfW: 22, label: 'Tutor/Mentor' }
+      ],
+      links: [
+        { from: 0, to: 1, dir: 'right', tone: 'human' },
+        { from: 1, to: 2, dir: 'right', tone: 'human' },
+        { from: 2, to: 3, dir: 'both', tone: 'ai' },
+        { from: 3, to: 'end', dir: 'right', tone: 'ai' }
+      ]
+    },
+    {
+      idxLabel: '04',
+      stageLevel: 4,
+      items: [
+        { kind: 'teacher', x: TEACHER_X, halfW: 22, label: 'Lehrkraft' },
+        { kind: 'apprentice', x: 204, halfW: 22, label: 'Lehrling' },
+        { kind: 'class', x: 334, halfW: 24, label: 'Klasse' }
+      ],
+      links: [
+        { from: 0, to: 1, dir: 'both', tone: 'ai' },
+        { from: 1, to: 2, dir: 'right', tone: 'ai' },
+        { from: 2, to: 'end', dir: 'right', tone: 'human' }
+      ]
+    },
+    {
+      idxLabel: '05',
+      stageLevel: 5,
+      labelsAbove: true,
+      items: [
+        { kind: 'teacher', x: TEACHER_X, halfW: 22, label: 'Lehrkraft' },
+        { kind: 'tutor', x: 174, halfW: 22, label: 'KI-Dialoge' },
+        { kind: 'nodes', x: 328, cols: 7, rows: 2, halfW: 82, label: 'Klassendiagnose' }
+      ],
+      links: [
+        { from: 0, to: 1, dir: 'right', tone: 'human' },
+        { from: 1, to: 2, dir: 'both', tone: 'ai' },
+        { from: 2, to: 'end', dir: 'right', tone: 'ai' }
+      ]
+    }
   ];
 
   const BANDS = BANDS_CFG.map((b, i) => ({
     ...b,
-    y: TOP_PAD + BAND_H / 2 + i * BAND_GAP_Y,
+    y: TOP_PAD + BAND_H / 2 + i * BAND_GAP_Y + (i === BANDS_CFG.length - 1 ? LAST_EXTRA_GAP : 0),
     leftX: LEFT_X,
     rightX: RIGHT_X
   }));
 
   const STAGE_X = LEFT_X - 10;
-  const STAGE_W = BAND_W + 20;
+  const STAGE_W = (BUS_X - STAGE_X) + 14;  // 544
   const LAST_BAND = BANDS[BANDS.length - 1];
   const LOOP_RETURN_Y = LAST_BAND.y + BAND_H / 2 + 46;
   const STAGE_H = LAST_BAND.y + BAND_H / 2 + 86;
 
+  /* Letztes Fenster schließt bei 0.93 ab — 0.93..1.00 bleibt ruhiges Plateau
+     mit vollständig geschlossener Rückkopplung. */
   const WINDOWS = [
     [0.00, 0.16],
     [0.20, 0.36],
     [0.40, 0.56],
     [0.60, 0.76],
-    [0.80, 1.00]
+    [0.80, 0.93]
   ];
   const STEP_T = [1.2, 1.4, 2.8, 4.2, 5.6];
-  let CLOSURE_END_T = 6.8;
+  let CLOSURE_END_T = 7.4;
 
-  const CAMERA_HEIGHTS = [260, 320, 440, 565, STAGE_H];
+  const CAMERA_HEIGHTS = [255, 320, 445, 575, STAGE_H];
   const CAMERA_TARGETS = CAMERA_HEIGHTS.map(h => ({
     x: STAGE_X,
     y: 0,
@@ -98,58 +175,64 @@
     return node;
   }
 
-  function itemXPositions(band) {
-    const firstAi = band.items.findIndex(it => it.kind === 'copilot' || it.kind === 'tutor');
-    return band.items.map((_, idx) => {
-      const gap = (firstAi > 0 && idx >= firstAi) ? AI_GAP : 0;
-      return band.leftX + ICON_START_PX + idx * ICON_SPACING_PX + gap;
-    });
-  }
-
-  function curvedConnector(x1, y1, x2, y2, midY, r) {
-    const dir = x2 < x1 ? -1 : 1;
-    const sweep1 = dir < 0 ? 1 : 0;
-    const sweep2 = dir < 0 ? 0 : 1;
-    return {
-      d: `M ${x1} ${y1} L ${x1} ${midY - r} A ${r} ${r} 0 0 ${sweep1} ${x1 + dir * r} ${midY} L ${x2 - dir * r} ${midY} A ${r} ${r} 0 0 ${sweep2} ${x2} ${midY + r} L ${x2} ${y2}`,
-      headX: x2,
-      headY: y2,
-      headAngle: Math.PI / 2
-    };
-  }
-
-  /* ---- Verbindungspfeile & Rückkopplung vorberechnen ---- */
-  const ARROWS = [];
+  /* ---- Vertikale Prüf-Achse (Lehrkraft 01 -> 05) ---- */
+  const SPINE_SEGMENTS = [];
   for (let i = 0; i < BANDS.length - 1; i++) {
     const src = BANDS[i];
     const dst = BANDS[i + 1];
-    const sx = src.rightX - 38;
-    const sy = src.y + LAGE_R + 6;
-    const dstTop = dst.y - BAND_H / 2;
-    const midY = dstTop + ((src.y + BAND_H / 2) - dstTop) * 0.36;
-    const dstXs = itemXPositions(dst);
-
-    dst.items.forEach((it, idx) => {
-      if (it.kind !== 'copilot' && it.kind !== 'tutor') return;
-      const dx = dstXs[idx];
-      const dy = dst.y - ICON_SIZE / 2 - 4;
-      ARROWS.push({
-        ...curvedConnector(sx, sy, dx, dy, midY, CURVE_R),
-        revealStart: 1.4 * i + 1.25,
-        revealDuration: 0.45
-      });
+    const y1 = src.y + BAND_H / 2 + 23;
+    const y2 = dst.labelsAbove ? dst.y - BAND_H / 2 - 27 : dst.y - BAND_H / 2 - 3;
+    SPINE_SEGMENTS.push({
+      x: TEACHER_X,
+      y1,
+      y2,
+      revealStart: 1.4 * i + 1.15,
+      revealDuration: 0.4
     });
   }
 
+  /* ---- Rechte Sammelschiene (Vorbereitung 02 + Dialoge 03 + Lehrling 04 -> 05) ---- */
+  const BUS_PATHS = [];
   {
-    const xs = itemXPositions(LAST_BAND);
-    const teacherX = xs[0];
+    const r = 8;
+    const dstY = LAST_BAND.y;
+    const dstTipX = SIG_X + END_R + 5; // 520, knapp rechts am Endkreis von Band 05
+
+    // 02 -> Stamm bis 03
+    BUS_PATHS.push({
+      d: `M ${RIGHT_X} ${BANDS[1].y} L ${BUS_X - r} ${BANDS[1].y} A ${r} ${r} 0 0 1 ${BUS_X} ${BANDS[1].y + r} L ${BUS_X} ${BANDS[2].y + r}`,
+      revealStart: 5.95,
+      revealDuration: 0.35,
+      tone: 'subtle'
+    });
+    // 03 -> Zubringer + Stamm bis 04
+    BUS_PATHS.push({
+      d: `M ${RIGHT_X} ${BANDS[2].y} L ${BUS_X - r} ${BANDS[2].y} A ${r} ${r} 0 0 1 ${BUS_X} ${BANDS[2].y + r} L ${BUS_X} ${BANDS[3].y + r}`,
+      revealStart: 6.12,
+      revealDuration: 0.35,
+      tone: 'subtle'
+    });
+    // 04 -> Zubringer + Einmündung in Band 05
+    BUS_PATHS.push({
+      d: `M ${RIGHT_X} ${BANDS[3].y} L ${BUS_X - r} ${BANDS[3].y} A ${r} ${r} 0 0 1 ${BUS_X} ${BANDS[3].y + r} L ${BUS_X} ${dstY - r} A ${r} ${r} 0 0 1 ${BUS_X - r} ${dstY} L ${dstTipX} ${dstY}`,
+      headX: dstTipX,
+      headY: dstY,
+      headAngle: Math.PI,
+      revealStart: 6.28,
+      revealDuration: 0.4,
+      tone: 'accent'
+    });
+  }
+
+  /* ---- Rückkopplungspfeil in Band 05 („Urteil der Lehrkraft") ---- */
+  const LOOP_ARROWS = [];
+  {
     const teacherBottomY = LAST_BAND.y + ICON_SIZE / 2 + 4;
-    const sx = LAST_BAND.rightX - 38;
-    const sy = LAST_BAND.y + LAGE_R + 6;
+    const sx = SIG_X;
+    const sy = LAST_BAND.y + END_R + 6;
     const r = CURVE_R;
     const rightCornerX = sx - r;
-    const leftCornerX = teacherX + r;
+    const leftCornerX = TEACHER_X + r;
     const segW = (rightCornerX - leftCornerX - 28) / 3;
 
     for (let k = 0; k < 3; k++) {
@@ -159,20 +242,20 @@
       if (k === 0) {
         d = `M ${sx} ${sy} L ${sx} ${LOOP_RETURN_Y - r} A ${r} ${r} 0 0 1 ${rightCornerX} ${LOOP_RETURN_Y} L ${xB} ${LOOP_RETURN_Y}`;
       } else if (k === 2) {
-        d = `M ${xA} ${LOOP_RETURN_Y} L ${leftCornerX} ${LOOP_RETURN_Y} A ${r} ${r} 0 0 1 ${teacherX} ${LOOP_RETURN_Y - r} L ${teacherX} ${teacherBottomY}`;
+        d = `M ${xA} ${LOOP_RETURN_Y} L ${leftCornerX} ${LOOP_RETURN_Y} A ${r} ${r} 0 0 1 ${TEACHER_X} ${LOOP_RETURN_Y - r} L ${TEACHER_X} ${teacherBottomY}`;
       } else {
         d = `M ${xA} ${LOOP_RETURN_Y} L ${xB} ${LOOP_RETURN_Y}`;
       }
       const isLast = k === 2;
-      const startT = 6.75 + 0.3 * k;
-      CLOSURE_END_T = Math.max(CLOSURE_END_T, startT + 0.42);
-      ARROWS.push({
+      const startT = 6.55 + 0.28 * k;
+      CLOSURE_END_T = Math.max(CLOSURE_END_T, startT + 0.38);
+      LOOP_ARROWS.push({
         d,
-        headX: isLast ? teacherX : xB,
+        headX: isLast ? TEACHER_X : xB,
         headY: isLast ? teacherBottomY : LOOP_RETURN_Y,
         headAngle: isLast ? -Math.PI / 2 : Math.PI,
         revealStart: startT,
-        revealDuration: 0.38
+        revealDuration: 0.35
       });
     }
   }
@@ -195,13 +278,12 @@
     return `${outer} ${inner}`;
   })();
 
-  // Mitte der Aussparung im Schleifenrahmen: dort steht, was die Schleife schließt.
   const CLOSURE_LABEL = {
     x: (LAST_BAND.leftX + 94 + LAST_BAND.rightX - 78) / 2,
     y: (LAST_BAND.y + BAND_H / 2 + LOOP_RETURN_Y - 16) / 2
   };
 
-  /* ---- Symbole & Drei-Kreise-Signatur ---- */
+  /* ---- Symbole ---- */
   function createDefs() {
     const defs = el('defs');
 
@@ -220,6 +302,17 @@
       el('line', { x1: '15', y1: '28', x2: '22', y2: '28', stroke: C.diaAlt, 'stroke-width': '1.3', 'stroke-linecap': 'round' })
     ]);
 
+    const boardChecked = el('symbol', { id: 'totl-icon-board-checked', viewBox: '0 0 44 44' }, [
+      el('rect', { x: '10', y: '8', width: '24', height: '28', rx: '2', fill: 'none', stroke: C.dia, 'stroke-width': '1.4' }),
+      el('line', { x1: '15', y1: '15.5', x2: '29', y2: '15.5', stroke: C.dia, 'stroke-width': '1.3', 'stroke-linecap': 'round' }),
+      el('line', { x1: '15', y1: '21.5', x2: '25', y2: '21.5', stroke: C.diaAlt, 'stroke-width': '1.3', 'stroke-linecap': 'round' }),
+      el('circle', { cx: '30', cy: '30', r: '6.5', fill: C.raised, stroke: C.white, 'stroke-width': '1.3' }),
+      el('polyline', {
+        points: '27.2,30 29.2,32 33,28.2',
+        fill: 'none', stroke: C.white, 'stroke-width': '1.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      })
+    ]);
+
     const copilot = el('symbol', { id: 'totl-icon-copilot', viewBox: '0 0 44 44' }, [
       el('path', {
         d: 'M9.5 11.5h25v17h-14l-6 5.5v-5.5h-5z',
@@ -233,50 +326,94 @@
       el('rect', { x: '8.5', y: '10', width: '27', height: '19', rx: '2', fill: 'none', stroke: C.white, 'stroke-width': '1.4' }),
       el('line', { x1: '17', y1: '34', x2: '27', y2: '34', stroke: C.dia, 'stroke-width': '1.4', 'stroke-linecap': 'round' }),
       el('line', { x1: '22', y1: '29', x2: '22', y2: '34', stroke: C.dia, 'stroke-width': '1.4' }),
-      el('circle', { cx: '19.5', cy: '19.5', r: '3.8', fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.1' }),
-      el('circle', { cx: '24.5', cy: '19.5', r: '3.8', fill: 'none', stroke: C.white, 'stroke-width': '1.1' })
+      el('circle', { cx: '19.5', cy: '19.5', r: '3.6', fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.1' }),
+      el('circle', { cx: '24.5', cy: '19.5', r: '3.6', fill: 'none', stroke: C.white, 'stroke-width': '1.1' })
     ]);
 
-    defs.append(teacher, board, copilot, tutor);
+    /* Lehrling: Monitor mit gezieltem Fehler-/Abweichungszeichen (durchkreuzter Knoten) */
+    const apprentice = el('symbol', { id: 'totl-icon-apprentice', viewBox: '0 0 44 44' }, [
+      el('rect', { x: '8.5', y: '10', width: '27', height: '19', rx: '2', fill: 'none', stroke: C.white, 'stroke-width': '1.4' }),
+      el('line', { x1: '17', y1: '34', x2: '27', y2: '34', stroke: C.dia, 'stroke-width': '1.4', 'stroke-linecap': 'round' }),
+      el('line', { x1: '22', y1: '29', x2: '22', y2: '34', stroke: C.dia, 'stroke-width': '1.4' }),
+      el('path', {
+        d: 'M14 23l5-5 4 3 6.5-6',
+        fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '2.5 2'
+      }),
+      el('line', { x1: '26.5', y1: '14.5', x2: '31.5', y2: '19.5', stroke: C.white, 'stroke-width': '1.4', 'stroke-linecap': 'round' }),
+      el('line', { x1: '31.5', y1: '14.5', x2: '26.5', y2: '19.5', stroke: C.white, 'stroke-width': '1.4', 'stroke-linecap': 'round' })
+    ]);
+
+    /* Klasse: drei stilisierte Personen im Plenum */
+    const klass = el('symbol', { id: 'totl-icon-class', viewBox: '0 0 44 44' }, [
+      el('circle', { cx: '12.5', cy: '17', r: '3.2', fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.3' }),
+      el('path', { d: 'M7.5 31c0-3.4 2.2-5.4 5-5.4 1.3 0 2.5.4 3.3 1.1', fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.3', 'stroke-linecap': 'round' }),
+      el('circle', { cx: '31.5', cy: '17', r: '3.2', fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.3' }),
+      el('path', { d: 'M36.5 31c0-3.4-2.2-5.4-5-5.4-1.3 0-2.5.4-3.3 1.1', fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.3', 'stroke-linecap': 'round' }),
+      el('circle', { cx: '22', cy: '15.5', r: '4', fill: C.raised, stroke: C.white, 'stroke-width': '1.4' }),
+      el('path', { d: 'M14.5 33c0-4.4 3.3-7 7.5-7s7.5 2.6 7.5 7', fill: 'none', stroke: C.white, 'stroke-width': '1.4', 'stroke-linecap': 'round' })
+    ]);
+
+    defs.append(teacher, board, boardChecked, copilot, tutor, apprentice, klass);
     return defs;
   }
 
-  function buildLageSignature(cx, cy, level) {
+  /* Eigenständiges Stufen-Endsymbol (entkoppelt vom Mathematik/Philosophie/KI-Lage-Zeichen) */
+  function buildStageSeal(cx, cy, level) {
     const g = el('g', { transform: `translate(${cx}, ${cy})` });
-    g.appendChild(el('circle', { cx: 0, cy: 0, r: LAGE_R, fill: C.ink, stroke: C.rule, 'stroke-width': '1' }));
+    g.appendChild(el('circle', { cx: 0, cy: 0, r: END_R, fill: C.ink, stroke: C.rule, 'stroke-width': '1' }));
 
-    const r = 8.5;
-    const c1 = { x: -4.2, y: -2.4 };
-    const c2 = { x: 4.2, y: -2.4 };
-    const c3 = { x: 0.0, y: 4.9 };
-
-    if (level >= 1) {
-      g.appendChild(el('circle', { cx: c1.x, cy: c1.y, r, fill: 'none', stroke: level === 1 ? C.white : C.diaAlt, 'stroke-width': level === 1 ? '1.6' : '1' }));
-    }
-    if (level >= 2) {
-      g.appendChild(el('circle', { cx: c2.x, cy: c2.y, r, fill: 'none', stroke: level === 2 ? C.white : C.diaAlt, 'stroke-width': level === 2 ? '1.6' : '1' }));
-    }
-    if (level >= 3) {
-      g.appendChild(el('circle', { cx: c3.x, cy: c3.y, r, fill: 'none', stroke: C.white, 'stroke-width': '1.35' }));
-    }
-    if (level >= 4) {
-      g.appendChild(el('path', {
-        d: 'M0 4.9 A8.5 8.5 0 0 1 -4.2 -2.4 A8.5 8.5 0 0 1 4.2 -2.4 A8.5 8.5 0 0 1 0 4.9 Z',
-        fill: C.dia,
-        opacity: level === 4 ? '0.65' : '0.92'
+    if (level === 1) {
+      // Direkte Steuerung im Raum: schlichter Kreis mit Fokus-Kern
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 9.5, fill: 'none', stroke: C.dia, 'stroke-width': '1.35' }));
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 2, fill: C.white }));
+    } else if (level === 2) {
+      // Geprüft vor der Stunde: Ring mit Prüf-Haken
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 10.5, fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.2' }));
+      g.appendChild(el('polyline', {
+        points: '-4.8,0.4 -1.4,3.8 5.2,-3.4',
+        fill: 'none', stroke: C.white, 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
       }));
-    }
-    if (level >= 5) {
-      g.appendChild(el('circle', { cx: 0, cy: 0, r: LAGE_R - 3.5, fill: 'none', stroke: C.white, 'stroke-width': '1', 'stroke-dasharray': '2 3' }));
-      g.appendChild(el('circle', { cx: 0, cy: 0.2, r: 2.2, fill: C.white }));
+    } else if (level === 3) {
+      // Dialogische Begleitung: zwei gegenläufige Bögen im Austausch
+      g.appendChild(el('path', {
+        d: 'M -8 -3 A 9.5 9.5 0 0 1 8 -3',
+        fill: 'none', stroke: C.white, 'stroke-width': '1.4', 'stroke-linecap': 'round'
+      }));
+      g.appendChild(el('polyline', {
+        points: '5.5,-5.8 8.3,-2.8 5.2,-0.6',
+        fill: 'none', stroke: C.white, 'stroke-width': '1.25', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }));
+      g.appendChild(el('path', {
+        d: 'M 8 3 A 9.5 9.5 0 0 1 -8 3',
+        fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.4', 'stroke-linecap': 'round'
+      }));
+      g.appendChild(el('polyline', {
+        points: '-5.5,5.8 -8.3,2.8 -5.2,0.6',
+        fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.25', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }));
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 1.6, fill: C.white }));
+    } else if (level === 4) {
+      // Arbeit am gezielten Irrtum: geöffneter Ring + korrigierende Prüfmarke
+      g.appendChild(el('circle', {
+        cx: 0, cy: 0, r: 10.5, fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.2', 'stroke-dasharray': '4.5 3'
+      }));
+      g.appendChild(el('line', { x1: -6, y1: 6, x2: 6, y2: -6, stroke: C.struct, 'stroke-width': '1.1' }));
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 4.2, fill: C.ink, stroke: C.white, 'stroke-width': '1.4' }));
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 1.4, fill: C.white }));
     } else {
-      g.appendChild(el('circle', { cx: 0, cy: 0.2, r: 1.6, fill: C.white }));
+      // Teacher on the Loop: geschlossener Prüfring mit Außenkreis & Kern
+      g.appendChild(el('circle', {
+        cx: 0, cy: 0, r: END_R - 4, fill: 'none', stroke: C.white, 'stroke-width': '1', 'stroke-dasharray': '2 3'
+      }));
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 11, fill: 'none', stroke: C.dia, 'stroke-width': '1.35' }));
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 5.5, fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.1' }));
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 2.2, fill: C.white }));
     }
 
     return g;
   }
 
-  function arrowHead(x, y, angle, color, size = 4.4) {
+  function arrowHead(x, y, angle, color, size = 4.2) {
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
     const nx = -sin;
@@ -286,7 +423,7 @@
       points: `${bx + nx * size},${by + cos * size} ${x},${y} ${bx - nx * size},${by - cos * size}`,
       fill: 'none',
       stroke: color,
-      'stroke-width': '1.4',
+      'stroke-width': '1.35',
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round'
     });
@@ -336,9 +473,10 @@
       svgEl.setAttribute('viewBox', `${STAGE_X} 0 ${STAGE_W} ${STAGE_H}`);
     }
 
+    /* Horizontale Trennlinien zwischen den Bändern */
     for (let i = 0; i < BANDS.length - 1; i++) {
       const y = (BANDS[i].y + BANDS[i + 1].y) / 2;
-      const op = 0.7 * clamp01(bandReveal(i + 1) / 0.25);
+      const op = 0.65 * clamp01(bandReveal(i + 1) / 0.25);
       if (op > 0) {
         svgEl.appendChild(el('line', {
           x1: LEFT_X, y1: y, x2: RIGHT_X, y2: y,
@@ -347,7 +485,25 @@
       }
     }
 
-    const closureOp = easeInOutQuad(clamp01((bandReveal(4) - 0.5) / 0.35));
+    /* Linke vertikale Prüf-Achse unter „Lehrkraft" */
+    SPINE_SEGMENTS.forEach(seg => {
+      const a = clamp01((m - seg.revealStart) / seg.revealDuration);
+      if (a <= 0) return;
+      const curY2 = seg.y1 + (seg.y2 - seg.y1) * a;
+      svgEl.appendChild(el('line', {
+        x1: seg.x, y1: seg.y1, x2: seg.x, y2: curY2,
+        stroke: C.struct, 'stroke-width': '1.2', 'stroke-dasharray': '3 3',
+        opacity: 0.9
+      }));
+      if (a >= 0.95) {
+        svgEl.appendChild(el('circle', {
+          cx: seg.x, cy: seg.y2, r: 2, fill: C.diaAlt
+        }));
+      }
+    });
+
+    /* Schleifenrahmen in Band 05 */
+    const closureOp = easeInOutQuad(clamp01((bandReveal(4) - 0.45) / 0.35));
     if (closureOp > 0) {
       svgEl.appendChild(el('path', {
         d: CLOSURE_FRAME,
@@ -367,15 +523,17 @@
       }, ['Urteil der Lehrkraft']));
     }
 
+    /* Die 5 Bänder */
     BANDS.forEach((band, idx) => {
       const rev = bandReveal(idx);
       if (rev <= 0.005) return;
 
       const boxEase = easeInOutQuad(clamp01(rev / 0.85));
       const endEase = easeInOutQuad(clamp01((rev - 0.85) / 0.15));
-      const anchorX = band.leftX + ICON_START_PX;
+      const anchorX = TEACHER_X;
       const curLeft = anchorX + (band.leftX - anchorX) * boxEase;
       const curRight = anchorX + (band.rightX - anchorX) * boxEase;
+      const curTipX = anchorX + (band.rightX - anchorX) * boxEase;
 
       const gBand = el('g');
 
@@ -407,104 +565,124 @@
         return band.leftX >= anchorX ? 1 : clamp01((boxEase - (anchorX - x) / (anchorX - band.leftX)) / 0.06 + 0.5);
       };
 
-      const itemXs = itemXPositions(band);
-      const targetX = (band.rightX - 38) - LAGE_R - 12;
-      const firstAiIdx = band.items.findIndex(it => it.kind === 'copilot' || it.kind === 'tutor');
-      const curTipX = anchorX + (band.rightX - anchorX) * boxEase;
+      /* Verbindungen innerhalb des Bandes */
+      const targetEndX = SIG_X - END_R - 8;
+      band.links.forEach(link => {
+        const srcItem = band.items[link.from];
+        const x1 = srcItem.x + srcItem.halfW + 4;
+        const x2 = link.to === 'end'
+          ? targetEndX
+          : band.items[link.to].x - band.items[link.to].halfW - 6;
 
-      const splitX = firstAiIdx > 0 ? itemXs[firstAiIdx] - 0.5 * ICON_SPACING_PX + 8 : targetX;
-      const humanEndX = firstAiIdx > 0 ? splitX : targetX;
+        if (x2 <= x1 + 4) return;
+        const len = x2 - x1;
+        const prog = clamp01((curTipX - x1) / len);
+        if (prog <= 0) return;
 
-      if (firstAiIdx !== 0) {
-        const lenH = Math.max(1, humanEndX - anchorX);
-        const progH = clamp01((curTipX - anchorX) / lenH);
-        const dashLen = lenH + 40;
-        gBand.appendChild(el('path', {
-          d: `M ${anchorX} ${band.y} L ${humanEndX} ${band.y}`,
-          fill: 'none', stroke: C.struct, 'stroke-width': '1.2',
-          'stroke-dasharray': `${dashLen} ${dashLen}`,
-          'stroke-dashoffset': (1 - progH) * dashLen
-        }));
-        if (progH >= 0.95) gBand.appendChild(arrowHead(humanEndX, band.y, 0, C.diaAlt, 4.2));
-      }
+        const dashLen = len + 30;
+        const isAi = link.tone === 'ai';
+        const mainColor = isAi ? C.white : C.diaAlt;
+        const lineColor = isAi ? C.white : C.struct;
 
-      if (firstAiIdx !== -1) {
-        const aiStartX = itemXs[firstAiIdx];
-        const lenAI = Math.max(1, targetX - aiStartX);
-        const progAI = clamp01((curTipX - aiStartX) / lenAI);
-        const dashAI = lenAI + 40;
-        if (progAI > 0) {
+        if (link.dir === 'both') {
+          // Oberer Pfeil: links -> rechts
+          const yTop = band.y - 4.5;
           gBand.appendChild(el('path', {
-            d: `M ${aiStartX} ${band.y + 2.5} L ${targetX} ${band.y + 2.5}`,
-            fill: 'none', stroke: C.struct, 'stroke-width': '1.1',
-            'stroke-dasharray': `${dashAI} ${dashAI}`, 'stroke-dashoffset': (1 - progAI) * dashAI
+            d: `M ${x1} ${yTop} L ${x2} ${yTop}`,
+            fill: 'none', stroke: lineColor, 'stroke-width': isAi ? '1.35' : '1.2',
+            'stroke-dasharray': `${dashLen} ${dashLen}`,
+            'stroke-dashoffset': (1 - prog) * dashLen
           }));
-          gBand.appendChild(el('path', {
-            d: `M ${aiStartX} ${band.y - 2} L ${targetX} ${band.y - 2}`,
-            fill: 'none', stroke: C.white, 'stroke-width': '1.4',
-            'stroke-dasharray': `${dashAI} ${dashAI}`, 'stroke-dashoffset': (1 - progAI) * dashAI
-          }));
-          if (progAI >= 0.95) gBand.appendChild(arrowHead(targetX, band.y - 2, 0, C.white, 4.2));
-        }
-      }
+          if (prog >= 0.95) gBand.appendChild(arrowHead(x2, yTop, 0, mainColor, 3.8));
 
-      if (band.nodes) {
-        const wStart = itemXs[itemXs.length - 1] + 44;
-        const wEnd = targetX - 18;
-        const count = band.nodes.fill
-          ? Math.max(1, Math.floor((wEnd - wStart) / NODE_SPACING) + 1)
-          : Math.min(3, Math.max(1, Math.floor((wEnd - wStart) / NODE_SPACING) + 1));
-
-        for (let r = 0; r < band.nodes.rows; r++) {
-          const offsetY = (r === 0 ? -1 : 1) * 18;
-          for (let c = 0; c < count; c++) {
-            const wx = wStart + c * NODE_SPACING;
-            if (wx > wEnd) break;
-            const wy = band.y + offsetY;
-            const cov = coverageAtX(wx);
-            const pop = clamp01((cov - 0.3) / 0.7);
-            const sc = pop <= 0 ? 0 : easeOutBack(pop);
-            if (sc <= 0) continue;
-
-            if (endEase > 0) {
-              gBand.appendChild(el('line', {
-                x1: wx, y1: band.y, x2: wx, y2: wy - Math.sign(offsetY) * 4,
-                stroke: C.struct, 'stroke-width': '1', opacity: endEase
-              }));
-            }
-            const gNode = el('g', { transform: `translate(${wx}, ${wy}) scale(${sc})` });
-            gNode.appendChild(el('circle', { cx: 0, cy: 0, r: 4.5, fill: C.ink, stroke: C.diaAlt, 'stroke-width': '1.1' }));
-            gNode.appendChild(el('circle', { cx: 0, cy: 0, r: 1.5, fill: C.white }));
-            gBand.appendChild(gNode);
+          // Unterer Pfeil: rechts -> links (Prüfung / Rückmeldung)
+          const yBot = band.y + 4.5;
+          const backProg = clamp01((prog - 0.15) / 0.85);
+          if (backProg > 0) {
+            gBand.appendChild(el('path', {
+              d: `M ${x2} ${yBot} L ${x1} ${yBot}`,
+              fill: 'none', stroke: C.diaAlt, 'stroke-width': '1.15',
+              'stroke-dasharray': `${dashLen} ${dashLen}`,
+              'stroke-dashoffset': (1 - backProg) * dashLen
+            }));
+            if (backProg >= 0.95) gBand.appendChild(arrowHead(x1, yBot, Math.PI, C.diaAlt, 3.8));
           }
+        } else {
+          gBand.appendChild(el('path', {
+            d: `M ${x1} ${band.y} L ${x2} ${band.y}`,
+            fill: 'none', stroke: lineColor, 'stroke-width': isAi ? '1.35' : '1.2',
+            'stroke-dasharray': `${dashLen} ${dashLen}`,
+            'stroke-dashoffset': (1 - prog) * dashLen
+          }));
+          if (prog >= 0.95) gBand.appendChild(arrowHead(x2, band.y, 0, mainColor, 4.0));
         }
-      }
+      });
 
-      band.items.forEach((it, itemIdx) => {
-        const ix = itemXs[itemIdx];
-        const cov = coverageAtX(ix);
+      /* Elemente (Icons & Knotencluster) */
+      band.items.forEach(it => {
+        const cov = coverageAtX(it.x);
         if (cov <= 0) return;
-        const pop = clamp01((cov - 0.3) / 0.7);
-        const sc = pop <= 0 ? 0 : easeOutBack(pop);
 
-        gBand.appendChild(el('circle', {
-          cx: ix, cy: band.y, r: ICON_SIZE * 0.56,
-          fill: C.raised,
-          opacity: cov,
-          transform: `translate(${ix}, ${band.y}) scale(${sc}) translate(${-ix}, ${-band.y})`
-        }));
+        if (it.kind === 'nodes') {
+          const totalW = (it.cols - 1) * NODE_SPACING;
+          const startX = it.x - totalW / 2;
+          const spineProg = clamp01((curTipX - (startX - 8)) / Math.max(1, totalW + 16));
 
-        gBand.appendChild(el('use', {
-          href: `#totl-icon-${it.kind}`,
-          x: -ICON_SIZE / 2, y: -ICON_SIZE / 2,
-          width: ICON_SIZE, height: ICON_SIZE,
-          transform: `translate(${ix}, ${band.y}) scale(${sc})`
-        }));
+          if (spineProg > 0) {
+            gBand.appendChild(el('line', {
+              x1: startX - 6, y1: band.y,
+              x2: startX - 6 + (totalW + 12) * spineProg, y2: band.y,
+              stroke: C.struct, 'stroke-width': '1.1'
+            }));
+          }
 
-        if (it.label && !band.hideLabels) {
+          for (let r = 0; r < it.rows; r++) {
+            const offsetY = (r === 0 ? -1 : 1) * 18;
+            for (let c = 0; c < it.cols; c++) {
+              const wx = startX + c * NODE_SPACING;
+              const wy = band.y + offsetY;
+              const nCov = coverageAtX(wx);
+              const pop = clamp01((nCov - 0.3) / 0.7);
+              const sc = pop <= 0 ? 0 : easeOutBack(pop);
+              if (sc <= 0) continue;
+
+              gBand.appendChild(el('line', {
+                x1: wx, y1: band.y, x2: wx, y2: wy - Math.sign(offsetY) * 4.5,
+                stroke: C.struct, 'stroke-width': '1', opacity: pop
+              }));
+
+              const gNode = el('g', { transform: `translate(${wx}, ${wy}) scale(${sc})` });
+              gNode.appendChild(el('circle', { cx: 0, cy: 0, r: 4.4, fill: C.ink, stroke: C.diaAlt, 'stroke-width': '1.1' }));
+              gNode.appendChild(el('circle', { cx: 0, cy: 0, r: 1.5, fill: C.white }));
+              gBand.appendChild(gNode);
+            }
+          }
+        } else {
+          const pop = clamp01((cov - 0.3) / 0.7);
+          const sc = pop <= 0 ? 0 : easeOutBack(pop);
+
+          gBand.appendChild(el('circle', {
+            cx: it.x, cy: band.y, r: ICON_SIZE * 0.56,
+            fill: C.raised,
+            opacity: cov,
+            transform: `translate(${it.x}, ${band.y}) scale(${sc}) translate(${-it.x}, ${-band.y})`
+          }));
+
+          gBand.appendChild(el('use', {
+            href: `#totl-icon-${it.kind}`,
+            x: -ICON_SIZE / 2, y: -ICON_SIZE / 2,
+            width: ICON_SIZE, height: ICON_SIZE,
+            transform: `translate(${it.x}, ${band.y}) scale(${sc})`
+          }));
+        }
+
+        if (it.label) {
+          const labelY = band.labelsAbove
+            ? band.y - BAND_H / 2 - 11
+            : band.y + BAND_H / 2 + 16;
           gBand.appendChild(el('text', {
-            x: ix,
-            y: band.y + BAND_H / 2 + 16,
+            x: it.x,
+            y: labelY,
             'text-anchor': 'middle',
             class: 'totl-svg-label',
             opacity: cov
@@ -512,20 +690,41 @@
         }
       });
 
+      /* Rechtes Stufen-Endsymbol */
       if (endEase > 0) {
-        const sigX = band.rightX - 38;
         const gSig = el('g', {
-          transform: `translate(${sigX}, ${band.y}) scale(${endEase}) translate(${-sigX}, ${-band.y})`,
+          transform: `translate(${SIG_X}, ${band.y}) scale(${endEase}) translate(${-SIG_X}, ${-band.y})`,
           opacity: endEase
         });
-        gSig.appendChild(buildLageSignature(sigX, band.y, band.stageLevel));
+        gSig.appendChild(buildStageSeal(SIG_X, band.y, band.stageLevel));
         gBand.appendChild(gSig);
       }
 
       svgEl.appendChild(gBand);
     });
 
-    ARROWS.forEach(arr => {
+    /* Rechte Sammelschiene (02, 03, 04 -> 05) */
+    BUS_PATHS.forEach(bp => {
+      const a = clamp01((m - bp.revealStart) / bp.revealDuration);
+      if (a <= 0) return;
+      svgEl.appendChild(el('path', {
+        d: bp.d,
+        fill: 'none',
+        stroke: C.diaAlt,
+        'stroke-width': '1.2',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        pathLength: '1',
+        'stroke-dasharray': '1 1',
+        'stroke-dashoffset': 1 - a
+      }));
+      if (bp.headX !== undefined && a >= 0.95) {
+        svgEl.appendChild(arrowHead(bp.headX, bp.headY, bp.headAngle, C.dia, 4.0));
+      }
+    });
+
+    /* Rückkopplungspfeile in Band 05 */
+    LOOP_ARROWS.forEach(arr => {
       const a = clamp01((m - arr.revealStart) / arr.revealDuration);
       if (a <= 0) return;
       const gArr = el('g');
@@ -544,15 +743,13 @@
       svgEl.appendChild(gArr);
     });
 
+    /* Lehrkraft-Icon in Band 05 sauber über dem ankommenden Rückkopplungspfeil halten */
     if (bandReveal(4) > 0.05) {
       const rev4 = bandReveal(4);
       const pop4 = clamp01((rev4 - 0.04) / 0.12);
       const sc4 = pop4 <= 0 ? 0 : easeOutBack(clamp01((pop4 - 0.3) / 0.7));
       if (sc4 > 0) {
-        const lastXs = itemXPositions(LAST_BAND);
-        const lx = lastXs[0];
-        const ly = LAST_BAND.y;
-        const gTop = el('g', { transform: `translate(${lx}, ${ly}) scale(${sc4})` });
+        const gTop = el('g', { transform: `translate(${TEACHER_X}, ${LAST_BAND.y}) scale(${sc4})` });
         gTop.appendChild(el('circle', { cx: 0, cy: 0, r: ICON_SIZE * 0.56, fill: C.raised }));
         gTop.appendChild(el('use', { href: '#totl-icon-teacher', x: -ICON_SIZE / 2, y: -ICON_SIZE / 2, width: ICON_SIZE, height: ICON_SIZE }));
         svgEl.appendChild(gTop);
