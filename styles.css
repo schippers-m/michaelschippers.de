@@ -903,7 +903,7 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
 /* ---------- Fußzeile ---------- */
 .foot{border-top:1px solid var(--rule);}
 .foot-inner{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:end;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 40px;
   padding-top:44px;padding-bottom:44px;
 }
 .foot-claim{
@@ -1035,7 +1035,7 @@ html:not(.js) .bayes-aeste{border-left:1px solid #A9A79E;padding-left:22px;}
   .prompt .wann{grid-row:auto !important;}
   .hero-fakten > div{grid-template-columns:5.25rem minmax(0,1fr);gap:14px;}
   .invert-text p{text-align:left;}  .paket-head{grid-template-columns:minmax(0,1fr);gap:10px;}
-  .foot-inner{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;}
+  .foot-inner{flex-direction:column;align-items:flex-start;gap:22px;}
   .wege-zurueck a{grid-template-columns:2.25rem minmax(0,1fr);gap:16px;}
   .wege-zurueck .go{display:none;}
 }
