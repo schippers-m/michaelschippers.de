@@ -435,7 +435,7 @@
     const rect = sectionEl.getBoundingClientRect();
     const scrollSpan = rect.height - window.innerHeight;
     if (scrollSpan <= 0) return;
-    const targetProgress = idx === 4 ? 0.96 : (WINDOWS[idx][0] + WINDOWS[idx][1]) * 0.52;
+    const targetProgress = idx === 4 ? 0.96 : WINDOWS[idx][1] + 0.02;
     window.scrollTo({ top: window.scrollY + rect.top + targetProgress * scrollSpan, behavior: 'smooth' });
   }
 
