@@ -1785,9 +1785,12 @@ ${tasksBlock}`;
     };
 
     const bodyParts = [];
-    bodyParts.push(p(docxRunsFromMixedText(`${sheet.sub || "Mathematik"}  ·  ${sheet.meta || ""}`, mode, szSmall), { spaceAfter: 60 }));
+    const metaParts = [sheet.sub || "Mathematik", sheet.meta || "", mode === "loesung" ? "LÖSUNGSBLATT" : ""].filter(Boolean);
+    bodyParts.push(p(docxRunsFromMixedText(metaParts.join("  ·  "), mode, szSmall), { spaceAfter: 60 }));
     bodyParts.push(p(docxRunsFromMixedText(sheet.title || "Arbeitsblatt", mode, szTitle, { bold: true }), { spaceAfter: 100 }));
-    bodyParts.push(p(docxRunsFromMixedText("Name: _______________________   Klasse: ________   Datum: ____________", mode, szSmall), { spaceAfter: 100 }));
+    if (mode !== "loesung") {
+      bodyParts.push(p(docxRunsFromMixedText("Name: _______________________   Klasse: ________   Datum: ____________", mode, szSmall), { spaceAfter: 100 }));
+    }
     if (sheet.tools) {
       bodyParts.push(p(docxRunsFromMixedText(`Hilfsmittel: ${sheet.tools}`, mode, szSmall), { spaceAfter: 180 }));
     }
@@ -2076,7 +2079,9 @@ ${tasksBlock}`;
                     <option value="senseLines">${o.senseLines ? "✓" : "○"} Sinnzeilen-Umbruch je Satz</option>
                     <option value="stepFrames">${o.stepFrames ? "✓" : "○"} Aufgaben umrahmen</option>
                     <option value="checkBoxes">${o.checkBoxes ? "✓" : "○"} Abhak-Kästchen (☐)</option>
+                    <option value="showWorkedExample">${o.showWorkedExample ? "✓" : "○"} Musterbeispiel („So geht’s“)</option>
                     <option value="showGivenWanted">${o.showGivenWanted ? "✓" : "○"} Gegeben / Gesucht-Gerüst</option>
+                    <option value="answerScaffold">${o.answerScaffold ? "✓" : "○"} Antwortsatz-Gerüst</option>
                     <option value="showVocabShelf">${o.showVocabShelf ? "✓" : "○"} Wortgeländer (Stolperwörter)</option>
                     <option value="highlightOperators">${o.highlightOperators ? "✓" : "○"} Operatoren betonen</option>
                     <option value="highlightMathSigns">${o.highlightMathSigns ? "✓" : "○"} Rechenzeichen vergrößern (+ − =)</option>
@@ -2209,7 +2214,9 @@ ${tasksBlock}`;
         senseLines: "Sinnzeilen-Umbruch je Satz",
         stepFrames: "Aufgaben umrahmen",
         checkBoxes: "Abhak-Kästchen (☐)",
+        showWorkedExample: "Musterbeispiel („So geht’s“)",
         showGivenWanted: "Gegeben / Gesucht-Gerüst",
+        answerScaffold: "Antwortsatz-Gerüst",
         showVocabShelf: "Wortgeländer",
         highlightOperators: "Operatoren betonen",
         highlightMathSigns: "Rechenzeichen vergrößern",

@@ -1,0 +1,397 @@
+/* Klarblatt-Werkstatt · Blatt (A4-Vorschau und Druck). Übernommen aus homepage/klarblatt-werkstatt.css. */
+/* ---------- Live-A4-Blattvorschau ---------- */
+.kw-paper-wrap {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  overflow: auto;
+}
+
+.kw-paper-wrap.is-bw-sim .kw-sheet {
+  /* grobe Nachbildung einer Schulkopie: Graustufen, harte Kontraste, helle Töne fallen weg */
+  filter: grayscale(1) contrast(1.45) brightness(1.1);
+}
+
+.kw-sheet {
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #111112;
+  border: 1px solid rgba(17, 17, 18, 0.14);
+  box-shadow: 0 10px 30px -16px rgba(60, 50, 20, 0.28);
+  padding: 15mm 16mm;
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+  font-size: var(--kw-font-size, 12pt);
+  line-height: var(--kw-line-height, 1.45);
+  letter-spacing: var(--kw-letter-spacing, 0em);
+  word-spacing: var(--kw-word-spacing, 0em);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.kw-sheet * {
+  box-sizing: border-box;
+}
+
+.kw-sheet math,
+.kw-sheet math * {
+  font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Noto Sans Math", math, serif;
+}
+
+.kw-sheet.is-high-contrast {
+  color: #000000;
+}
+
+.kw-sheet.is-high-contrast math {
+  font-size: 1.14em;
+}
+
+.kw-sheet.is-no-italics,
+.kw-sheet.is-no-italics em,
+.kw-sheet.is-no-italics i {
+  font-style: normal !important;
+}
+
+/* Blattkopf */
+.kw-sheet-head {
+  border-bottom: 1.8px solid #111112;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.kw-sheet.is-high-contrast .kw-sheet-head {
+  border-bottom-width: 2.4px;
+  border-bottom-color: #000000;
+}
+
+.kw-sheet-topmeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  font-size: 0.78em;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #44474f;
+  margin-bottom: 0.25rem;
+}
+
+.kw-sheet.is-high-contrast .kw-sheet-topmeta {
+  color: #000000;
+  font-weight: 600;
+}
+
+.kw-sheet-title {
+  font-size: 1.42em;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0.1rem 0 0.35rem;
+  color: #000000;
+}
+
+.kw-sheet-namegrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.45rem;
+  font-size: 0.86em;
+}
+
+.kw-namecell {
+  border-bottom: 1.2px solid #222428;
+  padding-bottom: 0.15rem;
+}
+
+.kw-sheet-tools {
+  margin-top: 0.4rem;
+  font-size: 0.85em;
+  color: #2b2d31;
+}
+
+.kw-sheet-flow {
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.55rem;
+  border: 1.2px solid #1f2124;
+  font-size: 0.84em;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+/* Aufgaben-Block */
+.kw-task {
+  margin-bottom: 1.15rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.kw-task.is-framed {
+  border: 1.4px solid #222428;
+  padding: 0.75rem 0.85rem;
+}
+
+.kw-sheet.is-high-contrast .kw-task.is-framed {
+  border-width: 2px;
+  border-color: #000000;
+}
+
+.kw-task-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  border-bottom: 1px solid rgba(17, 17, 18, 0.22);
+  padding-bottom: 0.28rem;
+  margin-bottom: 0.55rem;
+}
+
+.kw-sheet.is-high-contrast .kw-task-head {
+  border-bottom-color: #000000;
+  border-bottom-width: 1.5px;
+}
+
+.kw-task-num {
+  font-weight: 700;
+  font-size: 1.06em;
+}
+
+.kw-task-pts {
+  font-size: 0.84em;
+  font-weight: 600;
+  color: #2b2d31;
+}
+
+.kw-task-body {
+  max-width: var(--kw-measure, 64ch);
+}
+
+.kw-task-p {
+  margin: 0 0 0.45rem;
+}
+
+.kw-sense-line {
+  display: block;
+  margin-bottom: 0.28rem;
+}
+
+.kw-op {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1.4px;
+}
+
+.kw-math-sign {
+  display: inline-block;
+  font-weight: 700;
+  padding: 0 0.14em;
+  font-size: 1.12em;
+}
+
+/* Musterbeispiel */
+.kw-example-box {
+  border: 1.3px solid #1f2124;
+  border-left-width: 4px;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.75rem;
+  background: #f7f7f8;
+  max-width: var(--kw-measure, 64ch);
+}
+
+.kw-sheet.is-high-contrast .kw-example-box {
+  background: #ffffff;
+  border-color: #000000;
+}
+
+.kw-box-kicker {
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 0.22rem;
+}
+
+/* Wortgeländer (DaZ / LRS) */
+.kw-vocab-box {
+  border: 1.2px solid #2b2d31;
+  padding: 0.45rem 0.65rem;
+  margin: 0.45rem 0 0.55rem;
+  font-size: 0.88em;
+  max-width: var(--kw-measure, 64ch);
+}
+
+.kw-vocab-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.18rem;
+}
+
+/* Gegeben / Gesucht Gerüst */
+.kw-scaffold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin: 0.55rem 0;
+  max-width: var(--kw-measure, 64ch);
+}
+
+.kw-scaffold-cell {
+  border: 1.2px solid #2b2d31;
+  padding: 0.35rem 0.5rem;
+  min-height: 2.8em;
+  font-size: 0.88em;
+}
+
+/* Teilaufgaben mit Abhak-Kästchen */
+.kw-subtasks {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.5rem 0;
+  max-width: var(--kw-measure, 64ch);
+}
+
+.kw-subtask-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.kw-checkbox {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  border: 1.5px solid #111112;
+  margin-top: 0.2em;
+  flex: none;
+}
+
+/* Rechenkaro / Schreibraum */
+.kw-space {
+  margin-top: 0.55rem;
+}
+
+.kw-karo {
+  width: 100%;
+  border: 1.2px solid #222428;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, var(--kw-grid-alpha, 0.22)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, var(--kw-grid-alpha, 0.22)) 1px, transparent 1px);
+  background-size: var(--kw-karo-mm, 5mm) var(--kw-karo-mm, 5mm);
+}
+
+.kw-linien {
+  width: 100%;
+  border: 1.2px solid #222428;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to bottom, transparent calc(10mm - 1px), rgba(0, 0, 0, var(--kw-grid-alpha, 0.35)) 1px);
+  background-size: 100% 10mm;
+}
+
+.kw-blank-area {
+  width: 100%;
+  border: 1.2px solid #222428;
+  background: #ffffff;
+}
+
+.kw-answer-line {
+  margin-top: 0.5rem;
+  padding-top: 0.3rem;
+  font-size: 0.92em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.kw-answer-rule {
+  flex: 1;
+  border-bottom: 1.3px solid #111112;
+  min-height: 1.1em;
+}
+
+.kw-task-end {
+  margin-top: 0.55rem;
+  padding-top: 0.28rem;
+  border-top: 1px solid rgba(17, 17, 18, 0.24);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.kw-fold-line {
+  margin: 0.85rem 0 1rem;
+  border-top: 1.3px dashed #33363d;
+  position: relative;
+  text-align: center;
+  font-size: 0.72em;
+  color: #33363d;
+}
+
+.kw-fold-line span {
+  background: #ffffff;
+  padding: 0 0.5rem;
+  position: relative;
+  top: -0.68em;
+}
+
+.kw-solution-box {
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border: 1.2px solid #1f2124;
+  border-left-width: 3.5px;
+  background: #f5f6f7;
+  font-size: 0.94em;
+}
+
+.kw-sheet-foot {
+  margin-top: 1rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(17, 17, 18, 0.25);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75em;
+  color: #4b4e56;
+}
+
+@media (max-width: 700px) {
+  .kw-sheet {
+    padding: 0.9rem;
+  }
+  .kw-sheet-namegrid,
+  .kw-scaffold-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Druck: Exakt A4 ohne App-Rahmen ---------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+  .kw-paper-wrap.is-bw-sim .kw-sheet {
+    filter: none !important;
+  }
+  .kw-paper-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .kw-sheet {
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

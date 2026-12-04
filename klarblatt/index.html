@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- Kein Netzverkehr: fetch/XHR/WebSocket gesperrt. Skripte/Stile bewusst nicht per 'self' eingeschränkt,
+     weil Firefox unter file:// sonst die eigenen Dateien blockiert. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Klarblatt-Werkstatt — Michael Schippers</title>
+<meta name="description" content="Mathematik-Arbeitsblätter barrierearm setzen (ADHS, LRS, Autismus, DaZ, Sehen, Dyskalkulie) – mit Klassenarbeits-Modus, Stolperstein-Prüfer, S/W-Kopiercheck und A4-/Word-Export.">
+<link rel="canonical" href="https://michaelschippers.de/klarblatt/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='2' fill='%23fffdf8' stroke='%231d5c63' stroke-width='2.4'/%3E%3Cpath d='M11 11h10M11 16h10M11 21h6' stroke='%23b9822a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/blatt.css">
+</head>
+<body>
+
+<noscript><div class="noscript">Die Klarblatt-Werkstatt läuft vollständig lokal im Browser und braucht dafür JavaScript. Es werden keine Daten an einen Server gesendet.</div></noscript>
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#b9822a" stroke-width="2.4" stroke-linecap="round"/></svg>
+    Klarblatt-Werkstatt <span class="sub">Mathe-Arbeitsblätter barrierearm setzen</span>
+  </div>
+  <nav class="nav" role="tablist" aria-label="Arbeitsschritte">
+    <button type="button" role="tab" id="tab-eingabe" data-tab="eingabe" aria-controls="kw-edit" aria-selected="true"><span class="schritt">1</span>Aufgaben <span class="pill-cnt" id="kw-cnt-aufgaben">0</span></button>
+    <button type="button" role="tab" id="tab-fassung" data-tab="fassung" aria-controls="kw-edit" aria-selected="false"><span class="schritt">2</span>Fassung &amp; Bausteine</button>
+    <button type="button" role="tab" id="tab-pruefen" data-tab="pruefen" aria-controls="kw-edit" aria-selected="false"><span class="schritt">3</span>Prüfen &amp; KI <span class="pill-cnt" id="kw-cnt-hinweise">0</span></button>
+  </nav>
+  <div class="topbar-right">
+    <button type="button" class="ka-schalter" id="kw-ka" role="switch" aria-checked="false" title="Schaltet Musterbeispiel, Gegeben/Gesucht, Antwortsatz-Gerüst und Wortgeländer ab (Taste K)">
+      <span class="spur" aria-hidden="true"></span>Klassenarbeits-Modus <span class="zustand" id="kw-ka-zustand">aus</span>
+    </button>
+  </div>
+</header>
+
+<div class="ka-banner" id="kw-ka-banner" hidden>
+  <span class="mb-marke">Klassenarbeit</span>
+  <span>Inhaltliche Hilfen sind aus – Musterbeispiel, Gegeben/Gesucht, Antwortsatz-Gerüst, Wortgeländer –, in der Vorschau und in allen Exporten. Die Form (Schrift, Abstände, Rahmen, Kästchen, Karo) bleibt.</span>
+  <button type="button" class="verweis" data-goto="fassung" data-ziel="kw-grenze">Warum?</button>
+</div>
+
+<main class="workspace">
+  <section class="pane pane-edit" id="kw-edit" role="tabpanel" aria-labelledby="tab-eingabe"></section>
+
+  <section class="pane pane-preview" aria-labelledby="kw-prev-title">
+    <div class="prev-head">
+      <div>
+        <div class="st-kicker">4 · Vorschau &amp; Export</div>
+        <h2 class="prev-title" id="kw-prev-title">Arbeitsblatt</h2>
+        <div class="fakten" id="kw-fakten"></div>
+      </div>
+    </div>
+
+    <div class="prev-bar">
+      <div class="st-seg" role="group" aria-label="Blatt">
+        <button type="button" data-mode="aufgabe" aria-pressed="true">Aufgabenblatt</button>
+        <button type="button" data-mode="loesung" aria-pressed="false">Lösungsblatt</button>
+      </div>
+      <button type="button" class="tog" id="kw-bw" aria-pressed="false" title="Zeigt grob, wie das Blatt auf einem Schwarz-Weiß-Kopierer aussieht (Taste S)">S/W-Kopiercheck</button>
+      <span class="m" id="kw-mode-note"></span>
+    </div>
+
+    <div class="export" role="group" aria-label="Export">
+      <div class="export-knoepfe">
+        <button type="button" class="btn-primary" data-act="print" title="A4 hoch; für PDF im Druckdialog „Als PDF speichern“ wählen">Drucken / PDF</button>
+        <span class="trenner" aria-hidden="true"></span>
+        <button type="button" class="btn-outline" data-act="dl-docx" title="Bearbeitbare Word-Datei; Formeln stehen darin als lesbarer Text">Word (.docx)</button>
+        <button type="button" class="btn-outline" data-act="copy-word" title="In die Zwischenablage, zum Einfügen in Word; Formeln bleiben Formeln (MathML)">Für Word kopieren</button>
+        <button type="button" class="btn-outline" data-act="dl-html" title="Eigenständige, druckfertige HTML-Datei ohne Skripte">HTML-Datei</button>
+        <button type="button" class="btn-outline" data-act="share" title="Der Stand steckt im Link selbst (#s=…); nichts wird hochgeladen">Link mit diesem Stand</button>
+        <span class="trenner" aria-hidden="true" data-werkstatt hidden></span>
+        <button type="button" class="btn-leise" data-act="handoff-werkstatt" data-werkstatt hidden title="An ein geöffnetes Material-Werkstatt-Fenster übergeben, sonst als Datei">Material-Werkstatt ↗</button>
+        <button type="button" class="btn-leise" data-act="dl-werkstatt-json" data-werkstatt hidden title="Werkstatt-JSON für die Material-Werkstatt">Werkstatt-JSON</button>
+      </div>
+      <div class="export-fuss" id="kw-export-fuss"></div>
+    </div>
+
+    <div id="kw-paper" class="kw-paper-wrap" aria-label="Blattvorschau A4"></div>
+  </section>
+</main>
+
+<footer class="statusbar">
+  <span id="kw-status" role="status" aria-live="polite"></span>
+  <span class="m"><a href="../klarblatt-werkstatt.html">Infos &amp; Leitlinien</a> · Läuft lokal im Browser · Tasten <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Bereich · <kbd>L</kbd> Lösungsblatt · <kbd>S</kbd> S/W · <kbd>K</kbd> Klassenarbeit</span>
+</footer>
+
+<script src="js/fachlogik.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
