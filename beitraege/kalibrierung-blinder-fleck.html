@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://michaelschippers.de/beitraege/kalibrierung-blinder-fleck.html">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-06-11">
-<meta property="article:modified_time" content="2026-10-28">
+<meta property="article:modified_time" content="2026-12-05">
 <meta property="og:site_name" content="Michael Schippers">
 <meta property="og:title" content="Wenn die KI sich zu sicher ist — Kalibrierung in der Schul-KI-Debatte">
 <meta property="og:description" content="Sprachmodelle klingen sicherer, als die Faktenlage hergibt. Kalibrierung als Begriff für die Schul-KI-Debatte: das Verhältnis von geäußerter Sicherheit und tatsächlicher Trefferquote.">
@@ -29,7 +29,7 @@
   "inLanguage": "de",
   "image": "https://michaelschippers.de/assets/og-michael-schippers.png",
   "datePublished": "2026-06-11",
-  "dateModified": "2026-10-28",
+  "dateModified": "2026-12-05",
   "author": {
     "@type": "Person",
     "@id": "https://michaelschippers.de/#person",
@@ -488,15 +488,15 @@ figure.fig.tight { margin: 0 0 6px; }
 
   <div class="grid">
     <div class="card" style="padding:11px 16px 10px;">
-      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Jüngere Untersuchungen beobachten bei aktuellen Sprachmodellen eine systematische Überkonfidenz – sowohl bei Faktenfragen als auch bei Schlussfolgerungsaufgaben, abhängig vom jeweiligen Antwortformat. Die geäußerte Sicherheit liegt dabei regelmäßig deutlich über der tatsächlichen Trefferquote.</p>
-      <p class="card-cite" style="margin-top:6px;padding-top:5px;">Chhikara 2025 · Sun et&nbsp;al. 2025</p>
+      <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Modelle.</b> Jüngere Untersuchungen beobachten bei Sprachmodellen eine systematische Überkonfidenz – bei Faktenfragen wie bei Schlussfolgerungen. Modelle mit ausgebauter Denkphase (<em>Reasoning</em>) schätzen ihre Sicherheit oft besser ein, doch überdehntes Kreisen (<em>Over-Reasoning</em>) kann die Kalibrierung wieder verschlechtern.</p>
+      <p class="card-cite" style="margin-top:6px;padding-top:5px;">Chhikara 2025 · Sun et&nbsp;al. 2025 · Yoon et&nbsp;al. 2025 · Lacombe et&nbsp;al. 2025</p>
     </div>
     <div class="card" style="padding:11px 16px 10px;">
       <p class="card-body"><b style="font-family:var(--sans);font-weight:600;color:var(--ink);">Befund · Schüler:innen.</b> Eine systematische Übersichtsarbeit über 14 Studien kommt zu einem nüchternen Schluss: Wenn Lernende sich zu stark auf KI-Dialogsysteme stützen, rutscht die Denkarbeit leicht vom Prüfen ins bloße Abnicken, weil die bequeme Abkürzung das langsame Abwägen verdrängt.</p>
       <p class="card-cite" style="margin-top:6px;padding-top:5px;">Zhai et&nbsp;al. 2024</p>
     </div>
   </div>
-  <p class="finding" style="margin-top:9px;margin-bottom:0;"><b>Beide Befunde greifen ineinander.</b> Eine zu selbstsichere Quelle trifft auf Menschen, die Sicherheit leicht als Zeichen von Wissen nehmen. Problematisch ist dabei oft weniger der Fehler an sich als der Ton, mit dem er daherkommt.</p>
+  <p class="finding" style="margin-top:9px;margin-bottom:0;"><b>Beide Befunde greifen ineinander.</b> Eine zu selbstsichere Quelle trifft auf Menschen, die Sicherheit leicht als Zeichen von Wissen nehmen – KI-Unterstützung kann die menschliche Überkonfidenz dabei sogar mehr als verdoppeln (Sun et&nbsp;al. 2025). Problematisch ist oft weniger der Fehler an sich als der Ton, mit dem er daherkommt.</p>
 
   <div class="foot" style="padding-top:9px;">
     <span>kalibrierung-blinder-fleck · Seite 1/2</span>
@@ -541,20 +541,22 @@ figure.fig.tight { margin: 0 0 6px; }
     <div class="turn" style="margin-bottom:5px;"><span class="turn-who">S</span><span class="turn-text">Wie sicher bist du, von 0 bis 100? Und welchen Schritt sollte ich nachrechnen?</span></div>
     <div class="turn ki-row"><span class="turn-who">KI</span><span class="turn-text">95. Am ehesten das Einsetzen in Zeile 4.</span></div>
   </div>
-  <p class="finding" style="margin-top:8px;">Der Rechenschritt in Zeile 4 ist folgerichtig, der eigentliche Fehler steckt bereits in Zeile 3. Die 95 bleibt eine bloße Selbstauskunft. Immerhin unterbricht die Rückfrage den souveränen Ton, und die Frage nach dem heiklen Schritt hilft weiter als eine Prozentzahl – aufgedeckt wird der Fehler erst durch die eigene Probe. In Philosophie / Werte &amp; Normen entspräche dem die Frage, welches Argument man als Erstes selbst überprüft.</p>
+  <p class="finding" style="margin-top:8px;margin-bottom:8px;">Der Rechenschritt in Zeile 4 ist folgerichtig, der eigentliche Fehler steckt bereits in Zeile 3. Die 95 bleibt eine bloße Selbstauskunft. Immerhin unterbricht die Rückfrage den souveränen Ton, und die Frage nach dem heiklen Schritt hilft weiter als eine Prozentzahl – aufgedeckt wird der Fehler erst durch die eigene Probe. In Philosophie / Werte &amp; Normen entspräche dem die Frage, welches Argument man als Erstes selbst überprüft.</p>
+  <p class="finding" style="margin-top:0;margin-bottom:0;"><b>Gegencheck für Fortgeschrittene.</b> Ein zweites, fachlich passendes Modell – etwa mit Rechen- oder Beweiswerkzeugen für komplexe Mathematik oder direktem Quellenabgleich für Fakten – lässt sich als Gegenprüfer nutzen, am besten ohne den ersten Lösungsweg mitzuliefern. Das bremst die Selbstbestätigung des Erstmodells, schützt aber nicht vor gemeinsamen blinden Flecken ähnlicher Systeme und ersetzt nicht die eigene Probe.</p>
 
-  <div class="verdict" style="padding:13px 20px;margin:16px 0 0;">
-    <p class="v-lab" style="margin-bottom:7px;">Im Unterricht</p>
-    <p style="margin-bottom:0;">Der Begriff hilft, drei Dinge sauber auseinanderzuhalten, die im Chat ständig verschwimmen: Tonfall, Selbstauskunft und tatsächliche Trefferquote – auch wenn ihr Abstand je nach Modell und Aufgabe schwankt (OpenAI 2023). Kein neues Verfahren, aber ein schärferer Blick auf ein altes Prinzip: Vertrauen in eine Antwort braucht einen sachlichen Grund, sei es der nachgerechnete Schritt in der Mathematik oder die tragfähige Begründung in Philosophie / Werte &amp; Normen.</p>
+  <div class="verdict" style="padding:12px 20px;margin:12px 0 0;">
+    <p class="v-lab" style="margin-bottom:6px;">Im Unterricht</p>
+    <p style="margin-bottom:0;">Der Begriff hilft, drei Dinge sauber auseinanderzuhalten, die im Chat ständig verschwimmen: Tonfall, Selbstauskunft und tatsächliche Trefferquote – auch wenn ihr Abstand je nach Modell, Denkbudget, Werkzeugzugang und Aufgabe schwankt (Yoon et&nbsp;al. 2025; Lacombe et&nbsp;al. 2025). Kein neues Verfahren, aber ein schärferer Blick auf ein altes Prinzip: Vertrauen in eine Antwort braucht einen sachlichen Grund, sei es der nachgerechnete Schritt in der Mathematik oder die tragfähige Begründung in Philosophie / Werte &amp; Normen.</p>
   </div>
 
-  <p style="font-family:var(--sans);font-size:8.5px;line-height:1.45;color:var(--gray);margin:14px 0 0;padding-top:8px;border-top:1px solid var(--hair);">
+  <p style="font-family:var(--sans);font-size:8.5px;line-height:1.45;color:var(--gray);margin:12px 0 0;padding-top:7px;border-top:1px solid var(--hair);">
     <strong style="color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:8px;">Quellen:</strong>
     Parasuraman &amp; Manzey (2010), <em>Human Factors</em> 52(3) (<a href="https://doi.org/10.1177/0018720810376055">DOI</a>) ·
+    Zhai et&nbsp;al. (2024), <em>Smart Learning Environments</em> 11(1) (<a href="https://doi.org/10.1186/s40561-024-00316-7">DOI</a>) ·
     Chhikara (2025), <em>TMLR</em> (<a href="https://arxiv.org/abs/2502.11028">arXiv:2502.11028</a>) ·
     Sun et&nbsp;al. (2025), <a href="https://arxiv.org/abs/2505.02151">arXiv:2505.02151</a> (Preprint) ·
-    Zhai et&nbsp;al. (2024), <em>Smart Learning Environments</em> 11(1) (<a href="https://doi.org/10.1186/s40561-024-00316-7">DOI</a>) ·
-    OpenAI (2023), <em>GPT-4 Technical Report</em> (<a href="https://arxiv.org/abs/2303.08774">arXiv:2303.08774</a>).
+    Yoon et&nbsp;al. (2025), <em>NeurIPS</em> (<a href="https://arxiv.org/abs/2505.14489">arXiv:2505.14489</a>) ·
+    Lacombe et&nbsp;al. (2025), <em>ICML Workshop</em> (<a href="https://arxiv.org/abs/2508.15050">arXiv:2508.15050</a>).
   </p>
 
   <div class="foot" style="padding-top:10px;margin-top:auto;">
