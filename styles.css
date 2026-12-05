@@ -244,9 +244,10 @@ p em,li em,p i,li i,dd em,.work-meta em,.reg-t em{
   gap:64px;align-items:start;margin-top:36px;
 }
 .hero-lead{
-  font-size:1.0938rem;line-height:1.7;color:var(--lead);max-width:48ch;
-  hyphens:auto;-webkit-hyphens:auto;
+  font-size:1.0938rem;line-height:1.7;color:var(--lead);max-width:56ch;
+  hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;
 }
+.hero-lead + .hero-lead{margin-top:.75rem;}
 .hero-actions{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:34px;}
 /* Angaben zur Person als ruhiges Register rechts neben dem Kurztext */
 .hero-fakten{margin:0;border-top:1px solid var(--rule);}
