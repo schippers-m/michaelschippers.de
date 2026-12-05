@@ -7,9 +7,9 @@
 <link rel="canonical" href="https://michaelschippers.de/beitraege/interessengeleitete-differenzierung.html">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-06-18">
-<meta property="article:modified_time" content="2026-10-28">
+<meta property="article:modified_time" content="2026-12-05">
 <meta property="og:site_name" content="Michael Schippers">
-<meta property="og:title" content="Interessengeleitete Differenzierung — ein Use-Case mit offenen Enden">
+<meta property="og:title" content="Ein Arbeitsblatt, zehn Welten — Interessengeleitete Differenzierung">
 <meta property="og:description" content="Aufgaben, die am Interesse jedes Kindes ansetzen: ein Werkstattbericht zur Bruchdivision in Klasse 6 — mit der Forschungslage und der Stelle, an der die Idee bricht.">
 <meta property="og:url" content="https://michaelschippers.de/beitraege/interessengeleitete-differenzierung.html">
 <meta property="og:image" content="https://michaelschippers.de/assets/og-michael-schippers.png">
@@ -29,7 +29,7 @@
   "inLanguage": "de",
   "image": "https://michaelschippers.de/assets/og-michael-schippers.png",
   "datePublished": "2026-06-18",
-  "dateModified": "2026-10-28",
+  "dateModified": "2026-12-05",
   "author": {
     "@type": "Person",
     "@id": "https://michaelschippers.de/#person",
@@ -45,7 +45,7 @@
   "alternativeHeadline": "Jede:r Schüler:in nennt ein Interesse; dieselbe Mathematik wird in den eigenen Kontext eingekleidet. Was nach einem netten Trick klingt, ist didaktisch heikler, als es scheint."
 }
 </script>
-<title>Interessengeleitete Differenzierung — ein Use-Case mit offenen Enden</title>
+<title>Ein Arbeitsblatt, zehn Welten — Interessengeleitete Differenzierung</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
 /* ================================================
@@ -276,7 +276,10 @@ p.body:last-child { margin-bottom: 0; }
 .gate-note p, .gate-note { font-size: 11.5px; line-height: 1.5; color: var(--ink-soft); }
 .gate-note .ttip { font-family: var(--mono); font-size: 11px; color: var(--ink); }
 /* Check-Notizen in den Beispielkarten: gleiche Höhe für ruhiges Raster */
-.ws .gate-note { min-height: 88px; margin: 0; }
+.ws .gate-note { min-height: 76px; margin: 8px 0 0; }
+.grid .ws { margin-bottom: 0; display: flex; flex-direction: column; }
+.grid .ws .gate-note { margin-top: auto; }
+.grid .faustregel { margin: 0; display: flex; flex-direction: column; justify-content: center; }
 /* Eingabe-Block: Fließtext + Datenschutz-Kasten nebeneinander */
 .eingabe { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
 .eingabe .gate-note { margin: 0; align-self: stretch; }
@@ -305,9 +308,9 @@ tr:last-child td { border-bottom: 0; }
 .badge.basis { border: 1px solid var(--ink); color: var(--ink); }
 
 /* Brüche */
-.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 1px; position: relative; top: -0.05em; }
-.frac .n { border-bottom: 1px solid currentColor; padding: 0 2px 0; font-size: 0.72em; }
-.frac .d { padding: 0 2px 0; font-size: 0.72em; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 1px; position: relative; top: -0.05em; }
+.frac .n { border-bottom: 1px solid currentColor; padding: 0 2px 1.5px; font-size: 0.75em; }
+.frac .d { padding: 1.5px 2px 0; font-size: 0.75em; }
 
 /* ---- Blockquote (Sheet-Stil mit linker Linie) ---- */
 blockquote.quote { margin: 14px 0; padding: 11px 15px; border-left: 2px solid var(--ink); background: var(--fill); }
@@ -414,9 +417,10 @@ blockquote.quote cite {
     break-after: page; padding: 0.5in 0.66in 0.46in; display: flex; flex-direction: column;
   }
   .sheet:last-child { break-after: auto; }
-  /* Druckabstände: vollständige Beispielkarten und Fußzeilen auf vier A4-Seiten. */
-  .sheet .mast { margin-bottom: 18px; }
+  /* Druckabstände: vollständige Beispielkarten und Fußzeilen auf zwei A4-Seiten. */
+  .sheet .mast { margin-bottom: 16px; }
   .sheet .ws { margin-bottom: 0; }
+  .sec { margin: 18px 0 11px; }
   .card, .ws, .faustregel, .gate-note, .method,
   blockquote.quote, .verdict, table, tr, .finding { break-inside: avoid; }
   .sec { break-after: avoid; }
@@ -434,7 +438,7 @@ blockquote.quote cite {
   <button type="button" onclick="window.print()">Drucken / PDF</button>
 </nav>
 
-<!-- ============ SEITE 1 — Aufhänger + Forschung ============ -->
+<!-- ============ SEITE 1 — Aufhänger, Forschung & Konzept ============ -->
 <section class="sheet">
   <div class="mast">
     <div class="brand">
@@ -448,62 +452,19 @@ blockquote.quote cite {
 
   <p class="kicker">Werkstattbericht · Konzeptstudie</p>
   <h1 class="title">Ein Arbeitsblatt, zehn Welten und die Frage, wann das trägt</h1>
-  <p class="subtitle">Jede:r Schüler:in nennt ein eigenes Interesse, und dieselbe Mathematik wird in den passenden Kontext eingekleidet. Was zunächst nach einem dankbaren KI-Anwendungsfall aussieht, wird bei näherem Hinsehen didaktisch ziemlich heikel.</p>
+  <p class="subtitle">Jede:r Schüler:in nennt ein eigenes Interesse; dieselbe Mathematik wird in den passenden Kontext eingekleidet. Was nach einem dankbaren KI-Anwendungsfall aussieht, ist didaktisch heikler, als es scheint.</p>
 
-  <p class="lead">Das beschriebene Werkzeug existiert bisher als Konzept: Ich habe den Ablauf mit einem Sprachmodell an einer fiktiven sechsten Klasse durchgespielt und gegen die Forschungslage geprüft. Gerade dabei wurde deutlich, wo der eigene Prüfschritt an seine Grenzen stößt.</p>
+  <p class="lead">Das beschriebene Werkzeug existiert bisher als Konzept: Der Ablauf wurde mit einem Sprachmodell an einer fiktiven sechsten Klasse durchgespielt und an der Forschungslage gespiegelt. Gerade dabei wurde sichtbar, wo der eigene Prüfschritt an seine Grenzen stößt.</p>
 
   <div class="sec">
     <span class="sec-num">01</span>
-    <span class="sec-text">Was die Forschung sagt</span>
+    <span class="sec-text">Was dafür spricht – und wo es kippt</span>
     <span class="sec-rule"></span>
   </div>
 
-  <p class="body">Aufgaben in die Hobbys von Schüler:innen einzukleiden, ob Fußball, Pferde oder Lieblingsserien, ist in der Forschung recht gut untersucht. Der Effekt existiert, fällt aber moderat aus und hängt an klaren Bedingungen. Walkington und Bernacki sowie eine Metaanalyse von 2024 zeichnen ein nüchternes Bild, nach dem Personalisierung zwar das Interesse hebt und das Arbeitsgedächtnis entlastet, ausgerechnet beim Transfer auf neue Situationen aber am schwächsten abschneidet.</p>
+  <p class="body">Aufgaben in die Hobbys von Schüler:innen einzukleiden – ob Fußball, Pferde oder Lieblingsserien –, ist empirisch gut untersucht. Eine Metaanalyse von Lin et&nbsp;al. (2024) zeichnet ein nüchternes Bild: Interessenspersonalisierung zeigt positive, insgesamt moderate Effekte für Interesse, kognitive Entlastung und Behalten, schneidet ausgerechnet beim Transfer auf neue Aufgaben aber am schwächsten ab.</p>
 
-  <div class="grid-3">
-    <div class="card">
-      <div class="card-head"><span class="card-num dia">↗</span><h2 class="card-title">Wirkt, moderat</h2></div>
-      <p class="card-body">Positive, insgesamt moderate Effekte für Interesse, kognitive Entlastung und Behalten – am schwächsten ausgerechnet beim Transfer auf neue Aufgaben.</p>
-      <p class="card-cite">Lin et&nbsp;al. 2024 (Metaanalyse)</p>
-    </div>
-    <div class="card">
-      <div class="card-head"><span class="card-num dia">⊃</span><h2 class="card-title">Tiefe passend zur Person</h2></div>
-      <p class="card-body">Ob tiefe oder oberflächliche Einkleidung hilft, hing davon ab, wie stark die Lernenden in ihrem Interessengebiet selbst mit Zahlen umgehen. Wer das kaum tut, profitierte eher von der oberflächlichen.</p>
-      <p class="card-cite">Walkington &amp; Bernacki 2019</p>
-    </div>
-    <div class="card">
-      <div class="card-head"><span class="card-num dia">↓</span><h2 class="card-title">Bei Lernschwierigkeiten</h2></div>
-      <p class="card-body">In Walkingtons Experiment war der Nutzen für Lernende am stärksten, die im Tutorsystem Schwierigkeiten hatten. Das ist nicht dasselbe wie geringes Interesse an Mathematik.</p>
-      <p class="card-cite">Walkington 2013</p>
-    </div>
-  </div>
-
-  <p class="body" style="margin-top:13px;">Dem stehen zwei bekannte Risiken gegenüber. Zum einen der <em>seductive-details</em>-Effekt (Harp &amp; Mayer 1998), wonach unterhaltsame, aber sachfremde Details den Transfer eher verschlechtern. Zum anderen haftet Wissen schnell an Oberflächenmerkmalen und löst sich später schwerer davon (Kaminski, Sloutsky &amp; Heckler 2008). Aus Sicht der Cognitive-Load-Theorie (Sweller 1988) wird eine aufgesetzte Geschichte dann zur Zusatzlast ohne Lerngewinn. Wer Bruchdivision nur im Fußballkontext erlebt hat, erkennt sie außerhalb des Spielfelds womöglich schlechter wieder.</p>
-
-  <div class="faustregel" style="margin:11px 0;padding:12px 22px;">
-    <p class="fr-lab">Heuristik für die Aufgabenprüfung</p>
-    <p>Tragen Größen, Einheiten und Fragestellung tatsächlich die Operation? Bei Hafer erklären Eimer und Portionen das Teilen direkt, während beim Anime nur Zeitspannen gezählt werden und das Hobby bloßes Etikett bleibt.</p>
-  </div>
-
-  <p class="body">Einzelne Einkleidungen auf Zuruf schreibt heute jeder Chatbot. Mich interessiert hier eine engere Frage, nämlich ob sich ein ganzer Klassensatz so erzeugen lässt, dass die Lehrkraft die mathematische Tiefenstruktur fest vorgibt, das Interesse nur dort einbaut, wo es die Rechnung wirklich stützt, und den Transfer im Blick behält. Für eine Differenzierung nach Anforderungsniveau statt nach Hobby siehe den Prompt <a href="../prompts.html#prompt-1-1">Aufgabe differenzieren</a>.</p>
-
-  <div class="foot">
-    <span>interessengeleitete-differenzierung · Seite 1/4</span>
-    <span>Quellen: Walkington/Bernacki · Lin et&nbsp;al. 2024 · Harp&nbsp;&amp;&nbsp;Mayer · Kaminski&nbsp;&amp;&nbsp;Sloutsky · Sweller</span>
-  </div>
-</section>
-
-<!-- ============ SEITE 2 — Mechanik: drei Checks ============ -->
-<section class="sheet">
-  <div class="mast">
-    <div class="brand">
-      <div>
-        <div class="brand-name">Michael Schippers</div>
-        <div class="brand-sub">Mathematik &amp; KI im Unterricht</div>
-      </div>
-    </div>
-    <div class="mast-meta">Werkstattbericht<br>Konzept &amp; Checks</div>
-  </div>
+  <p class="body">Dem stehen bekannte didaktische Risiken gegenüber: Unterhaltsame, aber sachfremde Details lenken eher ab, aufgesetzte Geschichten erzeugen kognitive Zusatzlast, und Wissen haftet schnell an Oberflächenmerkmalen. Wer Bruchdivision nur im Fußballkontext erlebt hat, erkennt sie außerhalb des Spielfelds womöglich schlechter wieder. Einzelne Einkleidungen auf Zuruf schreibt heute jeder Chatbot. Entscheidend ist hier eine engere Frage: Lässt sich ein ganzer Klassensatz so erzeugen, dass die mathematische Tiefenstruktur fest bleibt, das Interesse die Rechnung tatsächlich stützt und der Transfer im Blick bleibt? Für eine Differenzierung nach Anforderungsniveau statt nach Hobby siehe den Prompt <a href="../prompts.html#prompt-1-1">Aufgabe differenzieren</a>.</p>
 
   <div class="sec">
     <span class="sec-num">02</span>
@@ -511,47 +472,35 @@ blockquote.quote cite {
     <span class="sec-rule"></span>
   </div>
 
-  <p class="body">Die Idee ist kein Aufgabenerfinder, sondern ein eng geführter Renderer, bei dem die Mathematik einmal festgelegt und eingefroren wird, sodass pro Schüler:in lediglich die Erzählschicht wechselt. Damit dabei kein bloßer Wort-Tauscher herauskommt, durchläuft jede Variante drei Prüfungen in fester Reihenfolge: Zuerst muss die Mathematik stimmen, dann der Kontext zur Operation passen und schließlich die Dosierung stimmig sein. Mechanisch überprüfen lässt sich allerdings nur der erste Schritt. Die beiden anderen bleiben didaktische Urteile, und beim zweiten zeigte die Durchspielung deutlich, wo der Check die echte Passung zum Interesse verfehlt (Seite 4).</p>
+  <p class="body">Die Idee ist kein Aufgabenerfinder, sondern ein eng geführter Renderer: Die Mathematik wird einmal festgelegt und eingefroren, sodass pro Schüler:in lediglich die Erzählschicht wechselt. Damit dabei kein bloßer Wort-Tauscher herauskommt, durchläuft jede Variante drei Prüfungen in fester Reihenfolge. Mechanisch überprüfen lässt sich allerdings nur der erste Schritt; die beiden anderen bleiben didaktische Urteile.</p>
 
   <div class="grid-3">
     <div class="card">
       <div class="card-head"><span class="card-num">1</span><h2 class="card-title">Mathematik-Check</h2></div>
-      <p class="card-body">Aus jeder erzeugten Variante sollen Zahlen und Operation zurückgelesen und gegen den eingefrorenen Kern geprüft werden. Eine abweichende, fehlende oder hinzugedichtete Zahl → Variante verworfen, neu erzeugt. Die Musterlösung gilt für alle, weil die Zahlen für alle gleich sind.</p>
+      <p class="card-body">Zahlen und Operation werden aus jeder erzeugten Variante zurückgelesen und gegen den eingefrorenen Kern geprüft. Eine abweichende, fehlende oder hinzugedichtete Zahl → Variante verworfen, neu erzeugt. Die Musterlösung gilt für alle.</p>
     </div>
     <div class="card key">
       <div class="card-head"><span class="card-num">2</span><h2 class="card-title">Funktionalitäts-Check</h2></div>
-      <p class="card-body">Passen Größen, Einheiten und Operation zur Situation? Eimer je Mahlzeit begründen hier die Division. Beim Ollie ist die feste Strecke je Sprung fragwürdig. Der Check prüft die Plausibilität der Aufgabe, nicht ihre Lernwirkung.</p>
+      <p class="card-body">Passen Größen, Einheiten und Operation wirklich zur Situation? Der Check prüft, ob der Kontext die Rechnung trägt – nicht nur, ob ein Hobby-Begriff im Text steht. Er bewertet die sachliche Plausibilität, nicht die Lernwirkung.</p>
     </div>
     <div class="card">
       <div class="card-head"><span class="card-num">3</span><h2 class="card-title">Dosierungs-Check</h2></div>
-      <p class="card-body"><strong>Designhypothese:</strong> volle Einkleidung auf Niveau&nbsp;1, wo der Zugang zur Mathematik noch wächst; auf höheren Niveaus Aufgaben näher an der Abstraktion (indirekt gestützt durch Walkingtons Befund zu Lernenden mit Schwierigkeiten). Ein einheitliches Layout markiert die Niveaus nicht zusätzlich.</p>
+      <p class="card-body"><strong>Designhypothese:</strong> volle Einkleidung bei geringerer Sicherheit, auf höheren Niveaus Aufgaben näher an der Abstraktion. Ergänzt wird jedes Blatt durch eine abstrakte Kontrollfassung gleicher Struktur für den Transfer.</p>
     </div>
   </div>
 
-  <p class="body" style="margin-top:15px;">Um den Transfer vorzubereiten, gehört im Konzept zu jedem personalisierten Blatt eine abstrakte Kontrollfassung mit gleicher Tiefenstruktur und nüchterner Sprache ohne Geschichte. Verschiedene Einzelblätter in der Klasse führen für sich genommen noch nicht dazu, dass Kinder Strukturen vergleichen. Sinnvoll wäre deshalb ein gemeinsamer Schritt, in dem zwei Varianten neben die abstrakte Fassung gelegt und auf ihre gemeinsame Struktur untersucht werden.</p>
-
-  <div class="sec">
-    <span class="sec-num">03</span>
-    <span class="sec-text">Was die Lehrkraft eingibt</span>
-    <span class="sec-rule"></span>
-  </div>
-
-  <div class="eingabe">
-    <p class="body">Die Lehrkraft liefert zwei sauber getrennte Vorgaben. Zum einen den mathematischen Kern mit festen Zahlen, Operation, Lösung und einer Pflichtangabe dazu, welche Rolle der Kontext mathematisch spielen <em>muss</em>, damit die Rechnung sinnvoll bleibt. Zum anderen eine pseudonymisierte Interessenliste nach dem Muster <span style="font-family:var(--mono);font-weight:500">6a-S02&nbsp;Fußball&nbsp;·&nbsp;Niveau&nbsp;2</span>, also nur Pseudonym, Interesse und grobe Niveaustufe für die Dosierung. Klarnamen, Noten und alle übrigen Angaben bleiben ausschließlich bei der Lehrkraft.</p>
-
-    <div class="gate-note">
-      <b>Datenschutz</b>
-      Keine Klarnamen oder Noten; die Zuordnung bleibt bei der Lehrkraft. Pseudonym, Interesse und Niveau bleiben trotzdem personenbezogene Daten, auch in einer gegenüber der Klassenliste durchmischten Reihenfolge. Ein Einsatz setzte eine für diese Daten freigegebene schulische Umgebung voraus.
-    </div>
+  <div class="gate-note" style="margin-top:14px;">
+    <b>Eingabe &amp; Datenschutz</b>
+    Die Lehrkraft gibt zwei getrennte Vorgaben ein: den mathematischen Kern (Zahlen, Operation, Lösung, erforderliche Rolle des Kontexts) und eine pseudonymisierte Interessenliste ohne Klarnamen oder Noten. Weil auch Pseudonym, Interesse und Niveau personenbezogene Daten bleiben, setzt ein Einsatz eine dafür freigegebene schulische Umgebung voraus.
   </div>
 
   <div class="foot">
-    <span>interessengeleitete-differenzierung · Seite 2/4</span>
-    <span>Geführter Renderer mit drei Checks</span>
+    <span>interessengeleitete-differenzierung · Seite 1/2</span>
+    <span>Quelle: Lin et&nbsp;al. 2024 · geführter Renderer mit drei Checks</span>
   </div>
 </section>
 
-<!-- ============ SEITE 3 — Das Beispielpaket ============ -->
+<!-- ============ SEITE 2 — Beispielpaket, Bruch & Urteil ============ -->
 <section class="sheet">
   <div class="mast">
     <div class="brand">
@@ -560,118 +509,74 @@ blockquote.quote cite {
         <div class="brand-sub">Mathematik &amp; KI im Unterricht</div>
       </div>
     </div>
-    <div class="mast-meta">Werkstattbericht<br>Beispielpaket</div>
+    <div class="mast-meta">Werkstattbericht<br>Beispiel &amp; Urteil</div>
   </div>
 
   <div class="sec">
-    <span class="sec-num">04</span>
-    <span class="sec-text">Ein Kern, vier Einkleidungen</span>
+    <span class="sec-num">03</span>
+    <span class="sec-text">Ein Kern, drei Einkleidungen</span>
     <span class="sec-rule"></span>
   </div>
 
-  <p class="body">Durchgespielt an der Einführung der <strong>Bruchdivision</strong> in einer fiktiven Klasse 6a mit zehn Schüler:innen. Der Kern entwickelt die Kehrwertregel über die Vorstellung „Wie oft passt etwas hinein?“, statt sie zu setzen. Über alle Varianten sind die Zahlen identisch und nachgerechnet.</p>
+  <p class="body">Durchgespielt an der Einführung der <strong>Bruchdivision</strong> in einer fiktiven Klasse 6a. Der Kern entwickelt die Kehrwertregel über die Vorstellung „Wie oft passt etwas hinein?“, statt sie vorzugeben. Zwischen A und D liegen eine Verteilaufgabe (<span class="frac"><span class="n">3</span><span class="d">4</span></span>&nbsp;:&nbsp;3) und die abstrakte Regelableitung, die in allen Varianten identisch bleiben.</p>
 
   <table>
-    <thead><tr><th style="width:42px">Nr.</th><th>Aufgabe</th><th style="width:120px">Rechnung</th><th style="width:64px">Lösung</th></tr></thead>
+    <thead><tr><th style="width:42px">Nr.</th><th>Eingekleidete Kernaufgaben</th><th style="width:110px">Rechnung</th><th style="width:60px">Lösung</th></tr></thead>
     <tbody>
       <tr><td class="math">A</td><td>Wie oft passt <span class="frac"><span class="n">1</span><span class="d">4</span></span> in 3? Vorstellung vor Regel; das Ergebnis ist größer als der Dividend.</td><td class="math">3 : <span class="frac"><span class="n">1</span><span class="d">4</span></span></td><td class="math">12</td></tr>
-      <tr><td class="math">B</td><td>Eine Bruchmenge gerecht verteilen: Das Ergebnis wird kleiner als der Dividend.</td><td class="math"><span class="frac"><span class="n">3</span><span class="d">4</span></span> : 3</td><td class="math"><span class="frac"><span class="n">1</span><span class="d">4</span></span></td></tr>
-      <tr><td class="math">C</td><td>Regel aus A und B <em>ableiten</em> und auf Brüche übertragen: geteilt durch einen Bruch = mal dem Kehrwert. Bleibt in allen Varianten abstrakt.</td><td class="math">x : <span class="frac"><span class="n">a</span><span class="d">b</span></span> = x · <span class="frac"><span class="n">b</span><span class="d">a</span></span></td><td class="math">—</td></tr>
       <tr><td class="math">D</td><td>Bruch durch Bruch; Kontrolle über <span class="frac"><span class="n">6</span><span class="d">8</span></span> : <span class="frac"><span class="n">1</span><span class="d">8</span></span>.</td><td class="math"><span class="frac"><span class="n">3</span><span class="d">4</span></span> : <span class="frac"><span class="n">1</span><span class="d">8</span></span></td><td class="math">6</td></tr>
       <tr><td class="math">E</td><td>Transfer als Umkehrung von D: dieselbe Struktur, andere Frage.</td><td class="math"><span class="frac"><span class="n">3</span><span class="d">4</span></span> : 6</td><td class="math"><span class="frac"><span class="n">1</span><span class="d">8</span></span></td></tr>
     </tbody>
   </table>
 
-  <p class="body" style="margin-top:13px;">Vier der zehn Blätter im direkten Vergleich. Zwei Einkleidungen passen zur Operation, zwei werfen Fragen zur sachlichen Passung auf; an ihnen zeigt sich Check 2.</p>
-
-  <div class="grid">
+  <div class="grid" style="margin-top:12px;">
     <div class="ws">
-      <div class="ws-head"><span class="ws-name">6a-S01 · Backen</span><span class="ws-tag">Voll · trägt natürlich</span></div>
-      <p class="ws-task"><span class="lab">A</span><span class="q">3 Bleche Teig, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Blech je Kuchen. <span class="frage">Wie viele Kuchen?</span></span><span class="ws-sol">12</span></p>
-      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Teig übrig, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Blech je Törtchen. <span class="frage">Wie viele Törtchen?</span></span><span class="ws-sol">6</span></p>
-      <p class="ws-task"><span class="lab">E</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Blech Teig auf 6 Törtchen verteilt. <span class="frage">Wie viel je Törtchen?</span></span><span class="ws-sol"><span class="frac"><span class="n">1</span><span class="d">8</span></span></span></p>
-    </div>
-    <div class="ws">
-      <div class="ws-head"><span class="ws-name">6a-S03 · Pferde</span><span class="ws-tag">Voll · trägt natürlich</span></div>
+      <div class="ws-head"><span class="ws-name">6a-S03 · Pferde</span><span class="ws-tag">trägt natürlich</span></div>
       <p class="ws-task"><span class="lab">A</span><span class="q">3 Eimer Hafer, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Eimer je Mahlzeit. <span class="frage">Wie viele Mahlzeiten?</span></span><span class="ws-sol">12</span></p>
       <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Eimer Möhren, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Eimer je Portion. <span class="frage">Wie viele Portionen?</span></span><span class="ws-sol">6</span></p>
       <p class="ws-task"><span class="lab">E</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Eimer Leckerlis auf 6 Ponys. <span class="frage">Wie viel je Pony?</span></span><span class="ws-sol"><span class="frac"><span class="n">1</span><span class="d">8</span></span></span></p>
     </div>
     <div class="ws">
       <div class="ws-head"><span class="ws-name">6a-S05 · Skateboard</span><span class="ws-tag">Check 2 greift ein</span></div>
-      <p class="ws-task"><span class="lab">A</span><span class="q">3 m Strecke, jeder Ollie braucht <span class="frac"><span class="n">1</span><span class="d">4</span></span> m. <span class="frage">Wie viele Ollies hintereinander?</span></span><span class="ws-sol">12</span></p>
-      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> m Grindstange, in Abschnitte zu je <span class="frac"><span class="n">1</span><span class="d">8</span></span> m geteilt. <span class="frage">Wie viele Abschnitte?</span></span><span class="ws-sol">6</span></p>
-      <div class="gate-note"><b>Eingriff von Check 2</b>Skateboard liefert keine natürlichen Portionen; A und D zeigen schon die auf „Strecke/Länge messen“ heruntergestufte Fassung. Formal korrekt, aber trägt der Kontext noch? Eine Vorfassung von D fragte nach der Zahl der Markierungen; das wären 7, nicht 6. Auch dieser Zaunpfahlfehler zeigt, wie wenig die aufgesetzte Messhülle zur Rechnung passt.</div>
+      <p class="ws-task"><span class="lab">A</span><span class="q">3 m Strecke, jeder Ollie braucht <span class="frac"><span class="n">1</span><span class="d">4</span></span> m. <span class="frage">Wie viele Ollies?</span></span><span class="ws-sol">12</span></p>
+      <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> m Grindstange, Abschnitte zu <span class="frac"><span class="n">1</span><span class="d">8</span></span> m. <span class="frage">Wie viele Abschnitte?</span></span><span class="ws-sol">6</span></p>
+      <div class="gate-note"><b>Eingriff von Check 2</b>Keine natürlichen Portionen; heruntergestuft auf Strecke/Länge. Formal korrekt, aber beim Skaten misst niemand Meter ab – eine aufgesetzte Messhülle.</div>
     </div>
     <div class="ws">
       <div class="ws-head"><span class="ws-name">6a-S09 · Anime/Manga</span><span class="ws-tag">Check 2 greift ein</span></div>
       <p class="ws-task"><span class="lab">A</span><span class="q">3 Std Marathon, <span class="frac"><span class="n">1</span><span class="d">4</span></span> Std je Folge. <span class="frage">Wie viele Folgen?</span></span><span class="ws-sol">12</span></p>
       <p class="ws-task"><span class="lab">D</span><span class="q"><span class="frac"><span class="n">3</span><span class="d">4</span></span> Std Lesezeit, <span class="frac"><span class="n">1</span><span class="d">8</span></span> Std je Kapitel. <span class="frage">Wie viele Kapitel?</span></span><span class="ws-sol">6</span></p>
-      <div class="gate-note"><b>Eingriff von Check 2</b>Anime liefert keine teilbare Menge; A und D zeigen schon die auf „Zeit/Minuten“ heruntergestufte Fassung. Formal korrekt, aber vom Interesse bleibt nur das Wort.</div>
+      <div class="gate-note"><b>Eingriff von Check 2</b>Keine teilbare Menge; heruntergestuft auf Zeitspannen. Plausibel gerechnet, aber vom Interesse bleibt nur das Wort – faktisch eine Stoppuhr-Aufgabe.</div>
+    </div>
+    <div class="faustregel">
+      <p class="fr-lab">Heuristik für die Aufgabenprüfung</p>
+      <p>Tragen Größen, Einheiten und Fragestellung tatsächlich die Operation? Bei Hafer erklären Eimer und Portionen das Teilen direkt; bei Skateboard und Anime bleibt das Hobby bloßes Etikett.</p>
     </div>
   </div>
 
-  <div class="foot">
-    <span>interessengeleitete-differenzierung · Seite 3/4</span>
-    <span>Mathematik unabhängig nachgerechnet · alle Lösungen exakt</span>
-  </div>
-</section>
-
-<!-- ============ SEITE 4 — Der Bruch + Urteil ============ -->
-<section class="sheet">
-  <div class="mast">
-    <div class="brand">
-      <div>
-        <div class="brand-name">Michael Schippers</div>
-        <div class="brand-sub">Mathematik &amp; KI im Unterricht</div>
-      </div>
-    </div>
-    <div class="mast-meta">Werkstattbericht<br>Befund &amp; Urteil</div>
-  </div>
-
-  <div class="sec" style="margin:0 0 13px;">
-    <span class="sec-num">05</span>
-    <span class="sec-text">Grenzen der Aufgaben und des Checks</span>
+  <div class="sec" style="margin-top:18px;">
+    <span class="sec-num">04</span>
+    <span class="sec-text">Wo der Check bricht – und was offen bleibt</span>
     <span class="sec-rule"></span>
   </div>
 
-  <div class="method" style="padding:11px 16px;margin:9px 0;">
-    <p class="m-lab">Zur Prüfung</p>
-    <p>Die erzeugten Blätter wurden einem Sprachmodell in Schülerrollen vorgelegt. Solche simulierten Prüfstimmen ersetzen keinen Praxistest, zeigen aber schnell, ob eine Einkleidung einem naheliegenden Einwand standhält.</p>
-  </div>
+  <p class="body">Legt man die Blätter einem Sprachmodell in Schülerrollen vor, zeigt sich die Grenze des Prüfschritts sofort: Beim Pferde-Blatt liegt der beabsichtigte Lösungsweg unmittelbar in der Situation; bei Skateboard und Anime fallen die aufgesetzte Messhülle und die bloße Zeitrechnung direkt auf. Check&nbsp;2 erkennt zwar fehlende Mengenmodelle zuverlässig, kennt bislang aber nur das Herunterstufen auf Strecke oder Zeit – so bleibt die Rechnung korrekt, während der Bezug zum Hobby verloren geht. Ob in solchen Fällen ein neutrales Blatt besser trägt als eine dünne Einkleidung, lässt sich am Schreibtisch nicht klären.</p>
 
-  <table>
-    <thead><tr><th style="width:36%">Simulierte Prüfstimme</th><th style="width:32%">Was sie prüft</th><th>Ergebnis</th></tr></thead>
-    <tbody>
-      <tr><td style="vertical-align:top;"><strong>6a-S03 · Pferde</strong><br>zeichnete den Hafereimer als vier Viertel</td><td style="vertical-align:top;">ob der beabsichtigte Lösungsweg in der Einkleidung angelegt ist</td><td style="vertical-align:top;">angelegt</td></tr>
-      <tr><td style="vertical-align:top;"><strong>6a-S05 · Skateboard</strong><br>„Beim Skaten misst doch keiner Meter ab.“</td><td style="vertical-align:top;">ob die Größe in der Interessenwelt vorkommt</td><td style="vertical-align:top;">nein: Die Strecke ist eine aufgesetzte Messhülle</td></tr>
-      <tr><td style="vertical-align:top;"><strong>6a-S09 · Anime</strong><br>„Das ist kein Anime, das ist ’ne Stoppuhr.“</td><td style="vertical-align:top;">ob vom Interesse mehr bleibt als das Wort</td><td style="vertical-align:top;">kaum: Die Zeitrechnung ist plausibel, der Bezug dünn</td></tr>
-    </tbody>
-  </table>
-
-  <p class="body" style="margin-top:12px;">Genau hier stößt der eigene Prüfschritt an seine Grenze. Check&nbsp;2 bemerkte zwar, dass Skateboard und Anime keine portionierbaren Mengen liefern, und stufte auf Strecke beziehungsweise Zeit herunter, doch etwas anderes als dieses Herunterstufen sieht die Regel gar nicht vor. So blieb zwar die Rechnung korrekt, aber der Bezug zum Hobby ging verloren. Auf den ersten Blick läge es nahe, in solchen Fällen einfach auszusteigen und einen neutralen Kontext zu wählen. Ganz so eindeutig ist es allerdings nicht, weil bei Walkington &amp; Bernacki (2019) ausgerechnet Lernende, die in ihrem Hobby wenig mit Zahlen zu tun haben, von einer eher oberflächlichen Einkleidung profitierten. Ob eine dünne Einkleidung schlechter funktioniert als ein neutrales Blatt, lässt sich am Schreibtisch nicht klären. Bemerkenswert bleibt, dass beide beanstandeten Varianten auf Niveau&nbsp;1 lagen, also genau dort, wo die Designhypothese den größten Nutzen vermutet.</p>
-
-  <div class="verdict" style="padding:14px 20px;margin:12px 0 0;">
+  <div class="verdict" style="padding:13px 18px;margin:10px 0 0;">
     <p class="v-lab">Gesamturteil</p>
-    <p>Der mathematische Kern ist nachgerechnet, und die Back- wie die Pferdeaufgaben liefern stimmige Einkleidungen. Der Funktionalitäts-Check erkennt fehlende Mengenmodelle zuverlässig, kennt aber bislang nur das Herunterstufen und sichert damit nicht, dass das Hobby danach noch wirklich trägt.</p>
-    <p>Der erhoffte Vorteil liegt vor allem in der Vorbereitung eines ganzen Klassensatzes mit passenden Varianten, neutralen Alternativen, Kontrollfassung und Niveau-Dosierung. Ob das bei 28 Kindern inklusive Nachprüfung tatsächlich Zeit spart, zeigt erst der Einsatz in der Klasse.</p>
-    <p class="em">Offen bleibt die eigentlich spannende Frage, ob individueller Zuschnitt einem guten gemeinsamen Kontext überhaupt überlegen ist. Klären ließe sich das in einem direkten Vergleich mit echten Klassen – personalisierte Blätter gegen einen tragenden Kontext für alle, überprüft an ungeglätteten Zahlen wie <span class="frac"><span class="n">2</span><span class="d">3</span></span>&nbsp;:&nbsp;<span class="frac"><span class="n">3</span><span class="d">5</span></span>, bei denen bloßes Abzählen nicht mehr hilft.</p>
+    <p>Der mathematische Kern lässt sich sauber einfrieren, und passende Kontexte wie Backen oder Pferde tragen die Bruchdivision verlässlich. Der erhoffte Vorteil liegt in der Vorbereitung eines ganzen Klassensatzes samt abstrakter Kontrollfassung und Niveau-Dosierung – ob das bei 28 Kindern inklusive Nachprüfung tatsächlich Zeit spart, zeigt erst der Einsatz in der Klasse.</p>
+    <p class="em">Offen bleibt, ob individueller Zuschnitt einem guten gemeinsamen Kontext überhaupt überlegen ist. Klären ließe sich das im direkten Vergleich mit echten Klassen – personalisierte Blätter gegen einen tragenden Kontext für alle, geprüft an ungeglätteten Zahlen wie <span class="frac"><span class="n">2</span><span class="d">3</span></span>&nbsp;:&nbsp;<span class="frac"><span class="n">3</span><span class="d">5</span></span>, bei denen bloßes Abzählen nicht mehr hilft.</p>
   </div>
 
-  <p style="font-family:var(--sans);font-size:9px;line-height:1.5;color:var(--gray);margin:10px 0 0;padding-top:7px;border-top:1px solid var(--hair);">
-    <strong style="color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:8.5px;font-family:var(--sans);">Quellen</strong><br>
+  <p style="font-family:var(--sans);font-size:9px;line-height:1.48;color:var(--gray);margin:10px 0 0;padding-top:7px;border-top:1px solid var(--hair);">
+    <strong style="color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:8.5px;font-family:var(--sans);">Quellen</strong> ·
     Lin, L., Lin, X., Zhang, X. &amp; Ginns, P. (2024): The Personalized Learning by Interest Effect on Interest, Cognitive Load, Retention, and Transfer: A Meta-Analysis. <em>Educational Psychology Review</em> 36, Art. 88. DOI <a href="https://doi.org/10.1007/s10648-024-09933-7">10.1007/s10648-024-09933-7</a> ·
-    Walkington, C. (2013): Using adaptive learning technologies to personalize instruction to student interests. <em>Journal of Educational Psychology</em> 105(4), 932–945. DOI <a href="https://doi.org/10.1037/a0031882">10.1037/a0031882</a> ·
-    Walkington, C. &amp; Bernacki, M. L. (2019): Personalizing Algebra to Students' Individual Interests in an ITS. <em>Int. Journal of AI in Education</em> 29, 58–88. DOI <a href="https://doi.org/10.1007/s40593-018-0168-1">10.1007/s40593-018-0168-1</a> ·
-    Harp, S. F. &amp; Mayer, R. E. (1998): How Seductive Details Do Their Damage. <em>Journal of Educational Psychology</em> 90(3), 414–434. DOI <a href="https://doi.org/10.1037/0022-0663.90.3.414">10.1037/0022-0663.90.3.414</a> ·
-    Kaminski, J. A., Sloutsky, V. M. &amp; Heckler, A. F. (2008): The Advantage of Abstract Examples in Learning Math. <em>Science</em> 320(5875), 454–455. DOI <a href="https://doi.org/10.1126/science.1154659">10.1126/science.1154659</a> ·
-    Sweller, J. (1988): Cognitive Load During Problem Solving. <em>Cognitive Science</em> 12(2), 257–285. DOI <a href="https://doi.org/10.1207/s15516709cog1202_4">10.1207/s15516709cog1202_4</a> ·
     Auf dieser Website: <a href="vier-ki-rollen.html">Vier Rollen der KI im Unterricht</a> (Rolle Co-Pilot) · <a href="../werke.html#w3">Mathe-Lernlabore</a> (Bruch-Labor zum Dividieren).
   </p>
 
   <div class="foot">
-    <span>interessengeleitete-differenzierung · Seite 4/4 · teacher <em>on</em> the loop</span>
-    <span>Mathematik nachgerechnet · forschungsbasiert eingeordnet</span>
+    <span>interessengeleitete-differenzierung · Seite 2/2 · teacher <em>on</em> the loop</span>
+    <span>Mathematik nachgerechnet · Konzeptstudie</span>
   </div>
 </section>
 
